@@ -8,11 +8,21 @@ class YamlVersionDirectiveT {
     public var minor: Int8 = 0
 
     public YamlVersionDirectiveT() {}
+
+    public init(major: Int8, minor: Int8) {
+        this.major = major
+        this.minor = minor
+    }
 }
 
-record YamlTagDirectiveT {
+class YamlTagDirectiveT {
     public var handle: collection.ArrayList<UInt8>
     public var prefix: collection.ArrayList<UInt8>
+
+    public init(handle: collection.ArrayList<UInt8>, prefix: collection.ArrayList<UInt8>) {
+        this.handle = handle
+        this.prefix = prefix
+    }
 }
 
 enum YamlEncodingT <: ToString {
@@ -178,7 +188,7 @@ enum YamlTokenTypeT <: YamlStyleT & ToString {
     YamlBlockEndToken |
     YamlFlowSequenceStartToken |
     YamlFlowSequenceEndToken |
-    YamlFLowMappingStartToken |
+    YamlFlowMappingStartToken |
     YamlFlowMappingEndToken |
     YamlBlockEntryToken |
     YamlFlowEntryToken |
@@ -203,6 +213,8 @@ enum YamlTokenTypeT <: YamlStyleT & ToString {
             case YamlBlockMappingStartToken => "YamlBlockMappingStartToken"
             case YamlBlockEndToken => "YamlBlockEndToken"
             case YamlFlowSequenceStartToken => "YamlFlowSequenceStartToken"
+            case YamlFlowSequenceEndToken => "YamlFlowSequenceEndToken"
+            case YamlFlowMappingStartToken => "YamlFlowMappingStartToken"
             case YamlFlowMappingEndToken => "YamlFlowMappingEndToken"
             case YamlBlockEntryToken => "YamlBlockEntryToken"
             case YamlFlowEntryToken => "YamlFlowEntryToken"
@@ -330,6 +342,16 @@ class YamlTokenT {
             }
         )
         this.suffix.getOrThrow()
+    }
+
+    public func getPrefix(): collection.ArrayList<UInt8> {
+        this.prefix = Some(
+            match (this.prefix) {
+                case None => collection.ArrayList<UInt8>()
+                case Some(m) => m
+            }
+        )
+        this.prefix.getOrThrow()
     }
 }
 
@@ -852,6 +874,21 @@ class YamlParserT {
 
     public func setTagDirectives(tagDirectives: collection.ArrayList<YamlTagDirectiveT>) {
         this.tagDirectives = Some(tagDirectives)
+        this
+    }
+
+    public func getMarks(): collection.ArrayList<YamlMarkT> {
+        match (this.marks) {
+            case None =>
+                let marks = collection.ArrayList<YamlMarkT>()
+                this.marks = Some(marks)
+                marks
+            case Some(t) => t
+        }
+    }
+
+    public func setMarks(marks: collection.ArrayList<YamlMarkT>) {
+        this.marks = Some(marks)
         this
     }
 }

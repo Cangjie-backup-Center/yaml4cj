@@ -206,6 +206,42 @@ func bufferEquals(l: collection.ArrayList<UInt8>, r: collection.ArrayList<UInt8>
     true
 }
 
+func bufferEquals(l: Array<UInt8>, r: Array<UInt8>): Bool {
+    if (l.size() != r.size()) {
+        return false
+    }
+    for (i in 0..l.size()) {
+        if (l[i] != r[i]) {
+            return false
+        }
+    }
+    true
+}
+
+func bufferEquals(l: Array<UInt8>, r: collection.ArrayList<UInt8>): Bool {
+    if (l.size() != r.size()) {
+        return false
+    }
+    for (i in 0..l.size()) {
+        if (l[i] != r[i]) {
+            return false
+        }
+    }
+    true
+}
+
+func bufferEquals(l: collection.ArrayList<UInt8>, r: Array<UInt8>): Bool {
+    if (l.size() != r.size()) {
+        return false
+    }
+    for (i in 0..l.size()) {
+        if (l[i] != r[i]) {
+            return false
+        }
+    }
+    true
+}
+
 func bufferSwap(l: collection.ArrayList<UInt8>, r: collection.ArrayList<UInt8>) {
     let t = collection.ArrayList<UInt8>(r)
     r.clear()

@@ -206,7 +206,7 @@ func yamlParserFetchNextToken(parser: YamlParserT): Bool {
     }
 
     if (buffer[bufferPos] == CharToUInt8('{')) {
-        return yamlParserFetchFlowCollectionStart(parser, YamlFLowMappingStartToken)
+        return yamlParserFetchFlowCollectionStart(parser, YamlFlowMappingStartToken)
     }
 
     if (buffer[bufferPos] == CharToUInt8(']')) {

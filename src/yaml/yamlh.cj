@@ -305,53 +305,33 @@ class YamlTokenT {
     }
 
     public func getStartMark(): YamlMarkT {
-        this.startMark = Some(
-            match (this.startMark) {
-                case None => YamlMarkT()
-                case Some(m) => m
-            }
-        )
-        this.startMark.getOrThrow()
+        let value = this.startMark.getOrDefault({YamlMarkT()})
+        this.startMark = Some(value)
+        value
     }
 
     public func getEndMark(): YamlMarkT {
-        this.endMark = Some(
-            match (this.endMark) {
-                case None => YamlMarkT()
-                case Some(m) => m
-            }
-        )
-        this.endMark.getOrThrow()
+        let value = this.endMark.getOrDefault({YamlMarkT()})
+        this.endMark = Some(value)
+        value
     }
 
     public func getValue(): collection.ArrayList<UInt8> {
-        this.value = Some(
-            match (this.value) {
-                case None => collection.ArrayList<UInt8>()
-                case Some(m) => m
-            }
-        )
-        this.value.getOrThrow()
+        let value = this.value.getOrDefault({collection.ArrayList<UInt8>()})
+        this.value = Some(value)
+        value
     }
 
     public func getSuffix(): collection.ArrayList<UInt8> {
-        this.suffix = Some(
-            match (this.suffix) {
-                case None => collection.ArrayList<UInt8>()
-                case Some(m) => m
-            }
-        )
-        this.suffix.getOrThrow()
+        let value = this.suffix.getOrDefault({collection.ArrayList<UInt8>()})
+        this.suffix = Some(value)
+        value
     }
 
     public func getPrefix(): collection.ArrayList<UInt8> {
-        this.prefix = Some(
-            match (this.prefix) {
-                case None => collection.ArrayList<UInt8>()
-                case Some(m) => m
-            }
-        )
-        this.prefix.getOrThrow()
+        let value = this.prefix.getOrDefault({collection.ArrayList<UInt8>()})
+        this.prefix = Some(value)
+        value
     }
 }
 
@@ -573,6 +553,13 @@ class YamlEventT {
         }
         return YamlMappingStyleT.YamlAnyMappingStyle
     }
+
+    public func getType(): YamlEventTypeT {
+        match (this.typ) {
+            case None => YamlUnknowEvent(404)
+            case Some(r) => r
+        }
+    }
 }
 
 public let YamlNullTag = "tag:yaml.org,2002:null"
@@ -613,16 +600,16 @@ enum YamlNodeTypeT {
     }
 }
 
-type YamlNodeItemT = Int32
+type YamlNodeItemT = Int64
 
 record YamlNodePairT {
-    public var key: Int32
-    public var value: Int32
+    public var key: Int64
+    public var value: Int64
 }
 
 record YamlNodeScalarT {
     public var value: Option<collection.ArrayList<UInt8>>
-    public var length: Int32
+    public var length: Int64
     public var style: YamlScalarStyleT
 }
 
@@ -654,11 +641,11 @@ class YamlDocumentT {
     public var versionDirective: Option<YamlVersionDirectiveT> = None
 
     public var tagDirectivesData: Option<collection.ArrayList<YamlTagDirectiveT>> = None
-    public var tagDirectivesStart: Int32 = 0
-    public var tagDirectivesEnd: Int32 = 0
+    public var tagDirectivesStart: Int64 = 0
+    public var tagDirectivesEnd: Int64 = 0
 
-    public var startImplicit: Int32 = 0
-    public var endImplicit: Int32 = 0
+    public var startImplicit: Int64 = 0
+    public var endImplicit: Int64 = 0
 
     public var startMark: Option<YamlMarkT> = None
     public var endMark: Option<YamlMarkT> = None
@@ -747,7 +734,7 @@ enum YamlParserStateT <: ToString {
 
 class YamlAliasDataT {
     public var anchor: Option<collection.ArrayList<UInt8>> = None
-    public var index: Int32 = -1
+    public var index: Int64 = -1
     public var mark: Option<YamlMarkT> = None
 }
 
@@ -819,13 +806,9 @@ class YamlParserT {
     }
 
     public func getStates(): collection.ArrayList<YamlParserStateT> {
-        match (this.states) {
-            case None =>
-                let states = collection.ArrayList<YamlParserStateT>()
-                this.states = Some(states)
-                states
-            case Some(r) => r
-        }
+        let value = this.states.getOrDefault({collection.ArrayList<YamlParserStateT>()})
+        this.states = Some(value)
+        value
     }
 
     public func setStates(states: collection.ArrayList<YamlParserStateT>) {
@@ -834,12 +817,9 @@ class YamlParserT {
     }
 
     public func getBuffer(): collection.ArrayList<UInt8> {
-        let buf = match (this.buffer) {
-            case None => collection.ArrayList<UInt8>()
-            case Some(b) => b
-        }
-        this.buffer = Some(buf)
-        buf
+        let value = this.buffer.getOrDefault({collection.ArrayList<UInt8>()})
+        this.buffer = Some(value)
+        value
     }
 
     public func setBuffer(buffer: collection.ArrayList<UInt8>) {
@@ -848,13 +828,9 @@ class YamlParserT {
     }
 
     public func getRawBuffer(): collection.ArrayList<UInt8> {
-        match (this.rawBuffer) {
-            case None =>
-                let buffer = collection.ArrayList<UInt8>()
-                this.rawBuffer = Some(buffer)
-                buffer
-            case Some(b) => b
-        }
+        let value = this.rawBuffer.getOrDefault({collection.ArrayList<UInt8>()})
+        this.rawBuffer = Some(value)
+        value
     }
 
     public func setRawBuffer(buffer: collection.ArrayList<UInt8>) {
@@ -863,13 +839,9 @@ class YamlParserT {
     }
 
     public func getTagDirectives(): collection.ArrayList<YamlTagDirectiveT> {
-        match (this.tagDirectives) {
-            case None =>
-                let tagDirectives = collection.ArrayList<YamlTagDirectiveT>()
-                this.tagDirectives = Some(tagDirectives)
-                tagDirectives
-            case Some(t) => t
-        }
+        let value = this.tagDirectives.getOrDefault({collection.ArrayList<YamlTagDirectiveT>()})
+        this.tagDirectives = Some(value)
+        value
     }
 
     public func setTagDirectives(tagDirectives: collection.ArrayList<YamlTagDirectiveT>) {
@@ -878,13 +850,9 @@ class YamlParserT {
     }
 
     public func getMarks(): collection.ArrayList<YamlMarkT> {
-        match (this.marks) {
-            case None =>
-                let marks = collection.ArrayList<YamlMarkT>()
-                this.marks = Some(marks)
-                marks
-            case Some(t) => t
-        }
+        let value = this.marks.getOrDefault({collection.ArrayList<YamlMarkT>()})
+        this.marks = Some(value)
+        value
     }
 
     public func setMarks(marks: collection.ArrayList<YamlMarkT>) {
@@ -965,8 +933,8 @@ class YamlEmitterT {
     public var encoding: Option<YamlEncodingT> = None
 
     public var canonical: Bool = false
-    public var bestIndent: Int32 = 0
-    public var bestWidth: Int32 = 0
+    public var bestIndent: Int64 = 0
+    public var bestWidth: Int64 = 0
     public var unicode: Bool = false
     public var lineBreak: Option<YamlBreakT> = None
 
@@ -974,23 +942,23 @@ class YamlEmitterT {
     public var states: Option<collection.ArrayList<YamlEmitterStateT>> = None
 
     public var events: Option<collection.ArrayList<YamlEventT>> = None
-    public var eventsHead: Int32 = 0
+    public var eventsHead: Int64 = 0
 
-    public var indents: Option<collection.ArrayList<Int32>> = None
+    public var indents: Option<collection.ArrayList<Int64>> = None
 
     public var tagDirectives: Option<collection.ArrayList<YamlTagDirectiveT>> = None
 
-    public var indent: Int32 = 0
+    public var indent: Int64 = 0
 
-    public var flowLevel: Int32 = 0
+    public var flowLevel: Int64 = 0
 
     public var rootContext: Bool = false
     public var sequenceContext: Bool = false
     public var mappingContext: Bool = false
     public var simpleKeyContext: Bool = false
 
-    public var line: Int32 = 0
-    public var column: Int32 = 0
+    public var line: Int64 = 0
+    public var column: Int64 = 0
     public var whitespace: Bool = false
     public var indention: Bool = false
     public var openEnded: Bool = false
@@ -1006,7 +974,7 @@ class YamlEmitterT {
 
     public var anchors: Option<YamlEmitterAnchorT> = None
 
-    public var lastAnchorId: Int32 = 0
+    public var lastAnchorId: Int64 = 0
 
     public var document: Option<YamlDocumentT> = None
 
@@ -1020,18 +988,32 @@ class YamlEmitterT {
     }
 
     public func getTagDirectives(): collection.ArrayList<YamlTagDirectiveT> {
-        match (this.tagDirectives) {
-            case None =>
-                let tagDirectives = collection.ArrayList<YamlTagDirectiveT>()
-                this.tagDirectives = Some(tagDirectives)
-                tagDirectives
-            case Some(t) => t
-        }
+        let value = this.tagDirectives.getOrDefault({collection.ArrayList<YamlTagDirectiveT>()})
+        this.tagDirectives = Some(value)
+        value
     }
 
     public func setTagDirectives(tagDirectives: collection.ArrayList<YamlTagDirectiveT>) {
         this.tagDirectives = Some(tagDirectives)
         this
+    }
+
+    public func getBuffer(): collection.ArrayList<UInt8> {
+        let value = this.buffer.getOrDefault({collection.ArrayList<UInt8>()})
+        this.buffer = Some(value)
+        value
+    }
+
+    public func getEvents(): collection.ArrayList<YamlEventT> {
+        let value = this.events.getOrDefault({collection.ArrayList<YamlEventT>()})
+        this.events = Some(value)
+        value
+    }
+
+    public func getIndents(): collection.ArrayList<Int64> {
+        let value = this.indents.getOrDefault({collection.ArrayList<Int64>()})
+        this.indents = Some(value)
+        value
     }
 }
 
@@ -1056,7 +1038,7 @@ record YamlEmitterScalarDataT {
 }
 
 record YamlEmitterAnchorT {
-    public var references: Int32 = 0
-    public var anchor: Int32 = 0
+    public var references: Int64 = 0
+    public var anchor: Int64 = 0
     public var serialized: Bool = false
 }

@@ -242,10 +242,25 @@ func bufferEquals(l: collection.ArrayList<UInt8>, r: Array<UInt8>): Bool {
     true
 }
 
+func bufferHasPrefix(src: collection.ArrayList<UInt8>, prefix: collection.ArrayList<UInt8>): Bool {
+    src.size() >= prefix.size() && bufferEquals(src[0..prefix.size()], prefix)
+}
+
 func bufferSwap(l: collection.ArrayList<UInt8>, r: collection.ArrayList<UInt8>) {
     let t = collection.ArrayList<UInt8>(r)
     r.clear()
     r.appendAll(l)
     l.clear()
     l.appendAll(t)
+}
+
+func isNull(v: Option<Any>): Bool {
+    match (v) {
+        case None => true
+        case Some(r) => false
+    }
+}
+
+func isNotNull(v: Option<Any>): Bool {
+    return !isNull(v)
 }

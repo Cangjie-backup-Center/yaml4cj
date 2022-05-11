@@ -61,9 +61,9 @@ class Parser {
         match (this.event.getOrThrow().typ.getOrThrow()) {
             case YamlNoEvent =>
                 {
-                    let pb = Box<Option<YamlEventT>>(this.event)
+                    let pb = Box<YamlEventT>(this.event.getOrDefault({YamlEventT()}))
                     yamlEventDelete(pb)
-                    this.event = pb.value
+                    this.event = Some(pb.value)
                 }
             case _ => {}
         }

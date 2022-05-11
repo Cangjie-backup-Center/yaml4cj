@@ -166,7 +166,7 @@ func yamlEmitterSetCanonical(emitter: YamlEmitterT, canonical: Bool) {
     emitter.canonical = canonical
 }
 
-func yamlEmitterSetIndent(emitter: YamlEmitterT, indent: Int32) {
+func yamlEmitterSetIndent(emitter: YamlEmitterT, indent: Int64) {
     var mIndent = indent
     if (mIndent < 2 || mIndent > 9) {
         mIndent = 2
@@ -174,7 +174,7 @@ func yamlEmitterSetIndent(emitter: YamlEmitterT, indent: Int32) {
     emitter.bestIndent = mIndent
 }
 
-func yamlEmitterSetWidth(emitter: YamlEmitterT, width: Int32) {
+func yamlEmitterSetWidth(emitter: YamlEmitterT, width: Int64) {
     var mWidth = width
     if (mWidth < 0) {
         mWidth = -1
@@ -251,6 +251,6 @@ func yamlMappingEndEventInitialize(event: Box<YamlEventT>) {
     event.value = YamlEventT(YamlMappingEndEvent)
 }
 
-func yamlEventDelete(event: Box<Option<YamlEventT>>) {
-    event.value = Some(YamlEventT())
+func yamlEventDelete(event: Box<YamlEventT>) {
+    event.value = YamlEventT()
 }

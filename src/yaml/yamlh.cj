@@ -23,6 +23,14 @@ class YamlTagDirectiveT {
         this.handle = handle
         this.prefix = prefix
     }
+
+    public func getHandle() {
+        handle
+    }
+
+    public func getPrefix() {
+        prefix
+    }
 }
 
 enum YamlEncodingT <: ToString {
@@ -347,7 +355,7 @@ enum YamlEventTypeT <: ToString {
     YamlSequenceEndEvent |
     YamlMappingStartEvent |
     YamlMappingEndEvent |
-    YamlUnknowEvent(Int8)
+    YamlUnknowEvent(Int64)
 
     public func toString(): String {
         match (this) {
@@ -559,6 +567,34 @@ class YamlEventT {
             case None => YamlUnknowEvent(404)
             case Some(r) => r
         }
+    }
+
+    public func getEncoding() {
+        this.encoding.getOrDefault({YamlAnyEncoding})
+    }
+
+    public func getAnchor(): collection.ArrayList<UInt8> {
+        let value = this.anchor.getOrDefault({collection.ArrayList<UInt8>()})
+        this.anchor = Some(value)
+        value
+    }
+
+    public func getTag(): collection.ArrayList<UInt8> {
+        let value = this.tag.getOrDefault({collection.ArrayList<UInt8>()})
+        this.tag = Some(value)
+        value
+    }
+
+    public func getTagDirectives(): collection.ArrayList<YamlTagDirectiveT> {
+        let value = this.tagDirectives.getOrDefault({collection.ArrayList<YamlTagDirectiveT>()})
+        this.tagDirectives = Some(value)
+        value
+    }
+
+    public func getValue(): collection.ArrayList<UInt8> {
+        let value = this.value.getOrDefault({collection.ArrayList<UInt8>()})
+        this.value = Some(value)
+        value
     }
 }
 
@@ -879,7 +915,8 @@ enum YamlEmitterStateT <: ToString {
     YamlEmitBlockMappingKeyState |
     YamlEmitBlockMappingSimpleValueState |
     YamlEmitBlockMappingValueState |
-    YamlEmitEmitEndState
+    YamlEmitEndState |
+    YamlEmitEmptyState
 
     public func toString(): String {
         match (this) {
@@ -900,7 +937,8 @@ enum YamlEmitterStateT <: ToString {
             case YamlEmitBlockMappingKeyState => "YamlEmitBlockMappingKeyState"
             case YamlEmitBlockMappingSimpleValueState => "YamlEmitBlockMappingSimpleValueState"
             case YamlEmitBlockMappingValueState => "YamlEmitBlockMappingValueState"
-            case YamlEmitEmitEndState => "YamlEmitEmitEndState"
+            case YamlEmitEndState => "YamlEmitEndState"
+            case YamlEmitEmptyState => "YamlEmitEmptyState"
         }
     }
 
@@ -1015,19 +1053,124 @@ class YamlEmitterT {
         this.indents = Some(value)
         value
     }
+
+    public func setIndents(indents: collection.ArrayList<Int64>) {
+        this.indents = Some(indents)
+        this
+    }
+
+    public func getState(): YamlEmitterStateT {
+        let value = this.state.getOrDefault({YamlEmitEmptyState})
+        this.state = Some(value)
+        value
+    }
+
+    public func setState(state: YamlEmitterStateT) {
+        this.state = Some(state)
+        this
+    }
+
+    public func getEncoding(): YamlEncodingT {
+        this.encoding.getOrDefault({YamlAnyEncoding})
+    }
+
+    public func getLineBreak(): YamlBreakT {
+        this.lineBreak.getOrDefault({YamlAnyBreak})
+    }
+
+    public func setLineBreak(lineBreak: YamlBreakT) {
+        this.lineBreak = Some(lineBreak)
+        this
+    }
+
+    public func getStates(): collection.ArrayList<YamlEmitterStateT> {
+        let value = this.states.getOrDefault({collection.ArrayList<YamlEmitterStateT>()})
+        this.states = Some(value)
+        value
+    }
+
+    public func setStates(states: collection.ArrayList<YamlEmitterStateT>) {
+        this.states = Some(states)
+        this
+    }
+
+    public func getAnchorData(): YamlEmitterAnchorDataT {
+        let value = this.anchorData.getOrDefault({YamlEmitterAnchorDataT()})
+        this.anchorData = Some(value)
+        value
+    }
+
+    public func setAnchorData(anchorData: YamlEmitterAnchorDataT) {
+        this.anchorData = Some(anchorData)
+        this
+    }
+
+    public func getTagData(): YamlEmitterTagDataT {
+        let value = this.tagData.getOrDefault({YamlEmitterTagDataT()})
+        this.tagData = Some(value)
+        value
+    }
+
+    public func setTagData(tagData: YamlEmitterTagDataT) {
+        this.tagData = Some(tagData)
+        this
+    }
+
+    public func getScalarData(): YamlEmitterScalarDataT {
+        let value = this.scalarData.getOrDefault({YamlEmitterScalarDataT()})
+        this.scalarData = Some(value)
+        value
+    }
+
+    public func setScalarData(scalarData: YamlEmitterScalarDataT) {
+        this.scalarData = Some(scalarData)
+        this
+    }
 }
 
-record YamlEmitterAnchorDataT {
+class YamlEmitterAnchorDataT {
     public var anchor: Option<collection.ArrayList<UInt8>> = None
     public var alias: Bool = false
+
+    public YamlEmitterAnchorDataT() {}
+
+    public func getAnchor(): collection.ArrayList<UInt8> {
+        let value = this.anchor.getOrDefault({collection.ArrayList<UInt8>()})
+        this.anchor = Some(value)
+        value
+    }
 }
 
-record YamlEmitterTagDataT {
+class YamlEmitterTagDataT {
     public var handle: Option<collection.ArrayList<UInt8>> = None
     public var suffix: Option<collection.ArrayList<UInt8>> = None
+
+    public YamlEmitterTagDataT() {}
+
+    public func getHandle() {
+        let value = this.handle.getOrDefault({collection.ArrayList<UInt8>()})
+        this.handle = Some(value)
+        value
+    }
+
+    public func setHandle(handle: collection.ArrayList<UInt8>) {
+        this.handle = Some(handle)
+        this
+    }
+
+    public func getSuffix() {
+        let value = this.suffix.getOrDefault({collection.ArrayList<UInt8>()})
+        this.suffix = Some(value)
+        value
+    }
+
+    public func setSuffix(suffix: collection.ArrayList<UInt8>) {
+        this.suffix = Some(suffix)
+        this
+    }
 }
 
-record YamlEmitterScalarDataT {
+class YamlEmitterScalarDataT {
     public var value: Option<collection.ArrayList<UInt8>> = None
     public var multiline: Bool = false
     public var flowPlainAllowed: Bool = false
@@ -1035,6 +1178,30 @@ record YamlEmitterScalarDataT {
     public var singleQuotedAllowed: Bool = false
     public var blockAllowed: Bool = false
     public var style: Option<YamlScalarStyleT> = None
+
+    public YamlEmitterScalarDataT() {}
+
+    public func getValue() {
+        let value = this.value.getOrDefault({collection.ArrayList<UInt8>()})
+        this.value = Some(value)
+        value
+    }
+
+    public func getStyle() {
+        let value = this.style.getOrDefault({YamlAnyScalarStyle})
+        this.style = Some(value)
+        value
+    }
+
+    public func setStyle(style: YamlScalarStyleT) {
+        this.style = Some(style)
+        this
+    }
+
+    public func setValue(value: collection.ArrayList<UInt8>) {
+        this.value = Some(value)
+        this
+    }
 }
 
 record YamlEmitterAnchorT {

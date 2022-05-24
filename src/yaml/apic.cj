@@ -93,23 +93,23 @@ func yamlParserSetEncoding(parser: YamlParserT, encoding: YamlEncodingT) {
             {
 
             }
-        case _ =>
-            throw Exception("must set the encoding only once")
+        case _ => throw Exception("must set the encoding only once")
     }
     parser.encoding = Some(encoding)
 }
 
 var disableLineWrapping = false
 
-func yamlEmitterInitialize(emitter: Box<YamlEmitterT>) {
-    emitter.value = YamlEmitterT(OutputBufferSize, OutputRawBufferSize, InitialStackSize, InitialQueueSize)
+func yamlEmitterInitialize() {
+    let emitter = YamlEmitterT(OutputBufferSize, OutputRawBufferSize, InitialStackSize, InitialQueueSize)
     if (disableLineWrapping) {
-        emitter.value.bestWidth = -1
+        emitter.bestWidth = -1
     }
+    emitter
 }
 
-func yamlEmitterDelete(emitter: Box<YamlEmitterT>) {
-    emitter.value = YamlEmitterT()
+func yamlEmitterDelete() {
+    YamlEmitterT()
 }
 
 func yamlStringWriteHandler(emitter: YamlEmitterT, buffer: collection.ArrayList<UInt8>) {
@@ -156,8 +156,7 @@ func yamlEmitterSeEncoding(emitter: YamlEmitterT, encoding: YamlEncodingT) {
             {
 
             }
-        case _ =>
-            throw Exception("must set the encoding only once")
+        case _ => throw Exception("must set the encoding only once")
     }
     emitter.encoding = Some(encoding)
 }
@@ -190,29 +189,27 @@ func yamlEmitterSetBreak(emitter: YamlEmitterT, lineBreak: YamlBreakT) {
     emitter.lineBreak = Some(lineBreak)
 }
 
-func yamlStreamStartEventInitialize(event: Box<YamlEventT>, encoding: YamlEncodingT) {
-    event.value = YamlEventT(YamlStreamStartEvent, encoding)
+func yamlStreamStartEventInitialize(encoding: YamlEncodingT) {
+    YamlEventT(YamlStreamStartEvent, encoding)
 }
 
-func yamlStreamEndEventInitialize(event: Box<YamlEventT>) {
-    event.value = YamlEventT(YamlStreamEndEvent)
+func yamlStreamEndEventInitialize() {
+    YamlEventT(YamlStreamEndEvent)
 }
 
 func yamlDocumentStartEventInitialize(
-    event: Box<YamlEventT>,
     versionDirective: YamlVersionDirectiveT,
     tagDirectives: collection.ArrayList<YamlTagDirectiveT>,
     implicit: Bool
 ) {
-    event.value = YamlEventT(YamlDocumentStartEvent, versionDirective, tagDirectives, implicit)
+    YamlEventT(YamlDocumentStartEvent, versionDirective, tagDirectives, implicit)
 }
 
-func yamlDocumentEndEventInitialize(event: Box<YamlEventT>, implicit: Bool) {
-    event.value = YamlEventT(YamlDocumentEndEvent, implicit)
+func yamlDocumentEndEventInitialize(implicit: Bool) {
+    YamlEventT(YamlDocumentEndEvent, implicit)
 }
 
 func yamlScalarEventInitialize(
-    event: Box<YamlEventT>,
     anchor: collection.ArrayList<UInt8>,
     tag: collection.ArrayList<UInt8>,
     value: collection.ArrayList<UInt8>,
@@ -220,35 +217,33 @@ func yamlScalarEventInitialize(
     quotedImplicit: Bool,
     style: YamlScalarStyleT
 ) {
-    event.value = YamlEventT(YamlScalarEvent, anchor, tag, value, implicit, quotedImplicit, style)
+    (YamlEventT(YamlScalarEvent, anchor, tag, value, implicit, quotedImplicit, style), true)
 }
 
 func yamlSequenceStartEventInitialize(
-    event: Box<YamlEventT>,
     anchor: collection.ArrayList<UInt8>,
     tag: collection.ArrayList<UInt8>,
     implicit: Bool,
     style: YamlSequenceStyleT
 ) {
-    event.value = YamlEventT(YamlSequenceStartEvent, anchor, tag, implicit, style)
+    (YamlEventT(YamlSequenceStartEvent, anchor, tag, implicit, style), true)
 }
 
-func yamlSequenceEndEventInitialize(event: Box<YamlEventT>) {
-    event.value = YamlEventT(YamlSequenceEndEvent)
+func yamlSequenceEndEventInitialize() {
+    (YamlEventT(YamlSequenceEndEvent), true)
 }
 
 func yamlMappingStartEventInitialize(
-    event: Box<YamlEventT>,
     anchor: collection.ArrayList<UInt8>,
     tag: collection.ArrayList<UInt8>,
     implicit: Bool,
     style: YamlSequenceStyleT
 ) {
-    event.value = YamlEventT(YamlMappingStartEvent, anchor, tag, implicit, style)
+    YamlEventT(YamlMappingStartEvent, anchor, tag, implicit, style)
 }
 
-func yamlMappingEndEventInitialize(event: Box<YamlEventT>) {
-    event.value = YamlEventT(YamlMappingEndEvent)
+func yamlMappingEndEventInitialize() {
+    YamlEventT(YamlMappingEndEvent)
 }
 
 func yamlEventDelete(event: Box<YamlEventT>) {

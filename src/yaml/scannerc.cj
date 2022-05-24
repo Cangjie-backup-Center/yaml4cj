@@ -391,7 +391,9 @@ func yamlParserRollIndent(parser: YamlParserT, column: Int64, number: Int64, typ
         if (mNumber > -1) {
             mNumber = mNumber - parser.tokensParsed
         }
-        yamlInsertToken(parser, number, YamlTokenT(typ, mark, mark))
+
+        // yamlInsertToken(parser, number, YamlTokenT(typ, mark, mark))
+        yamlInsertToken(parser, number, YamlTokenT(typ: typ, startMark: mark, endMark: mark))
     }
     true
 }
@@ -402,7 +404,9 @@ func yamlParserUnrollIndent(parser: YamlParserT, column: Int64): Bool {
     }
     if (parser.indent > column) {
         let mark = parser.mark.getOrThrow()
-        yamlInsertToken(parser, -1, YamlTokenT(YamlBlockEndToken, mark, mark))
+
+        // yamlInsertToken(parser, -1, YamlTokenT(YamlBlockEndToken, mark, mark))
+        yamlInsertToken(parser, -1, YamlTokenT(typ: YamlBlockEndToken, startMark: mark, endMark: mark))
 
         let indents = parser.indents ?? collection.ArrayList<Int64>()
         parser.indent = indents[indents.size() - 1]
@@ -418,7 +422,13 @@ func yamlParserFetchStreamStart(parser: YamlParserT): Bool {
     parser.simpleKeyAllowed = true
     parser.streamStartProduce = true
     let mark = parser.mark.getOrThrow()
-    yamlInsertToken(parser, -1, YamlTokenT(YamlStreamStartToken, mark, mark, parser.encoding.getOrThrow()))
+
+    // yamlInsertToken(parser, -1, YamlTokenT(YamlStreamStartToken, mark, mark, parser.encoding.getOrThrow()))
+    yamlInsertToken(
+        parser,
+        -1,
+        YamlTokenT(typ: YamlStreamStartToken, startMark: mark, endMark: mark, encoding: parser.encoding)
+    )
     true
 }
 
@@ -439,7 +449,8 @@ func yamlParserFetchStreamEnd(parser: YamlParserT): Bool {
 
     parser.simpleKeyAllowed = false
 
-    yamlInsertToken(parser, -1, YamlTokenT(YamlStreamEndToken, mark, mark))
+    // yamlInsertToken(parser, -1, YamlTokenT(YamlStreamEndToken, mark, mark))
+    yamlInsertToken(parser, -1, YamlTokenT(typ: YamlStreamEndToken, startMark: mark, endMark: mark))
     true
 }
 
@@ -479,7 +490,8 @@ func yamlParserFetchDocumentIndicator(parser: YamlParserT, typ: YamlTokenTypeT):
     skip(parser)
     let endMark = parser.mark.getOrThrow()
 
-    yamlInsertToken(parser, -1, YamlTokenT(typ, startMark, endMark))
+    // yamlInsertToken(parser, -1, YamlTokenT(typ, startMark, endMark))
+    yamlInsertToken(parser, -1, YamlTokenT(typ: typ, startMark: startMark, endMark: endMark))
     true
 }
 
@@ -498,7 +510,8 @@ func yamlParserFetchFlowCollectionStart(parser: YamlParserT, typ: YamlTokenTypeT
     skip(parser)
     let endMark = parser.mark.getOrThrow()
 
-    yamlInsertToken(parser, -1, YamlTokenT(typ, startMark, endMark))
+    // yamlInsertToken(parser, -1, YamlTokenT(typ, startMark, endMark))
+    yamlInsertToken(parser, -1, YamlTokenT(typ: typ, startMark: startMark, endMark: endMark))
     true
 }
 
@@ -517,7 +530,8 @@ func yamlParserFetchFlowCollectionEnd(parser: YamlParserT, typ: YamlTokenTypeT):
     skip(parser)
     let endMark = parser.mark.getOrThrow()
 
-    yamlInsertToken(parser, -1, YamlTokenT(typ, startMark, endMark))
+    // yamlInsertToken(parser, -1, YamlTokenT(typ, startMark, endMark))
+    yamlInsertToken(parser, -1, YamlTokenT(typ: typ, startMark: startMark, endMark: endMark))
     true
 }
 
@@ -532,7 +546,8 @@ func yamlParserFetchFlowEntry(parser: YamlParserT): Bool {
     skip(parser)
     let endMark = parser.mark.getOrThrow()
 
-    yamlInsertToken(parser, -1, YamlTokenT(YamlFlowEntryToken, startMark, endMark))
+    // yamlInsertToken(parser, -1, YamlTokenT(YamlFlowEntryToken, startMark, endMark))
+    yamlInsertToken(parser, -1, YamlTokenT(typ: YamlFlowEntryToken, startMark: startMark, endMark: endMark))
     true
 }
 
@@ -562,7 +577,8 @@ func yamlParserFetchBlockEntry(parser: YamlParserT): Bool {
     skip(parser)
     let endMark = parser.mark.getOrThrow()
 
-    yamlInsertToken(parser, -1, YamlTokenT(YamlBlockEntryToken, startMark, endMark))
+    // yamlInsertToken(parser, -1, YamlTokenT(YamlBlockEntryToken, startMark, endMark))
+    yamlInsertToken(parser, -1, YamlTokenT(typ: YamlBlockEntryToken, startMark: startMark, endMark: endMark))
     true
 }
 
@@ -592,7 +608,8 @@ func yamlParserFetchKey(parser: YamlParserT): Bool {
     skip(parser)
     let endMark = parser.mark.getOrThrow()
 
-    yamlInsertToken(parser, -1, YamlTokenT(YamlKeyToken, startMark, endMark))
+    // yamlInsertToken(parser, -1, YamlTokenT(YamlKeyToken, startMark, endMark))
+    yamlInsertToken(parser, -1, YamlTokenT(typ: YamlKeyToken, startMark: startMark, endMark: endMark))
     true
 }
 
@@ -606,7 +623,12 @@ func yamlParserFetchValue(parser: YamlParserT): Bool {
     }
     var mark = simpleKey.mark.getOrThrow()
     if (valid) {
-        yamlInsertToken(parser, simpleKey.tokenNumber - parser.tokensParsed, YamlTokenT(YamlKeyToken, mark, mark))
+        // yamlInsertToken(parser, simpleKey.tokenNumber - parser.tokensParsed, YamlTokenT(YamlKeyToken, mark, mark))
+        yamlInsertToken(
+            parser,
+            simpleKey.tokenNumber - parser.tokensParsed,
+            YamlTokenT(typ: YamlKeyToken, startMark: mark, endMark: mark)
+        )
 
         if (!yamlParserRollIndent(parser, mark.column, simpleKey.tokenNumber, YamlBlockMappingStartToken, mark)) {
             return false
@@ -641,7 +663,8 @@ func yamlParserFetchValue(parser: YamlParserT): Bool {
     skip(parser)
     let endMark = parser.mark.getOrThrow()
 
-    yamlInsertToken(parser, -1, YamlTokenT(YamlValueToken, startMark, endMark))
+    // yamlInsertToken(parser, -1, YamlTokenT(YamlValueToken, startMark, endMark))
+    yamlInsertToken(parser, -1, YamlTokenT(typ: YamlValueToken, startMark: startMark, endMark: endMark))
     true
 }
 
@@ -783,7 +806,14 @@ func yamlParserScanDirective(parser: YamlParserT, token: Box<YamlTokenT>): Bool 
         }
         let endMark = parser.mark.getOrThrow()
 
-        token.value = YamlTokenT(YamlVersionDirectiveToken, startMark, endMark, major.value, minor.value)
+        // token.value = YamlTokenT(YamlVersionDirectiveToken, startMark, endMark, major.value, minor.value)
+        token.value = YamlTokenT(
+            typ: YamlVersionDirectiveToken,
+            startMark: startMark,
+            endMark: endMark,
+            major: major.value,
+            minor: minor.value
+        )
     } else if (name == collection.ArrayList<UInt8>([CharToUInt8('T'), CharToUInt8('A'), CharToUInt8('G')])) {
         let handle = collection.ArrayList<UInt8>()
         let prefix = collection.ArrayList<UInt8>()
@@ -792,7 +822,14 @@ func yamlParserScanDirective(parser: YamlParserT, token: Box<YamlTokenT>): Bool 
         }
         let endMark = parser.mark.getOrThrow()
 
-        token.value = YamlTokenT(YamlTagDirectiveToken, startMark, endMark, handle, prefix)
+        // token.value = YamlTokenT(YamlTagDirectiveToken, startMark, endMark, handle, prefix)
+        token.value = YamlTokenT(
+            typ: YamlTagDirectiveToken,
+            startMark: startMark,
+            endMark: endMark,
+            value: handle,
+            prefix: prefix
+        )
     } else {
         return yamlParserSetScannerError(
             parser,
@@ -1048,7 +1085,8 @@ func yamlParserScanAnchor(parser: YamlParserT, token: Box<YamlTokenT>, typ: Yaml
         return false
     }
 
-    token.value = YamlTokenT(typ, startMark, endMark, s)
+    // token.value = YamlTokenT(typ, startMark, endMark, s)
+    token.value = YamlTokenT(typ: typ, startMark: startMark, endMark: endMark, value: s)
     true
 }
 
@@ -1119,7 +1157,8 @@ func yamlParserScanTag(parser: YamlParserT, token: Box<YamlTokenT>): Bool {
 
     let endMark = parser.mark.getOrThrow()
 
-    token.value = YamlTokenT(YamlTagToken, startMark, endMark, handle, suffix)
+    // token.value = YamlTokenT(YamlTagToken, startMark, endMark, handle, suffix)
+    token.value = YamlTokenT(typ: YamlTagToken, startMark: startMark, endMark: endMark, value: handle, suffix: suffix)
     true
 }
 
@@ -1449,7 +1488,14 @@ func yamlParserScanBlockScalar(parser: YamlParserT, token: Box<YamlTokenT>, lite
         s.appendAll(trailingBreaks)
     }
 
-    token.value = YamlTokenT(YamlScalarToken, startMark, endMark, s, YamlLiteralScalarStyle)
+    // token.value = YamlTokenT(YamlScalarToken, startMark, endMark, s, YamlLiteralScalarStyle)
+    token.value = YamlTokenT(
+        typ: YamlScalarToken,
+        startMark: startMark,
+        endMark: endMark,
+        value: s,
+        style: YamlLiteralScalarStyle
+    )
     if (!literal) {
         token.value.style = YamlFoldedScalarStyle
     }
@@ -1767,7 +1813,14 @@ func yamlParserScanFlowScalar(parser: YamlParserT, tokenBox: Box<YamlTokenT>, si
     skip(parser)
     let endMark = parser.mark.getOrThrow()
 
-    let token = YamlTokenT(YamlScalarToken, startMark, endMark, s, YamlSingleQuotedScalarStyle)
+    // let token = YamlTokenT(YamlScalarToken, startMark, endMark, s, YamlSingleQuotedScalarStyle)
+    let token = YamlTokenT(
+        typ: YamlScalarToken,
+        startMark: startMark,
+        endMark: endMark,
+        value: s,
+        style: YamlSingleQuotedScalarStyle
+    )
 
     if (!single) {
         token.style = YamlDoubleQuotedScalarStyle
@@ -1902,7 +1955,9 @@ func yamlParserScanPlainScalar(parser: YamlParserT, tokenBox: Box<YamlTokenT>): 
         }
     }
 
-    tokenBox.value = YamlTokenT(YamlScalarToken, startMark, endMark, s, YamlPlainScalarStyle)
+    // tokenBox.value = YamlTokenT(YamlScalarToken, startMark, endMark, s, YamlPlainScalarStyle)
+    tokenBox.value = YamlTokenT(typ: YamlScalarToken, startMark: startMark, endMark: endMark, value: s,
+        style: YamlPlainScalarStyle)
     if (leadingBlanks) {
         parser.simpleKeyAllowed = true
     }

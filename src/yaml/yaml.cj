@@ -9,6 +9,7 @@
 package yaml
 
 from encoding import json.*
+from std import io.*
 
 type MapSlice = collection.ArrayList<MapItem>
 
@@ -86,29 +87,13 @@ interface Marshaler {
  * See the documentation of Marshal for the format of tags and a list of
  * supported tag options.
  *
- * @param input of Array<UInt8>
+ * @param input of collection.ArrayList<UInt8>
  *
  * @return Type of JsonValue
  * @since 0.28.4
  */
-public func unmarshal(input: Array<UInt8>): JsonValue {
-    return unmarshal0(input, false)
-}
-
-/*
- * The Function is unmarshal0
- *
- * @param input of Array<UInt8>
- * @param strict of Bool
- *
- * @return Type of JsonValue
- * @since 0.28.4
- */
-func unmarshal0(input: Array<UInt8>, strict: Bool): JsonValue {
-    // try {
-    //     let d = newDecoder()
-    // } catch (e: Exception) {}
-    return JsonObject()
+public func Unmarshal(input: collection.ArrayList<UInt8>): JsonValue {
+    return unmarshal(input, false)
 }
 
 /*
@@ -117,6 +102,7 @@ func unmarshal0(input: Array<UInt8>, strict: Bool): JsonValue {
  * @since 0.28.4
  */
 class TypeException <: Exception {
+
     public var errors = collection.ArrayList<String>()
 
     /**
@@ -142,4 +128,116 @@ class TypeException <: Exception {
         }
         println("yaml: unmarshal errors:\n  ${e}")
     }
+}
+
+func UnmarshalStrict(input: Array<UInt8>): JsonValue {
+    return unmarshal(input, true)
+}
+
+public class Decoder {
+    public var strict: Bool = false
+    public var parser: Parser
+    public var terrors: ?collection.ArrayList<String> = None
+
+    func SetStrict(strict: Bool): Unit {
+        this.strict = strict
+    }
+
+    func Decode(fn: Unit): Unit {
+        let d = NewDecoder(this.strict)
+        let node = this.parse.parse()
+        if(node){
+            printException()
+        }
+        d.unmarshal(node)
+        let terrlen = terrors.getOrThrow().size()
+        if(terrlen > 0) {
+            let issues = terrors.getOrThrow()[terrlen..terrors.getOrThrow().size()]
+            throw TypeException(issues)
+        }
+    }
+
+}
+
+func NewDecoder(r: std.StringStram): Decoder {
+    return Decoder{
+        parser: newParserFromReader(r)
+    }
+}
+
+func unmarshal(input: collection.ArrayList<UInt8>, strict: Bool): JsonValue {
+    let d = newDecoder(strict)
+    let p = Parser(input)
+    let node = p.parse()
+    d.unmarshal(node)
+    let terrlen = terrors.getOrThrow().size()
+        if(terrlen > 0) {
+            let issues = terrors.getOrThrow()[terrlen..terrors.getOrThrow().size()]
+            throw TypeException(issues)
+        }
+}
+
+func Marshal(in: HashMap<String, Int64>): Unit{
+    let e = newEncoder()
+    e.marshlDoc("", in)
+    e.finish()
+}
+
+class Encoder {
+    public var encoder: encoder
+
+    func Encode(v: HashMap<String, Int64>): Unit{
+        this.encoder.marshalDoc("", v)
+    }
+
+    public func Close(): Unit{
+        this.encoder.finish()
+    }
+
+}
+
+func handleErr(err: error): Unit {
+    let v = recover();
+    panic(v)
+}
+
+class yamlError {
+    public var err: error
+}
+
+func fail(err: error): Unit{
+    panic(yamlError{err})
+}
+
+func failf(format: String, ): Unit{
+    panic(yamlError{printException("yaml： "+ format, )})
+}
+
+class TypeError{
+    public var Errors：String
+
+    public func Error(): Unit{
+        return println("yaml: unmarshal errors:\n  %s", strings.Join(this.Errors, "\n  "))
+    }
+}
+
+class structInfo{
+    public var FieldsMap: fieldInfo = []
+    public var FieldsList: fieldInfo = []
+    public var InlineMap: Int = 0
+}
+
+class fieldInfo{
+    public var key: String = ""
+    public var Num: Int = 0
+    public var OmitEmpty: Bool = false
+    public var Flow: Bool = false
+    public var Id: Int = 0
+    public var Inline = []
+}
+
+
+
+func FutureLineWrap() {
+	disableLineWrapping = true
 }

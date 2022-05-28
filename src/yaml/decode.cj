@@ -31,6 +31,24 @@ class Node {
     public var anchors: ?collection.HashMap<String, Node> = None
 }
 
+extend Node <: Hashable & Equatable<Node> {
+    public func hashCode(): Int64 {
+        var dfh: DefaultHasher = DefaultHasher()
+        dfh.write(line.hashCode())
+        dfh.write(column.hashCode())
+        dfh.write(tag.hashCode())
+        dfh.write(value.hashCode())
+        dfh.write(implicit.hashCode())
+        return dfh.finish()
+    }
+    public operator func ==(rhs: Node): Bool {
+        return value == rhs.value
+    }
+    public operator func !=(rhs: Node): Bool {
+        return value != rhs.value
+    }
+}
+
 /*
  * Parser, produces a node tree out of a libyaml event stream.
  * @author changeden
@@ -322,7 +340,19 @@ class Decoder {
      * @since 0.28.4
      */
     func terror(n: Node, tag: String) {
-        // TODO
+        var temptag = tag
+        if (!n.tag.isEmpty()) {
+            temptag = n.tag
+        }
+        var value: String = n.value
+        if (!temptag.equals(YamlSeqTag) && !temptag.equals(YamlMapTag)) {
+		    if (value.size() > 10) {
+			    value = " `" + value.substring(value.size()-7,7) + "...`"
+		    } else {
+			    value = " `" + value + "`"
+		    }
+	    }
+        terrors.getOrThrow().append("line ${n.line+1}: cannot unmarshal ${shortTag(tag)}${value} into output")
     }
 
     /*
@@ -379,7 +409,209 @@ class Decoder {
      * @return Type of Bool
      * @since 0.28.4
      */
-    func prepare():(JsonValue*Bool*Bool){
+    func prepare(n: Node, out: JsonValue): JsonValue*Bool*Bool {
+        if (n.tag.equals("")  && n.tag.isEmpty() && (n.value.equals("null") || n.value.equals("~") || n.value.equals("") && n.implicit)) {
+		    match (n.kind.getOrThrow()) {
+                case DecodeNodeT.ScalarNode => return (out, false, false)
+                case _ => ()
+            } 
+	    }
+        var u = Unmarshaler(out)
+		var good: Bool = callUnmarshaler(n, u)
+		return (out, true, good)
+    }
 
+    
+
+    func unmarshal(n: Node, out: JsonValue): Bool {
+	    decodeCount++
+	    if (aliasDepth > 0) {
+		    aliasCount++
+	    }
+	    if (aliasCount > 100 && decodeCount > 1000 && Float64(aliasCount)/Float64(decodeCount) > allowedAliasRatio(decodeCount)) {
+		    failf("document contains excessive aliasing")
+	    }
+	    match (n.kind.getOrThrow()) {
+	        case DocumentNode =>  return document(n, out)
+	        case AliasNode => return alias(n, out)
+            case _ => ()
+	    }
+	    var val:(JsonValue * Bool * Bool) = prepare(n, out)
+        var data: JsonValue = val[0]
+        var unmarshaled: Bool = val[1]
+        var good: Bool= val[2]
+	    if (unmarshaled) {
+		    return good
+	    }
+	    match (n.kind.getOrThrow()) {
+	        case ScalarNode => good = scalar(n, out)
+	        case MappingNode => good = mapping(n, out)
+	        case SequenceNode => good = sequence(n, out)
+            case _ => ()
+	    }
+	    return good
+    }
+
+    func document(n: Node, out: JsonValue): Bool {
+	    if (n.children.getOrThrow().size() == 1) {
+		    doc = n
+		    unmarshal(n.children.getOrThrow()[0], out)
+		    return true
+	    }
+	    return false
+    }
+
+
+    func alias(n: Node, out: JsonValue): Bool {
+	    if (aliases.getOrThrow().get(n).getOrThrow()) {
+		    failf("anchor '%s' value contains itself", n.value)
+	    }
+	    aliases.getOrThrow().put(n,true)
+	    aliasDepth++
+	    var good: Bool = unmarshal(n.alias.getOrThrow(), out)
+	    aliasDepth--
+	    aliases.getOrThrow().remove(n)
+	    return good
+    }
+
+    func scalar(n: Node, out: JsonValue): Bool {
+	    var tag: String
+	    var resolved: String
+	    if (n.tag.equals("") && !n.implicit) {
+		    tag = YamlStrTag
+		    resolved = n.value
+	    } else {
+		    var tempvalue = resolve(n.tag, n.value)
+            tag = tempvalue[0]
+            resolved = tempvalue[1]
+		    if (tag.equals(YamlBinaryTag)) {
+                var data: Array<UInt8> = resolved.toUtf8Array()
+		    }
+	    }
+        if (resolved.isEmpty()) {
+			resetMap(out)
+		    return true
+	    }
+        var resolvedv: String = resolved
+		out.Set(resolvedv)
+		return true
+    }
+
+    func sequence(n: Node, out: JsonValue): Bool {
+	    var l: Int64 = n.children.getOrThrow().size()
+		out = settableValueOf(Array<UInt8>(l,item: 0).toString())
+	    let et: JsonValue = out
+	    var j: Int64 = 0
+        var i: Int64 = 0
+        while (i<l) {
+            var e: JsonValue = et
+		    if (unmarshal(n.children.getOrThrow()[i], e)) {
+                var list: ArrayList<JsonValue> = ArrayList<JsonValue>()
+                list.add(out)
+                list.add(e)
+			    out = JsonValue.fromStr(outval)
+		    }
+            i++
+        }
+	    return true
+    }
+
+    func mapping(n: Node, out: JsonValue): Bool {
+	    var kt = out
+	    var et = out.asObject().getOrThrow().get(out.toString())
+	    var mapTypeVal = mapType
+	    var l: Int64 = n.children.getOrThrow().size()
+        var i: Int64 = 0
+	    while (i < l) {
+		    if (isMerge(n.children.getOrThrow()[i])) {
+			    merge(n.children.getOrThrow()[i+1], out)
+			    continue
+		    }
+		    if (unmarshal(n.children.getOrThrow()[i], kt)) {
+			    if (unmarshal(n.children.getOrThrow()[i+1], et)) {
+				    setMapIndex(n.children.getOrThrow()[i+1], out, kt, et)
+			    }
+		    }
+            i += 2
+	    }
+	    mapType = mapTypeVal
+	    return true
+    }
+
+    func setMapIndex(n: Node, out: JsonValue, k: JsonValue, v: JsonValue) {
+	    if (strict && out.asObject().getOrThrow().get(k.toString()).toString() == v.toString()) {
+		    terrors.getOrThrow().append("line $(1line+1): key ${v.toString()} already set in map")
+		    return
+	    }
+	    out.put(k, v)        
+    }
+
+    func merge(n: Node, out: JsonValue) {
+	    match (n.kind.getOrThrow()) {
+	        case MappingNode => unmarshal(n, out)
+	        case AliasNode => 
+                match (n.alias.getOrThrow().kind.getOrThrow()) {
+                    case MappingNode => failWantMap()
+                    case _ => ()
+		        }
+		        unmarshal(n, out)
+            case SequenceNode => 
+                var i: Int64 = n.children.getOrThrow().size() - 1
+                while (i >= 0) {
+                    var ni = n.children.getOrThrow()[i]
+                     match (ni.kind.getOrThrow()) {
+                        case AliasNode =>
+                            match (ni.alias.getOrThrow().kind.getOrThrow()) {
+                                case MappingNode => failWantMap()
+                                case _ => ()
+                            }
+                        case MappingNode => failWantMap()
+                        case _ => ()
+		            }
+                    unmarshal(ni, out)
+                    i--            
+                }
+            case _ => failWantMap()
+        }
+    }
+
+}
+
+public let AliasRatioRangeLow = 400000
+public let AliasRatioRangeHigh = 4000000
+public let AliasRatioRange = Float64(AliasRatioRangeHigh - AliasRatioRangeLow)
+
+func allowedAliasRatio(decodeCount: Int64): Float64 {
+    if (decodeCount <= AliasRatioRangeLow){
+        return 0.99
+    }
+    if (decodeCount <= AliasRatioRangeHigh){
+        return 0.0
+    }
+    return 0.99 - 0.89*(Float64(decodeCount-AliasRatioRangeLow)/AliasRatioRange)
+}
+
+func settableValueOf(i: String): JsonValue {
+	return JsonValue.fromStr(i)
+}
+
+public let zeroValue: JsonValue = JsonNull()
+
+
+func resetMap(out: JsonValue) {
+    var map =  out.asObject().getOrThrow()
+    for (k in map.getFields().keys()){
+        map.put(k, zeroValue)
+    }
+}
+
+func failWantMap() {
+	failf("map merge requires map or sequence of maps as the value")
+}
+
+func isMerge(n: Node): Bool {
+    match (n.kind.getOrThrow()) {
+        case ScalarNode => return n.value.equals("<<") && (n.implicit == true || n.tag.equals(YamlMergeTag))
+        case _ => return false
     }
 }

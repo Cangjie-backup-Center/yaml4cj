@@ -1,14 +1,59 @@
+/*
+ * Copyright (c) Cangjie Library Team 2022-2022. All rights resvered.
+ */
+
+/**
+ * @file
+ * This file is about yaml encode.
+ */
 package yaml
 
 from encoding import json.*
 from std import time.*
 
+/*
+ * jsonNumber is the interface of the encoding/json.Number datatype.
+ * Repeating the interface here avoids a dependency on encoding/json, and also
+ * supports other libraries like jsoniter, which use a similar datatype with
+ * the same interface. Detecting this interface is useful when dealing with 
+ * structures containing json.Number, which is a string under the hood. The
+ * encoder should prefer the use of Int64(), Float64() and string(), in that
+ * order, when encoding this type.
+ * @author changeden
+ * @since 0.28.4
+ */
 interface jsonNumber {
+
+    /*
+     * The Function is float64
+     *
+     * @return Type of Float64
+     * @since 0.28.4
+     */
     func float64(): Float64
+
+    /*
+     * The Function is int64
+     *
+     * @return Type of Int64
+     * @since 0.28.4
+     */
     func int64(): Int64
+
+    /*
+     * The Function is string
+     *
+     * @return Type of String
+     * @since 0.28.4
+     */
     func string(): String
 }
 
+/*
+ * The class is Encoder
+ * @author changeden
+ * @since 0.28.4
+ */
 class Encoder {
     public var emitter: ?YamlEmitterT = None
     public var event: ?YamlEventT = None
@@ -16,6 +61,11 @@ class Encoder {
     public var flow = false
     public var doneInit = false
 
+    /*
+     * The Function is initialize
+     *
+     * @since 0.28.4
+     */
     private func initialize() {
         if (doneInit) {
             return
@@ -25,20 +75,42 @@ class Encoder {
         doneInit = true
     }
 
+    /*
+     * The Function is finish
+     *
+     * @since 0.28.4
+     */
     private func finish() {
         emitter.getOrThrow().openEnded = false
         event = yamlStreamEndEventInitialize()
         emit()
     }
 
+    /*
+     * The Function is destroy
+     *
+     * @since 0.28.4
+     */
     private func destroy() {
         emitter = yamlEmitterDelete()
     }
 
+    /*
+     * The Function is emit
+     *
+     * @since 0.28.4
+     */
     private func emit() {
         must(yamlEmitterEmit(emitter.getOrThrow(), event.getOrThrow()))
     }
 
+    /*
+     * The Function is must
+     *
+     * @param ok of Bool
+     *
+     * @since 0.28.4
+     */
     private func must(ok: Bool) {
         if (!ok) {
             var msg = emitter.getOrThrow().problem
@@ -49,6 +121,14 @@ class Encoder {
         }
     }
 
+    /*
+     * The Function is marshalDoc
+     *
+     * @param tag of String
+     * @param input of Any
+     *
+     * @since 0.28.4
+     */
     private func marshalDoc(tag: String, input: Any) {
         initialize()
         event = yamlDocumentStartEventInitialize(
@@ -62,10 +142,26 @@ class Encoder {
         emit()
     }
 
+    /*
+     * The Function is marshal
+     *
+     * @param tag of String
+     * @param input of Any
+     *
+     * @since 0.28.4
+     */
     private func marshal(tag: String, input: Any) {
         // TODO
     }
 
+    /*
+     * The Function is mapv
+     *
+     * @param tag of String
+     * @param input of JsonValue
+     *
+     * @since 0.28.4
+     */
     private func mapv(tag: String, input: JsonValue) {
         let m = input.asObject()
         match (m) {
@@ -81,6 +177,14 @@ class Encoder {
         }
     }
 
+    /*
+     * The Function is itemsv
+     *
+     * @param tag of String
+     * @param input of JsonValue
+     *
+     * @since 0.28.4
+     */
     private func itemsv(tag: String, input: JsonValue) {
         let m = input.asArray()
         match (m) {
@@ -95,6 +199,14 @@ class Encoder {
         }
     }
 
+    /*
+     * The Function is mappingv
+     *
+     * @param tag of String
+     * @param f of ()->Unit
+     *
+     * @since 0.28.4
+     */
     private func mappingv(tag: String, f: () -> Unit) {
         let implicit = tag == ""
         let style = if (flow) {
@@ -115,6 +227,14 @@ class Encoder {
         emit()
     }
 
+    /*
+     * The Function is staringv
+     *
+     * @param tag of String
+     * @param input of JsonValue
+     *
+     * @since 0.28.4
+     */
     private func staringv(tag: String, input: JsonValue) {
         let m = input.asString()
         match (m) {
@@ -137,6 +257,14 @@ class Encoder {
         }
     }
 
+    /*
+     * The Function is boolv
+     *
+     * @param tag of String
+     * @param input of JsonValue
+     *
+     * @since 0.28.4
+     */
     private func boolv(tag: String, input: JsonValue) {
         let m = input.asBool()
         match (m) {
@@ -151,6 +279,14 @@ class Encoder {
         }
     }
 
+    /*
+     * The Function is intv
+     *
+     * @param tag of String
+     * @param input of JsonValue
+     *
+     * @since 0.28.4
+     */
     private func intv(tag: String, input: JsonValue) {
         let m = input.asInt()
         match (m) {
@@ -159,6 +295,14 @@ class Encoder {
         }
     }
 
+    /*
+     * The Function is floatv
+     *
+     * @param tag of String
+     * @param input of JsonValue
+     *
+     * @since 0.28.4
+     */
     private func floatv(tag: String, input: JsonValue) {
         let m = input.asFloat()
         match (m) {
@@ -167,6 +311,16 @@ class Encoder {
         }
     }
 
+    /*
+     * The Function is emitScalar
+     *
+     * @param value of String
+     * @param anchor of String
+     * @param tag of String
+     * @param style of YamlScalarStyleT
+     *
+     * @since 0.28.4
+     */
     private func emitScalar(value: String, anchor: String, tag: String, style: YamlScalarStyleT) {
         let implicit = tag == ""
         let (e, ok) = yamlScalarEventInitialize(
@@ -183,6 +337,12 @@ class Encoder {
     }
 }
 
+/*
+ * The Function is newEncoder
+ *
+ * @return Type of Encoder
+ * @since 0.28.4
+ */
 func newEncoder(): Encoder {
     let e = Encoder()
     let emitter = yamlEmitterInitialize()
@@ -192,6 +352,14 @@ func newEncoder(): Encoder {
     e
 }
 
+/*
+ * The Function is newEncoderWithWriter
+ *
+ * @param w of io.StringStream
+ *
+ * @return Type of Encoder
+ * @since 0.28.4
+ */
 func newEncoderWithWriter(w: io.StringStream): Encoder {
     let e = Encoder()
     let emitter = yamlEmitterInitialize()
@@ -203,6 +371,14 @@ func newEncoderWithWriter(w: io.StringStream): Encoder {
 
 let base60float = Regex("^[-+]?[0-9][0-9_]*(?::[0-5]?[0-9])+(?:\\.[0-9_]*)?$")
 
+/*
+ * The Function is isBase60Float
+ *
+ * @param s of String
+ *
+ * @return Type of Bool
+ * @since 0.28.4
+ */
 func isBase60Float(s: String): Bool {
     if (s == "") {
         return false

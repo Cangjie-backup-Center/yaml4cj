@@ -1,3 +1,11 @@
+/*
+ * Copyright (c) Cangjie Library Team 2022-2022. All rights resvered.
+ */
+
+/**
+ * @file
+ * This file is about yaml decode.
+ */
 package yaml
 
 from std import collection.*
@@ -6,6 +14,11 @@ enum DecodeNodeT {
     DocumentNode | MappingNode | SequenceNode | ScalarNode | AliasNode
 }
 
+/*
+ * The class is Node
+ * @author changeden
+ * @since 0.28.4
+ */
 class Node {
     public var kind: ?DecodeNodeT = None
     public var line: Int64 = 0
@@ -18,6 +31,11 @@ class Node {
     public var anchors: ?collection.HashMap<String, Node> = None
 }
 
+/*
+ * Parser, produces a node tree out of a libyaml event stream.
+ * @author changeden
+ * @since 0.28.4
+ */
 class Parser {
     public var parser: ?YamlParserT = None
     public var event: ?YamlEventT = None
@@ -26,6 +44,13 @@ class Parser {
 
     public Parser() {}
 
+    /**
+     * The Function is init constructor
+     *
+     * @param b of collection.ArrayList<UInt8>
+     *
+     * @since 0.28.4
+     */
     public init(b: collection.ArrayList<UInt8>) {
         this()
         let pb = Box<Option<YamlParserT>>(this.parser)
@@ -39,6 +64,13 @@ class Parser {
         yamlParserSetInputString(this.parser.getOrThrow(), b)
     }
 
+    /**
+     * The Function is init constructor
+     *
+     * @param r of io.StringStream
+     *
+     * @since 0.28.4
+     */
     public init(r: io.StringStream) {
         this()
         let pb = Box<Option<YamlParserT>>(this.parser)
@@ -76,6 +108,14 @@ class Parser {
         this.parser = pb.value
     }
 
+    /*
+     * Expect consumes an event from the event stream and
+     * checks that it's of the expected type.
+     *
+     * @param e of YamlEventTypeT
+     *
+     * @since 0.28.4
+     */
     func expect(e: YamlEventTypeT) {
         if (getEventType() == YamlNoEvent) {
             let eventBox = Box<YamlEventT>(event ?? YamlEventT())
@@ -98,6 +138,13 @@ class Parser {
         this.event.getOrThrow().typ = YamlNoEvent
     }
 
+    /*
+     * Peek peeks at the next event in the event stream,
+     * puts the results into p.event and returns the event type.
+     *
+     * @return Type of YamlEventTypeT
+     * @since 0.28.4
+     */
     func peek(): YamlEventTypeT {
         if (getEventType() != YamlNoEvent) {
             return getEventType()
@@ -115,6 +162,7 @@ class Parser {
         var line = 0
         if (parser.getOrThrow().problemMark.getOrThrow().line != 0) {
             line = parser.getOrThrow().problemMark.getOrThrow().line
+            // Scanner errors don't iterate line before returning error
             if (parser.getOrThrow().error.getOrThrow() == YamlScannerError) {
                 line++
             }
@@ -134,12 +182,26 @@ class Parser {
         failf("%s%s", whe, msg)
     }
 
+    /*
+     * The Function is anchor
+     *
+     * @param n of Node
+     * @param anchor of collection.ArrayList<UInt8>
+     *
+     * @since 0.28.4
+     */
     func anchor(n: Node, anchor: collection.ArrayList<UInt8>) {
         if (anchor.size() > 0) {
             doc.getOrThrow().anchors.getOrThrow()[String(anchor)] = n
         }
     }
 
+    /*
+     * The Function is parse
+     *
+     * @return Type of Node
+     * @since 0.28.4
+     */
     func parse(): Node {
         initialize()
         match (peek()) {
@@ -223,6 +285,11 @@ enum MapType {
     MapItemT | DurationT | DefaultMapT | InterfaceT | TimeT
 }
 
+/*
+ * Decoder, unmarshals a node into a provided value.
+ * @author changeden
+ * @since 0.28.4
+ */
 class Decoder {
     public var doc: ?Node = None
     public var aliases: ?HashMap<Node, Bool> = None
@@ -233,16 +300,40 @@ class Decoder {
     public var aliasCount = 0
     public var aliasDepth = 0
 
+    /**
+     * The Function is init constructor
+     *
+     * @param strict of Bool
+     *
+     * @since 0.28.4
+     */
     public init(strict: Bool) {
         this.mapType = DefaultMapT
         this.strict = strict
         this.aliases = HashMap<Node, Bool>()
     }
 
+    /*
+     * The Function is terror
+     *
+     * @param n of Node
+     * @param tag of String
+     *
+     * @since 0.28.4
+     */
     func terror(n: Node, tag: String) {
         // TODO
     }
 
+    /*
+     * The Function is callUnmarshaler
+     *
+     * @param n of Node
+     * @param u of Unmarshaler
+     *
+     * @return Type of Bool
+     * @since 0.28.4
+     */
     func callUnmarshaler(n: Node, u: Unmarshaler): Bool {
         let terrlen = terrors.getOrThrow().size()
 
@@ -274,6 +365,20 @@ class Decoder {
         }
     }
 
+    /*
+     * d.prepare initializes and dereferences pointers and calls UnmarshalYAML
+     * if a value is found to implement it.
+     * It returns the initialized and dereferenced out value, whether
+     * unmarshalling was already done by UnmarshalYAML, and if so whether
+     * its types unmarshalled appropriately.
+     * If n holds a null value, prepare returns before doing anything.
+     *
+     * @param n of Node
+     * @param u of Unmarshaler
+     *
+     * @return Type of Bool
+     * @since 0.28.4
+     */
     func prepare():(JsonValue*Bool*Bool){
 
     }

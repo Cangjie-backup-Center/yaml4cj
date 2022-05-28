@@ -1,13 +1,509 @@
+/*
+ * Copyright (c) Cangjie Library Team 2022-2022. All rights resvered.
+ */
+
+/**
+ * @file
+ * Introduction
+ *
+ * The following notes assume that you are familiar with the YAML specification
+ * (http: *yaml.org/spec/1.2/spec.html).  We mostly follow it, although in
+ * some cases we are less restrictive that it requires.
+ *
+ * The process of transforming a YAML stream into a sequence of events is
+ * divided on two steps: Scanning and Parsing.
+ *
+ * The Scanner transforms the input stream into a sequence of tokens, while the
+ * parser transform the sequence of tokens produced by the Scanner into a
+ * sequence of parsing events.
+ *
+ * The Scanner is rather clever and complicated. The Parser, on the contrary,
+ * is a straightforward implementation of a recursive-descendant parser (or,
+ * LL(1) parser, as it is usually called).
+ *
+ * Actually there are two issues of Scanning that might be called "clever", the
+ * rest is quite straightforward.  The issues are "block collection start" and
+ * "simple keys".  Both issues are explained below in details.
+ *
+ * Here the Scanning step is explained and implemented.  We start with the list
+ * of all the tokens produced by the Scanner together with short descriptions.
+ *
+ * Now, tokens:
+ *
+ *      STREAM-START(encoding)          # The stream start.
+ *      STREAM-END                      # The stream end.
+ *      VERSION-DIRECTIVE(major,minor)  # The '%YAML' directive.
+ *      TAG-DIRECTIVE(handle,prefix)    # The '%TAG' directive.
+ *      DOCUMENT-START                  # '---'
+ *      DOCUMENT-END                    # '...'
+ *      BLOCK-SEQUENCE-START            # Indentation increase denoting a block
+ *      BLOCK-MAPPING-START             # sequence or a block mapping.
+ *      BLOCK-END                       # Indentation decrease.
+ *      FLOW-SEQUENCE-START             # '['
+ *      FLOW-SEQUENCE-END               # ']'
+ *      BLOCK-SEQUENCE-START            # '{'
+ *      BLOCK-SEQUENCE-END              # '}'
+ *      BLOCK-ENTRY                     # '-'
+ *      FLOW-ENTRY                      # ','
+ *      KEY                             # '?' or nothing (simple keys).
+ *      VALUE                           # ':'
+ *      ALIAS(anchor)                   # '*anchor'
+ *      ANCHOR(anchor)                  # '&anchor'
+ *      TAG(handle,suffix)              # '!handle!suffix'
+ *      SCALAR(value,style)             # A scalar.
+ *
+ * The following two tokens are "virtual" tokens denoting the beginning and the
+ * end of the stream:
+ *
+ *      STREAM-START(encoding)
+ *      STREAM-END
+ *
+ * We pass the information about the input stream encoding with the
+ * STREAM-START token.
+ *
+ * The next two tokens are responsible for tags:
+ *
+ *      VERSION-DIRECTIVE(major,minor)
+ *      TAG-DIRECTIVE(handle,prefix)
+ *
+ * Example:
+ *
+ *      %YAML   1.1
+ *      %TAG    !   !foo
+ *      %TAG    !yaml!  tag:yaml.org,2002:
+ *      ---
+ *
+ * The correspoding sequence of tokens:
+ *
+ *      STREAM-START(utf-8)
+ *      VERSION-DIRECTIVE(1,1)
+ *      TAG-DIRECTIVE("!","!foo")
+ *      TAG-DIRECTIVE("!yaml","tag:yaml.org,2002:")
+ *      DOCUMENT-START
+ *      STREAM-END
+ *
+ * Note that the VERSION-DIRECTIVE and TAG-DIRECTIVE tokens occupy a whole
+ * line.
+ *
+ * The document start and end indicators are represented by:
+ *
+ *      DOCUMENT-START
+ *      DOCUMENT-END
+ *
+ * Note that if a YAML stream contains an implicit document (without '---'
+ * and '...' indicators), no DOCUMENT-START and DOCUMENT-END tokens will be
+ * produced.
+ *
+ * In the following examples, we present whole documents together with the
+ * produced tokens.
+ *
+ *      1. An implicit document:
+ *
+ *          'a scalar'
+ *
+ *      Tokens:
+ *
+ *          STREAM-START(utf-8)
+ *          SCALAR("a scalar",single-quoted)
+ *          STREAM-END
+ *
+ *      2. An explicit document:
+ *
+ *          ---
+ *          'a scalar'
+ *          ...
+ *
+ *      Tokens:
+ *
+ *          STREAM-START(utf-8)
+ *          DOCUMENT-START
+ *          SCALAR("a scalar",single-quoted)
+ *          DOCUMENT-END
+ *          STREAM-END
+ *
+ *      3. Several documents in a stream:
+ *
+ *          'a scalar'
+ *          ---
+ *          'another scalar'
+ *          ---
+ *          'yet another scalar'
+ *
+ *      Tokens:
+ *
+ *          STREAM-START(utf-8)
+ *          SCALAR("a scalar",single-quoted)
+ *          DOCUMENT-START
+ *          SCALAR("another scalar",single-quoted)
+ *          DOCUMENT-START
+ *          SCALAR("yet another scalar",single-quoted)
+ *          STREAM-END
+ *
+ * We have already introduced the SCALAR token above.  The following tokens are
+ * used to describe aliases, anchors, tag, and scalars:
+ *
+ *      ALIAS(anchor)
+ *      ANCHOR(anchor)
+ *      TAG(handle,suffix)
+ *      SCALAR(value,style)
+ *
+ * The following series of examples illustrate the usage of these tokens:
+ *
+ *      1. A recursive sequence:
+ *
+ *          &A [ *A ]
+ *
+ *      Tokens:
+ *
+ *          STREAM-START(utf-8)
+ *          ANCHOR("A")
+ *          FLOW-SEQUENCE-START
+ *          ALIAS("A")
+ *          FLOW-SEQUENCE-END
+ *          STREAM-END
+ *
+ *      2. A tagged scalar:
+ *
+ *          !!float "3.14"  # A good approximation.
+ *
+ *      Tokens:
+ *
+ *          STREAM-START(utf-8)
+ *          TAG("!!","float")
+ *          SCALAR("3.14",double-quoted)
+ *          STREAM-END
+ *
+ *      3. Various scalar styles:
+ *
+ *          --- # Implicit empty plain scalars do not produce tokens.
+ *          --- a plain scalar
+ *          --- 'a single-quoted scalar'
+ *          --- "a double-quoted scalar"
+ *          --- |-
+ *            a literal scalar
+ *          --- >-
+ *            a folded
+ *            scalar
+ *
+ *      Tokens:
+ *
+ *          STREAM-START(utf-8)
+ *          DOCUMENT-START
+ *          DOCUMENT-START
+ *          SCALAR("a plain scalar",plain)
+ *          DOCUMENT-START
+ *          SCALAR("a single-quoted scalar",single-quoted)
+ *          DOCUMENT-START
+ *          SCALAR("a double-quoted scalar",double-quoted)
+ *          DOCUMENT-START
+ *          SCALAR("a literal scalar",literal)
+ *          DOCUMENT-START
+ *          SCALAR("a folded scalar",folded)
+ *          STREAM-END
+ *
+ * Now it's time to review collection-related tokens. We will start with
+ * flow collections:
+ *
+ *      FLOW-SEQUENCE-START
+ *      FLOW-SEQUENCE-END
+ *      FLOW-MAPPING-START
+ *      FLOW-MAPPING-END
+ *      FLOW-ENTRY
+ *      KEY
+ *      VALUE
+ *
+ * The tokens FLOW-SEQUENCE-START, FLOW-SEQUENCE-END, FLOW-MAPPING-START, and
+ * FLOW-MAPPING-END represent the indicators '[', ']', '{', and '}'
+ * correspondingly.  FLOW-ENTRY represent the ',' indicator.  Finally the
+ * indicators '?' and ':', which are used for denoting mapping keys and values,
+ * are represented by the KEY and VALUE tokens.
+ *
+ * The following examples show flow collections:
+ *
+ *      1. A flow sequence:
+ *
+ *          [item 1, item 2, item 3]
+ *
+ *      Tokens:
+ *
+ *          STREAM-START(utf-8)
+ *          FLOW-SEQUENCE-START
+ *          SCALAR("item 1",plain)
+ *          FLOW-ENTRY
+ *          SCALAR("item 2",plain)
+ *          FLOW-ENTRY
+ *          SCALAR("item 3",plain)
+ *          FLOW-SEQUENCE-END
+ *          STREAM-END
+ *
+ *      2. A flow mapping:
+ *
+ *          {
+ *              a simple key: a value,  # Note that the KEY token is produced.
+ *              ? a complex key: another value,
+ *          }
+ *
+ *      Tokens:
+ *
+ *          STREAM-START(utf-8)
+ *          FLOW-MAPPING-START
+ *          KEY
+ *          SCALAR("a simple key",plain)
+ *          VALUE
+ *          SCALAR("a value",plain)
+ *          FLOW-ENTRY
+ *          KEY
+ *          SCALAR("a complex key",plain)
+ *          VALUE
+ *          SCALAR("another value",plain)
+ *          FLOW-ENTRY
+ *          FLOW-MAPPING-END
+ *          STREAM-END
+ *
+ * A simple key is a key which is not denoted by the '?' indicator.  Note that
+ * the Scanner still produce the KEY token whenever it encounters a simple key.
+ *
+ * For scanning block collections, the following tokens are used (note that we
+ * repeat KEY and VALUE here):
+ *
+ *      BLOCK-SEQUENCE-START
+ *      BLOCK-MAPPING-START
+ *      BLOCK-END
+ *      BLOCK-ENTRY
+ *      KEY
+ *      VALUE
+ *
+ * The tokens BLOCK-SEQUENCE-START and BLOCK-MAPPING-START denote indentation
+ * increase that precedes a block collection (cf. the INDENT token in Python).
+ * The token BLOCK-END denote indentation decrease that ends a block collection
+ * (cf. the DEDENT token in Python).  However YAML has some syntax pecularities
+ * that makes detections of these tokens more complex.
+ *
+ * The tokens BLOCK-ENTRY, KEY, and VALUE are used to represent the indicators
+ * '-', '?', and ':' correspondingly.
+ *
+ * The following examples show how the tokens BLOCK-SEQUENCE-START,
+ * BLOCK-MAPPING-START, and BLOCK-END are emitted by the Scanner:
+ *
+ *      1. Block sequences:
+ *
+ *          - item 1
+ *          - item 2
+ *          -
+ *            - item 3.1
+ *            - item 3.2
+ *          -
+ *            key 1: value 1
+ *            key 2: value 2
+ *
+ *      Tokens:
+ *
+ *          STREAM-START(utf-8)
+ *          BLOCK-SEQUENCE-START
+ *          BLOCK-ENTRY
+ *          SCALAR("item 1",plain)
+ *          BLOCK-ENTRY
+ *          SCALAR("item 2",plain)
+ *          BLOCK-ENTRY
+ *          BLOCK-SEQUENCE-START
+ *          BLOCK-ENTRY
+ *          SCALAR("item 3.1",plain)
+ *          BLOCK-ENTRY
+ *          SCALAR("item 3.2",plain)
+ *          BLOCK-END
+ *          BLOCK-ENTRY
+ *          BLOCK-MAPPING-START
+ *          KEY
+ *          SCALAR("key 1",plain)
+ *          VALUE
+ *          SCALAR("value 1",plain)
+ *          KEY
+ *          SCALAR("key 2",plain)
+ *          VALUE
+ *          SCALAR("value 2",plain)
+ *          BLOCK-END
+ *          BLOCK-END
+ *          STREAM-END
+ *
+ *      2. Block mappings:
+ *
+ *          a simple key: a value   # The KEY token is produced here.
+ *          ? a complex key
+ *          : another value
+ *          a mapping:
+ *            key 1: value 1
+ *            key 2: value 2
+ *          a sequence:
+ *            - item 1
+ *            - item 2
+ *
+ *      Tokens:
+ *
+ *          STREAM-START(utf-8)
+ *          BLOCK-MAPPING-START
+ *          KEY
+ *          SCALAR("a simple key",plain)
+ *          VALUE
+ *          SCALAR("a value",plain)
+ *          KEY
+ *          SCALAR("a complex key",plain)
+ *          VALUE
+ *          SCALAR("another value",plain)
+ *          KEY
+ *          SCALAR("a mapping",plain)
+ *          BLOCK-MAPPING-START
+ *          KEY
+ *          SCALAR("key 1",plain)
+ *          VALUE
+ *          SCALAR("value 1",plain)
+ *          KEY
+ *          SCALAR("key 2",plain)
+ *          VALUE
+ *          SCALAR("value 2",plain)
+ *          BLOCK-END
+ *          KEY
+ *          SCALAR("a sequence",plain)
+ *          VALUE
+ *          BLOCK-SEQUENCE-START
+ *          BLOCK-ENTRY
+ *          SCALAR("item 1",plain)
+ *          BLOCK-ENTRY
+ *          SCALAR("item 2",plain)
+ *          BLOCK-END
+ *          BLOCK-END
+ *          STREAM-END
+ *
+ * YAML does not always require to start a new block collection from a new
+ * line.  If the current line contains only '-', '?', and ':' indicators, a new
+ * block collection may start at the current line.  The following examples
+ * illustrate this case:
+ *
+ *      1. Collections in a sequence:
+ *
+ *          - - item 1
+ *            - item 2
+ *          - key 1: value 1
+ *            key 2: value 2
+ *          - ? complex key
+ *            : complex value
+ *
+ *      Tokens:
+ *
+ *          STREAM-START(utf-8)
+ *          BLOCK-SEQUENCE-START
+ *          BLOCK-ENTRY
+ *          BLOCK-SEQUENCE-START
+ *          BLOCK-ENTRY
+ *          SCALAR("item 1",plain)
+ *          BLOCK-ENTRY
+ *          SCALAR("item 2",plain)
+ *          BLOCK-END
+ *          BLOCK-ENTRY
+ *          BLOCK-MAPPING-START
+ *          KEY
+ *          SCALAR("key 1",plain)
+ *          VALUE
+ *          SCALAR("value 1",plain)
+ *          KEY
+ *          SCALAR("key 2",plain)
+ *          VALUE
+ *          SCALAR("value 2",plain)
+ *          BLOCK-END
+ *          BLOCK-ENTRY
+ *          BLOCK-MAPPING-START
+ *          KEY
+ *          SCALAR("complex key")
+ *          VALUE
+ *          SCALAR("complex value")
+ *          BLOCK-END
+ *          BLOCK-END
+ *          STREAM-END
+ *
+ *      2. Collections in a mapping:
+ *
+ *          ? a sequence
+ *          : - item 1
+ *            - item 2
+ *          ? a mapping
+ *          : key 1: value 1
+ *            key 2: value 2
+ *
+ *      Tokens:
+ *
+ *          STREAM-START(utf-8)
+ *          BLOCK-MAPPING-START
+ *          KEY
+ *          SCALAR("a sequence",plain)
+ *          VALUE
+ *          BLOCK-SEQUENCE-START
+ *          BLOCK-ENTRY
+ *          SCALAR("item 1",plain)
+ *          BLOCK-ENTRY
+ *          SCALAR("item 2",plain)
+ *          BLOCK-END
+ *          KEY
+ *          SCALAR("a mapping",plain)
+ *          VALUE
+ *          BLOCK-MAPPING-START
+ *          KEY
+ *          SCALAR("key 1",plain)
+ *          VALUE
+ *          SCALAR("value 1",plain)
+ *          KEY
+ *          SCALAR("key 2",plain)
+ *          VALUE
+ *          SCALAR("value 2",plain)
+ *          BLOCK-END
+ *          BLOCK-END
+ *          STREAM-END
+ *
+ * YAML also permits non-indented sequences if they are included into a block
+ * mapping.  In this case, the token BLOCK-SEQUENCE-START is not produced:
+ *
+ *      key:
+ *      - item 1    # BLOCK-SEQUENCE-START is NOT produced here.
+ *      - item 2
+ *
+ * Tokens:
+ *
+ *      STREAM-START(utf-8)
+ *      BLOCK-MAPPING-START
+ *      KEY
+ *      SCALAR("key",plain)
+ *      VALUE
+ *      BLOCK-ENTRY
+ *      SCALAR("item 1",plain)
+ *      BLOCK-ENTRY
+ *      SCALAR("item 2",plain)
+ *      BLOCK-END
+ *
+ */
 package yaml
 
 let maxFlowLevel = 10000
 let maxIndents = 10000
 let maxNumberLength: Int8 = 2
 
+/*
+ * Ensure that the buffer contains the required number of characters.
+ *
+ * @param parser of YamlParserT
+ * @param length of Int64
+ *
+ * @return Return true on success, false on failure (reader error or memory error).
+ * @since 0.28.4
+ */
 func cache(parser: YamlParserT, length: Int64): Bool {
     return parser.unread >= length || yamlParserUpdateBuffer(parser, length)
 }
 
+/*
+ * Advance the buffer pointer.
+ *
+ * @param parser of YamlParserT
+ *
+ * @since 0.28.4
+ */
 func skip(parser: YamlParserT) {
     var mark = parser.mark.getOrThrow()
     mark.index++
@@ -17,6 +513,13 @@ func skip(parser: YamlParserT) {
     parser.bufferPos = bufferPos + width(parser.getBuffer()[bufferPos])
 }
 
+/*
+ * The Function is skipLine
+ *
+ * @param parser of YamlParserT
+ *
+ * @since 0.28.4
+ */
 func skipLine(parser: YamlParserT) {
     let buffer = parser.getBuffer()
     let bufferPos = parser.bufferPos
@@ -36,6 +539,15 @@ func skipLine(parser: YamlParserT) {
     }
 }
 
+/*
+ * Copy a character to a string buffer and advance pointers.
+ *
+ * @param parser of YamlParserT
+ * @param s of collection.ArrayList<UInt8>
+ *
+ * @return Type of collection.ArrayList<UInt8>
+ * @since 0.28.4
+ */
 func read(parser: YamlParserT, s: collection.ArrayList<UInt8>): collection.ArrayList<UInt8> {
     var mS = s
     let buffer = parser.getBuffer()
@@ -62,6 +574,15 @@ func read(parser: YamlParserT, s: collection.ArrayList<UInt8>): collection.Array
     mS
 }
 
+/*
+ * Copy a line break character to a string buffer and advance pointers.
+ *
+ * @param parser of YamlParserT
+ * @param s of collection.ArrayList<UInt8>
+ *
+ * @return Type of collection.ArrayList<UInt8>
+ * @since 0.28.4
+ */
 func readLine(parser: YamlParserT, s: collection.ArrayList<UInt8>): collection.ArrayList<UInt8> {
     let buffer = parser.getBuffer()
     let bufferPos = parser.bufferPos
@@ -89,6 +610,15 @@ func readLine(parser: YamlParserT, s: collection.ArrayList<UInt8>): collection.A
     s
 }
 
+/*
+ * Get the next token.
+ *
+ * @param parser of YamlParserT
+ * @param token of Box<YamlTokenT>
+ *
+ * @return Type of Bool
+ * @since 0.28.4
+ */
 func yamlParserScan(parser: YamlParserT, token: Box<YamlTokenT>): Bool {
     if (parser.streamEndProduce || match (parser.error.getOrThrow()) {
         case YamlNoError => true
@@ -114,6 +644,17 @@ func yamlParserScan(parser: YamlParserT, token: Box<YamlTokenT>): Bool {
     true
 }
 
+/*
+ * Set the scanner error and return false.
+ *
+ * @param parser of YamlParserT
+ * @param context of String
+ * @param contextMark of YamlMarkT
+ * @param problem of String
+ *
+ * @return Type of Bool
+ * @since 0.28.4
+ */
 func yamlParserSetScannerError(parser: YamlParserT, context: String, contextMark: YamlMarkT, problem: String): Bool {
     parser.error = Some(YamlScannerError)
     parser.context = context
@@ -123,6 +664,17 @@ func yamlParserSetScannerError(parser: YamlParserT, context: String, contextMark
     false
 }
 
+/*
+ * The Function is yamlParserSetScannerTagError
+ *
+ * @param parser of YamlParserT
+ * @param directive of Bool
+ * @param contextMark of YamlMarkT
+ * @param problem of String
+ *
+ * @return Type of Bool
+ * @since 0.28.4
+ */
 func yamlParserSetScannerTagError(parser: YamlParserT, directive: Bool, contextMark: YamlMarkT, problem: String): Bool {
     var context = "while parsing a tag"
     if (directive) {
@@ -131,6 +683,15 @@ func yamlParserSetScannerTagError(parser: YamlParserT, directive: Bool, contextM
     yamlParserSetScannerError(parser, context, contextMark, problem)
 }
 
+/*
+ * Ensure that the tokens queue contains at least one token which can be
+ * returned to the Parser.
+ *
+ * @param parser of YamlParserT
+ *
+ * @return Type of Bool
+ * @since 0.28.4
+ */
 func yamlParserFetchMoreTokens(parser: YamlParserT): Bool {
     while (true) {
         if (parser.tokensHead != parser.tokens.getOrThrow().size()) {
@@ -156,6 +717,14 @@ func yamlParserFetchMoreTokens(parser: YamlParserT): Bool {
     true
 }
 
+/*
+ * The dispatcher for token fetchers.
+ *
+ * @param parser of YamlParserT
+ *
+ * @return Type of Bool
+ * @since 0.28.4
+ */
 func yamlParserFetchNextToken(parser: YamlParserT): Bool {
     if (parser.unread < 1 && !yamlParserUpdateBuffer(parser, 1)) {
         return false
@@ -300,6 +869,14 @@ func yamlSimpleKeyIsValid(parser: YamlParserT, simpleKey: YamlSimpleKeyT): (Bool
     (true, true)
 }
 
+/*
+ * Check if a simple key may start at the current position and add it if needed.
+ *
+ * @param parser of YamlParserT
+ *
+ * @return Type of Bool
+ * @since 0.28.4
+ */
 func yamlParserSaveSimpleKey(parser: YamlParserT): Bool {
     if (parser.simpleKeyAllowed) {
         if (!yamlParserRemoveSimpleKey(parser)) {
@@ -320,6 +897,14 @@ func yamlParserSaveSimpleKey(parser: YamlParserT): Bool {
     true
 }
 
+/*
+ * Remove a potential simple key at the current flow level.
+ *
+ * @param parser of YamlParserT
+ *
+ * @return Type of Bool
+ * @since 0.28.4
+ */
 func yamlParserRemoveSimpleKey(parser: YamlParserT): Bool {
     let simpleKeys = parser.simpleKeys.getOrThrow()
     let simpleKey = simpleKeys[simpleKeys.size() - 1]
@@ -338,6 +923,14 @@ func yamlParserRemoveSimpleKey(parser: YamlParserT): Bool {
     true
 }
 
+/*
+ * Increase the flow level and resize the simple key list if needed.
+ *
+ * @param parser of YamlParserT
+ *
+ * @return Type of Bool
+ * @since 0.28.4
+ */
 func yamlParserIncreaseFlowLevel(parser: YamlParserT): Bool {
     let tokenNumber = parser.tokensParsed + (parser.tokens.getOrThrow().size() - parser.tokensHead)
     let simpleKeys = parser.simpleKeys ?? collection.ArrayList<YamlSimpleKeyT>()
@@ -356,6 +949,14 @@ func yamlParserIncreaseFlowLevel(parser: YamlParserT): Bool {
     true
 }
 
+/*
+ * Decrease the flow level.
+ *
+ * @param parser of YamlParserT
+ *
+ * @return Type of Bool
+ * @since 0.28.4
+ */
 func yamlParserDecreaseFlowLevel(parser: YamlParserT): Bool {
     if (parser.flowLevel > 0) {
         parser.flowLevel--
@@ -367,6 +968,20 @@ func yamlParserDecreaseFlowLevel(parser: YamlParserT): Bool {
     true
 }
 
+/*
+ * Push the current indentation level to the stack and set the new level
+ * the current column is greater than the indentation level. In this case,
+ * append or insert the specified token into the token queue.
+ *
+ * @param parser of YamlParserT
+ * @param column of Int64
+ * @param number of Int64
+ * @param typ of YamlTokenTypeT
+ * @param mark of YamlMarkT
+ *
+ * @return Type of Bool
+ * @since 0.28.4
+ */
 func yamlParserRollIndent(parser: YamlParserT, column: Int64, number: Int64, typ: YamlTokenTypeT, mark: YamlMarkT): Bool {
     if (parser.flowLevel > 0) {
         return true
@@ -392,12 +1007,23 @@ func yamlParserRollIndent(parser: YamlParserT, column: Int64, number: Int64, typ
             mNumber = mNumber - parser.tokensParsed
         }
 
-        // yamlInsertToken(parser, number, YamlTokenT(typ, mark, mark))
+         * yamlInsertToken(parser, number, YamlTokenT(typ, mark, mark))
         yamlInsertToken(parser, number, YamlTokenT(typ: typ, startMark: mark, endMark: mark))
     }
     true
 }
 
+/*
+ * Pop indentation levels from the indents stack until the current level
+ * becomes less or equal to the column.  For each indentation level, append
+ * the BLOCK-END token.
+ *
+ * @param parser of YamlParserT
+ * @param column of Int64
+ *
+ * @return Type of Bool
+ * @since 0.28.4
+ */
 func yamlParserUnrollIndent(parser: YamlParserT, column: Int64): Bool {
     if (parser.flowLevel > 0) {
         return true
@@ -405,7 +1031,7 @@ func yamlParserUnrollIndent(parser: YamlParserT, column: Int64): Bool {
     if (parser.indent > column) {
         let mark = parser.mark.getOrThrow()
 
-        // yamlInsertToken(parser, -1, YamlTokenT(YamlBlockEndToken, mark, mark))
+         * yamlInsertToken(parser, -1, YamlTokenT(YamlBlockEndToken, mark, mark))
         yamlInsertToken(parser, -1, YamlTokenT(typ: YamlBlockEndToken, startMark: mark, endMark: mark))
 
         let indents = parser.indents ?? collection.ArrayList<Int64>()
@@ -415,6 +1041,14 @@ func yamlParserUnrollIndent(parser: YamlParserT, column: Int64): Bool {
     true
 }
 
+/*
+ * Initialize the scanner and produce the STREAM-START token.
+ *
+ * @param parser of YamlParserT
+ *
+ * @return Type of Bool
+ * @since 0.28.4
+ */
 func yamlParserFetchStreamStart(parser: YamlParserT): Bool {
     parser.indent = -1
     parser.simpleKeys.getOrThrow().append(YamlSimpleKeyT())
@@ -423,7 +1057,7 @@ func yamlParserFetchStreamStart(parser: YamlParserT): Bool {
     parser.streamStartProduce = true
     let mark = parser.mark.getOrThrow()
 
-    // yamlInsertToken(parser, -1, YamlTokenT(YamlStreamStartToken, mark, mark, parser.encoding.getOrThrow()))
+     * yamlInsertToken(parser, -1, YamlTokenT(YamlStreamStartToken, mark, mark, parser.encoding.getOrThrow()))
     yamlInsertToken(
         parser,
         -1,
@@ -432,6 +1066,14 @@ func yamlParserFetchStreamStart(parser: YamlParserT): Bool {
     true
 }
 
+/*
+ * Produce the STREAM-END token and shut down the scanner.
+ *
+ * @param parser of YamlParserT
+ *
+ * @return Type of Bool
+ * @since 0.28.4
+ */
 func yamlParserFetchStreamEnd(parser: YamlParserT): Bool {
     let mark = parser.mark.getOrThrow()
     if (mark.column != 0) {
@@ -449,11 +1091,19 @@ func yamlParserFetchStreamEnd(parser: YamlParserT): Bool {
 
     parser.simpleKeyAllowed = false
 
-    // yamlInsertToken(parser, -1, YamlTokenT(YamlStreamEndToken, mark, mark))
+     * yamlInsertToken(parser, -1, YamlTokenT(YamlStreamEndToken, mark, mark))
     yamlInsertToken(parser, -1, YamlTokenT(typ: YamlStreamEndToken, startMark: mark, endMark: mark))
     true
 }
 
+/*
+ * Produce a VERSION-DIRECTIVE or TAG-DIRECTIVE token.
+ *
+ * @param parser of YamlParserT
+ *
+ * @return Type of Bool
+ * @since 0.28.4
+ */
 func yamlParserFetchDirective(parser: YamlParserT): Bool {
     if (!yamlParserUnrollIndent(parser, -1)) {
         return false
@@ -473,6 +1123,15 @@ func yamlParserFetchDirective(parser: YamlParserT): Bool {
     true
 }
 
+/*
+ * Produce the DOCUMENT-START or DOCUMENT-END token.
+ *
+ * @param parser of YamlParserT
+ * @param typ of YamlTokenTypeT
+ *
+ * @return Type of Bool
+ * @since 0.28.4
+ */
 func yamlParserFetchDocumentIndicator(parser: YamlParserT, typ: YamlTokenTypeT): Bool {
     if (!yamlParserUnrollIndent(parser, -1)) {
         return false
@@ -490,11 +1149,20 @@ func yamlParserFetchDocumentIndicator(parser: YamlParserT, typ: YamlTokenTypeT):
     skip(parser)
     let endMark = parser.mark.getOrThrow()
 
-    // yamlInsertToken(parser, -1, YamlTokenT(typ, startMark, endMark))
+     * yamlInsertToken(parser, -1, YamlTokenT(typ, startMark, endMark))
     yamlInsertToken(parser, -1, YamlTokenT(typ: typ, startMark: startMark, endMark: endMark))
     true
 }
 
+/*
+ * Produce the FLOW-SEQUENCE-START or FLOW-MAPPING-START token.
+ *
+ * @param parser of YamlParserT
+ * @param typ of YamlTokenTypeT
+ *
+ * @return Type of Bool
+ * @since 0.28.4
+ */
 func yamlParserFetchFlowCollectionStart(parser: YamlParserT, typ: YamlTokenTypeT): Bool {
     if (!yamlParserSaveSimpleKey(parser)) {
         return false
@@ -510,11 +1178,20 @@ func yamlParserFetchFlowCollectionStart(parser: YamlParserT, typ: YamlTokenTypeT
     skip(parser)
     let endMark = parser.mark.getOrThrow()
 
-    // yamlInsertToken(parser, -1, YamlTokenT(typ, startMark, endMark))
+     * yamlInsertToken(parser, -1, YamlTokenT(typ, startMark, endMark))
     yamlInsertToken(parser, -1, YamlTokenT(typ: typ, startMark: startMark, endMark: endMark))
     true
 }
 
+/*
+ * Produce the FLOW-SEQUENCE-END or FLOW-MAPPING-END token.
+ *
+ * @param parser of YamlParserT
+ * @param typ of YamlTokenTypeT
+ *
+ * @return Type of Bool
+ * @since 0.28.4
+ */
 func yamlParserFetchFlowCollectionEnd(parser: YamlParserT, typ: YamlTokenTypeT): Bool {
     if (!yamlParserRemoveSimpleKey(parser)) {
         return false
@@ -530,11 +1207,19 @@ func yamlParserFetchFlowCollectionEnd(parser: YamlParserT, typ: YamlTokenTypeT):
     skip(parser)
     let endMark = parser.mark.getOrThrow()
 
-    // yamlInsertToken(parser, -1, YamlTokenT(typ, startMark, endMark))
+     * yamlInsertToken(parser, -1, YamlTokenT(typ, startMark, endMark))
     yamlInsertToken(parser, -1, YamlTokenT(typ: typ, startMark: startMark, endMark: endMark))
     true
 }
 
+/*
+ * Produce the FLOW-ENTRY token.
+ *
+ * @param parser of YamlParserT
+ *
+ * @return Type of Bool
+ * @since 0.28.4
+ */
 func yamlParserFetchFlowEntry(parser: YamlParserT): Bool {
     if (!yamlParserRemoveSimpleKey(parser)) {
         return false
@@ -546,11 +1231,19 @@ func yamlParserFetchFlowEntry(parser: YamlParserT): Bool {
     skip(parser)
     let endMark = parser.mark.getOrThrow()
 
-    // yamlInsertToken(parser, -1, YamlTokenT(YamlFlowEntryToken, startMark, endMark))
+     * yamlInsertToken(parser, -1, YamlTokenT(YamlFlowEntryToken, startMark, endMark))
     yamlInsertToken(parser, -1, YamlTokenT(typ: YamlFlowEntryToken, startMark: startMark, endMark: endMark))
     true
 }
 
+/*
+ * Produce the BLOCK-ENTRY token.
+ *
+ * @param parser of YamlParserT
+ *
+ * @return Type of Bool
+ * @since 0.28.4
+ */
 func yamlParserFetchBlockEntry(parser: YamlParserT): Bool {
     let mark = parser.mark.getOrThrow()
     if (parser.flowLevel == 0) {
@@ -577,11 +1270,19 @@ func yamlParserFetchBlockEntry(parser: YamlParserT): Bool {
     skip(parser)
     let endMark = parser.mark.getOrThrow()
 
-    // yamlInsertToken(parser, -1, YamlTokenT(YamlBlockEntryToken, startMark, endMark))
+     * yamlInsertToken(parser, -1, YamlTokenT(YamlBlockEntryToken, startMark, endMark))
     yamlInsertToken(parser, -1, YamlTokenT(typ: YamlBlockEntryToken, startMark: startMark, endMark: endMark))
     true
 }
 
+/*
+ * Produce the KEY token.
+ *
+ * @param parser of YamlParserT
+ *
+ * @return Type of Bool
+ * @since 0.28.4
+ */
 func yamlParserFetchKey(parser: YamlParserT): Bool {
     let mark = parser.mark.getOrThrow()
     if (parser.flowLevel == 0) {
@@ -608,11 +1309,19 @@ func yamlParserFetchKey(parser: YamlParserT): Bool {
     skip(parser)
     let endMark = parser.mark.getOrThrow()
 
-    // yamlInsertToken(parser, -1, YamlTokenT(YamlKeyToken, startMark, endMark))
+     * yamlInsertToken(parser, -1, YamlTokenT(YamlKeyToken, startMark, endMark))
     yamlInsertToken(parser, -1, YamlTokenT(typ: YamlKeyToken, startMark: startMark, endMark: endMark))
     true
 }
 
+/*
+ * Produce the VALUE token.
+ *
+ * @param parser of YamlParserT
+ *
+ * @return Type of Bool
+ * @since 0.28.4
+ */
 func yamlParserFetchValue(parser: YamlParserT): Bool {
     let simpleKeys = parser.simpleKeys.getOrThrow()
     let simpleKey = simpleKeys[simpleKeys.size() - 1]
@@ -623,7 +1332,7 @@ func yamlParserFetchValue(parser: YamlParserT): Bool {
     }
     var mark = simpleKey.mark.getOrThrow()
     if (valid) {
-        // yamlInsertToken(parser, simpleKey.tokenNumber - parser.tokensParsed, YamlTokenT(YamlKeyToken, mark, mark))
+         * yamlInsertToken(parser, simpleKey.tokenNumber - parser.tokensParsed, YamlTokenT(YamlKeyToken, mark, mark))
         yamlInsertToken(
             parser,
             simpleKey.tokenNumber - parser.tokensParsed,
@@ -663,11 +1372,20 @@ func yamlParserFetchValue(parser: YamlParserT): Bool {
     skip(parser)
     let endMark = parser.mark.getOrThrow()
 
-    // yamlInsertToken(parser, -1, YamlTokenT(YamlValueToken, startMark, endMark))
+     * yamlInsertToken(parser, -1, YamlTokenT(YamlValueToken, startMark, endMark))
     yamlInsertToken(parser, -1, YamlTokenT(typ: YamlValueToken, startMark: startMark, endMark: endMark))
     true
 }
 
+/*
+ * Produce the ALIAS or ANCHOR token.
+ *
+ * @param parser of YamlParserT
+ * @param typ of YamlTokenTypeT
+ *
+ * @return Type of Bool
+ * @since 0.28.4
+ */
 func yamlParserFetchAnchor(parser: YamlParserT, typ: YamlTokenTypeT): Bool {
     if (!yamlParserSaveSimpleKey(parser)) {
         return false
@@ -683,6 +1401,14 @@ func yamlParserFetchAnchor(parser: YamlParserT, typ: YamlTokenTypeT): Bool {
     true
 }
 
+/*
+ * Produce the TAG token.
+ *
+ * @param parser of YamlParserT
+ *
+ * @return Type of Bool
+ * @since 0.28.4
+ */
 func yamlParserFetchTag(parser: YamlParserT): Bool {
     if (!yamlParserSaveSimpleKey(parser)) {
         return false
@@ -698,6 +1424,15 @@ func yamlParserFetchTag(parser: YamlParserT): Bool {
     true
 }
 
+/*
+ * Produce the SCALAR(...,literal) or SCALAR(...,folded) tokens.
+ *
+ * @param parser of YamlParserT
+ * @param literal of Bool
+ *
+ * @return Type of Bool
+ * @since 0.28.4
+ */
 func yamlParserFetchBlockScalar(parser: YamlParserT, literal: Bool): Bool {
     if (!yamlParserRemoveSimpleKey(parser)) {
         return false
@@ -713,6 +1448,15 @@ func yamlParserFetchBlockScalar(parser: YamlParserT, literal: Bool): Bool {
     true
 }
 
+/*
+ * Produce the SCALAR(...,single-quoted) or SCALAR(...,double-quoted) tokens.
+ *
+ * @param parser of YamlParserT
+ * @param single of Bool
+ *
+ * @return Type of Bool
+ * @since 0.28.4
+ */
 func yamlParserFetchFlowScalar(parser: YamlParserT, single: Bool): Bool {
     if (!yamlParserSaveSimpleKey(parser)) {
         return false
@@ -728,6 +1472,14 @@ func yamlParserFetchFlowScalar(parser: YamlParserT, single: Bool): Bool {
     true
 }
 
+/*
+ * Produce the SCALAR(...,plain) token.
+ *
+ * @param parser of YamlParserT
+ *
+ * @return Type of Bool
+ * @since 0.28.4
+ */
 func yamlParserFetchPlainScalar(parser: YamlParserT): Bool {
     if (!yamlParserSaveSimpleKey(parser)) {
         return false
@@ -743,10 +1495,27 @@ func yamlParserFetchPlainScalar(parser: YamlParserT): Bool {
     true
 }
 
+/*
+ * The Function is checkUnreadAndUpdateBuffer
+ *
+ * @param parser of YamlParserT
+ * @param length of Int64
+ *
+ * @return Type of Bool
+ * @since 0.28.4
+ */
 func checkUnreadAndUpdateBuffer(parser: YamlParserT, length: Int64): Bool {
     parser.unread < length && !yamlParserUpdateBuffer(parser, length)
 }
 
+/*
+ * Eat whitespaces and comments until the next token is found.
+ *
+ * @param parser of YamlParserT
+ *
+ * @return Type of Bool
+ * @since 0.28.4
+ */
 func yamlParserScanToNextToken(parser: YamlParserT): Bool {
     while (true) {
         if (checkUnreadAndUpdateBuffer(parser, 1)) {
@@ -789,6 +1558,21 @@ func yamlParserScanToNextToken(parser: YamlParserT): Bool {
     true
 }
 
+/*
+ * Scan a YAML-DIRECTIVE or TAG-DIRECTIVE token.
+ *
+ * Scope:
+ *      %YAML    1.1    # a comment \n
+ *      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ *      %TAG    !yaml!  tag:yaml.org,2002:  \n
+ *      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ *
+ * @param parser of YamlParserT
+ * @param token of Box<YamlTokenT>
+ *
+ * @return Type of Bool
+ * @since 0.28.4
+ */
 func yamlParserScanDirective(parser: YamlParserT, token: Box<YamlTokenT>): Bool {
     let startMark = parser.mark.getOrThrow()
     skip(parser)
@@ -806,7 +1590,7 @@ func yamlParserScanDirective(parser: YamlParserT, token: Box<YamlTokenT>): Bool 
         }
         let endMark = parser.mark.getOrThrow()
 
-        // token.value = YamlTokenT(YamlVersionDirectiveToken, startMark, endMark, major.value, minor.value)
+         * token.value = YamlTokenT(YamlVersionDirectiveToken, startMark, endMark, major.value, minor.value)
         token.value = YamlTokenT(
             typ: YamlVersionDirectiveToken,
             startMark: startMark,
@@ -822,7 +1606,7 @@ func yamlParserScanDirective(parser: YamlParserT, token: Box<YamlTokenT>): Bool 
         }
         let endMark = parser.mark.getOrThrow()
 
-        // token.value = YamlTokenT(YamlTagDirectiveToken, startMark, endMark, handle, prefix)
+         * token.value = YamlTokenT(YamlTagDirectiveToken, startMark, endMark, handle, prefix)
         token.value = YamlTokenT(
             typ: YamlTagDirectiveToken,
             startMark: startMark,
@@ -879,6 +1663,22 @@ func yamlParserScanDirective(parser: YamlParserT, token: Box<YamlTokenT>): Bool 
     true
 }
 
+/*
+ * Scan the directive name.
+ *
+ * Scope:
+ *      %YAML   1.1     # a comment \n
+ *       ^^^^
+ *      %TAG    !yaml!  tag:yaml.org,2002:  \n
+ *       ^^^
+ *
+ * @param parser of YamlParserT
+ * @param startMark of YamlMarkT
+ * @param name of collection.ArrayList<UInt8>
+ *
+ * @return Type of Bool
+ * @since 0.28.4
+ */
 func yamlParserScanDirectiveName(parser: YamlParserT, startMark: YamlMarkT, name: collection.ArrayList<UInt8>): Bool {
     if (checkUnreadAndUpdateBuffer(parser, 1)) {
         return false
@@ -916,6 +1716,21 @@ func yamlParserScanDirectiveName(parser: YamlParserT, startMark: YamlMarkT, name
     true
 }
 
+/*
+ * Scan the value of VERSION-DIRECTIVE.
+ *
+ * Scope:
+ *      %YAML   1.1     # a comment \n
+ *           ^^^^^^
+ *
+ * @param parser of YamlParserT
+ * @param startMark of YamlMarkT
+ * @param major of Box<Int8>
+ * @param minor of Box<Int8>
+ *
+ * @return Type of Bool
+ * @since 0.28.4
+ */
 func yamlParserScanVersionDirectiveValue(parser: YamlParserT, startMark: YamlMarkT, major: Box<Int8>, minor: Box<Int8>): Bool {
     if (checkUnreadAndUpdateBuffer(parser, 1)) {
         return false
@@ -947,6 +1762,22 @@ func yamlParserScanVersionDirectiveValue(parser: YamlParserT, startMark: YamlMar
     true
 }
 
+/*
+ * Scan the version number of VERSION-DIRECTIVE.
+ *
+ * Scope:
+ *      %YAML   1.1     # a comment \n
+ *              ^
+ *      %YAML   1.1     # a comment \n
+ *                ^
+ *
+ * @param parser of YamlParserT
+ * @param startMark of YamlMarkT
+ * @param number of Box<Int8>
+ *
+ * @return Type of Bool
+ * @since 0.28.4
+ */
 func yamlParserScanVersionDirectiveNumber(parser: YamlParserT, startMark: YamlMarkT, number: Box<Int8>): Bool {
     if (checkUnreadAndUpdateBuffer(parser, 1)) {
         return false
@@ -983,6 +1814,21 @@ func yamlParserScanVersionDirectiveNumber(parser: YamlParserT, startMark: YamlMa
     true
 }
 
+/*
+ * Scan the value of a TAG-DIRECTIVE token.
+ *
+ * Scope:
+ *      %TAG    !yaml!  tag:yaml.org,2002:  \n
+ *          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ *
+ * @param parser of YamlParserT
+ * @param startMark of YamlMarkT
+ * @param handle of collection.ArrayList<UInt8>
+ * @param prefix of collection.ArrayList<UInt8>
+ *
+ * @return Type of Bool
+ * @since 0.28.4
+ */
 func yamlParserScanTagDirectiveValue(
     parser: YamlParserT,
     startMark: YamlMarkT,
@@ -1050,6 +1896,16 @@ func yamlParserScanTagDirectiveValue(
     true
 }
 
+/*
+ * The Function is yamlParserScanAnchor
+ *
+ * @param parser of YamlParserT
+ * @param token of Box<YamlTokenT>
+ * @param typ of YamlTokenTypeT
+ *
+ * @return Type of Bool
+ * @since 0.28.4
+ */
 func yamlParserScanAnchor(parser: YamlParserT, token: Box<YamlTokenT>, typ: YamlTokenTypeT): Bool {
     let startMark = parser.mark.getOrThrow()
     skip(parser)
@@ -1085,11 +1941,20 @@ func yamlParserScanAnchor(parser: YamlParserT, token: Box<YamlTokenT>, typ: Yaml
         return false
     }
 
-    // token.value = YamlTokenT(typ, startMark, endMark, s)
+     * token.value = YamlTokenT(typ, startMark, endMark, s)
     token.value = YamlTokenT(typ: typ, startMark: startMark, endMark: endMark, value: s)
     true
 }
 
+/*
+ * Scan a TAG token.
+ *
+ * @param parser of YamlParserT
+ * @param token of Box<YamlTokenT>
+ *
+ * @return Type of Bool
+ * @since 0.28.4
+ */
 func yamlParserScanTag(parser: YamlParserT, token: Box<YamlTokenT>): Bool {
     if (checkUnreadAndUpdateBuffer(parser, 2)) {
         return false
@@ -1157,11 +2022,22 @@ func yamlParserScanTag(parser: YamlParserT, token: Box<YamlTokenT>): Bool {
 
     let endMark = parser.mark.getOrThrow()
 
-    // token.value = YamlTokenT(YamlTagToken, startMark, endMark, handle, suffix)
+     * token.value = YamlTokenT(YamlTagToken, startMark, endMark, handle, suffix)
     token.value = YamlTokenT(typ: YamlTagToken, startMark: startMark, endMark: endMark, value: handle, suffix: suffix)
     true
 }
 
+/*
+ * Scan a tag handle.
+ *
+ * @param parser of YamlParserT
+ * @param directive of Bool
+ * @param startMark of YamlMarkT
+ * @param handle of collection.ArrayList<UInt8>
+ *
+ * @return Type of Bool
+ * @since 0.28.4
+ */
 func yamlParserScanTagHandle(
     parser: YamlParserT,
     directive: Bool,
@@ -1209,6 +2085,18 @@ func yamlParserScanTagHandle(
     true
 }
 
+/*
+ * Scan a tag.
+ *
+ * @param parser of YamlParserT
+ * @param directive of Bool
+ * @param head of collection.ArrayList<UInt8>
+ * @param startMark of YamlMarkT
+ * @param uri of collection.ArrayList<UInt8>
+ *
+ * @return Type of Bool
+ * @since 0.28.4
+ */
 func yamlParserScanTagUri(
     parser: YamlParserT,
     directive: Bool,
@@ -1227,6 +2115,13 @@ func yamlParserScanTagUri(
         return false
     }
 
+    /*
+     * The Function is matchCharSet
+     *
+     * @param parser of YamlParserT
+     *
+     * @since 0.28.4
+     */
     func matchCharSet(parser: YamlParserT) {
         let buffer = parser.getBuffer()
         let bufferPos = parser.bufferPos
@@ -1266,6 +2161,17 @@ func yamlParserScanTagUri(
     true
 }
 
+/*
+ * Decode an URI-escape sequence corresponding to a single UTF-8 character.
+ *
+ * @param parser of YamlParserT
+ * @param directive of Bool
+ * @param startMark of YamlMarkT
+ * @param s of collection.ArrayList<UInt8>
+ *
+ * @return Type of Bool
+ * @since 0.28.4
+ */
 func yamlParserScanUriEscapes(
     parser: YamlParserT,
     directive: Bool,
@@ -1318,6 +2224,16 @@ func yamlParserScanUriEscapes(
     true
 }
 
+/*
+ * Scan a block scalar.
+ *
+ * @param parser of YamlParserT
+ * @param token of Box<YamlTokenT>
+ * @param literal of Bool
+ *
+ * @return Type of Bool
+ * @since 0.28.4
+ */
 func yamlParserScanBlockScalar(parser: YamlParserT, token: Box<YamlTokenT>, literal: Bool): Bool {
     let startMark = parser.mark.getOrThrow()
     skip(parser)
@@ -1488,7 +2404,7 @@ func yamlParserScanBlockScalar(parser: YamlParserT, token: Box<YamlTokenT>, lite
         s.appendAll(trailingBreaks)
     }
 
-    // token.value = YamlTokenT(YamlScalarToken, startMark, endMark, s, YamlLiteralScalarStyle)
+     * token.value = YamlTokenT(YamlScalarToken, startMark, endMark, s, YamlLiteralScalarStyle)
     token.value = YamlTokenT(
         typ: YamlScalarToken,
         startMark: startMark,
@@ -1502,6 +2418,19 @@ func yamlParserScanBlockScalar(parser: YamlParserT, token: Box<YamlTokenT>, lite
     true
 }
 
+/*
+ * Scan indentation spaces and line breaks for a block scalar.  Determine the
+ * indentation level if needed.
+ *
+ * @param parser of YamlParserT
+ * @param indentBox of Box<Int64>
+ * @param breaks of collection.ArrayList<UInt8>
+ * @param startMark of YamlMarkT
+ * @param endMarkBox of Box<YamlMarkT>
+ *
+ * @return Type of Bool
+ * @since 0.28.4
+ */
 func yamlParserScanBlockScalarBreaks(
     parser: YamlParserT,
     indentBox: Box<Int64>,
@@ -1571,6 +2500,16 @@ func yamlParserScanBlockScalarBreaks(
     true
 }
 
+/*
+ * Scan a quoted scalar.
+ *
+ * @param parser of YamlParserT
+ * @param tokenBox of Box<YamlTokenT>
+ * @param single of Bool
+ *
+ * @return Type of Bool
+ * @since 0.28.4
+ */
 func yamlParserScanFlowScalar(parser: YamlParserT, tokenBox: Box<YamlTokenT>, single: Bool): Bool {
     let startMark = parser.mark.getOrThrow()
     skip(parser)
@@ -1813,7 +2752,7 @@ func yamlParserScanFlowScalar(parser: YamlParserT, tokenBox: Box<YamlTokenT>, si
     skip(parser)
     let endMark = parser.mark.getOrThrow()
 
-    // let token = YamlTokenT(YamlScalarToken, startMark, endMark, s, YamlSingleQuotedScalarStyle)
+     * let token = YamlTokenT(YamlScalarToken, startMark, endMark, s, YamlSingleQuotedScalarStyle)
     let token = YamlTokenT(
         typ: YamlScalarToken,
         startMark: startMark,
@@ -1829,6 +2768,15 @@ func yamlParserScanFlowScalar(parser: YamlParserT, tokenBox: Box<YamlTokenT>, si
     true
 }
 
+/*
+ * Scan a plain scalar.
+ *
+ * @param parser of YamlParserT
+ * @param tokenBox of Box<YamlTokenT>
+ *
+ * @return Type of Bool
+ * @since 0.28.4
+ */
 func yamlParserScanPlainScalar(parser: YamlParserT, tokenBox: Box<YamlTokenT>): Bool {
     var s = collection.ArrayList<UInt8>()
     var leadingBreak = collection.ArrayList<UInt8>()
@@ -1955,7 +2903,7 @@ func yamlParserScanPlainScalar(parser: YamlParserT, tokenBox: Box<YamlTokenT>): 
         }
     }
 
-    // tokenBox.value = YamlTokenT(YamlScalarToken, startMark, endMark, s, YamlPlainScalarStyle)
+     * tokenBox.value = YamlTokenT(YamlScalarToken, startMark, endMark, s, YamlPlainScalarStyle)
     tokenBox.value = YamlTokenT(typ: YamlScalarToken, startMark: startMark, endMark: endMark, value: s,
         style: YamlPlainScalarStyle)
     if (leadingBlanks) {

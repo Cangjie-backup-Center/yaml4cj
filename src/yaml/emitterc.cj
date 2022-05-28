@@ -1,5 +1,20 @@
+/*
+ * Copyright (c) Cangjie Library Team 2022-2022. All rights resvered.
+ */
+
+/**
+ * @file
+ * This file is about yaml emmitter.
+ */
 package yaml
 
+/*
+ * Flush the buffer if needed.
+ *
+ * @param emitter of YamlEmitterT
+ *
+ * @return Type of Bool
+ */
 func flush(emitter: YamlEmitterT): Bool {
     if (emitter.bufferPos + 5 >= emitter.getBuffer().size()) {
         return yamlEmitterFlush(emitter)
@@ -7,10 +22,26 @@ func flush(emitter: YamlEmitterT): Bool {
     true
 }
 
+/*
+ * Put a character to the output buffer.
+ *
+ * @param emitter of YamlEmitterT
+ * @param value of Char
+ *
+ * @return Type of Bool
+ */
 func put(emitter: YamlEmitterT, value: Char): Bool {
     put(emitter, CharToUInt8(value))
 }
 
+/*
+ * Put a character to the output buffer.
+ *
+ * @param emitter of YamlEmitterT
+ * @param value of UInt8
+ *
+ * @return Type of Bool
+ */
 func put(emitter: YamlEmitterT, value: UInt8): Bool {
     if (emitter.bufferPos + 5 >= emitter.getBuffer().size() && !yamlEmitterFlush(emitter)) {
         return false
@@ -21,6 +52,13 @@ func put(emitter: YamlEmitterT, value: UInt8): Bool {
     true
 }
 
+/*
+ * Put a line break to the output buffer.
+ *
+ * @param emitter of YamlEmitterT
+ *
+ * @return Type of Bool
+ */
 func putBreak(emitter: YamlEmitterT): Bool {
     if (emitter.bufferPos + 5 >= emitter.getBuffer().size() && !yamlEmitterFlush(emitter)) {
         return false
@@ -49,6 +87,15 @@ func putBreak(emitter: YamlEmitterT): Bool {
     true
 }
 
+/*
+ * Copy a character from a string into buffer.
+ *
+ * @param emitter of YamlEmitterT
+ * @param s of collection.ArrayList<UInt8>
+ * @param i of Box<Int64>
+ *
+ * @return Type of Bool
+ */
 func write(emitter: YamlEmitterT, s: collection.ArrayList<UInt8>, i: Box<Int64>): Bool {
     if (emitter.bufferPos + 5 >= emitter.getBuffer().size() && !yamlEmitterFlush(emitter)) {
         return false
@@ -79,10 +126,26 @@ func write(emitter: YamlEmitterT, s: collection.ArrayList<UInt8>, i: Box<Int64>)
     true
 }
 
+/*
+ * Write a whole string into buffer.
+ *
+ * @param emitter of YamlEmitterT
+ * @param s of Array<UInt8>
+ *
+ * @return Type of Bool
+ */
 func writeAll(emitter: YamlEmitterT, s: Array<UInt8>): Bool {
     writeAll(emitter, collection.ArrayList<UInt8>(s))
 }
 
+/*
+ * Write a whole string into buffer.
+ *
+ * @param emitter of YamlEmitterT
+ * @param s of collection.ArrayList<UInt8>
+ *
+ * @return Type of Bool
+ */
 func writeAll(emitter: YamlEmitterT, s: collection.ArrayList<UInt8>): Bool {
     let i = Box<Int64>(0)
     while (i.value < s.size()) {
@@ -93,6 +156,15 @@ func writeAll(emitter: YamlEmitterT, s: collection.ArrayList<UInt8>): Bool {
     true
 }
 
+/*
+ * Copy a line break character from a string into buffer.
+ *
+ * @param emitter of YamlEmitterT
+ * @param s of collection.ArrayList<UInt8>
+ * @param i of Box<Int64>
+ *
+ * @return Type of Bool
+ */
 func writeBreak(emitter: YamlEmitterT, s: collection.ArrayList<UInt8>, i: Box<Int64>): Bool {
     if (s[i.value] == charNUInt8) {
         if (!putBreak(emitter)) {
@@ -109,12 +181,28 @@ func writeBreak(emitter: YamlEmitterT, s: collection.ArrayList<UInt8>, i: Box<In
     true
 }
 
+/*
+ * Set an emitter error and return false.
+ *
+ * @param emitter of YamlEmitterT
+ * @param problem of String
+ *
+ * @return Type of Bool
+ */
 func yamlEmitterSetEmitterError(emitter: YamlEmitterT, problem: String): Bool {
     emitter.error = Some(YamlEmitterError)
     emitter.problem = problem
     false
 }
 
+/*
+ * Emit an event.
+ *
+ * @param emitter of YamlEmitterT
+ * @param event of YamlEventT
+ *
+ * @return Type of Bool
+ */
 func yamlEmitterEmit(emitter: YamlEmitterT, event: YamlEventT): Bool {
     let events = emitter.getEvents()
     events.append(event)
@@ -134,6 +222,17 @@ func yamlEmitterEmit(emitter: YamlEmitterT, event: YamlEventT): Bool {
     true
 }
 
+/*
+ * Check if we need to accumulate more events before emitting.
+ * We accumulate extra
+ *  - 1 event for DOCUMENT-START
+ *  - 2 events for SEQUENCE-START
+ *  - 3 events for MAPPING-START
+ *
+ * @param emitter of YamlEmitterT
+ *
+ * @return Type of Bool
+ */
 func yamlEmitterNeedMoreEvents(emitter: YamlEmitterT): Bool {
     let events = emitter.getEvents()
     if (emitter.eventsHead == events.size()) {
@@ -162,6 +261,15 @@ func yamlEmitterNeedMoreEvents(emitter: YamlEmitterT): Bool {
     true
 }
 
+/*
+ * Append a directive to the directives stack.
+ *
+ * @param emitter of YamlEmitterT
+ * @param value of YamlTagDirectiveT
+ * @param allowDuplicates of Bool
+ *
+ * @return Type of Bool
+ */
 func yamlEmitterAppendTagDirective(emitter: YamlEmitterT, value: YamlTagDirectiveT, allowDuplicates: Bool): Bool {
     let tagDirectives = emitter.getTagDirectives()
     for (i in 0..tagDirectives.size()) {
@@ -178,6 +286,15 @@ func yamlEmitterAppendTagDirective(emitter: YamlEmitterT, value: YamlTagDirectiv
     true
 }
 
+/*
+ * Increase the indentation level.
+ *
+ * @param emitter of YamlEmitterT
+ * @param flow of Bool
+ * @param indentless of Bool
+ *
+ * @return Type of Bool
+ */
 func yamlEmitterIncreaseIndent(emitter: YamlEmitterT, flow: Bool, indentless: Bool): Bool {
     let indents = emitter.getIndents()
     indents.append(emitter.indent)
@@ -193,6 +310,14 @@ func yamlEmitterIncreaseIndent(emitter: YamlEmitterT, flow: Bool, indentless: Bo
     true
 }
 
+/*
+ * State dispatcher.
+ *
+ * @param emitter of YamlEmitterT
+ * @param event of YamlEventT
+ *
+ * @return Type of Bool
+ */
 func yamlEmitterStateMachine(emitter: YamlEmitterT, event: YamlEventT): Bool {
     match (emitter.getState()) {
         case YamlEmitStreamStartState => yamlEmitterEmitStreamStart(emitter, event)
@@ -237,6 +362,14 @@ func yamlEmitterStateMachine(emitter: YamlEmitterT, event: YamlEventT): Bool {
     }
 }
 
+/*
+ *Expect STREAM-START.
+ *
+ * @param emitter of YamlEmitterT
+ * @param event of YamlEventT
+ *
+ * @return Type of Bool
+ */
 func yamlEmitterEmitStreamStart(emitter: YamlEmitterT, event: YamlEventT): Bool {
     if (event.getType() != YamlStreamStartEvent) {
         return yamlEmitterSetEmitterError(emitter, "expected STREAM-START")
@@ -273,6 +406,15 @@ func yamlEmitterEmitStreamStart(emitter: YamlEmitterT, event: YamlEventT): Bool 
     true
 }
 
+/*
+ * Expect DOCUMENT-START or STREAM-END.
+ *
+ * @param emitter of YamlEmitterT
+ * @param event of YamlEventT
+ * @param first of Bool
+ *
+ * @return Type of Bool
+ */
 func yamlEmitterEmitDocumentStart(emitter: YamlEmitterT, event: YamlEventT, first: Bool): Bool {
     if (event.getType() == YamlDocumentStartEvent) {
         match (event.versionDirective) {
@@ -380,11 +522,27 @@ func yamlEmitterEmitDocumentStart(emitter: YamlEmitterT, event: YamlEventT, firs
     yamlEmitterSetEmitterError(emitter, "expected DOCUMENT-START or STREAM-END")
 }
 
+/*
+ * Expect the root node.
+ *
+ * @param emitter of YamlEmitterT
+ * @param event of YamlEventT
+ *
+ * @return Type of Bool
+ */
 func yamlEmitterEmitDocumentContent(emitter: YamlEmitterT, event: YamlEventT): Bool {
     emitter.getStates().append(YamlEmitDocumentEndState)
     yamlEmitterEmitNode(emitter, event, true, false, false, false)
 }
 
+/*
+ * Expect DOCUMENT-END.
+ *
+ * @param emitter of YamlEmitterT
+ * @param event of YamlEventT
+ *
+ * @return Type of Bool
+ */
 func yamlEmitterEmitDocumentEnd(emitter: YamlEmitterT, event: YamlEventT): Bool {
     if (event.getType() != YamlDocumentEndEvent) {
         return yamlEmitterSetEmitterError(emitter, "expected DOCUMENT-END")
@@ -408,6 +566,15 @@ func yamlEmitterEmitDocumentEnd(emitter: YamlEmitterT, event: YamlEventT): Bool 
     true
 }
 
+/*
+ * Expect a flow item node.
+ *
+ * @param emitter of YamlEmitterT
+ * @param event of YamlEventT
+ * @param first of Bool
+ *
+ * @return Type of Bool
+ */
 func yamlEmitterEmitFlowSequenceItem(emitter: YamlEmitterT, event: YamlEventT, first: Bool): Bool {
     if (first) {
         if (!yamlEmitterWriteIndicator(emitter, ['['], true, true, false)) {
@@ -454,6 +621,15 @@ func yamlEmitterEmitFlowSequenceItem(emitter: YamlEmitterT, event: YamlEventT, f
     yamlEmitterEmitNode(emitter, event, false, true, false, false)
 }
 
+/*
+ * Expect a flow key node.
+ *
+ * @param emitter of YamlEmitterT
+ * @param event of YamlEventT
+ * @param first of Bool
+ *
+ * @return Type of Bool
+ */
 func yamlEmitterEmitFlowMappingKey(emitter: YamlEmitterT, event: YamlEventT, first: Bool): Bool {
     if (first) {
         if (!yamlEmitterWriteIndicator(emitter, ['{'], true, true, false)) {
@@ -507,6 +683,15 @@ func yamlEmitterEmitFlowMappingKey(emitter: YamlEmitterT, event: YamlEventT, fir
     yamlEmitterEmitNode(emitter, event, false, false, true, false)
 }
 
+/*
+ * Expect a flow value node.
+ *
+ * @param emitter of YamlEmitterT
+ * @param event of YamlEventT
+ * @param simple of Bool
+ *
+ * @return Type of Bool
+ */
 func yamlEmitterEmitFlowMappingValue(emitter: YamlEmitterT, event: YamlEventT, simple: Bool): Bool {
     if (simple) {
         if (!yamlEmitterWriteIndicator(emitter, [':'], false, false, false)) {
@@ -526,6 +711,15 @@ func yamlEmitterEmitFlowMappingValue(emitter: YamlEmitterT, event: YamlEventT, s
     yamlEmitterEmitNode(emitter, event, false, false, true, false)
 }
 
+/*
+ * Expect a block item node.
+ *
+ * @param emitter of YamlEmitterT
+ * @param event of YamlEventT
+ * @param first of Bool
+ *
+ * @return Type of Bool
+ */
 func yamlEmitterEmitBlockSequenceItem(emitter: YamlEmitterT, event: YamlEventT, first: Bool): Bool {
     if (first) {
         if (!yamlEmitterIncreaseIndent(emitter, false, 
@@ -552,6 +746,15 @@ func yamlEmitterEmitBlockSequenceItem(emitter: YamlEmitterT, event: YamlEventT, 
     yamlEmitterEmitNode(emitter, event, false, true, false, false)
 }
 
+/*
+ * Expect a block key node.
+ *
+ * @param emitter of YamlEmitterT
+ * @param event of YamlEventT
+ * @param first of Bool
+ *
+ * @return Type of Bool
+ */
 func yamlEmitterEmitBlockMappingKey(emitter: YamlEmitterT, event: YamlEventT, first: Bool): Bool {
     if (first) {
         if (!yamlEmitterIncreaseIndent(emitter, false, false)) {
@@ -581,6 +784,15 @@ func yamlEmitterEmitBlockMappingKey(emitter: YamlEmitterT, event: YamlEventT, fi
     yamlEmitterEmitNode(emitter, event, false, false, true, false)
 }
 
+/*
+ * Expect a block value node.
+ *
+ * @param emitter of YamlEmitterT
+ * @param event of YamlEventT
+ * @param simple of Bool
+ *
+ * @return Type of Bool
+ */
 func yamlEmitterEmitBlockMappingValue(emitter: YamlEmitterT, event: YamlEventT, simple: Bool): Bool {
     if (simple) {
         if (!yamlEmitterWriteIndicator(emitter, [':'], false, false, false)) {
@@ -598,6 +810,18 @@ func yamlEmitterEmitBlockMappingValue(emitter: YamlEmitterT, event: YamlEventT, 
     yamlEmitterEmitNode(emitter, event, false, false, true, false)
 }
 
+/*
+ * Expect a node.
+ *
+ * @param emitter of YamlEmitterT
+ * @param event of YamlEventT
+ * @param root of Bool
+ * @param sequence of Bool
+ * @param mapping of Bool
+ * @param simpleKey of Bool
+ *
+ * @return Type of Bool
+ */
 func yamlEmitterEmitNode(
     emitter: YamlEmitterT,
     event: YamlEventT,
@@ -624,6 +848,14 @@ func yamlEmitterEmitNode(
     }
 }
 
+/*
+ * Expect ALIAS.
+ *
+ * @param emitter of YamlEmitterT
+ * @param event of YamlEventT
+ *
+ * @return Type of Bool
+ */
 func yamlEmitterEmitAlias(emitter: YamlEmitterT, event: YamlEventT): Bool {
     if (!yamlEmitterProcessAnchor(emitter)) {
         return false
@@ -634,6 +866,14 @@ func yamlEmitterEmitAlias(emitter: YamlEmitterT, event: YamlEventT): Bool {
     true
 }
 
+/*
+ * Expect SCALAR.
+ *
+ * @param emitter of YamlEmitterT
+ * @param event of YamlEventT
+ *
+ * @return Type of Bool
+ */
 func yamlEmitterEmitScalar(emitter: YamlEmitterT, event: YamlEventT): Bool {
     if (!yamlEmitterSelectScalarStyle(emitter, event)) {
         return false
@@ -659,6 +899,14 @@ func yamlEmitterEmitScalar(emitter: YamlEmitterT, event: YamlEventT): Bool {
     true
 }
 
+/*
+ * Expect SEQUENCE-START.
+ *
+ * @param emitter of YamlEmitterT
+ * @param event of YamlEventT
+ *
+ * @return Type of Bool
+ */
 func yamlEmitterEmitSequenceStart(emitter: YamlEmitterT, event: YamlEventT): Bool {
     if (!yamlEmitterProcessAnchor(emitter)) {
         return false
@@ -675,6 +923,14 @@ func yamlEmitterEmitSequenceStart(emitter: YamlEmitterT, event: YamlEventT): Boo
     true
 }
 
+/*
+ * Expect MAPPING-START.
+ *
+ * @param emitter of YamlEmitterT
+ * @param event of YamlEventT
+ *
+ * @return Type of Bool
+ */
 func yamlEmitterEmitMappingStart(emitter: YamlEmitterT, event: YamlEventT): Bool {
     if (!yamlEmitterProcessAnchor(emitter)) {
         return false
@@ -691,10 +947,24 @@ func yamlEmitterEmitMappingStart(emitter: YamlEmitterT, event: YamlEventT): Bool
     true
 }
 
+/*
+ * Check if the document content is an empty scalar.
+ *
+ * @param emitter of YamlEmitterT
+ *
+ * @return Type of Bool
+ */
 func yamlEmitterCheckEmptyDocument(emitter: YamlEmitterT): Bool {
     false
 }
 
+/*
+ * Check if the next events represent an empty sequence.
+ *
+ * @param emitter of YamlEmitterT
+ *
+ * @return Type of Bool
+ */
 func yamlEmitterCheckEmptySequence(emitter: YamlEmitterT): Bool {
     let events = emitter.getEvents()
     let eventsHead = emitter.eventsHead
@@ -705,6 +975,13 @@ func yamlEmitterCheckEmptySequence(emitter: YamlEmitterT): Bool {
         YamlSequenceEndEvent
 }
 
+/*
+ * Check if the next events represent an empty mapping.
+ *
+ * @param emitter of YamlEmitterT
+ *
+ * @return Type of Bool
+ */
 func yamlEmitterCheckEmptyMapping(emitter: YamlEmitterT): Bool {
     let events = emitter.getEvents()
     let eventsHead = emitter.eventsHead
@@ -715,6 +992,13 @@ func yamlEmitterCheckEmptyMapping(emitter: YamlEmitterT): Bool {
         YamlMappingEndEvent
 }
 
+/*
+ * Check if the next node can be expressed as a simple key.
+ *
+ * @param emitter of YamlEmitterT
+ *
+ * @return Type of Bool
+ */
 func yamlEmitterCheckSimpleKey(emitter: YamlEmitterT): Bool {
     let length = match (emitter.getEvents()[emitter.eventsHead].getType()) {
         case YamlAliasEvent => emitter.getAnchorData().getAnchor().size()
@@ -742,6 +1026,14 @@ func yamlEmitterCheckSimpleKey(emitter: YamlEmitterT): Bool {
     length <= 128
 }
 
+/*
+ * Determine an acceptable scalar style.
+ *
+ * @param emitter of YamlEmitterT
+ * @param event of YamlEventT
+ *
+ * @return Type of Bool
+ */
 func yamlEmitterSelectScalarStyle(emitter: YamlEmitterT, event: YamlEventT): Bool {
     let tagData = emitter.getTagData()
     let noTag = tagData.getHandle().size() == 0 && tagData.getSuffix().size() == 0
@@ -780,6 +1072,13 @@ func yamlEmitterSelectScalarStyle(emitter: YamlEmitterT, event: YamlEventT): Boo
     true
 }
 
+/*
+ * Write an anchor.
+ *
+ * @param emitter of YamlEmitterT
+ *
+ * @return Type of Bool
+ */
 func yamlEmitterProcessAnchor(emitter: YamlEmitterT): Bool {
     if (isNull(emitter.getAnchorData().anchor)) {
         return true
@@ -797,6 +1096,13 @@ func yamlEmitterProcessAnchor(emitter: YamlEmitterT): Bool {
     yamlEmitterWriteAnchor(emitter, emitter.getAnchorData().getAnchor())
 }
 
+/*
+ * Write a tag.
+ *
+ * @param emitter of YamlEmitterT
+ *
+ * @return Type of Bool
+ */
 func yamlEmitterProcessTag(emitter: YamlEmitterT): Bool {
     let tagData = emitter.getTagData()
     if (tagData.getHandle().size() == 0 && tagData.getSuffix().size() == 0) {
@@ -825,6 +1131,13 @@ func yamlEmitterProcessTag(emitter: YamlEmitterT): Bool {
     true
 }
 
+/*
+ * Write a scalar.
+ *
+ * @param emitter of YamlEmitterT
+ *
+ * @return Type of Bool
+ */
 func yamlEmitterProcessScalar(emitter: YamlEmitterT): Bool {
     let style = emitter.getScalarData().getStyle()
     let value = emitter.getScalarData().getValue()
@@ -853,6 +1166,14 @@ func yamlEmitterProcessScalar(emitter: YamlEmitterT): Bool {
     }
 }
 
+/*
+ * Check if a %YAML directive is valid.
+ *
+ * @param emitter of YamlEmitterT
+ * @param versionDireactive of YamlVersionDirectiveT
+ *
+ * @return Type of Bool
+ */
 func yamlEmitterAnalyzeVersionDirective(emitter: YamlEmitterT, versionDireactive: YamlVersionDirectiveT): Bool {
     if (versionDireactive.major != 1 || versionDireactive.minor != 1) {
         return yamlEmitterSetEmitterError(emitter, "incompatible %YAML directive")
@@ -860,6 +1181,14 @@ func yamlEmitterAnalyzeVersionDirective(emitter: YamlEmitterT, versionDireactive
     true
 }
 
+/*
+ * Check if a %TAG directive is valid.
+ *
+ * @param emitter of YamlEmitterT
+ * @param tagDirective of YamlTagDirectiveT
+ *
+ * @return Type of Bool
+ */
 func yamlEmitterAnalyzeTagDirective(emitter: YamlEmitterT, tagDirective: YamlTagDirectiveT): Bool {
     let handle = tagDirective.handle
     let prefix = tagDirective.prefix
@@ -885,6 +1214,15 @@ func yamlEmitterAnalyzeTagDirective(emitter: YamlEmitterT, tagDirective: YamlTag
     true
 }
 
+/*
+ * Check if an anchor is valid.
+ *
+ * @param emitter of YamlEmitterT
+ * @param anchor of collection.ArrayList<UInt8>
+ * @param alias of Bool
+ *
+ * @return Type of Bool
+ */
 func yamlEmitterAnalyzeAnchor(emitter: YamlEmitterT, anchor: collection.ArrayList<UInt8>, alias: Bool): Bool {
     if (anchor.size() == 0) {
         let problem = if (alias) {
@@ -912,6 +1250,14 @@ func yamlEmitterAnalyzeAnchor(emitter: YamlEmitterT, anchor: collection.ArrayLis
     true
 }
 
+/*
+ * Check if a tag is valid.
+ *
+ * @param emitter of YamlEmitterT
+ * @param tag of collection.ArrayList<UInt8>
+ *
+ * @return Type of Bool
+ */
 func yamlEmitterAnalyzeTag(emitter: YamlEmitterT, tag: collection.ArrayList<UInt8>): Bool {
     if (tag.size() == 0) {
         return yamlEmitterSetEmitterError(emitter, "tag value must not be empty")
@@ -930,6 +1276,14 @@ func yamlEmitterAnalyzeTag(emitter: YamlEmitterT, tag: collection.ArrayList<UInt
     true
 }
 
+/*
+ * Check if a scalar is valid.
+ *
+ * @param emitter of YamlEmitterT
+ * @param value of collection.ArrayList<UInt8>
+ *
+ * @return Type of Bool
+ */
 func yamlEmitterAnalyzeScalar(emitter: YamlEmitterT, value: collection.ArrayList<UInt8>): Bool {
     var blockIndicators = false
     var flowIndicators = false
@@ -1008,6 +1362,14 @@ func yamlEmitterAnalyzeScalar(emitter: YamlEmitterT, value: collection.ArrayList
     true
 }
 
+/*
+ * Check if the event data is valid.
+ *
+ * @param emitter of YamlEmitterT
+ * @param event of YamlEventT
+ *
+ * @return Type of Bool
+ */
 func yamlEmitterAnalyzeEvent(emitter: YamlEmitterT, event: YamlEventT): Bool {
     emitter.getAnchorData().anchor = None
     let tagData = emitter.getTagData()
@@ -1052,6 +1414,13 @@ func yamlEmitterAnalyzeEvent(emitter: YamlEmitterT, event: YamlEventT): Bool {
     true
 }
 
+/*
+ * Write the BOM character.
+ *
+ * @param emitter of YamlEmitterT
+ *
+ * @return Type of Bool
+ */
 func yamlEmitterWriteBom(emitter: YamlEmitterT): Bool {
     if (!flush(emitter)) {
         return false
@@ -1065,6 +1434,13 @@ func yamlEmitterWriteBom(emitter: YamlEmitterT): Bool {
     true
 }
 
+/*
+ * The Function is yamlEmitterWriteIndent
+ *
+ * @param emitter of YamlEmitterT
+ *
+ * @return Type of Bool
+ */
 func yamlEmitterWriteIndent(emitter: YamlEmitterT): Bool {
     let indent = if (emitter.indent < 0) {
         0
@@ -1087,6 +1463,17 @@ func yamlEmitterWriteIndent(emitter: YamlEmitterT): Bool {
     true
 }
 
+/*
+ * The Function is yamlEmitterWriteIndicator
+ *
+ * @param emitter of YamlEmitterT
+ * @param indicator of Array<Char>
+ * @param needWhitespace of Bool
+ * @param isWhitespace of Bool
+ * @param isIndention of Bool
+ *
+ * @return Type of Bool
+ */
 func yamlEmitterWriteIndicator(
     emitter: YamlEmitterT,
     indicator: Array<Char>,
@@ -1122,6 +1509,14 @@ func yamlEmitterWriteIndicator(
     true
 }
 
+/*
+ * The Function is yamlEmitterWriteAnchor
+ *
+ * @param emitter of YamlEmitterT
+ * @param value of collection.ArrayList<UInt8>
+ *
+ * @return Type of Bool
+ */
 func yamlEmitterWriteAnchor(emitter: YamlEmitterT, value: collection.ArrayList<UInt8>): Bool {
     if (!writeAll(emitter, value)) {
         return false
@@ -1131,6 +1526,14 @@ func yamlEmitterWriteAnchor(emitter: YamlEmitterT, value: collection.ArrayList<U
     true
 }
 
+/*
+ * The Function is yamlEmitterWriteTagHandle
+ *
+ * @param emitter of YamlEmitterT
+ * @param value of collection.ArrayList<UInt8>
+ *
+ * @return Type of Bool
+ */
 func yamlEmitterWriteTagHandle(emitter: YamlEmitterT, value: collection.ArrayList<UInt8>): Bool {
     if (!emitter.whitespace) {
         if (!put(emitter, charSpaceInt8)) {
@@ -1145,6 +1548,15 @@ func yamlEmitterWriteTagHandle(emitter: YamlEmitterT, value: collection.ArrayLis
     true
 }
 
+/*
+ * The Function is yamlEmitterWriteTagContent
+ *
+ * @param emitter of YamlEmitterT
+ * @param value of collection.ArrayList<UInt8>
+ * @param needWhitespace of Bool
+ *
+ * @return Type of Bool
+ */
 func yamlEmitterWriteTagContent(emitter: YamlEmitterT, value: collection.ArrayList<UInt8>, needWhitespace: Bool): Bool {
     if (needWhitespace && !emitter.whitespace) {
         if (!put(emitter, charSpaceInt8)) {
@@ -1198,6 +1610,15 @@ func yamlEmitterWriteTagContent(emitter: YamlEmitterT, value: collection.ArrayLi
     true
 }
 
+/*
+ * The Function is yamlEmitterWritePlainScalar
+ *
+ * @param emitter of YamlEmitterT
+ * @param value of collection.ArrayList<UInt8>
+ * @param allowBreaks of Bool
+ *
+ * @return Type of Bool
+ */
 func yamlEmitterWritePlainScalar(emitter: YamlEmitterT, value: collection.ArrayList<UInt8>, allowBreaks: Bool): Bool {
     if (!emitter.whitespace) {
         if (!put(emitter, charSpaceInt8)) {
@@ -1263,6 +1684,15 @@ func yamlEmitterWritePlainScalar(emitter: YamlEmitterT, value: collection.ArrayL
     true
 }
 
+/*
+ * The Function is yamlEmitterWriteSingleQuotedScalar
+ *
+ * @param emitter of YamlEmitterT
+ * @param value of collection.ArrayList<UInt8>
+ * @param allowBreaks of Bool
+ *
+ * @return Type of Bool
+ */
 func yamlEmitterWriteSingleQuotedScalar(emitter: YamlEmitterT, value: collection.ArrayList<UInt8>, allowBreaks: Bool): Bool {
     if (!yamlEmitterWriteIndicator(emitter, ['\''], true, false, false)) {
         return false
@@ -1332,6 +1762,15 @@ func yamlEmitterWriteSingleQuotedScalar(emitter: YamlEmitterT, value: collection
     true
 }
 
+/*
+ * The Function is yamlEmitterWriteDoubleQuotedScalar
+ *
+ * @param emitter of YamlEmitterT
+ * @param value of collection.ArrayList<UInt8>
+ * @param allowBreaks of Bool
+ *
+ * @return Type of Bool
+ */
 func yamlEmitterWriteDoubleQuotedScalar(emitter: YamlEmitterT, value: collection.ArrayList<UInt8>, allowBreaks: Bool): Bool {
     var spaces = false
 
@@ -1445,6 +1884,14 @@ func yamlEmitterWriteDoubleQuotedScalar(emitter: YamlEmitterT, value: collection
     true
 }
 
+/*
+ * The Function is yamlEmitterWriteBlockScalarHints
+ *
+ * @param emitter of YamlEmitterT
+ * @param value of collection.ArrayList<UInt8>
+ *
+ * @return Type of Bool
+ */
 func yamlEmitterWriteBlockScalarHints(emitter: YamlEmitterT, value: collection.ArrayList<UInt8>): Bool {
     if (isSpace(value, 0) || isBreak(value, 0)) {
         if (!yamlEmitterWriteIndicator(
@@ -1490,6 +1937,14 @@ func yamlEmitterWriteBlockScalarHints(emitter: YamlEmitterT, value: collection.A
     true
 }
 
+/*
+ * The Function is yamlEmitterWriteLiteralScalar
+ *
+ * @param emitter of YamlEmitterT
+ * @param value of collection.ArrayList<UInt8>
+ *
+ * @return Type of Bool
+ */
 func yamlEmitterWriteLiteralScalar(emitter: YamlEmitterT, value: collection.ArrayList<UInt8>): Bool {
     if (!yamlEmitterWriteIndicator(emitter, ['|'], true, false, false)) {
         return false
@@ -1531,6 +1986,14 @@ func yamlEmitterWriteLiteralScalar(emitter: YamlEmitterT, value: collection.Arra
     true
 }
 
+/*
+ * The Function is yamlEmitterWriteFoldedScalar
+ *
+ * @param emitter of YamlEmitterT
+ * @param value of collection.ArrayList<UInt8>
+ *
+ * @return Type of Bool
+ */
 func yamlEmitterWriteFoldedScalar(emitter: YamlEmitterT, value: collection.ArrayList<UInt8>): Bool {
     if (!yamlEmitterWriteIndicator(emitter, ['>'], true, false, false)) {
         return false

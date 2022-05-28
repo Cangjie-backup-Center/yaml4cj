@@ -1,57 +1,140 @@
+/*
+ * Copyright (c) Cangjie Library Team 2022-2022. All rights resvered.
+ */
+
+/**
+ * @file
+ * This file is about yamlh.
+ */
 package yaml
 
 from std import collection.*
 from std import io.*
 
+/*
+ * The version directive data.
+ * @author changeden
+ * @since 0.28.4
+ */
 class YamlVersionDirectiveT {
     public var major: Int8 = 0
     public var minor: Int8 = 0
 
     public YamlVersionDirectiveT() {}
 
+    /**
+     * The Function is init constructor
+     *
+     * @param major of Int8
+     * @param minor of Int8
+     *
+     * @since 0.28.4
+     */
     public init(major: Int8, minor: Int8) {
         this.major = major
         this.minor = minor
     }
 
+    /**
+     * The Function is getMajor
+     *
+     * @since 0.28.4
+     */
     public func getMajor() {
         this.major
     }
 
+    /**
+     * The Function is setMajor
+     *
+     * @param minor of Int8
+     *
+     * @since 0.28.4
+     */
     public func setMajor(minor: Int8) {
         this.minor = minor
     }
 
+    /**
+     * The Function is getMinor
+     *
+     *
+     * @since 0.28.4
+     */
     public func getMinor() {
         this.minor
     }
 
+    /**
+     * The Function is setMinor
+     *
+     * @param minor of Int8
+     *
+     * @since 0.28.4
+     */
     public func setMinor(minor: Int8) {
         this.minor = minor
     }
 }
 
+/*
+ * The tag directive data.
+ * @author changeden
+ * @since 0.28.4
+ */
 class YamlTagDirectiveT {
     public var handle: collection.ArrayList<UInt8>
     public var prefix: collection.ArrayList<UInt8>
 
+    /**
+     * The Function is init constructor
+     *
+     * @param handle of collection.ArrayList<UInt8>
+     * @param prefix of collection.ArrayList<UInt8>
+     *
+     * @since 0.28.4
+     */
     public init(handle: collection.ArrayList<UInt8>, prefix: collection.ArrayList<UInt8>) {
         this.handle = handle
         this.prefix = prefix
     }
 
+    /**
+     * The Function is getHandle
+     *
+     * @since 0.28.4
+     */
     public func getHandle() {
         handle
     }
 
+    /**
+     * The Function is setHandle
+     *
+     * @param handle of collection.ArrayList<UInt8>
+     *
+     * @since 0.28.4
+     */
     public func setHandle(handle: collection.ArrayList<UInt8>) {
         this.handle = handle
     }
 
+    /**
+     * The Function is getPrefix
+     *
+     * @since 0.28.4
+     */
     public func getPrefix() {
         prefix
     }
 
+    /**
+     * The Function is setPrefix
+     *
+     * @param prefix of collection.ArrayList<UInt8>
+     *
+     * @since 0.28.4
+     */
     public func setPrefix(prefix: collection.ArrayList<UInt8>) {
         this.prefix = prefix
     }
@@ -60,6 +143,12 @@ class YamlTagDirectiveT {
 enum YamlEncodingT <: ToString {
     YamlAnyEncoding | YamlUtf8Encoding | YamlUtf16leEncoding | YamlUtf16beEncoding
 
+    /**
+     * The Function is toString
+     *
+     * @return Type of String
+     * @since 0.28.4
+     */
     public func toString(): String {
         match (this) {
             case YamlAnyEncoding => "YamlAnyEncoding"
@@ -69,10 +158,26 @@ enum YamlEncodingT <: ToString {
         }
     }
 
+    /**
+     * The Function is ==
+     *
+     * @param that of YamlEncodingT
+     *
+     * @return Type of Bool
+     * @since 0.28.4
+     */
     public operator func ==(that: YamlEncodingT): Bool {
         that.toString() == this.toString()
     }
 
+    /**
+     * The Function is !=
+     *
+     * @param that of YamlEncodingT
+     *
+     * @return Type of Bool
+     * @since 0.28.4
+     */
     public operator func !=(that: YamlEncodingT): Bool {
         that.toString() != this.toString()
     }
@@ -90,10 +195,26 @@ enum YamlBreakT <: ToString {
         }
     }
 
+    /**
+     * The Function is ==
+     *
+     * @param that of YamlBreakT
+     *
+     * @return Type of Bool
+     * @since 0.28.4
+     */
     public operator func ==(that: YamlBreakT): Bool {
         that.toString() == this.toString()
     }
 
+    /**
+     * The Function is !=
+     *
+     * @param that of YamlBreakT
+     *
+     * @return Type of Bool
+     * @since 0.28.4
+     */
     public operator func !=(that: YamlBreakT): Bool {
         that.toString() != this.toString()
     }
@@ -122,21 +243,47 @@ enum YamlErrorTypeT <: ToString {
         }
     }
 
+    /**
+     * The Function is ==
+     *
+     * @param that of YamlErrorTypeT
+     *
+     * @return Type of Bool
+     * @since 0.28.4
+     */
     public operator func ==(that: YamlErrorTypeT): Bool {
         that.toString() == this.toString()
     }
 
+    /**
+     * The Function is !=
+     *
+     * @param that of YamlErrorTypeT
+     *
+     * @return Type of Bool
+     * @since 0.28.4
+     */
     public operator func !=(that: YamlErrorTypeT): Bool {
         that.toString() != this.toString()
     }
 }
 
+/*
+ * The class is YamlMarkT
+ * @author changeden
+ * @since 0.28.4
+ */
 class YamlMarkT {
     public var index: Int64 = 0
     public var line: Int64 = 0
     public var column: Int64 = 0
 }
 
+/*
+ * The interface is rface YamlStyleT
+ * @author changeden
+ * @since 0.28.4
+ */
 interface YamlStyleT {}
 
 enum YamlScalarStyleT <: YamlStyleT & ToString {
@@ -158,10 +305,26 @@ enum YamlScalarStyleT <: YamlStyleT & ToString {
         }
     }
 
+    /**
+     * The Function is ==
+     *
+     * @param that of YamlScalarStyleT
+     *
+     * @return Type of Bool
+     * @since 0.28.4
+     */
     public operator func ==(that: YamlScalarStyleT): Bool {
         that.toString() == this.toString()
     }
 
+    /**
+     * The Function is !=
+     *
+     * @param that of YamlScalarStyleT
+     *
+     * @return Type of Bool
+     * @since 0.28.4
+     */
     public operator func !=(that: YamlScalarStyleT): Bool {
         that.toString() != this.toString()
     }
@@ -178,10 +341,26 @@ enum YamlSequenceStyleT <: YamlStyleT & ToString {
         }
     }
 
+    /**
+     * The Function is ==
+     *
+     * @param that of YamlSequenceStyleT
+     *
+     * @return Type of Bool
+     * @since 0.28.4
+     */
     public operator func ==(that: YamlSequenceStyleT): Bool {
         that.toString() == this.toString()
     }
 
+    /**
+     * The Function is !=
+     *
+     * @param that of YamlSequenceStyleT
+     *
+     * @return Type of Bool
+     * @since 0.28.4
+     */
     public operator func !=(that: YamlSequenceStyleT): Bool {
         that.toString() != this.toString()
     }
@@ -198,10 +377,26 @@ enum YamlMappingStyleT <: YamlStyleT & ToString {
         }
     }
 
+    /**
+     * The Function is ==
+     *
+     * @param that of YamlMappingStyleT
+     *
+     * @return Type of Bool
+     * @since 0.28.4
+     */
     public operator func ==(that: YamlMappingStyleT): Bool {
         that.toString() == this.toString()
     }
 
+    /**
+     * The Function is !=
+     *
+     * @param that of YamlMappingStyleT
+     *
+     * @return Type of Bool
+     * @since 0.28.4
+     */
     public operator func !=(that: YamlMappingStyleT): Bool {
         that.toString() != this.toString()
     }
@@ -260,15 +455,36 @@ enum YamlTokenTypeT <: YamlStyleT & ToString {
         }
     }
 
+    /**
+     * The Function is ==
+     *
+     * @param that of YamlTokenTypeT
+     *
+     * @return Type of Bool
+     * @since 0.28.4
+     */
     public operator func ==(that: YamlTokenTypeT): Bool {
         that.toString() == this.toString()
     }
 
+    /**
+     * The Function is !=
+     *
+     * @param that of YamlTokenTypeT
+     *
+     * @return Type of Bool
+     * @since 0.28.4
+     */
     public operator func !=(that: YamlTokenTypeT): Bool {
         that.toString() != this.toString()
     }
 }
 
+/*
+ * The token structure.
+ * @author changeden
+ * @since 0.28.4
+ */
 class YamlTokenT {
     public var typ: ?YamlTokenTypeT
     public var startMark: ?YamlMarkT
@@ -305,6 +521,12 @@ class YamlTokenT {
         this.minor = minor
     }
 
+    /**
+     * The Function is getType
+     *
+     * @return Type of YamlTokenTypeT
+     * @since 0.28.4
+     */
     public func getType(): YamlTokenTypeT {
         match (this.typ) {
             case None => YamlTokenTypeNothing
@@ -312,35 +534,73 @@ class YamlTokenT {
         }
     }
 
+    /**
+     * The Function is setType
+     *
+     * @param typ of YamlTokenTypeT
+     *
+     * @since 0.28.4
+     */
     public func setType(typ: YamlTokenTypeT) {
         this.typ = Some(typ)
         this
     }
 
+    /**
+     * The Function is getStartMark
+     *
+     *
+     * @return Type of YamlMarkT
+     * @since 0.28.4
+     */
     public func getStartMark(): YamlMarkT {
         let value = this.startMark.getOrDefault({YamlMarkT()})
         this.startMark = Some(value)
         value
     }
 
+    /**
+     * The Function is getEndMark
+     *
+     * @return Type of YamlMarkT
+     * @since 0.28.4
+     */
     public func getEndMark(): YamlMarkT {
         let value = this.endMark.getOrDefault({YamlMarkT()})
         this.endMark = Some(value)
         value
     }
 
+    /**
+     * The Function is getValue
+     *
+     * @return Type of collection.ArrayList<UInt8>
+     * @since 0.28.4
+     */
     public func getValue(): collection.ArrayList<UInt8> {
         let value = this.value.getOrDefault({collection.ArrayList<UInt8>()})
         this.value = Some(value)
         value
     }
 
+    /**
+     * The Function is getSuffix
+     *
+     * @return Type of collection.ArrayList<UInt8>
+     * @since 0.28.4
+     */
     public func getSuffix(): collection.ArrayList<UInt8> {
         let value = this.suffix.getOrDefault({collection.ArrayList<UInt8>()})
         this.suffix = Some(value)
         value
     }
 
+    /**
+     * The Function is getPrefix
+     *
+     * @return Type of collection.ArrayList<UInt8>
+     * @since 0.28.4
+     */
     public func getPrefix(): collection.ArrayList<UInt8> {
         let value = this.prefix.getOrDefault({collection.ArrayList<UInt8>()})
         this.prefix = Some(value)
@@ -379,15 +639,36 @@ enum YamlEventTypeT <: ToString {
         }
     }
 
+    /**
+     * The Function is ==
+     *
+     * @param that of YamlEventTypeT
+     *
+     * @return Type of Bool
+     * @since 0.28.4
+     */
     public operator func ==(that: YamlEventTypeT): Bool {
         that.toString() == this.toString()
     }
 
+    /**
+     * The Function is !=
+     *
+     * @param that of YamlEventTypeT
+     *
+     * @return Type of Bool
+     * @since 0.28.4
+     */
     public operator func !=(that: YamlEventTypeT): Bool {
         that.toString() != this.toString()
     }
 }
 
+/*
+ * Events
+ * @author changeden
+ * @since 0.28.4
+ */
 class YamlEventT {
     public var typ: ?YamlEventTypeT = None
     public var startMark: ?YamlMarkT = None
@@ -404,15 +685,38 @@ class YamlEventT {
 
     public YamlEventT() {}
 
+    /**
+     * The Function is init constructor
+     *
+     * @param typ of YamlEventTypeT
+     *
+     * @since 0.28.4
+     */
     public init(typ: YamlEventTypeT) {
         this.typ = Some(typ)
     }
 
+    /**
+     * The Function is init constructor
+     *
+     * @param typ of YamlEventTypeT
+     * @param encoding of YamlEncodingT
+     *
+     * @since 0.28.4
+     */
     public init(typ: YamlEventTypeT, encoding: YamlEncodingT) {
         this.typ = Some(typ)
         this.encoding = Some(encoding)
     }
 
+    /**
+     * The Function is init constructor
+     *
+     * @param typ of YamlEventTypeT
+     * @param implicit of Bool
+     *
+     * @since 0.28.4
+     */
     public init(typ: YamlEventTypeT, implicit: Bool) {
         this.typ = Some(typ)
         this.implicit = implicit
@@ -462,6 +766,15 @@ class YamlEventT {
         this.style = Some(style)
     }
 
+    /**
+     * The Function is init constructor
+     *
+     * @param typ of YamlEventTypeT
+     * @param startMark of ?YamlMarkT
+     * @param endMark of ?YamlMarkT
+     *
+     * @since 0.28.4
+     */
     public init(typ: YamlEventTypeT, startMark: ?YamlMarkT, endMark: ?YamlMarkT) {
         this.typ = Some(typ)
         this.startMark = startMark
@@ -543,6 +856,12 @@ class YamlEventT {
         this.quotedImplicit = quotedImplicit
     }
 
+    /**
+     * The Function is scalarStyle
+     *
+     * @return Type of YamlScalarStyleT
+     * @since 0.28.4
+     */
     public func scalarStyle(): YamlScalarStyleT {
         if (style is YamlScalarStyleT) {
             var t = this.style as YamlScalarStyleT
@@ -551,6 +870,12 @@ class YamlEventT {
         return YamlScalarStyleT.YamlAnyScalarStyle
     }
 
+    /**
+     * The Function is sequenceStyle
+     *
+     * @return Type of YamlSequenceStyleT
+     * @since 0.28.4
+     */
     public func sequenceStyle(): YamlSequenceStyleT {
         if (style is YamlSequenceStyleT) {
             var t = this.style as YamlSequenceStyleT
@@ -559,6 +884,12 @@ class YamlEventT {
         return YamlSequenceStyleT.YamlAnySequenceStyle
     }
 
+    /**
+     * The Function is mappingStyle
+     *
+     * @return Type of YamlMappingStyleT
+     * @since 0.28.4
+     */
     public func mappingStyle(): YamlMappingStyleT {
         if (style is YamlMappingStyleT) {
             var t = this.style as YamlMappingStyleT
@@ -567,6 +898,12 @@ class YamlEventT {
         return YamlMappingStyleT.YamlAnyMappingStyle
     }
 
+    /**
+     * The Function is getType
+     *
+     * @return Type of YamlEventTypeT
+     * @since 0.28.4
+     */
     public func getType(): YamlEventTypeT {
         match (this.typ) {
             case None => YamlUnknowEvent(404)
@@ -574,22 +911,45 @@ class YamlEventT {
         }
     }
 
+    /**
+     * The Function is getEncoding
+     *
+     * @since 0.28.4
+     */
     public func getEncoding() {
         this.encoding.getOrDefault({YamlAnyEncoding})
     }
 
+    /**
+     * The Function is getAnchor
+     *
+     * @return Type of collection.ArrayList<UInt8>
+     * @since 0.28.4
+     */
     public func getAnchor(): collection.ArrayList<UInt8> {
         let value = this.anchor.getOrDefault({collection.ArrayList<UInt8>()})
         this.anchor = Some(value)
         value
     }
 
+    /**
+     * The Function is getTag
+     *
+     * @return Type of collection.ArrayList<UInt8>
+     * @since 0.28.4
+     */
     public func getTag(): collection.ArrayList<UInt8> {
         let value = this.tag.getOrDefault({collection.ArrayList<UInt8>()})
         this.tag = Some(value)
         value
     }
 
+    /**
+     * The Function is getTagDirectives
+     *
+     * @return Type of collection.ArrayList<YamlTagDirectiveT>
+     * @since 0.28.4
+     */
     public func getTagDirectives(): collection.ArrayList<YamlTagDirectiveT> {
         let value = this.tagDirectives.getOrDefault({collection.ArrayList<YamlTagDirectiveT>()})
         this.tagDirectives = Some(value)
@@ -632,10 +992,26 @@ enum YamlNodeTypeT {
         }
     }
 
+    /**
+     * The Function is ==
+     *
+     * @param that of YamlNodeTypeT
+     *
+     * @return Type of Bool
+     * @since 0.28.4
+     */
     public operator func ==(that: YamlNodeTypeT): Bool {
         that.toString() == this.toString()
     }
 
+    /**
+     * The Function is !=
+     *
+     * @param that of YamlNodeTypeT
+     *
+     * @return Type of Bool
+     * @since 0.28.4
+     */
     public operator func !=(that: YamlNodeTypeT): Bool {
         that.toString() != this.toString()
     }
@@ -667,6 +1043,11 @@ record YamlNodeMappingT {
     public var style: YamlMappingStyleT = YamlMappingStyleT.YamlAnyMappingStyle
 }
 
+/*
+ * The node structure.
+ * @author changeden
+ * @since 0.28.4
+ */
 class YamlNodeT {
     public var typ: YamlNodeTypeT = YamlNodeTypeT.YamlNoNode
     public var tag: ?collection.ArrayList<UInt8> = None
@@ -677,6 +1058,11 @@ class YamlNodeT {
     public var endMark: ?YamlMarkT = None
 }
 
+/*
+ * The document structure.
+ * @author changeden
+ * @since 0.28.4
+ */
 class YamlDocumentT {
     public var nodes: ?collection.ArrayList<YamlNodeT> = None
     public var versionDirective: ?YamlVersionDirectiveT = None
@@ -692,6 +1078,11 @@ class YamlDocumentT {
     public var endMark: ?YamlMarkT = None
 }
 
+/*
+ * This structure holds information about a potential simple key.
+ * @author changeden
+ * @since 0.28.4
+ */
 class YamlSimpleKeyT {
     public var possible: Bool = false
     public var required: Bool = false
@@ -700,6 +1091,16 @@ class YamlSimpleKeyT {
 
     public YamlSimpleKeyT() {}
 
+    /**
+     * The Function is init constructor
+     *
+     * @param possible of Bool
+     * @param required of Bool
+     * @param tokenNumber of Int64
+     * @param mark of ?YamlMarkT
+     *
+     * @since 0.28.4
+     */
     public init(possible: Bool, required: Bool, tokenNumber: Int64, mark: ?YamlMarkT) {
         this.possible = possible
         this.required = required
@@ -734,6 +1135,11 @@ enum YamlParserStateT <: ToString {
     YamlParseFlowMappingEmptyValueState |
     YamlParseEndState
 
+    /**
+     * The Function is toString
+     *
+     * @since 0.28.4
+     */
     public func toString() {
         match (this) {
             case YamlParseStreamStartState => "YamlParseStreamStartState"
@@ -764,15 +1170,36 @@ enum YamlParserStateT <: ToString {
         // case _ => "<unknown parser state>"
     }
 
+    /**
+     * The Function is ==
+     *
+     * @param that of YamlParserStateT
+     *
+     * @return Type of Bool
+     * @since 0.28.4
+     */
     public operator func ==(that: YamlParserStateT): Bool {
         that.toString() == this.toString()
     }
 
+    /**
+     * The Function is !=
+     *
+     * @param that of YamlParserStateT
+     *
+     * @return Type of Bool
+     * @since 0.28.4
+     */
     public operator func !=(that: YamlParserStateT): Bool {
         that.toString() != this.toString()
     }
 }
 
+/*
+ * This structure holds aliases data.
+ * @author changeden
+ * @since 0.28.4
+ */
 class YamlAliasDataT {
     public var anchor: ?collection.ArrayList<UInt8> = None
     public var index: Int64 = -1
@@ -781,6 +1208,13 @@ class YamlAliasDataT {
 
 type YamlReadHandlerT = (YamlParserT, Array<UInt8>) -> (Int64*Bool)
 
+/*
+ * The parser structure.
+ * All members are internal. Manage the structure using the
+ * yaml_parser_ family of functions.
+ * @author changeden
+ * @since 0.28.4
+ */
 class YamlParserT {
     public var error: ?YamlErrorTypeT = None
     public var problem: String = ""
@@ -841,39 +1275,86 @@ class YamlParserT {
 
     public YamlParserT() {}
 
+    /**
+     * The Function is init constructor
+     *
+     * @param rawBufferSize of Int64
+     * @param bufferSize of Int64
+     *
+     * @since 0.28.4
+     */
     public init(rawBufferSize: Int64, bufferSize: Int64) {
         this.rawBuffer = Some(collection.ArrayList<UInt8>(rawBufferSize))
         this.buffer = Some(collection.ArrayList<UInt8>(bufferSize))
     }
 
+    /**
+     * The Function is getStates
+     *
+     * @return Type of collection.ArrayList<YamlParserStateT>
+     * @since 0.28.4
+     */
     public func getStates(): collection.ArrayList<YamlParserStateT> {
         let value = this.states.getOrDefault({collection.ArrayList<YamlParserStateT>()})
         this.states = Some(value)
         value
     }
 
+    /**
+     * The Function is setStates
+     *
+     * @param states of collection.ArrayList<YamlParserStateT>
+     *
+     * @since 0.28.4
+     */
     public func setStates(states: collection.ArrayList<YamlParserStateT>) {
         this.states = states
         this
     }
 
+    /**
+     * The Function is getBuffer
+     *
+     * @return Type of collection.ArrayList<UInt8>
+     * @since 0.28.4
+     */
     public func getBuffer(): collection.ArrayList<UInt8> {
         let value = this.buffer.getOrDefault({collection.ArrayList<UInt8>()})
         this.buffer = Some(value)
         value
     }
 
+    /**
+     * The Function is setBuffer
+     *
+     * @param buffer of collection.ArrayList<UInt8>
+     *
+     * @since 0.28.4
+     */
     public func setBuffer(buffer: collection.ArrayList<UInt8>) {
         this.buffer = Some(buffer)
         this
     }
 
+    /**
+     * The Function is getRawBuffer
+     *
+     * @return Type of collection.ArrayList<UInt8>
+     * @since 0.28.4
+     */
     public func getRawBuffer(): collection.ArrayList<UInt8> {
         let value = this.rawBuffer.getOrDefault({collection.ArrayList<UInt8>()})
         this.rawBuffer = Some(value)
         value
     }
 
+    /**
+     * The Function is setRawBuffer
+     *
+     * @param buffer of collection.ArrayList<UInt8>
+     *
+     * @since 0.28.4
+     */
     public func setRawBuffer(buffer: collection.ArrayList<UInt8>) {
         this.rawBuffer = Some(buffer)
         return this
@@ -885,17 +1366,37 @@ class YamlParserT {
         value
     }
 
+    /**
+     * The Function is setTagDirectives
+     *
+     * @param tagDirectives of collection.ArrayList<YamlTagDirectiveT>
+     *
+     * @since 0.28.4
+     */
     public func setTagDirectives(tagDirectives: collection.ArrayList<YamlTagDirectiveT>) {
         this.tagDirectives = Some(tagDirectives)
         this
     }
 
+    /**
+     * The Function is getMarks
+     *
+     * @return Type of collection.ArrayList<YamlMarkT>
+     * @since 0.28.4
+     */
     public func getMarks(): collection.ArrayList<YamlMarkT> {
         let value = this.marks.getOrDefault({collection.ArrayList<YamlMarkT>()})
         this.marks = Some(value)
         value
     }
 
+    /**
+     * The Function is setMarks
+     *
+     * @param marks of collection.ArrayList<YamlMarkT>
+     *
+     * @since 0.28.4
+     */
     public func setMarks(marks: collection.ArrayList<YamlMarkT>) {
         this.marks = Some(marks)
         this
@@ -947,10 +1448,26 @@ enum YamlEmitterStateT <: ToString {
         }
     }
 
+    /**
+     * The Function is ==
+     *
+     * @param that of YamlEmitterStateT
+     *
+     * @return Type of Bool
+     * @since 0.28.4
+     */
     public operator func ==(that: YamlEmitterStateT): Bool {
         that.toString() == this.toString()
     }
 
+    /**
+     * The Function is !=
+     *
+     * @param that of YamlEmitterStateT
+     *
+     * @return Type of Bool
+     * @since 0.28.4
+     */
     public operator func !=(that: YamlEmitterStateT): Bool {
         that.toString() != this.toString()
     }
@@ -958,6 +1475,13 @@ enum YamlEmitterStateT <: ToString {
 
 type YamlWriteHandlerT = (YamlEmitterT, collection.ArrayList<UInt8>) -> Unit
 
+/*
+ * The emitter structure.
+ * All members are internal.  Manage the structure using the @c yaml_emitter_
+ * family of functions.
+ * @author changeden
+ * @since 0.28.4
+ */
 class YamlEmitterT {
     public var error: ?YamlErrorTypeT = None
     public var problem: String = ""
@@ -1023,6 +1547,16 @@ class YamlEmitterT {
 
     public YamlEmitterT() {}
 
+    /**
+     * The Function is init constructor
+     *
+     * @param bufferSize of Int64
+     * @param rawBufferSize of Int64
+     * @param statesSize of Int64
+     * @param eventsSize of Int64
+     *
+     * @since 0.28.4
+     */
     public init(bufferSize: Int64, rawBufferSize: Int64, statesSize: Int64, eventsSize: Int64) {
         this.buffer = Some(collection.ArrayList<UInt8>(bufferSize))
         this.rawBuffer = Some(collection.ArrayList<UInt8>(rawBufferSize))
@@ -1047,92 +1581,201 @@ class YamlEmitterT {
         value
     }
 
+    /**
+     * The Function is getEvents
+     *
+     * @return Type of collection.ArrayList<YamlEventT>
+     * @since 0.28.4
+     */
     public func getEvents(): collection.ArrayList<YamlEventT> {
         let value = this.events.getOrDefault({collection.ArrayList<YamlEventT>()})
         this.events = Some(value)
         value
     }
 
+    /**
+     * The Function is getIndents
+     *
+     * @return Type of collection.ArrayList<Int64>
+     * @since 0.28.4
+     */
     public func getIndents(): collection.ArrayList<Int64> {
         let value = this.indents.getOrDefault({collection.ArrayList<Int64>()})
         this.indents = Some(value)
         value
     }
 
+    /**
+     * The Function is setIndents
+     *
+     * @param indents of collection.ArrayList<Int64>
+     *
+     * @since 0.28.4
+     */
     public func setIndents(indents: collection.ArrayList<Int64>) {
         this.indents = Some(indents)
         this
     }
 
+    /**
+     * The Function is getState
+     *
+     * @return Type of YamlEmitterStateT
+     * @since 0.28.4
+     */
     public func getState(): YamlEmitterStateT {
         let value = this.state.getOrDefault({YamlEmitEmptyState})
         this.state = Some(value)
         value
     }
 
+    /**
+     * The Function is setState
+     *
+     * @param state of YamlEmitterStateT
+     *
+     * @since 0.28.4
+     */
     public func setState(state: YamlEmitterStateT) {
         this.state = Some(state)
         this
     }
 
+    /**
+     * The Function is getEncoding
+     *
+     * @return Type of YamlEncodingT
+     * @since 0.28.4
+     */
     public func getEncoding(): YamlEncodingT {
         this.encoding.getOrDefault({YamlAnyEncoding})
     }
 
+    /**
+     * The Function is getLineBreak
+     *
+     * @return Type of YamlBreakT
+     * @since 0.28.4
+     */
     public func getLineBreak(): YamlBreakT {
         this.lineBreak.getOrDefault({YamlAnyBreak})
     }
 
+    /**
+     * The Function is setLineBreak
+     *
+     * @param lineBreak of YamlBreakT
+     *
+     * @since 0.28.4
+     */
     public func setLineBreak(lineBreak: YamlBreakT) {
         this.lineBreak = Some(lineBreak)
         this
     }
 
+    /**
+     * The Function is getStates
+     *
+     * @return Type of collection.ArrayList<YamlEmitterStateT>
+     * @since 0.28.4
+     */
     public func getStates(): collection.ArrayList<YamlEmitterStateT> {
         let value = this.states.getOrDefault({collection.ArrayList<YamlEmitterStateT>()})
         this.states = Some(value)
         value
     }
 
+    /**
+     * The Function is setStates
+     *
+     * @param states of collection.ArrayList<YamlEmitterStateT>
+     *
+     * @since 0.28.4
+     */
     public func setStates(states: collection.ArrayList<YamlEmitterStateT>) {
         this.states = Some(states)
         this
     }
 
+    /**
+     * The Function is getAnchorData
+     *
+     * @return Type of YamlEmitterAnchorDataT
+     * @since 0.28.4
+     */
     public func getAnchorData(): YamlEmitterAnchorDataT {
         let value = this.anchorData.getOrDefault({YamlEmitterAnchorDataT()})
         this.anchorData = Some(value)
         value
     }
 
+    /**
+     * The Function is setAnchorData
+     *
+     * @param anchorData of YamlEmitterAnchorDataT
+     *
+     * @since 0.28.4
+     */
     public func setAnchorData(anchorData: YamlEmitterAnchorDataT) {
         this.anchorData = Some(anchorData)
         this
     }
 
+    /**
+     * The Function is getTagData
+     *
+     *
+     * @return Type of YamlEmitterTagDataT
+     * @since 0.28.4
+     */
     public func getTagData(): YamlEmitterTagDataT {
         let value = this.tagData.getOrDefault({YamlEmitterTagDataT()})
         this.tagData = Some(value)
         value
     }
 
+    /**
+     * The Function is setTagData
+     *
+     * @param tagData of YamlEmitterTagDataT
+     *
+     * @since 0.28.4
+     */
     public func setTagData(tagData: YamlEmitterTagDataT) {
         this.tagData = Some(tagData)
         this
     }
 
+    /**
+     * The Function is getScalarData
+     *
+     * @return Type of YamlEmitterScalarDataT
+     * @since 0.28.4
+     */
     public func getScalarData(): YamlEmitterScalarDataT {
         let value = this.scalarData.getOrDefault({YamlEmitterScalarDataT()})
         this.scalarData = Some(value)
         value
     }
 
+    /**
+     * The Function is setScalarData
+     *
+     * @param scalarData of YamlEmitterScalarDataT
+     *
+     * @since 0.28.4
+     */
     public func setScalarData(scalarData: YamlEmitterScalarDataT) {
         this.scalarData = Some(scalarData)
         this
     }
 }
 
+/*
+ * The class is YamlEmitterAnchorDataT
+ * @author changeden
+ * @since 0.28.4
+ */
 class YamlEmitterAnchorDataT {
     public var anchor: ?collection.ArrayList<UInt8> = None
     public var alias: Bool = false
@@ -1146,6 +1789,11 @@ class YamlEmitterAnchorDataT {
     }
 }
 
+/*
+ * The class is YamlEmitterTagDataT
+ * @author changeden
+ * @since 0.28.4
+ */
 class YamlEmitterTagDataT {
     public var handle: ?collection.ArrayList<UInt8> = None
     public var suffix: ?collection.ArrayList<UInt8> = None
@@ -1163,18 +1811,35 @@ class YamlEmitterTagDataT {
         this
     }
 
+    /**
+     * The Function is getSuffix
+     *
+     * @since 0.28.4
+     */
     public func getSuffix() {
         let value = this.suffix.getOrDefault({collection.ArrayList<UInt8>()})
         this.suffix = Some(value)
         value
     }
 
+    /**
+     * The Function is setSuffix
+     *
+     * @param suffix of collection.ArrayList<UInt8>
+     *
+     * @since 0.28.4
+     */
     public func setSuffix(suffix: collection.ArrayList<UInt8>) {
         this.suffix = Some(suffix)
         this
     }
 }
 
+/*
+ * The class is YamlEmitterScalarDataT
+ * @author changeden
+ * @since 0.28.4
+ */
 class YamlEmitterScalarDataT {
     public var value: ?collection.ArrayList<UInt8> = None
     public var multiline: Bool = false
@@ -1186,23 +1851,47 @@ class YamlEmitterScalarDataT {
 
     public YamlEmitterScalarDataT() {}
 
+    /**
+     * The Function is getValue
+     *
+     * @since 0.28.4
+     */
     public func getValue() {
         let value = this.value.getOrDefault({collection.ArrayList<UInt8>()})
         this.value = Some(value)
         value
     }
 
+    /**
+     * The Function is getStyle
+     *
+     * @since 0.28.4
+     */
     public func getStyle() {
         let value = this.style.getOrDefault({YamlAnyScalarStyle})
         this.style = Some(value)
         value
     }
 
+    /**
+     * The Function is setStyle
+     *
+     * @param style of YamlScalarStyleT
+     *
+     * @since 0.28.4
+     */
     public func setStyle(style: YamlScalarStyleT) {
         this.style = Some(style)
         this
     }
 
+    /**
+     * The Function is setValue
+     *
+     * @param value of collection.ArrayList<UInt8>
+     *
+     * @since 0.28.4
+     */
     public func setValue(value: collection.ArrayList<UInt8>) {
         this.value = Some(value)
         this

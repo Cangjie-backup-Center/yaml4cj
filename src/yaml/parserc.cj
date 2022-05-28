@@ -1,3 +1,11 @@
+/*
+ * Copyright (c) Cangjie Library Team 2022-2022. All rights resvered.
+ */
+
+/**
+ * @file
+ * This file is about yaml parser.
+ */
 package yaml
 
 let defaultTagDirectives: Array<YamlTagDirectiveT> = [
@@ -29,6 +37,13 @@ let defaultTagDirectives: Array<YamlTagDirectiveT> = [
     )
 ]
 
+/*
+ * Peek the next token in the token queue.
+ *
+ * @param parser of YamlParserT
+ *
+ * @return Type of Option<YamlTokenT>
+ */
 func peekToken(parser: YamlParserT): Option<YamlTokenT> {
     if (parser.tokenAvailable || yamlParserFetchMoreTokens(parser)) {
         return Some(parser.tokens.getOrThrow()[parser.tokensHead])
@@ -36,6 +51,11 @@ func peekToken(parser: YamlParserT): Option<YamlTokenT> {
     None
 }
 
+/*
+ * Remove the next token from the queue (must be called after peek_token).
+ *
+ * @param parser of YamlParserT
+ */
 func skipToken(parser: YamlParserT) {
     parser.tokenAvailable = false
     parser.tokensParsed++
@@ -46,6 +66,14 @@ func skipToken(parser: YamlParserT) {
     parser.tokensHead++
 }
 
+/*
+ * Get the next event.
+ *
+ * @param parser of YamlParserT
+ * @param event of Box<YamlEventT>
+ *
+ * @return Type of Bool
+ */
 func yamlParserParse(parser: YamlParserT, event: Box<YamlEventT>): Bool {
     event.value = YamlEventT()
 
@@ -62,6 +90,15 @@ func yamlParserParse(parser: YamlParserT, event: Box<YamlEventT>): Bool {
     return yamlParserStateMachine(parser, event)
 }
 
+/*
+ * Set parser error.
+ *
+ * @param parser of YamlParserT
+ * @param problem of String
+ * @param problemMark of YamlMarkT
+ *
+ * @return Type of Bool
+ */
 func yamlParserSetParserError(parser: YamlParserT, problem: String, problemMark: YamlMarkT): Bool {
     parser.error = Some(YamlParserError)
     parser.problem = problem
@@ -69,6 +106,17 @@ func yamlParserSetParserError(parser: YamlParserT, problem: String, problemMark:
     false
 }
 
+/*
+ * The Function is yamlParserSetParserErrorContext
+ *
+ * @param parser of YamlParserT
+ * @param context of String
+ * @param contextMark of YamlMarkT
+ * @param problem of String
+ * @param problemMark of YamlMarkT
+ *
+ * @return Type of Bool
+ */
 func yamlParserSetParserErrorContext(
     parser: YamlParserT,
     context: String,
@@ -84,6 +132,14 @@ func yamlParserSetParserErrorContext(
     return false
 }
 
+/*
+ * State dispatcher.
+ *
+ * @param parser of YamlParserT
+ * @param event of Box<YamlEventT>
+ *
+ * @return Type of Bool
+ */
 func yamlParserStateMachine(parser: YamlParserT, event: Box<YamlEventT>): Bool {
     let result = match (parser.state.getOrThrow()) {
         case YamlParseStreamStartState => yamlParserParseStreamStart(parser, event)
@@ -126,6 +182,15 @@ func yamlParserStateMachine(parser: YamlParserT, event: Box<YamlEventT>): Bool {
     result
 }
 
+/*
+ * Parse the production:
+ * stream : STREAM-START implicit_document? explicit_document* STREAM-END
+ *
+ * @param parser of YamlParserT
+ * @param event of Box<YamlEventT>
+ *
+ * @return Type of Bool
+ */
 func yamlParserParseStreamStart(parser: YamlParserT, event: Box<YamlEventT>): Bool {
     let token = peekToken(parser)
     match (token) {
@@ -148,6 +213,17 @@ func yamlParserParseStreamStart(parser: YamlParserT, event: Box<YamlEventT>): Bo
     true
 }
 
+/*
+ * Parse the productions:
+ * implicit_document ::= block_node DOCUMENT-END*
+ * explicit_document ::= DIRECTIVE* DOCUMENT-START block_node? DOCUMENT-END*
+ *
+ * @param parser of YamlParserT
+ * @param event of Box<YamlEventT>
+ * @param implicit of Bool
+ *
+ * @return Type of Bool
+ */
 func yamlParserParseDocumentStart(parser: YamlParserT, event: Box<YamlEventT>, implicit: Bool): Bool {
     var token = peekToken(parser)
     match (token) {
@@ -227,6 +303,15 @@ func yamlParserParseDocumentStart(parser: YamlParserT, event: Box<YamlEventT>, i
     true
 }
 
+/*
+ * Parse the productions:
+ * explicit_document ::= DIRECTIVE* DOCUMENT-START block_node? DOCUMENT-END*
+ *
+ * @param parser of YamlParserT
+ * @param event of Box<YamlEventT>
+ *
+ * @return Type of Bool
+ */
 func yamlParserParseDocumentContent(parser: YamlParserT, event: Box<YamlEventT>): Bool {
     var token = peekToken(parser)
     match (token) {
@@ -245,6 +330,16 @@ func yamlParserParseDocumentContent(parser: YamlParserT, event: Box<YamlEventT>)
     yamlParserParseNode(parser, event, true, false)
 }
 
+/*
+ * Parse the productions:
+ * implicit_document ::= block_node DOCUMENT-END*
+ * explicit_document ::= DIRECTIVE* DOCUMENT-START block_node? DOCUMENT-END*
+ *
+ * @param parser of YamlParserT
+ * @param event of Box<YamlEventT>
+ *
+ * @return Type of Bool
+ */
 func yamlParserParseDocumentEnd(parser: YamlParserT, event: Box<YamlEventT>): Bool {
     var token = peekToken(parser)
     match (token) {
@@ -268,6 +363,41 @@ func yamlParserParseDocumentEnd(parser: YamlParserT, event: Box<YamlEventT>): Bo
     true
 }
 
+/*
+ * Parse the productions:
+ * block_node_or_indentless_sequence    ::=
+ *                          ALIAS
+ *                          *****
+ *                          | properties (block_content | indentless_block_sequence)?
+ *                            **********  *
+ *                          | block_content | indentless_block_sequence
+ *                            *
+ * block_node           ::= ALIAS
+ *                         *****
+ *                          | properties block_content?
+ *                            ********** *
+ *                         | block_content
+ *                            *
+ * flow_node            ::= ALIAS
+ *                         *****
+ *                         | properties flow_content?
+ *                            ********** *
+ *                         | flow_content
+ *                            *
+ * properties           ::= TAG ANCHOR? | ANCHOR TAG?
+ *                          *************************
+ * block_content        ::= block_collection | flow_collection | SCALAR 
+ *                                                              ******
+ * flow_content         ::= flow_collection | SCALAR
+ * 
+ *
+ * @param parser of YamlParserT
+ * @param event of Box<YamlEventT>
+ * @param block of Bool
+ * @param indentlessSequence of Bool
+ *
+ * @return Type of Bool
+ */
 func yamlParserParseNode(parser: YamlParserT, event: Box<YamlEventT>, block: Bool, indentlessSequence: Bool): Bool {
     var token = peekToken(parser)
     match (token) {
@@ -501,6 +631,18 @@ func yamlParserParseNode(parser: YamlParserT, event: Box<YamlEventT>, block: Boo
     false
 }
 
+/*
+ * Parse the productions:
+ * block_sequence ::= BLOCK-SEQUENCE-START (BLOCK-ENTRY block_node?)* BLOCK-END
+ *                    ********************  *********** *             *********
+ *
+ *
+ * @param parser of YamlParserT
+ * @param event of Box<YamlEventT>
+ * @param first of Bool
+ *
+ * @return Type of Bool
+ */
 func yamlParserParseBlockSequenceEntry(parser: YamlParserT, event: Box<YamlEventT>, first: Bool): Bool {
     if (first) {
         let token = peekToken(parser)
@@ -560,6 +702,15 @@ func yamlParserParseBlockSequenceEntry(parser: YamlParserT, event: Box<YamlEvent
     )
 }
 
+/*
+ * Parse the productions:
+ * indentless_sequence  ::= (BLOCK-ENTRY block_node?)+
+ *
+ * @param parser of YamlParserT
+ * @param event of Box<YamlEventT>
+ *
+ * @return Type of Bool
+ */
 func yamlParserParseIndentlessSequenceEntry(parser: YamlParserT, event: Box<YamlEventT>): Bool {
     var token = peekToken(parser)
     match (token) {
@@ -595,6 +746,22 @@ func yamlParserParseIndentlessSequenceEntry(parser: YamlParserT, event: Box<Yaml
     true
 }
 
+/*
+ * Parse the productions:
+ * block_mapping        ::= BLOCK-MAPPING_START
+ *                          *******************
+ *                          ((KEY block_node_or_indentless_sequence?)?
+ *                           *** *
+ *                          (VALUE block_node_or_indentless_sequence?)?)*
+ *
+ *                          BLOCK-END
+ *
+ * @param parser of YamlParserT
+ * @param event of Box<YamlEventT>
+ * @param first of Bool
+ *
+ * @return Type of Bool
+ */
 func yamlParserParseBlockMappingKey(parser: YamlParserT, event: Box<YamlEventT>, first: Bool): Bool {
     if (first) {
         let token = peekToken(parser)
@@ -653,6 +820,21 @@ func yamlParserParseBlockMappingKey(parser: YamlParserT, event: Box<YamlEventT>,
     )
 }
 
+/*
+ * Parse the productions:
+ * block_mapping        ::= BLOCK-MAPPING_START
+ *
+ *                          ((KEY block_node_or_indentless_sequence?)?
+ *
+ *                          (VALUE block_node_or_indentless_sequence?)?)*
+ *                          ***** *
+ *                          BLOCK-END
+ *
+ * @param parser of YamlParserT
+ * @param event of Box<YamlEventT>
+ *
+ * @return Type of Bool
+ */
 func yamlParserParseBlockMappingValue(parser: YamlParserT, event: Box<YamlEventT>): Bool {
     var token = peekToken(parser)
     match (token) {
@@ -684,6 +866,25 @@ func yamlParserParseBlockMappingValue(parser: YamlParserT, event: Box<YamlEventT
     return yamlParserProcessEmptyScalar(parser, event, tokenValue.getStartMark())
 }
 
+/*
+ * Parse the productions:
+ * flow_sequence        ::= FLOW-SEQUENCE-START
+ *                          *******************
+ *                          (flow_sequence_entry FLOW-ENTRY)*
+ *                           *                   **********
+ *                         flow_sequence_entry?
+ *                          *
+ *                          FLOW-SEQUENCE-END
+ *                          *****************
+ * flow_sequence_entry  ::= flow_node | KEY flow_node? (VALUE flow_node?)?
+ *                          *
+ *
+ * @param parser of YamlParserT
+ * @param event of Box<YamlEventT>
+ * @param first of Bool
+ *
+ * @return Type of Bool
+ */
 func yamlParserParseFlowSequenceEntry(parser: YamlParserT, event: Box<YamlEventT>, first: Bool): Bool {
     if (first) {
         let token = peekToken(parser)
@@ -753,6 +954,16 @@ func yamlParserParseFlowSequenceEntry(parser: YamlParserT, event: Box<YamlEventT
     true
 }
 
+/*
+ * Parse the productions:
+ * flow_sequence_entry  ::= flow_node | KEY flow_node? (VALUE flow_node?)?
+ *                                      *** *
+ *
+ * @param parser of YamlParserT
+ * @param event of Box<YamlEventT>
+ *
+ * @return Type of Bool
+ */
 func yamlParserParseFlowSequenceEntryMappingKey(parser: YamlParserT, event: Box<YamlEventT>): Bool {
     var token = peekToken(parser)
     match (token) {
@@ -773,6 +984,16 @@ func yamlParserParseFlowSequenceEntryMappingKey(parser: YamlParserT, event: Box<
     }
 }
 
+/*
+ * Parse the productions:
+ * flow_sequence_entry  ::= flow_node | KEY flow_node? (VALUE flow_node?)?
+ *                                                      ***** *
+ *
+ * @param parser of YamlParserT
+ * @param event of Box<YamlEventT>
+ *
+ * @return Type of Bool
+ */
 func yamlParserParseFlowSequenceEntryMappingValue(parser: YamlParserT, event: Box<YamlEventT>): Bool {
     var token = peekToken(parser)
     match (token) {
@@ -801,6 +1022,15 @@ func yamlParserParseFlowSequenceEntryMappingValue(parser: YamlParserT, event: Bo
     return yamlParserProcessEmptyScalar(parser, event, tokenValue.getStartMark())
 }
 
+/*
+ * Parse the productions:
+ * flow_sequence_entry  ::= flow_node | KEY flow_node? (VALUE flow_node?)?
+ *
+ * @param parser of YamlParserT
+ * @param event of Box<YamlEventT>
+ *
+ * @return Type of Bool
+ */
 func yamlParserParseFlowSequenceEntryMappingEnd(parser: YamlParserT, event: Box<YamlEventT>): Bool {
     var token = peekToken(parser)
     match (token) {
@@ -813,6 +1043,25 @@ func yamlParserParseFlowSequenceEntryMappingEnd(parser: YamlParserT, event: Box<
     true
 }
 
+/*
+ * Parse the productions:
+ * flow_mapping         ::= FLOW-MAPPING-START
+ *                          ******************
+ *                          (flow_mapping_entry FLOW-ENTRY)*
+ *                           *                  **********
+ *                         flow_mapping_entry?
+ *                         ******************
+ *                         FLOW-MAPPING-END
+ *                          ****************
+ * flow_mapping_entry   ::= flow_node | KEY flow_node? (VALUE flow_node?)?
+ *                          *           *** *
+ *
+ * @param parser of YamlParserT
+ * @param event of Box<YamlEventT>
+ * @param first of Bool
+ *
+ * @return Type of Bool
+ */
 func yamlParserParseFlowMappingKey(parser: YamlParserT, event: Box<YamlEventT>, first: Bool): Bool {
     if (first) {
         let token = peekToken(parser)
@@ -885,6 +1134,17 @@ func yamlParserParseFlowMappingKey(parser: YamlParserT, event: Box<YamlEventT>, 
     true
 }
 
+/*
+ * Parse the productions:
+ * flow_mapping_entry   ::= flow_node | KEY flow_node? (VALUE flow_node?)?
+ *                                   *                  ***** *
+ *
+ * @param parser of YamlParserT
+ * @param event of Box<YamlEventT>
+ * @param empty of Bool
+ *
+ * @return Type of Bool
+ */
 func yamlParserParseFlowMappingValue(parser: YamlParserT, event: Box<YamlEventT>, empty: Bool): Bool {
     var token = peekToken(parser)
     match (token) {
@@ -917,6 +1177,15 @@ func yamlParserParseFlowMappingValue(parser: YamlParserT, event: Box<YamlEventT>
     return yamlParserProcessEmptyScalar(parser, event, tokenValue.getStartMark())
 }
 
+/*
+ * Generate an empty scalar event.
+ *
+ * @param parser of YamlParserT
+ * @param event of Box<YamlEventT>
+ * @param mark of YamlMarkT
+ *
+ * @return Type of Bool
+ */
 func yamlParserProcessEmptyScalar(parser: YamlParserT, event: Box<YamlEventT>, mark: YamlMarkT): Bool {
     event.value = YamlEventT(
         YamlScalarEvent,
@@ -932,6 +1201,15 @@ func yamlParserProcessEmptyScalar(parser: YamlParserT, event: Box<YamlEventT>, m
     true
 }
 
+/*
+ * Parse directives.
+ *
+ * @param parser of YamlParserT
+ * @param versionDirectiveRef of Box<Option<YamlVersionDirectiveT>>
+ * @param tagDirectivesRef of Box<Option<collection.ArrayList<YamlTagDirectiveT>>>
+ *
+ * @return Type of Bool
+ */
 func yamlParserProcessDirectives(
     parser: YamlParserT,
     versionDirectiveRef: Box<Option<YamlVersionDirectiveT>>,
@@ -1003,6 +1281,16 @@ func yamlParserProcessDirectives(
     true
 }
 
+/*
+ * Append a tag directive to the directives stack.
+ *
+ * @param parser of YamlParserT
+ * @param value of YamlTagDirectiveT
+ * @param allowDuplicates of Bool
+ * @param mark of YamlMarkT
+ *
+ * @return Type of Bool
+ */
 func yamlParserAppendTagDirective(parser: YamlParserT, value: YamlTagDirectiveT, allowDuplicates: Bool, mark: YamlMarkT): Bool {
     let tagDirectives = parser.getTagDirectives()
     for (i in 0..tagDirectives.size()) {

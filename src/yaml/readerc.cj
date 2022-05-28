@@ -1,9 +1,28 @@
+/*
+ * Copyright (c) Cangjie Library Team 2022-2022. All rights resvered.
+ */
+
+/**
+ * @file
+ * This file ia about render
+ */
 package yaml
 
 let bomUTF8 = Array<Char>(['ï', '»', '¿'])
 let bomUTF16LE = Array<Char>(['ÿ', 'þ'])
 let bomUTF16BE = Array<Char>(['þ', 'ÿ'])
 
+/*
+ * Set the reader error and return 0.
+ *
+ * @param parser of YamlParserT
+ * @param problem of String
+ * @param offset of Int64
+ * @param value of Int64
+ *
+ * @return Type of Bool
+ * @since 0.28.4
+ */
 func yamlParserSetReaderError(parser: YamlParserT, problem: String, offset: Int64, value: Int64): Bool {
     parser.error = Some(YamlReaderError)
     parser.problem = problem
@@ -12,13 +31,22 @@ func yamlParserSetReaderError(parser: YamlParserT, problem: String, offset: Int6
     false
 }
 
+/*
+ * Determine the input stream encoding by checking the BOM symbol. If no BOM is
+ * found, the UTF-8 encoding is assumed. Return 1 on success, 0 on failure.
+ *
+ * @param parser of YamlParserT
+ *
+ * @return Type of Bool
+ * @since 0.28.4
+ */
 func yamlParserDetermineEncoding(parser: YamlParserT): Bool {
     while (!parser.eof && parser.getRawBuffer().size() - parser.rawBufferPos < 3) {
         if (!yamlParserUpdateRawBuffer(parser)) {
             return false
         }
     }
-
+    
     let buf = parser.getRawBuffer()
     let bufPos = parser.rawBufferPos
     let bufOffset = parser.offset
@@ -43,6 +71,14 @@ func yamlParserDetermineEncoding(parser: YamlParserT): Bool {
     true
 }
 
+/*
+ * Update the raw buffer.
+ *
+ * @param parser of YamlParserT
+ *
+ * @return Type of Bool
+ * @since 0.28.4
+ */
 func yamlParserUpdateRawBuffer(parser: YamlParserT): Bool {
     var rawBuffer = parser.getRawBuffer()
     if (parser.rawBufferPos == 0 && rawBuffer.size() == rawBuffer.capacity()) {
@@ -73,6 +109,15 @@ func yamlParserUpdateRawBuffer(parser: YamlParserT): Bool {
     true
 }
 
+/*
+ * Ensure that the buffer contains at least `length` characters.
+ *
+ * @param parser of YamlParserT
+ * @param length of Int64, the length is supposed to be significantly less that the buffer size.
+ *
+ * @return Return true on success, false on failure.
+ * @since 0.28.4
+ */
 func yamlParserUpdateBuffer(parser: YamlParserT, length: Int64): Bool {
     match (parser.readHandler) {
         case None =>

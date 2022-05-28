@@ -1,9 +1,22 @@
+/*
+ * Copyright (c) Cangjie Library Team 2022-2022. All rights resvered.
+ */
+
+/**
+ * @file
+ * This file is about yaml.
+ */
 package yaml
 
 from encoding import json.*
 
 type MapSlice = collection.ArrayList<MapItem>
 
+/*
+ * MapItem is an item in a MapSlice.
+ * @author changeden
+ * @since 0.28.4
+ */
 class MapItem {
     public var key: ?Any = None
     public var value: ?Any = None
@@ -11,18 +24,86 @@ class MapItem {
     public init() {}
 }
 
+/*
+ * The Unmarshaler interface may be implemented by types to customize their
+ * behavior when being unmarshaled from a YAML document. The UnmarshalYAML
+ * method receives a function that may be called to unmarshal the original
+ * YAML value into a field or variable. It is safe to call the unmarshal
+ * function parameter more than once if necessary.
+ * @author changeden
+ * @since 0.28.4
+ */
 interface Unmarshaler {
     func unmarshalYaml(unmarshal: (JsonValue) -> Unit): Unit
 }
 
+/*
+ * The Marshaler interface may be implemented by types to customize their
+ * behavior when being marshaled into a YAML document. The returned value
+ * is marshaled in place of the original value implementing Marshaler.
+ *
+ * If an error is returned by MarshalYAML, the marshaling procedure stops
+ * and returns with the provided error.
+ * @author changeden
+ * @since 0.28.4
+ */
 interface Marshaler {
     func marshalYaml(): JsonValue
 }
 
+/**
+ * Unmarshal decodes the first document found within the in byte slice
+ * and assigns decoded values into the out value.
+ *
+ * Maps and pointers (to a struct, string, int, etc) are accepted as out
+ * values. If an internal pointer within a struct is not initialized,
+ * the yaml package will initialize it if necessary for unmarshalling
+ * the provided data. The out parameter must not be nil.
+ *
+ * The type of the decoded values should be compatible with the respective
+ * values in out. If one or more values cannot be decoded due to a type
+ * mismatches, decoding continues partially until the end of the YAML
+ * content, and a *yaml.TypeError is returned with details for all
+ * missed values.
+ *
+ * Struct fields are only unmarshalled if they are exported (have an
+ * upper case first letter), and are unmarshalled using the field name
+ * lowercased as the default key. Custom keys may be defined via the
+ * "yaml" name in the field tag: the content preceding the first comma
+ * is used as the key, and the following comma-separated options are
+ * used to tweak the marshalling process (see Marshal).
+ * Conflicting names result in a runtime error.
+ *
+ * For example:
+ *
+ *     type T struct {
+ *         F int `yaml:"a,omitempty"`
+ *         B int
+ *     }
+ *     var t T
+ *     yaml.Unmarshal([]byte("a: 1\nb: 2"), &t)
+ *
+ * See the documentation of Marshal for the format of tags and a list of
+ * supported tag options.
+ *
+ * @param input of Array<UInt8>
+ *
+ * @return Type of JsonValue
+ * @since 0.28.4
+ */
 public func unmarshal(input: Array<UInt8>): JsonValue {
     return unmarshal0(input, false)
 }
 
+/*
+ * The Function is unmarshal0
+ *
+ * @param input of Array<UInt8>
+ * @param strict of Bool
+ *
+ * @return Type of JsonValue
+ * @since 0.28.4
+ */
 func unmarshal0(input: Array<UInt8>, strict: Bool): JsonValue {
     // try {
     //     let d = newDecoder()
@@ -30,13 +111,30 @@ func unmarshal0(input: Array<UInt8>, strict: Bool): JsonValue {
     return JsonObject()
 }
 
+/*
+ * The class is TypeException inherited from Exception
+ * @author changeden
+ * @since 0.28.4
+ */
 class TypeException <: Exception {
     public var errors = collection.ArrayList<String>()
 
+    /**
+     * The Function is init constructor
+     *
+     * @param errors of collection.ArrayList<String>
+     *
+     * @since 0.28.4
+     */
     public init(errors: collection.ArrayList<String>) {
         this.errors = errors
     }
 
+    /**
+     * The Function is printException
+     *
+     * @since 0.28.4
+     */
     public open func printException() {
         var e = ""
         for (i in errors) {

@@ -1,3 +1,12 @@
+/*
+ * Copyright (c) Cangjie Library Team 2022-2022. All rights resvered.
+ */
+
+/**
+ * @file
+ * This file ia about resolve
+ */
+
 package yaml
 
 from std import math.*
@@ -6,6 +15,11 @@ from std import convert.*
 from std import time.*
 from encoding import base64.*
 
+/*
+ * The class is ResolveMapItem
+ * @author changeden
+ * @since 0.28.4
+ */
 class ResolveMapItem {
     public var value: ?Any = None
     public var tag: String = ""
@@ -32,6 +46,11 @@ let resolveTable = collection.ArrayList<UInt8>(256)
 let resolveMap = HashMap<String, ResolveMapItem>()
 let longTagPrefix = "tag:yaml.org,2002:"
 
+/*
+ * The Function is initResolve
+ *
+ * @since 0.28.4
+ */
 func initResolve() {
     resolveTable[Int64(ord('+'))] = CharToUInt8('S')
     resolveTable[Int64(ord('-'))] = CharToUInt8('S')
@@ -68,6 +87,14 @@ func initResolve() {
     }
 }
 
+/*
+ * The Function is shortTag
+ *
+ * @param tag of String
+ *
+ * @return Type of String
+ * @since 0.28.4
+ */
 func shortTag(tag: String): String {
     if (tag.startsWith(longTagPrefix)) {
         return "!!" + tag[longTagPrefix.size()..tag.size()]
@@ -75,6 +102,14 @@ func shortTag(tag: String): String {
     return tag
 }
 
+/*
+ * The Function is longTag
+ *
+ * @param tag of String
+ *
+ * @return Type of String
+ * @since 0.28.4
+ */
 func longTag(tag: String): String {
     if (tag.startsWith("!!")) {
         return longTagPrefix + tag[2..tag.size()]
@@ -82,6 +117,14 @@ func longTag(tag: String): String {
     return tag
 }
 
+/*
+ * The Function is resolvableTag
+ *
+ * @param tag of String
+ *
+ * @return Type of Bool
+ * @since 0.28.4
+ */
 func resolvableTag(tag: String): Bool {
     match (tag) {
         case "" | "tag:yaml.org,2002:str" | "tag:yaml.org,2002:bool" | "tag:yaml.org,2002:int" | "tag:yaml.org,2002:float" | "tag:yaml.org,2002:null" | "tag:yaml.org,2002:timestamp" =>true
@@ -91,6 +134,15 @@ func resolvableTag(tag: String): Bool {
 
 let yamlStyleFloat = Regex("^[-+]?(\\.[0-9]+|[0-9]+(\\.[0-9]*)?)([eE][-+]?[0-9]+)?$")
 
+/*
+ * The Function is resolve
+ *
+ * @param tag of String
+ * @param input of String
+ *
+ * @return String*Any
+ * @since 0.28.4
+ */
 func resolve(tag: String, input: String): (String*Any) {
     var rtag = ""
     var output: Any = 0
@@ -187,6 +239,15 @@ func resolve(tag: String, input: String): (String*Any) {
     return (YamlStrTag, input)
 }
 
+/*
+ * EncodeBase64 encodes s as base64 that is broken up into multiple lines
+ * as appropriate for the resulting length.
+ *
+ * @param s of String
+ *
+ * @return Type of String
+ * @since 0.28.4
+ */
 func encodeBase64(s: String): String {
     let lineLen = 70
     let b64 = toBase64String(s.toUtf8Array())
@@ -212,6 +273,16 @@ func encodeBase64(s: String): String {
     String(buf)
 }
 
+/*
+ * The Function is copyArray
+ *
+ * @param dist of Array<Char>
+ * @param src of Array<Char>
+ * @param startIndex of Int64
+ *
+ * @return Type of Int64
+ * @since 0.28.4
+ */
 func copyArray(dist: Array<Char>, src: Array<Char>, startIndex: Int64): Int64 {
     var l = 0
     for (i in 0..src.size()) {
@@ -223,6 +294,15 @@ func copyArray(dist: Array<Char>, src: Array<Char>, startIndex: Int64): Int64 {
     l
 }
 
+/*
+ * The Function is ParseTimestamp
+ *
+ * @param s A timestamp string
+ *
+ * @return Returns the timestamp and reports whether it succeeded
+ *         Timestamp formats are defined at http://yaml.org/type/timestamp.html
+ * @since 0.28.4
+ */
 func parseTimestamp(s: String): (Time*Bool) {
     var i = 0
     while (i < s.size()) {

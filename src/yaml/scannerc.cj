@@ -853,7 +853,7 @@ func yamlParserFetchNextToken(parser: YamlParserT): Bool {
     )
 }
 
-func yamlSimpleKeyIsValid(parser: YamlParserT, simpleKey: YamlSimpleKeyT): (Bool*Bool) {
+func yamlSimpleKeyIsValid(parser: YamlParserT, simpleKey: YamlSimpleKeyT): (Bool, Bool) {
     if (!simpleKey.possible) {
         return (false, true)
     }

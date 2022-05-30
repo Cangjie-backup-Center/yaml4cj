@@ -92,8 +92,8 @@ interface Marshaler {
  * @return Type of JsonValue
  * @since 0.28.4
  */
-public func Unmarshal(input: collection.ArrayList<UInt8>): JsonValue {
-    return unmarshal(input, false)
+public func Unmarshal(input: collection.ArrayList<UInt8>, out: Any) {
+    unmarshal(input, out, false)
 }
 
 /*
@@ -130,8 +130,8 @@ class TypeException <: Exception {
     }
 }
 
-func UnmarshalStrict(input: Array<UInt8>): JsonValue {
-    return unmarshal(input, true)
+func UnmarshalStrict(input: ArrayList<UInt8>, out: Any) {
+    unmarshal(input, out, true)
 }
 
 /*
@@ -141,21 +141,22 @@ func NewDecoder(r: std.StringStram): Decoder {
     }
 }
 */
-func unmarshal(input: collection.ArrayList<UInt8>, strict: Bool): JsonValue {
-    let d = newDecoder(strict)
+func unmarshal(input: collection.ArrayList<UInt8>, out: Any, strict: Bool) {
+    let d = Decoder(strict)
     let p = Parser(input)
     let node = p.parse()
-    d.unmarshal(node)
-    let terrlen = terrors.getOrThrow().size()
+    d.unmarshal(node,(out as JsonValue).getOrThrow())
+    let terrlen = d.terrors.getOrThrow().size()
         if(terrlen > 0) {
-            let issues = terrors.getOrThrow()[terrlen..terrors.getOrThrow().size()]
-            throw TypeException(issues)
+            let issues = d.terrors.getOrThrow()[terrlen..d.terrors.getOrThrow().size()]
+            //throw TypeException(issues)
+            throw RuntimeException(issues.toString())
         }
 }
 
-func Marshal(input: HashMap<String, Int64>): Unit{
+func Marshal(input: Any): Unit{
     let e = Encoder()
-    e.marshlDoc("", input)
+    e.marshalDoc("", input)
     e.finish()
 }
 
@@ -178,9 +179,9 @@ class YamlEncoder {
 
 }
 
-func handleErr(err: Error): Unit {
-    let v = recover();
-    panic(v)
+func handleErr(err: Exception): Unit {
+    //let v = recover();
+    //panic(v)
 }
 
 class YamlError <: RuntimeException {
@@ -193,7 +194,7 @@ class YamlError <: RuntimeException {
     }
 }
 
-func fail(err: Error): Unit{
+func fail(err: Exception): Unit{
     throw YamlError(err.toString())
 }
 
@@ -206,16 +207,16 @@ func failf(format: String, arr!: Array<String>=[] ): Unit{
 }
 
 class TypeError{
-    public var Errors: String
+    public var Errors: String = ""
 
     public func Error(): Unit{
-        return println("yaml: unmarshal errors:\n  %s", strings.Join(this.Errors, "\n  "))
+        println("yaml: unmarshal errors:\n  ${this.Errors}\n")
     }
 }
 
 class structInfo{
-    public var FieldsMap: fieldInfo = []
-    public var FieldsList: fieldInfo = []
+    public var FieldsMap: fieldInfo = fieldInfo()
+    public var FieldsList: fieldInfo = fieldInfo()
     public var InlineMap: Int64 = 0
 }
 
@@ -225,7 +226,7 @@ class fieldInfo{
     public var OmitEmpty: Bool = false
     public var Flow: Bool = false
     public var Id: Int64 = 0
-    public var Inline = []
+    public var Inline:ArrayList<Int64> = ArrayList<Int64>()
 }
 
 

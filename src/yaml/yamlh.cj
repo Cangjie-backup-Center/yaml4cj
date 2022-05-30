@@ -961,6 +961,12 @@ class YamlEventT {
         this.value = Some(value)
         value
     }
+
+    public func getStartMark(): YamlMarkT {
+        let value = this.startMark.getOrDefault({YamlMarkT()})
+        this.startMark = Some(value)
+        value
+    }
 }
 
 public let YamlNullTag = "tag:yaml.org,2002:null"
@@ -1020,23 +1026,23 @@ enum YamlNodeTypeT {
 type YamlNodeItemT = Int64
 
 record YamlNodePairT {
-    public var key: Int64
-    public var value: Int64
+    public var key: Int64 = 0
+    public var value: Int64 = 0
 }
 
 record YamlNodeScalarT {
-    public var value: ?collection.ArrayList<UInt8>
-    public var length: Int64
-    public var style: YamlScalarStyleT
+    public var value: ?collection.ArrayList<UInt8> = None
+    public var length: Int64 = 0
+    public var style: YamlScalarStyleT = YamlScalarStyleT.YamlAnyScalarStyle
 }
 
 record YamlNodeSequenceT {
-    public var itemsData: ?collection.ArrayList<YamlNodeItemT>
-    public var style: YamlSequenceStyleT
+    public var itemsData: ?collection.ArrayList<YamlNodeItemT> = None
+    public var style: YamlSequenceStyleT = YamlSequenceStyleT.YamlAnySequenceStyle
 }
 
 record YamlNodeMappingT {
-    public var pairsData: ?collection.ArrayList<YamlNodePairT>
+    public var pairsData: ?collection.ArrayList<YamlNodePairT> = None
     public var pairsStart: ?YamlNodePairT = None
     public var pairsEnd: ?YamlNodePairT = None
     public var pairsTop: ?YamlNodePairT = None
@@ -1206,7 +1212,7 @@ class YamlAliasDataT {
     public var mark: ?YamlMarkT = None
 }
 
-type YamlReadHandlerT = (YamlParserT, Array<UInt8>) -> (Int64*Bool)
+type YamlReadHandlerT = (YamlParserT, Array<UInt8>) -> (Int64, Bool)
 
 /*
  * The parser structure.

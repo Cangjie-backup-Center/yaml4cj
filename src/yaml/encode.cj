@@ -62,7 +62,7 @@ class Encoder {
     public var doneInit = false
 
     
-    public var encoder: Encoder
+    public var encoder: Encoder = Encoder()
 
     func Encode(v: HashMap<String, Int64>): Unit{
         this.encoder.marshalDoc("", v)
@@ -92,7 +92,7 @@ class Encoder {
      *
      * @since 0.28.4
      */
-    private func finish() {
+    public func finish() {
         emitter.getOrThrow().openEnded = false
         event = yamlStreamEndEventInitialize()
         emit()
@@ -140,8 +140,9 @@ class Encoder {
      * @param input of Any
      *
      * @since 0.28.4
+    
      */
-    private func marshalDoc(tag: String, input: Any) {
+    public func marshalDoc(tag: String, input: Any) {
         initialize()
         event = yamlDocumentStartEventInitialize(
             YamlVersionDirectiveT(),

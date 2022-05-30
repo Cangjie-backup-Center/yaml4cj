@@ -71,7 +71,7 @@ func yamlParserDelete(parser: Box<Option<YamlParserT>>) {
  * 
  * @return Int64*Bool
  */
-func yamlStringReadHandler(parser: YamlParserT, buffer: Array<UInt8>): (Int64*Bool) {
+func yamlStringReadHandler(parser: YamlParserT, buffer: Array<UInt8>): (Int64, Bool) {
     let input = parser.input.getOrThrow()
     let inputPos = Int64(parser.inputPos)
     if (inputPos == input.size()) {
@@ -98,7 +98,7 @@ func yamlStringReadHandler(parser: YamlParserT, buffer: Array<UInt8>): (Int64*Bo
  * 
  * @return Int64*Bool
  */
-func yamlReaderReadHandler(parser: YamlParserT, buffer: Array<UInt8>): (Int64*Bool) {
+func yamlReaderReadHandler(parser: YamlParserT, buffer: Array<UInt8>): (Int64, Bool) {
     let length = parser.inputReader.getOrThrow().read(buffer)
     (length, length < 0)
 }

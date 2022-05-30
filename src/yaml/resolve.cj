@@ -143,7 +143,7 @@ let yamlStyleFloat = Regex("^[-+]?(\\.[0-9]+|[0-9]+(\\.[0-9]*)?)([eE][-+]?[0-9]+
  * @return String*Any
  * @since 0.28.4
  */
-func resolve(tag: String, input: String): (String*Any) {
+func resolve(tag: String, input: String): (String, Any) {
     var rtag = ""
     var output: Any = 0
     if (!resolvableTag(tag)) {
@@ -224,11 +224,13 @@ func resolve(tag: String, input: String): (String*Any) {
             if (rtag == YamlIntTag) {
                 if (output is Int64) {
                     rtag = YamlFloatTag
-                    output = parseFloat64("${(output as Int64).getOrThrow()}").getOrThrow()
+                    var outputtemp = parseFloat64("${(output as Int64).getOrThrow()}").getOrThrow()
+                    output = outputtemp
                     return (rtag, output)
                 } else if (output is Int32) {
                     rtag = YamlFloatTag
-                    output = parseFloat64("${(output as Int32).getOrThrow()}").getOrThrow()
+                    var outputtemp = parseFloat64("${(output as Int32).getOrThrow()}").getOrThrow()
+                    output = outputtemp
                     return (rtag, output)
                 }
             }
@@ -303,7 +305,7 @@ func copyArray(dist: Array<Char>, src: Array<Char>, startIndex: Int64): Int64 {
  *         Timestamp formats are defined at http://yaml.org/type/timestamp.html
  * @since 0.28.4
  */
-func parseTimestamp(s: String): (Time*Bool) {
+func parseTimestamp(s: String): (Time, Bool) {
     var i = 0
     while (i < s.size()) {
         let c = s.charAt(i)

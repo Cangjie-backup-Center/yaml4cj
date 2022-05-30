@@ -107,7 +107,7 @@ class Parser {
         this.doneInit = true
     }
 
-    func getEventType() {
+    func getEventType(): YamlEventTypeT {
         event.getOrThrow().typ.getOrThrow()
     }
 
@@ -210,7 +210,7 @@ class Parser {
      */
     func anchor(n: Node, anchor: collection.ArrayList<UInt8>) {
         if (anchor.size() > 0) {
-            doc.getOrThrow().anchors.getOrThrow()[String(anchor)] = n
+            doc.getOrThrow().anchors.getOrThrow().put(anchor.toString(), n)
         }
     }
 
@@ -229,11 +229,11 @@ class Parser {
             case YamlSequenceStartEvent => sequence()
             case YamlDocumentStartEvent => document()
             case YamlStreamEndEvent => Node()
-            case _ => throw Exception("attempted to parse unknown event: " + getEventType())
+            case _ => throw Exception("attempted to parse unknown event: " + getEventType().toString())
         }
     }
 
-    func node(kind: Int64): Node {
+    func node(kind: DecodeNodeT): Node {
         let n = Node()
         n.children = collection.ArrayList<Node>()
         let startMark = event.getOrThrow().getStartMark()
@@ -246,16 +246,16 @@ class Parser {
     func document(): Node {
         let n = node(DocumentNode)
         n.anchors = HashMap<String, Node>()
-        n.doc = n
+        doc = n
         expect(YamlDocumentStartEvent)
-        n.children.append(parse())
+        n.children.getOrThrow().append(parse())
         expect(YamlDocumentEndEvent)
         n
     }
 
     func alias(): Node {
         let n = node(AliasNode)
-        n.value = String(event.getOrThrow().anchor.getOrThrow())
+        n.value = event.getOrThrow().anchor.getOrThrow().toString()
         n.alias = doc.getOrThrow().anchors.getOrThrow()[n.value]
         match (n.alias) {
             case None => failf("unknown anchor '%s' referenced", arr:[n.value])
@@ -267,8 +267,8 @@ class Parser {
 
     func scalar(): Node {
         let n = node(ScalarNode)
-        n.value = String(event.getOrThrow().value.getOrThrow())
-        n.tag = String(event.getOrThrow().tag.getOrThrow())
+        n.value = String(event.getOrThrow().getValue().toString())
+        n.tag = event.getOrThrow().tag.getOrThrow().toString()
         n.implicit = event.getOrThrow().implicit
         anchor(n, event.getOrThrow().anchor.getOrThrow())
         expect(YamlScalarEvent)
@@ -280,7 +280,7 @@ class Parser {
         anchor(n, event.getOrThrow().anchor.getOrThrow())
         expect(YamlSequenceStartEvent)
         while (peek() != YamlSequenceEndEvent) {
-            n.children.append(parse())
+            n.children.getOrThrow().append(parse())
         }
         expect(YamlSequenceEndEvent)
         n
@@ -291,8 +291,8 @@ class Parser {
         anchor(n, event.getOrThrow().anchor.getOrThrow())
         expect(YamlMappingStartEvent)
         while (peek() != YamlMappingEndEvent) {
-            n.children.append(parse())
-            n.children.append(parse())
+            n.children.getOrThrow().append(parse())
+            n.children.getOrThrow().append(parse())
         }
         expect(YamlMappingEndEvent)
         n
@@ -318,19 +318,19 @@ class Decoder {
     public var aliasCount = 0
     public var aliasDepth = 0
 
-    public var parser: Parser
+    public var parser: Parser = Parser()
 
     func SetStrict(strict: Bool): Unit {
         this.strict = strict
     }
 
-    func Decode(fn: Unit): Unit {
-        let d = NewDecoder(this.strict)
-        let node = this.parse.parse()
-        if(node){
-            printException()
-        }
-        d.unmarshal(node)
+    func Decode(fn: Any): Unit {
+        let d = Decoder(this.strict)
+        let node = this.parser.parse()
+        // if(node){
+        //     printException()
+        // }
+        d.unmarshal(node,(fn as JsonValue).getOrThrow())
         let terrlen = terrors.getOrThrow().size()
         if(terrlen > 0) {
             let issues = terrors.getOrThrow()[terrlen..terrors.getOrThrow().size()]
@@ -413,6 +413,7 @@ class Decoder {
         } catch (e1: Exception) {
             fail(e1)
         }
+        return true
     }
 
     /*
@@ -429,16 +430,16 @@ class Decoder {
      * @return Type of Bool
      * @since 0.28.4
      */
-    func prepare(n: Node, out: JsonValue): JsonValue*Bool*Bool {
+    func prepare(n: Node, out: JsonValue): (JsonValue, Bool, Bool) {
         if (n.tag.equals("")  && n.tag.isEmpty() && (n.value.equals("null") || n.value.equals("~") || n.value.equals("") && n.implicit)) {
 		    match (n.kind.getOrThrow()) {
                 case DecodeNodeT.ScalarNode => return (out, false, false)
                 case _ => ()
             } 
 	    }
-        var u = Unmarshaler(out)
-		var good: Bool = callUnmarshaler(n, u)
-		return (out, true, good)
+		// var good: Bool = callUnmarshaler(n, out)
+		// return (out, true, good)
+        return (out, true, true)
     }
 
     
@@ -456,7 +457,7 @@ class Decoder {
 	        case AliasNode => return alias(n, out)
             case _ => ()
 	    }
-	    var val:(JsonValue * Bool * Bool) = prepare(n, out)
+	    var val:(JsonValue, Bool, Bool) = prepare(n, out)
         var data: JsonValue = val[0]
         var unmarshaled: Bool = val[1]
         var good: Bool= val[2]
@@ -496,40 +497,42 @@ class Decoder {
 
     func scalar(n: Node, out: JsonValue): Bool {
 	    var tag: String
-	    var resolved: String
+	    var resolved: Any = ""
 	    if (n.tag.equals("") && !n.implicit) {
 		    tag = YamlStrTag
 		    resolved = n.value
 	    } else {
 		    var tempvalue = resolve(n.tag, n.value)
             tag = tempvalue[0]
-            resolved = tempvalue[1]
+            if (tempvalue[1] is String) {
+                resolved = tempvalue[1]
+            }
+
 		    if (tag.equals(YamlBinaryTag)) {
-                var data: Array<UInt8> = resolved.toUtf8Array()
+                var text: Array<UInt8> = (resolved as String).getOrThrow().toUtf8Array()
+                //UnmarshalText(text)
 		    }
 	    }
-        if (resolved.isEmpty()) {
+        if ((resolved as String).getOrThrow().isEmpty()) {
 			resetMap(out)
 		    return true
 	    }
-        var resolvedv: String = resolved
-		out.Set(resolvedv)
+        var resolvedv: String = (resolved as String).getOrThrow()
+		out.asArray().getOrThrow().add(JsonValue.fromStr(resolvedv))
 		return true
     }
 
     func sequence(n: Node, out: JsonValue): Bool {
 	    var l: Int64 = n.children.getOrThrow().size()
-		out = settableValueOf(Array<UInt8>(l,item: 0).toString())
+        out.asArray().getOrThrow().add(settableValueOf(Array<UInt8>(l,item: 0).toString()))
 	    let et: JsonValue = out
 	    var j: Int64 = 0
         var i: Int64 = 0
         while (i<l) {
             var e: JsonValue = et
 		    if (unmarshal(n.children.getOrThrow()[i], e)) {
-                var list: ArrayList<JsonValue> = ArrayList<JsonValue>()
-                list.add(out)
-                list.add(e)
-			    out = JsonValue.fromStr(outval)
+                out.asObject().getOrThrow().put(j.toString(),out)
+                j++
 		    }
             i++
         }
@@ -563,7 +566,7 @@ class Decoder {
 		    terrors.getOrThrow().append("line $(1line+1): key ${v.toString()} already set in map")
 		    return
 	    }
-	    out.put(k, v)        
+        out.asObject().getOrThrow().put(k.toString(),v)
     }
 
     func merge(n: Node, out: JsonValue) {

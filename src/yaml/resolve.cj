@@ -233,7 +233,7 @@ func resolve(tag: String, input: String): (String*Any) {
                 }
             }
         }
-        failf("cannot decode %s `%s` as a %s", shortTag(rtag), input, shortTag(tag))
+        failf("cannot decode %s `%s` as a %s", arr:[shortTag(rtag), input, shortTag(tag)])
         ()
     }
     return (YamlStrTag, input)

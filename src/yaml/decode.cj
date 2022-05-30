@@ -197,7 +197,7 @@ class Parser {
         } else {
             "unknown problem parsing YAML content"
         }
-        failf("%s%s", whe, msg)
+        failf("%s%s", arr:[whe, msg])
     }
 
     /*
@@ -258,7 +258,7 @@ class Parser {
         n.value = String(event.getOrThrow().anchor.getOrThrow())
         n.alias = doc.getOrThrow().anchors.getOrThrow()[n.value]
         match (n.alias) {
-            case None => failf("unknown anchor '%s' referenced", n.value)
+            case None => failf("unknown anchor '%s' referenced", arr:[n.value])
             case Some(r) => ()
         }
         expect(YamlAliasEvent)
@@ -317,6 +317,26 @@ class Decoder {
     public var decodeCount = 0
     public var aliasCount = 0
     public var aliasDepth = 0
+
+    public var parser: Parser
+
+    func SetStrict(strict: Bool): Unit {
+        this.strict = strict
+    }
+
+    func Decode(fn: Unit): Unit {
+        let d = NewDecoder(this.strict)
+        let node = this.parse.parse()
+        if(node){
+            printException()
+        }
+        d.unmarshal(node)
+        let terrlen = terrors.getOrThrow().size()
+        if(terrlen > 0) {
+            let issues = terrors.getOrThrow()[terrlen..terrors.getOrThrow().size()]
+            throw TypeException(issues)
+        }
+    }
 
     /**
      * The Function is init constructor
@@ -464,7 +484,7 @@ class Decoder {
 
     func alias(n: Node, out: JsonValue): Bool {
 	    if (aliases.getOrThrow().get(n).getOrThrow()) {
-		    failf("anchor '%s' value contains itself", n.value)
+		    failf("anchor '%s' value contains itself", arr:[n.value])
 	    }
 	    aliases.getOrThrow().put(n,true)
 	    aliasDepth++

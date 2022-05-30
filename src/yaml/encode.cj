@@ -61,6 +61,18 @@ class Encoder {
     public var flow = false
     public var doneInit = false
 
+    
+    public var encoder: Encoder
+
+    func Encode(v: HashMap<String, Int64>): Unit{
+        this.encoder.marshalDoc("", v)
+    }
+
+    public func Close(): Unit{
+        this.encoder.finish()
+    }
+
+
     /*
      * The Function is initialize
      *
@@ -117,7 +129,7 @@ class Encoder {
             if (msg == "") {
                 msg = "unknown problem generating YAML content"
             }
-            failf("%s", msg)
+            failf("%s", arr:[msg])
         }
     }
 

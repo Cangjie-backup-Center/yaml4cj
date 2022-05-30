@@ -134,37 +134,13 @@ func UnmarshalStrict(input: Array<UInt8>): JsonValue {
     return unmarshal(input, true)
 }
 
-public class Decoder {
-    public var strict: Bool = false
-    public var parser: Parser
-    public var terrors: ?collection.ArrayList<String> = None
-
-    func SetStrict(strict: Bool): Unit {
-        this.strict = strict
-    }
-
-    func Decode(fn: Unit): Unit {
-        let d = NewDecoder(this.strict)
-        let node = this.parse.parse()
-        if(node){
-            printException()
-        }
-        d.unmarshal(node)
-        let terrlen = terrors.getOrThrow().size()
-        if(terrlen > 0) {
-            let issues = terrors.getOrThrow()[terrlen..terrors.getOrThrow().size()]
-            throw TypeException(issues)
-        }
-    }
-
-}
-
+/*
 func NewDecoder(r: std.StringStram): Decoder {
     return Decoder{
         parser: newParserFromReader(r)
     }
 }
-
+*/
 func unmarshal(input: collection.ArrayList<UInt8>, strict: Bool): JsonValue {
     let d = newDecoder(strict)
     let p = Parser(input)
@@ -177,14 +153,20 @@ func unmarshal(input: collection.ArrayList<UInt8>, strict: Bool): JsonValue {
         }
 }
 
-func Marshal(in: HashMap<String, Int64>): Unit{
-    let e = newEncoder()
-    e.marshlDoc("", in)
+func Marshal(input: HashMap<String, Int64>): Unit{
+    let e = Encoder()
+    e.marshlDoc("", input)
     e.finish()
 }
 
-class Encoder {
-    public var encoder: encoder
+class YamlEncoder {
+    public var encoder: Encoder
+    public var input: Stream
+
+    public init(input: Stream){
+        this.encoder = Encoder()
+        this.input = input
+    }
 
     func Encode(v: HashMap<String, Int64>): Unit{
         this.encoder.marshalDoc("", v)
@@ -196,25 +178,35 @@ class Encoder {
 
 }
 
-func handleErr(err: error): Unit {
+func handleErr(err: Error): Unit {
     let v = recover();
     panic(v)
 }
 
-class yamlError {
-    public var err: error
+class YamlError <: RuntimeException {
+    public init(){
+        super()
+    }
+
+    public init(message: String){
+        super(message)
+    }
 }
 
-func fail(err: error): Unit{
-    panic(yamlError{err})
+func fail(err: Error): Unit{
+    throw YamlError(err.toString())
 }
 
-func failf(format: String, ): Unit{
-    panic(yamlError{printException("yaml： "+ format, )})
+func failf(format: String, arr!: Array<String>=[] ): Unit{
+    var massage = format
+    for(a in arr){
+        massage += a
+    }
+    throw YamlError(massage)
 }
 
 class TypeError{
-    public var Errors：String
+    public var Errors: String
 
     public func Error(): Unit{
         return println("yaml: unmarshal errors:\n  %s", strings.Join(this.Errors, "\n  "))
@@ -224,15 +216,15 @@ class TypeError{
 class structInfo{
     public var FieldsMap: fieldInfo = []
     public var FieldsList: fieldInfo = []
-    public var InlineMap: Int = 0
+    public var InlineMap: Int64 = 0
 }
 
 class fieldInfo{
     public var key: String = ""
-    public var Num: Int = 0
+    public var Num: Int64 = 0
     public var OmitEmpty: Bool = false
     public var Flow: Bool = false
-    public var Id: Int = 0
+    public var Id: Int64 = 0
     public var Inline = []
 }
 

@@ -102,7 +102,6 @@ public func Unmarshal(input: collection.ArrayList<UInt8>): JsonValue {
  * @since 0.28.4
  */
 class TypeException <: Exception {
-
     public var errors = collection.ArrayList<String>()
 
     /**
@@ -130,14 +129,18 @@ class TypeException <: Exception {
     }
 }
 
-func UnmarshalStrict(input: Array<UInt8>): JsonValue {
+func UnmarshalStrict(input: collection.ArrayList<UInt8>): JsonValue {
     return unmarshal(input, true)
 }
 
 public class Decoder {
     public var strict: Bool = false
-    public var parser: Parser
+    public var parser: ?Parser = None
     public var terrors: ?collection.ArrayList<String> = None
+
+    public init(parser: Parser) {
+        this.parser = parser
+    }
 
     func SetStrict(strict: Bool): Unit {
         this.strict = strict
@@ -146,23 +149,20 @@ public class Decoder {
     func Decode(fn: Unit): Unit {
         let d = NewDecoder(this.strict)
         let node = this.parse.parse()
-        if(node){
+        if (node) {
             printException()
         }
         d.unmarshal(node)
         let terrlen = terrors.getOrThrow().size()
-        if(terrlen > 0) {
+        if (terrlen > 0) {
             let issues = terrors.getOrThrow()[terrlen..terrors.getOrThrow().size()]
             throw TypeException(issues)
         }
     }
-
 }
 
-func NewDecoder(r: std.StringStram): Decoder {
-    return Decoder{
-        parser: newParserFromReader(r)
-    }
+func NewDecoder(r: StringStream): Decoder {
+    Decoder(Parser(r))
 }
 
 func unmarshal(input: collection.ArrayList<UInt8>, strict: Bool): JsonValue {
@@ -171,63 +171,72 @@ func unmarshal(input: collection.ArrayList<UInt8>, strict: Bool): JsonValue {
     let node = p.parse()
     d.unmarshal(node)
     let terrlen = terrors.getOrThrow().size()
-        if(terrlen > 0) {
-            let issues = terrors.getOrThrow()[terrlen..terrors.getOrThrow().size()]
-            throw TypeException(issues)
-        }
+    if (terrlen > 0) {
+        let issues = terrors.getOrThrow()[terrlen..terrors.getOrThrow().size()]
+        throw TypeException(issues)
+    }
 }
 
-func Marshal(in: HashMap<String, Int64>): Unit{
+func Marshal(input: HashMap<String, Int64>): Unit {
     let e = newEncoder()
-    e.marshlDoc("", in)
+    e.marshlDoc("", input)
     e.finish()
 }
 
 class Encoder {
-    public var encoder: encoder
+    public var encoder: ?encoder=None
 
-    func Encode(v: HashMap<String, Int64>): Unit{
-        this.encoder.marshalDoc("", v)
+    func Encode(v: HashMap<String, Int64>): Unit {
+        this.encoder.getOrThrow().marshalDoc("", v)
     }
 
-    public func Close(): Unit{
-        this.encoder.finish()
-    }
-
-}
-
-func handleErr(err: error): Unit {
-    let v = recover();
-    panic(v)
-}
-
-class yamlError {
-    public var err: error
-}
-
-func fail(err: error): Unit{
-    panic(yamlError{err})
-}
-
-func failf(format: String, ): Unit{
-    panic(yamlError{printException("yaml： "+ format, )})
-}
-
-class TypeError{
-    public var Errors：String
-
-    public func Error(): Unit{
-        return println("yaml: unmarshal errors:\n  %s", strings.Join(this.Errors, "\n  "))
+    public func Close(): Unit {
+        this.encoder.getOrThrow().finish()
     }
 }
 
-class structInfo{
+func handleErr(err: Exception): Unit {
+    if (err is yamlError) {
+        // TODO
+    }
+    else {
+        throw err
+    }
+}
+
+class yamlError <: Exception {
+    public init() {
+        super()
+    }
+
+    public init(msg: String) {
+        super(msg)
+    }
+}
+
+func fail(err: Exception): Unit {
+    throw err
+}
+
+func failf(msg: String): Unit {
+    throw yamlError(msg)
+}
+
+class TypeError {
+    public var Errors: String
+
+    public func Error(): Unit {
+        println("yaml: unmarshal errors:\n  %s", strings.Join(this.Errors, "\n  "))
+    }
+}
+
+class structInfo {
     public var FieldsMap: fieldInfo = []
     public var FieldsList: fieldInfo = []
     public var InlineMap: Int = 0
 }
 
-class fieldInfo{
+class fieldInfo {
     public var key: String = ""
     public var Num: Int = 0
     public var OmitEmpty: Bool = false
@@ -236,8 +245,6 @@ class fieldInfo{
     public var Inline = []
 }
 
-
-
 func FutureLineWrap() {
-	disableLineWrapping = true
+    disableLineWrapping = true
 }

@@ -78,7 +78,7 @@ class Parser {
     public var doc: ?Node = None
     public var doneInit: Bool = false
 
-    public Parser() {}
+    public init() {}
 
     /**
      * The Function is init constructor
@@ -133,7 +133,8 @@ class Parser {
         match (getEventType()) {
             case YamlNoEvent =>
                 {
-                    let pb = Box<YamlEventT>(this.event.getOrDefault({YamlEventT()}))
+                    let event  = this.event??YamlEventT()
+                    let pb = Box<YamlEventT>(event)
                     yamlEventDelete(pb)
                     this.event = Some(pb.value)
                 }

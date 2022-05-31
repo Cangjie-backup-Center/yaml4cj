@@ -11,6 +11,8 @@ package yaml
 from encoding import json.*
 from std import io.*
 
+public let EOF = Exception()
+
 type MapSlice = collection.ArrayList<MapItem>
 
 /*
@@ -135,24 +137,25 @@ func UnmarshalStrict(input: collection.ArrayList<UInt8>): JsonValue {
 
 public class Decoder {
     public var strict: Bool = false
-    public var parser: ?Parser = None
+    public var parser: Parser
     public var terrors: ?collection.ArrayList<String> = None
 
-    public init(parser: Parser) {
-        this.parser = parser
+    public init(r: StringStream) {
+        this.parser = Parser(r)
     }
 
     func SetStrict(strict: Bool): Unit {
         this.strict = strict
     }
 
-    func Decode(fn: Unit): Unit {
-        let d = NewDecoder(this.strict)
-        let node = this.parse.parse()
-        if (node) {
-            printException()
+    func Decode(v: JsonValue): Unit {
+        let d = decoder(this.strict)
+        let node = this.parser.parse()
+        match (node.kind) {
+            case None => throw EOF
+            case Some(r) => ()
         }
-        d.unmarshal(node)
+        d.unmarshal(node, v)
         let terrlen = terrors.getOrThrow().size()
         if (terrlen > 0) {
             let issues = terrors.getOrThrow()[terrlen..terrors.getOrThrow().size()]
@@ -161,30 +164,28 @@ public class Decoder {
     }
 }
 
-func NewDecoder(r: StringStream): Decoder {
-    Decoder(Parser(r))
-}
-
 func unmarshal(input: collection.ArrayList<UInt8>, strict: Bool): JsonValue {
-    let d = newDecoder(strict)
+    let d = decoder(strict)
     let p = Parser(input)
     let node = p.parse()
-    d.unmarshal(node)
-    let terrlen = terrors.getOrThrow().size()
+    let v = JsonObject()
+    d.unmarshal(node, v)
+    let terrlen = d.terrors.getOrThrow().size()
     if (terrlen > 0) {
-        let issues = terrors.getOrThrow()[terrlen..terrors.getOrThrow().size()]
+        let issues = d.terrors.getOrThrow()[terrlen..d.terrors.getOrThrow().size()]
         throw TypeException(issues)
     }
+    v
 }
 
 func Marshal(input: HashMap<String, Int64>): Unit {
     let e = newEncoder()
-    e.marshlDoc("", input)
+    e.marshalDoc("", input)
     e.finish()
 }
 
 class Encoder {
-    public var encoder: ?encoder=None
+    public var encoder: ?encoder = None
 
     func Encode(v: HashMap<String, Int64>): Unit {
         this.encoder.getOrThrow().marshalDoc("", v)
@@ -222,27 +223,27 @@ func failf(msg: String): Unit {
     throw yamlError(msg)
 }
 
-class TypeError {
-    public var Errors: String
+class TypeError <: Exception {
+    public var Errors: Array<String> = []
 
-    public func Error(): Unit {
-        println("yaml: unmarshal errors:\n  %s", strings.Join(this.Errors, "\n  "))
+    public init(err: Array<String>) {
+        super("yaml: unmarshal errors:\n ${String.join(err, delimiter: "\n  ")}")
     }
 }
 
 class structInfo {
-    public var FieldsMap: fieldInfo = []
-    public var FieldsList: fieldInfo = []
-    public var InlineMap: Int = 0
+    public var FieldsMap: collection.HashMap<String, fieldInfo> = collection.HashMap<String, fieldInfo>()
+    public var FieldsList: collection.ArrayList<fieldInfo> = collection.ArrayList<fieldInfo>()
+    public var InlineMap: Int64 = 0
 }
 
 class fieldInfo {
     public var key: String = ""
-    public var Num: Int = 0
+    public var Num: Int64 = 0
     public var OmitEmpty: Bool = false
     public var Flow: Bool = false
-    public var Id: Int = 0
-    public var Inline = []
+    public var Id: Int64 = 0
+    public var Inline: Array<Int64> = []
 }
 
 func FutureLineWrap() {

@@ -554,7 +554,7 @@ class YamlTokenT {
      * @since 0.28.4
      */
     public func getStartMark(): YamlMarkT {
-        let value = this.startMark.getOrDefault({YamlMarkT()})
+        let value = this.startMark??YamlMarkT()
         this.startMark = Some(value)
         value
     }
@@ -566,7 +566,7 @@ class YamlTokenT {
      * @since 0.28.4
      */
     public func getEndMark(): YamlMarkT {
-        let value = this.endMark.getOrDefault({YamlMarkT()})
+        let value = this.endMark??YamlMarkT()
         this.endMark = Some(value)
         value
     }
@@ -578,7 +578,7 @@ class YamlTokenT {
      * @since 0.28.4
      */
     public func getValue(): collection.ArrayList<UInt8> {
-        let value = this.value.getOrDefault({collection.ArrayList<UInt8>()})
+        let value = this.value??collection.ArrayList<UInt8>()
         this.value = Some(value)
         value
     }
@@ -590,7 +590,7 @@ class YamlTokenT {
      * @since 0.28.4
      */
     public func getSuffix(): collection.ArrayList<UInt8> {
-        let value = this.suffix.getOrDefault({collection.ArrayList<UInt8>()})
+        let value = this.suffix??collection.ArrayList<UInt8>()
         this.suffix = Some(value)
         value
     }
@@ -602,7 +602,7 @@ class YamlTokenT {
      * @since 0.28.4
      */
     public func getPrefix(): collection.ArrayList<UInt8> {
-        let value = this.prefix.getOrDefault({collection.ArrayList<UInt8>()})
+        let value = this.prefix??collection.ArrayList<UInt8>()
         this.prefix = Some(value)
         value
     }

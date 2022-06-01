@@ -9,8 +9,9 @@
 package yaml
 
 from std import collection.*
+from encoding import base64.*
 
-enum DecodeNodeT <: ToString {
+public enum DecodeNodeT <: ToString {
     DocumentNode | MappingNode | SequenceNode | ScalarNode | AliasNode
 
     public func toString(): String {
@@ -45,8 +46,8 @@ public class Node {
     public var alias: ?Node = None
     public var value: String = ""
     public var implicit: Bool = false
-    public var children: ?collection.ArrayList<Node> = None
-    public var anchors: ?collection.HashMap<String, Node> = None
+    public var children: collection.ArrayList<Node> = collection.ArrayList<Node>()
+    public var anchors: collection.HashMap<String, Node> = collection.HashMap<String, Node>()
 }
 
 extend Node <: Hashable & Equatable<Node> {
@@ -132,13 +133,13 @@ public class Parser {
     func destory() {
         match (getEventType()) {
             case YamlNoEvent =>
-                {
-                    let event  = this.event??YamlEventT()
+                @overflowSaturating{
+                    let event = this.event ?? YamlEventT()
                     let pb = Box<YamlEventT>(event)
                     yamlEventDelete(pb)
                     this.event = Some(pb.value)
                 }
-            case _ => {}
+            case _ => @overflowSaturating{}
         }
         let pb = Box<Option<YamlParserT>>(this.parser)
         yamlParserDelete(pb)
@@ -230,7 +231,7 @@ public class Parser {
      */
     func anchor(n: Node, anchor: collection.ArrayList<UInt8>) {
         if (anchor.size() > 0) {
-            doc.getOrThrow().anchors.getOrThrow()[String.fromUtf8(Array<UInt8>(anchor))] = n
+            doc.getOrThrow().anchors[String.fromUtf8(Array<UInt8>(anchor))] = n
         }
     }
 
@@ -268,7 +269,7 @@ public class Parser {
         n.anchors = HashMap<String, Node>()
         this.doc = n
         expect(YamlDocumentStartEvent)
-        n.children.getOrThrow().append(parse())
+        n.children.append(parse())
         expect(YamlDocumentEndEvent)
         n
     }
@@ -276,7 +277,7 @@ public class Parser {
     func alias(): Node {
         let n = node(AliasNode)
         n.value = String.fromUtf8(Array<UInt8>(event.getOrThrow().anchor.getOrThrow()))
-        n.alias = doc.getOrThrow().anchors.getOrThrow()[n.value]
+        n.alias = doc.getOrThrow().anchors[n.value]
         match (n.alias) {
             case None => failf("unknown anchor '${n.value}' referenced")
             case Some(r) => ()
@@ -300,7 +301,7 @@ public class Parser {
         anchor(n, event.getOrThrow().anchor.getOrThrow())
         expect(YamlSequenceStartEvent)
         while (peek() != YamlSequenceEndEvent) {
-            n.children.getOrThrow().append(parse())
+            n.children.append(parse())
         }
         expect(YamlSequenceEndEvent)
         n
@@ -311,8 +312,8 @@ public class Parser {
         anchor(n, event.getOrThrow().anchor.getOrThrow())
         expect(YamlMappingStartEvent)
         while (peek() != YamlMappingEndEvent) {
-            n.children.getOrThrow().append(parse())
-            n.children.getOrThrow().append(parse())
+            n.children.append(parse())
+            n.children.append(parse())
         }
         expect(YamlMappingEndEvent)
         n
@@ -321,6 +322,52 @@ public class Parser {
 
 enum MapType {
     MapItemT | DurationT | DefaultMapT | InterfaceT | TimeT
+}
+
+func sameJsonType(a:JsonValue,b:JsonValue):Bool{
+   ( match(a.asBool()){
+        case None=>false
+        case Some(r)=>true
+    }&&match(b.asBool()){
+        case None=>false
+        case Some(r)=>true
+    }
+   ) && ( match(a.asInt()){
+        case None=>false
+        case Some(r)=>true
+    }&&match(b.asInt()){
+        case None=>false
+        case Some(r)=>true
+    }
+   ) && ( match(a.asFloat()){
+        case None=>false
+        case Some(r)=>true
+    }&&match(b.asFloat()){
+        case None=>false
+        case Some(r)=>true
+    }
+   ) && ( match(a.asString()){
+        case None=>false
+        case Some(r)=>true
+    }&&match(b.asString()){
+        case None=>false
+        case Some(r)=>true
+    }
+   )&&( match(a.asArray()){
+        case None=>false
+        case Some(r)=>true
+    }&&match(b.asArray()){
+        case None=>false
+        case Some(r)=>true
+    }
+   )&&( match(a.asObject()){
+        case None=>false
+        case Some(r)=>true
+    }&&match(b.asObject()){
+        case None=>false
+        case Some(r)=>true
+    }
+   )
 }
 
 /*
@@ -477,9 +524,9 @@ class decoder {
     }
 
     func document(n: Node, out: JsonValue): Bool {
-        if (n.children.getOrThrow().size() == 1) {
+        if (n.children.size() == 1) {
             doc = n
-            unmarshal(n.children.getOrThrow()[0], out)
+            unmarshal(n.children[0], out)
             return true
         }
         return false
@@ -499,24 +546,29 @@ class decoder {
 
     func scalar(n: Node, out: JsonValue): Bool {
         var tag: String
-        var resolved: String
+        var resolved: JsonValue = JsonNull()
         if (n.tag.equals("") && !n.implicit) {
             tag = YamlStrTag
-            resolved = n.value
+            resolved = JsonString(n.value)
         } else {
             var tempvalue = resolve(n.tag, n.value)
             tag = tempvalue[0]
             resolved = tempvalue[1]
             if (tag.equals(YamlBinaryTag)) {
-                var data: Array<UInt8> = resolved.toUtf8Array()
+                var data = fromBase64String(resolved.toString())
+                match (data) {
+                    case None => failf("!!binary value contains invalid base64 data")
+                    case Some(r) => resolved = JsonString(String.fromUtf8(r))
+                }
             }
         }
-        if (resolved.isEmpty()) {
+        if (resolved is JsonNull) {
             resetMap(out)
             return true
         }
-        var resolvedv: String = resolved
-        out.Set(resolvedv)
+        if(sameJsonType(out,resolved)){
+            
+        }
         return true
     }
 

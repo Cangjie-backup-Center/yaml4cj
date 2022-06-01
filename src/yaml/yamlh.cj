@@ -273,7 +273,7 @@ enum YamlErrorTypeT <: ToString {
  * @author changeden
  * @since 0.28.4
  */
-class YamlMarkT {
+public class YamlMarkT {
     public var index: Int64 = 0
     public var line: Int64 = 0
     public var column: Int64 = 0
@@ -554,7 +554,7 @@ class YamlTokenT {
      * @since 0.28.4
      */
     public func getStartMark(): YamlMarkT {
-        let value = this.startMark??YamlMarkT()
+        let value = this.startMark ?? YamlMarkT()
         this.startMark = Some(value)
         value
     }
@@ -566,7 +566,7 @@ class YamlTokenT {
      * @since 0.28.4
      */
     public func getEndMark(): YamlMarkT {
-        let value = this.endMark??YamlMarkT()
+        let value = this.endMark ?? YamlMarkT()
         this.endMark = Some(value)
         value
     }
@@ -578,7 +578,7 @@ class YamlTokenT {
      * @since 0.28.4
      */
     public func getValue(): collection.ArrayList<UInt8> {
-        let value = this.value??collection.ArrayList<UInt8>()
+        let value = this.value ?? collection.ArrayList<UInt8>()
         this.value = Some(value)
         value
     }
@@ -590,7 +590,7 @@ class YamlTokenT {
      * @since 0.28.4
      */
     public func getSuffix(): collection.ArrayList<UInt8> {
-        let value = this.suffix??collection.ArrayList<UInt8>()
+        let value = this.suffix ?? collection.ArrayList<UInt8>()
         this.suffix = Some(value)
         value
     }
@@ -602,7 +602,7 @@ class YamlTokenT {
      * @since 0.28.4
      */
     public func getPrefix(): collection.ArrayList<UInt8> {
-        let value = this.prefix??collection.ArrayList<UInt8>()
+        let value = this.prefix ?? collection.ArrayList<UInt8>()
         this.prefix = Some(value)
         value
     }
@@ -917,7 +917,7 @@ public class YamlEventT {
      * @since 0.28.4
      */
     public func getEncoding() {
-        this.encoding.getOrDefault({YamlAnyEncoding})
+        this.encoding ?? YamlAnyEncoding
     }
 
     /**
@@ -927,7 +927,7 @@ public class YamlEventT {
      * @since 0.28.4
      */
     public func getAnchor(): collection.ArrayList<UInt8> {
-        let value = this.anchor.getOrDefault({collection.ArrayList<UInt8>()})
+        let value = this.anchor ?? collection.ArrayList<UInt8>()
         this.anchor = Some(value)
         value
     }
@@ -939,7 +939,7 @@ public class YamlEventT {
      * @since 0.28.4
      */
     public func getTag(): collection.ArrayList<UInt8> {
-        let value = this.tag.getOrDefault({collection.ArrayList<UInt8>()})
+        let value = this.tag ?? collection.ArrayList<UInt8>()
         this.tag = Some(value)
         value
     }
@@ -951,25 +951,25 @@ public class YamlEventT {
      * @since 0.28.4
      */
     public func getTagDirectives(): collection.ArrayList<YamlTagDirectiveT> {
-        let value = this.tagDirectives.getOrDefault({collection.ArrayList<YamlTagDirectiveT>()})
+        let value = this.tagDirectives ?? collection.ArrayList<YamlTagDirectiveT>()
         this.tagDirectives = Some(value)
         value
     }
 
     public func getValue(): collection.ArrayList<UInt8> {
-        let value = this.value.getOrDefault({collection.ArrayList<UInt8>()})
+        let value = this.value ?? collection.ArrayList<UInt8>()
         this.value = Some(value)
         value
     }
 
     public func getStartMark() {
-        let value = this.startMark.getOrDefault({YamlMarkT()})
+        let value = this.startMark ?? YamlMarkT()
         this.startMark = Some(value)
         value
     }
 
     public func getEndMark() {
-        let value = this.endMark.getOrDefault({YamlMarkT()})
+        let value = this.endMark ?? YamlMarkT()
         this.endMark = Some(value)
         value
     }

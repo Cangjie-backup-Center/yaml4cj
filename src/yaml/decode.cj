@@ -37,7 +37,7 @@ enum DecodeNodeT <: ToString {
  * @author changeden
  * @since 0.28.4
  */
-class Node {
+public class Node {
     public var kind: ?DecodeNodeT = None
     public var line: Int64 = 0
     public var column: Int64 = 0
@@ -72,7 +72,7 @@ extend Node <: Hashable & Equatable<Node> {
  * @author changeden
  * @since 0.28.4
  */
-class Parser {
+public class Parser {
     public var parser: ?YamlParserT = None
     public var event: ?YamlEventT = None
     public var doc: ?Node = None
@@ -339,24 +339,6 @@ class decoder {
     public var aliasDepth = 0
 
     public var parser: Parser = Parser()
-
-    func SetStrict(strict: Bool): Unit {
-        this.strict = strict
-    }
-
-    func Decode(fn: Any): Unit {
-        let d = Decoder(this.strict)
-        let node = this.parser.parse()
-        // if(node){
-        //     printException()
-        // }
-        d.unmarshal(node,(fn as JsonValue).getOrThrow())
-        let terrlen = terrors.getOrThrow().size()
-        if(terrlen > 0) {
-            let issues = terrors.getOrThrow()[terrlen..terrors.getOrThrow().size()]
-            throw TypeException(issues)
-        }
-    }
 
     /**
      * The Function is init constructor

@@ -669,7 +669,7 @@ enum YamlEventTypeT <: ToString {
  * @author changeden
  * @since 0.28.4
  */
-class YamlEventT {
+public class YamlEventT {
     public var typ: ?YamlEventTypeT = None
     public var startMark: ?YamlMarkT = None
     public var endMark: ?YamlMarkT = None
@@ -1227,7 +1227,7 @@ type YamlReadHandlerT = (YamlParserT, Array<UInt8>) -> ((Int64,Bool))
  * @author changeden
  * @since 0.28.4
  */
-class YamlParserT {
+public class YamlParserT {
     public var error: ?YamlErrorTypeT = None
     public var problem: String = ""
 

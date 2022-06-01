@@ -916,9 +916,11 @@ func yamlEmitterEmitSequenceStart(emitter: YamlEmitterT, event: YamlEventT): Boo
     }
     if (emitter.flowLevel > 0 || emitter.canonical || event.sequenceStyle() == YamlFlowSequenceStyle ||
         yamlEmitterCheckEmptySequence(emitter)) {
-        emitter.setState(YamlEmitFlowSequenceFirstItemState)
-    } else {
-        emitter.setState(YamlEmitBlockSequenceFirstItemState)
+        emitter.setState(YamlEmitFlowSequenceFirstItemState) //编译警告
+    }
+    if (!(emitter.flowLevel > 0 || emitter.canonical || event.sequenceStyle() == YamlFlowSequenceStyle ||
+        yamlEmitterCheckEmptySequence(emitter))) {
+        emitter.setState(YamlEmitBlockSequenceFirstItemState) //编译警告
     }
     true
 }
@@ -940,9 +942,11 @@ func yamlEmitterEmitMappingStart(emitter: YamlEmitterT, event: YamlEventT): Bool
     }
     if (emitter.flowLevel > 0 || emitter.canonical || event.mappingStyle() == YamlFlowMappingStyle ||
         yamlEmitterCheckEmptyMapping(emitter)) {
-        emitter.setState(YamlEmitFlowMappingFirstKeyState)
-    } else {
-        emitter.setState(YamlEmitBlockMappingFirstKeyState)
+        emitter.setState(YamlEmitFlowMappingFirstKeyState)  //编译警告
+    }
+    if (!(emitter.flowLevel > 0 || emitter.canonical || event.mappingStyle() == YamlFlowMappingStyle ||
+        yamlEmitterCheckEmptyMapping(emitter))) {
+        emitter.setState(YamlEmitBlockMappingFirstKeyState) //编译警告
     }
     true
 }

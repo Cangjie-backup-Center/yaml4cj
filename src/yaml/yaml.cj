@@ -94,8 +94,8 @@ interface Marshaler {
  * @return Type of JsonValue
  * @since 0.28.4
  */
-public func Unmarshal(input: collection.ArrayList<UInt8>): JsonValue {
-    return unmarshal(input, false)
+public func Unmarshal(input: collection.ArrayList<UInt8>, out: Any) {
+    unmarshal(input, out, false)
 }
 
 /*

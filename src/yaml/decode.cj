@@ -125,7 +125,7 @@ class Parser {
         this.doneInit = true
     }
 
-    func getEventType() {
+    func getEventType(): YamlEventTypeT {
         event.getOrThrow().typ.getOrThrow()
     }
 
@@ -337,6 +337,26 @@ class decoder {
     public var decodeCount = 0
     public var aliasCount = 0
     public var aliasDepth = 0
+
+    public var parser: Parser = Parser()
+
+    func SetStrict(strict: Bool): Unit {
+        this.strict = strict
+    }
+
+    func Decode(fn: Any): Unit {
+        let d = Decoder(this.strict)
+        let node = this.parser.parse()
+        // if(node){
+        //     printException()
+        // }
+        d.unmarshal(node,(fn as JsonValue).getOrThrow())
+        let terrlen = terrors.getOrThrow().size()
+        if(terrlen > 0) {
+            let issues = terrors.getOrThrow()[terrlen..terrors.getOrThrow().size()]
+            throw TypeException(issues)
+        }
+    }
 
     /**
      * The Function is init constructor

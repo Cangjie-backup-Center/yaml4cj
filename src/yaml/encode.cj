@@ -61,6 +61,18 @@ class encoder {
     public var flow = false
     public var doneInit = false
 
+    
+    public var encoder: Encoder = Encoder()
+
+    func Encode(v: HashMap<String, Int64>): Unit{
+        this.encoder.marshalDoc("", v)
+    }
+
+    public func Close(): Unit{
+        this.encoder.finish()
+    }
+
+
     /*
      * The Function is initialize
      *
@@ -128,6 +140,7 @@ class encoder {
      * @param input of Any
      *
      * @since 0.28.4
+    
      */
     public func marshalDoc(tag: String, input: Any) {
         initialize()

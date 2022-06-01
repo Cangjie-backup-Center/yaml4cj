@@ -8,9 +8,9 @@
  */
 package yaml
 
-let bomUTF8 = Array<Char>(['ï', '»', '¿'])
-let bomUTF16LE = Array<Char>(['ÿ', 'þ'])
-let bomUTF16BE = Array<Char>(['þ', 'ÿ'])
+let bomUTF8 = ArrayList<Char>(['ï', '»', '¿'])
+let bomUTF16LE = ArrayList<Char>(['ÿ', 'þ'])
+let bomUTF16BE = ArrayList<Char>(['þ', 'ÿ'])
 
 /*
  * Set the reader error and return 0.

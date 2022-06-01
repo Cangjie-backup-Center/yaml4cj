@@ -554,7 +554,7 @@ class YamlTokenT {
      * @since 0.28.4
      */
     public func getStartMark(): YamlMarkT {
-        let value = this.startMark.getOrDefault({YamlMarkT()})
+        let value = this.startMark??YamlMarkT()
         this.startMark = Some(value)
         value
     }
@@ -566,7 +566,7 @@ class YamlTokenT {
      * @since 0.28.4
      */
     public func getEndMark(): YamlMarkT {
-        let value = this.endMark.getOrDefault({YamlMarkT()})
+        let value = this.endMark??YamlMarkT()
         this.endMark = Some(value)
         value
     }
@@ -578,7 +578,7 @@ class YamlTokenT {
      * @since 0.28.4
      */
     public func getValue(): collection.ArrayList<UInt8> {
-        let value = this.value.getOrDefault({collection.ArrayList<UInt8>()})
+        let value = this.value??collection.ArrayList<UInt8>()
         this.value = Some(value)
         value
     }
@@ -590,7 +590,7 @@ class YamlTokenT {
      * @since 0.28.4
      */
     public func getSuffix(): collection.ArrayList<UInt8> {
-        let value = this.suffix.getOrDefault({collection.ArrayList<UInt8>()})
+        let value = this.suffix??collection.ArrayList<UInt8>()
         this.suffix = Some(value)
         value
     }
@@ -602,7 +602,7 @@ class YamlTokenT {
      * @since 0.28.4
      */
     public func getPrefix(): collection.ArrayList<UInt8> {
-        let value = this.prefix.getOrDefault({collection.ArrayList<UInt8>()})
+        let value = this.prefix??collection.ArrayList<UInt8>()
         this.prefix = Some(value)
         value
     }
@@ -962,9 +962,15 @@ class YamlEventT {
         value
     }
 
-    public func getStartMark(): YamlMarkT {
+    public func getStartMark() {
         let value = this.startMark.getOrDefault({YamlMarkT()})
         this.startMark = Some(value)
+        value
+    }
+
+    public func getEndMark() {
+        let value = this.endMark.getOrDefault({YamlMarkT()})
+        this.endMark = Some(value)
         value
     }
 }
@@ -986,7 +992,7 @@ public let YamlDefaultScalarTag = YamlStrTag
 public let YamlDefaultSequenceTag = YamlSeqTag
 public let YamlDefaultMappingTag = YamlMapTag
 
-enum YamlNodeTypeT {
+enum YamlNodeTypeT <: ToString {
     YamlNoNode | YamlScalarNode | YamlSequenceNode | YamlMappingNode
 
     public func toString(): String {
@@ -1033,12 +1039,12 @@ record YamlNodePairT {
 record YamlNodeScalarT {
     public var value: ?collection.ArrayList<UInt8> = None
     public var length: Int64 = 0
-    public var style: YamlScalarStyleT = YamlScalarStyleT.YamlAnyScalarStyle
+    public var style: YamlScalarStyleT = YamlAnyScalarStyle
 }
 
 record YamlNodeSequenceT {
     public var itemsData: ?collection.ArrayList<YamlNodeItemT> = None
-    public var style: YamlSequenceStyleT = YamlSequenceStyleT.YamlAnySequenceStyle
+    public var style: YamlSequenceStyleT = YamlAnySequenceStyle
 }
 
 record YamlNodeMappingT {
@@ -1212,7 +1218,7 @@ class YamlAliasDataT {
     public var mark: ?YamlMarkT = None
 }
 
-type YamlReadHandlerT = (YamlParserT, Array<UInt8>) -> (Int64, Bool)
+type YamlReadHandlerT = (YamlParserT, Array<UInt8>) -> ((Int64,Bool))
 
 /*
  * The parser structure.

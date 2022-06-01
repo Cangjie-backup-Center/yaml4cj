@@ -54,7 +54,7 @@ interface jsonNumber {
  * @author changeden
  * @since 0.28.4
  */
-class Encoder {
+class encoder {
     public var emitter: ?YamlEmitterT = None
     public var event: ?YamlEventT = None
     public var out: collection.ArrayList<UInt8> = collection.ArrayList<UInt8>()
@@ -129,7 +129,7 @@ class Encoder {
             if (msg == "") {
                 msg = "unknown problem generating YAML content"
             }
-            failf("%s", arr:[msg])
+            failf( msg)
         }
     }
 
@@ -356,8 +356,8 @@ class Encoder {
  * @return Type of Encoder
  * @since 0.28.4
  */
-func newEncoder(): Encoder {
-    let e = Encoder()
+func newEncoder(): encoder {
+    let e = encoder()
     let emitter = yamlEmitterInitialize()
     e.emitter = emitter
     yamlEmitterSetOutputString(emitter, e.out)
@@ -373,8 +373,8 @@ func newEncoder(): Encoder {
  * @return Type of Encoder
  * @since 0.28.4
  */
-func newEncoderWithWriter(w: io.StringStream): Encoder {
-    let e = Encoder()
+func newEncoderWithWriter(w: io.StringStream): encoder {
+    let e = encoder()
     let emitter = yamlEmitterInitialize()
     e.emitter = emitter
     yamlEmitterSetOutputWriter(emitter, w)

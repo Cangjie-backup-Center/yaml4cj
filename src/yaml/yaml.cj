@@ -147,19 +147,20 @@ public class Decoder {
         this.strict = strict
     }
 
-    public func decode(v: JsonValue): Unit {
+    public func decode(): JsonValue {
         let d = decoder(this.strict)
         let node = this.parser.parse()
         match (node.kind) {
             case None => throw EOF
             case Some(r) => ()
         }
-        d.unmarshal(node, v)
+        let (_, v) = d.unmarshal(node)
         let terrlen = d.terrors.getOrThrow().size()
         if (terrlen > 0) {
             let issues = d.terrors.getOrThrow()[terrlen..d.terrors.getOrThrow().size()]
             throw TypeException(issues)
         }
+        v
     }
 }
 
@@ -167,8 +168,7 @@ func unmarshal(input: collection.ArrayList<UInt8>, strict: Bool): JsonValue {
     let d = decoder(strict)
     let p = Parser(input)
     let node = p.parse()
-    let v = JsonObject()
-    d.unmarshal(node, v)
+    let (_, v) = d.unmarshal(node)
     let terrlen = d.terrors.getOrThrow().size()
     if (terrlen > 0) {
         let issues = d.terrors.getOrThrow()[terrlen..d.terrors.getOrThrow().size()]

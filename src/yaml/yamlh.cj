@@ -16,7 +16,7 @@ from std import io.*
  * @author changeden
  * @since 0.28.4
  */
-class YamlVersionDirectiveT {
+public class YamlVersionDirectiveT {
     public var major: Int8 = 0
     public var minor: Int8 = 0
 
@@ -82,7 +82,7 @@ class YamlVersionDirectiveT {
  * @author changeden
  * @since 0.28.4
  */
-class YamlTagDirectiveT {
+public class YamlTagDirectiveT {
     public var handle: collection.ArrayList<UInt8>
     public var prefix: collection.ArrayList<UInt8>
 
@@ -140,7 +140,7 @@ class YamlTagDirectiveT {
     }
 }
 
-enum YamlEncodingT <: ToString {
+public enum YamlEncodingT <: ToString {
     YamlAnyEncoding | YamlUtf8Encoding | YamlUtf16leEncoding | YamlUtf16beEncoding
 
     /**
@@ -220,7 +220,7 @@ enum YamlBreakT <: ToString {
     }
 }
 
-enum YamlErrorTypeT <: ToString {
+public enum YamlErrorTypeT <: ToString {
     YamlNoError |
     YamlMemoryError |
     YamlReaderError |
@@ -284,9 +284,9 @@ public class YamlMarkT {
  * @author changeden
  * @since 0.28.4
  */
-interface YamlStyleT {}
+public interface YamlStyleT {}
 
-enum YamlScalarStyleT <: YamlStyleT & ToString {
+public enum YamlScalarStyleT <: YamlStyleT & ToString {
     YamlAnyScalarStyle |
     YamlPlainScalarStyle |
     YamlSingleQuotedScalarStyle |
@@ -330,7 +330,7 @@ enum YamlScalarStyleT <: YamlStyleT & ToString {
     }
 }
 
-enum YamlSequenceStyleT <: YamlStyleT & ToString {
+public enum YamlSequenceStyleT <: YamlStyleT & ToString {
     YamlAnySequenceStyle | YamlBlockSequenceStyle | YamlFlowSequenceStyle
 
     public func toString(): String {
@@ -366,7 +366,7 @@ enum YamlSequenceStyleT <: YamlStyleT & ToString {
     }
 }
 
-enum YamlMappingStyleT <: YamlStyleT & ToString {
+public enum YamlMappingStyleT <: YamlStyleT & ToString {
     YamlAnyMappingStyle | YamlBlockMappingStyle | YamlFlowMappingStyle
 
     public func toString(): String {
@@ -402,7 +402,7 @@ enum YamlMappingStyleT <: YamlStyleT & ToString {
     }
 }
 
-enum YamlTokenTypeT <: YamlStyleT & ToString {
+public enum YamlTokenTypeT <: YamlStyleT & ToString {
     YamlNoToken |
     YamlStreamStartToken |
     YamlStreamEndToken |
@@ -485,7 +485,7 @@ enum YamlTokenTypeT <: YamlStyleT & ToString {
  * @author changeden
  * @since 0.28.4
  */
-class YamlTokenT {
+public class YamlTokenT {
     public var typ: ?YamlTokenTypeT
     public var startMark: ?YamlMarkT
     public var endMark: ?YamlMarkT
@@ -608,7 +608,7 @@ class YamlTokenT {
     }
 }
 
-enum YamlEventTypeT <: ToString {
+public enum YamlEventTypeT <: ToString {
     YamlNoEvent |
     YamlStreamStartEvent |
     YamlStreamEndEvent |
@@ -992,7 +992,7 @@ public let YamlDefaultScalarTag = YamlStrTag
 public let YamlDefaultSequenceTag = YamlSeqTag
 public let YamlDefaultMappingTag = YamlMapTag
 
-enum YamlNodeTypeT <: ToString {
+public enum YamlNodeTypeT <: ToString {
     YamlNoNode | YamlScalarNode | YamlSequenceNode | YamlMappingNode
 
     public func toString(): String {
@@ -1031,23 +1031,23 @@ enum YamlNodeTypeT <: ToString {
 
 type YamlNodeItemT = Int64
 
-record YamlNodePairT {
+public record YamlNodePairT {
     public var key: Int64 = 0
     public var value: Int64 = 0
 }
 
-record YamlNodeScalarT {
+public record YamlNodeScalarT {
     public var value: ?collection.ArrayList<UInt8> = None
     public var length: Int64 = 0
     public var style: YamlScalarStyleT = YamlAnyScalarStyle
 }
 
-record YamlNodeSequenceT {
+public record YamlNodeSequenceT {
     public var itemsData: ?collection.ArrayList<YamlNodeItemT> = None
     public var style: YamlSequenceStyleT = YamlAnySequenceStyle
 }
 
-record YamlNodeMappingT {
+public record YamlNodeMappingT {
     public var pairsData: ?collection.ArrayList<YamlNodePairT> = None
     public var pairsStart: ?YamlNodePairT = None
     public var pairsEnd: ?YamlNodePairT = None
@@ -1060,7 +1060,7 @@ record YamlNodeMappingT {
  * @author changeden
  * @since 0.28.4
  */
-class YamlNodeT {
+public class YamlNodeT {
     public var typ: YamlNodeTypeT = YamlNodeTypeT.YamlNoNode
     public var tag: ?collection.ArrayList<UInt8> = None
     public var scalar: ?YamlNodeScalarT = None
@@ -1075,7 +1075,7 @@ class YamlNodeT {
  * @author changeden
  * @since 0.28.4
  */
-class YamlDocumentT {
+public class YamlDocumentT {
     public var nodes: ?collection.ArrayList<YamlNodeT> = None
     public var versionDirective: ?YamlVersionDirectiveT = None
 
@@ -1095,7 +1095,7 @@ class YamlDocumentT {
  * @author changeden
  * @since 0.28.4
  */
-class YamlSimpleKeyT {
+public class YamlSimpleKeyT {
     public var possible: Bool = false
     public var required: Bool = false
     public var tokenNumber: Int64 = 0
@@ -1121,7 +1121,7 @@ class YamlSimpleKeyT {
     }
 }
 
-enum YamlParserStateT <: ToString {
+public enum YamlParserStateT <: ToString {
     YamlParseStreamStartState |
     YamlParseImplicitDocumentStartState |
     YamlParseDocumentStartState |
@@ -1212,7 +1212,7 @@ enum YamlParserStateT <: ToString {
  * @author changeden
  * @since 0.28.4
  */
-class YamlAliasDataT {
+public class YamlAliasDataT {
     public var anchor: ?collection.ArrayList<UInt8> = None
     public var index: Int64 = -1
     public var mark: ?YamlMarkT = None

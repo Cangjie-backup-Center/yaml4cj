@@ -20,21 +20,21 @@ from encoding import base64.*
  * @since 0.28.4
  */
 class ResolveMapItem {
-    public var value: JsonValue
+    public var value: Any
     public var tag: String = ""
 
-    public ResolveMapItem(value: JsonValue, tag: String) {
+    public ResolveMapItem(value: Any, tag: String) {
         this.value = value
         this.tag = tag
     }
 }
 
 record ResolveMapStruct {
-    public var v: JsonValue
+    public var v: Any
     public let tag: String
     public let l: Array<String>
 
-    public ResolveMapStruct(v: JsonValue, tag: String, l: Array<String>) {
+    public ResolveMapStruct(v: Any, tag: String, l: Array<String>) {
         this.v = v
         this.tag = tag
         this.l = l
@@ -142,12 +142,12 @@ let yamlStyleFloat = Regex("^[-+]?(\\.[0-9]+|[0-9]+(\\.[0-9]*)?)([eE][-+]?[0-9]+
  * @return String*Any
  * @since 0.28.4
  */
-func resolve(tag: String, input: String): (String,JsonValue) {
+func resolve(tag: String, input: String): (String,Any) {
     if (!resolvableTag(tag)) {
         return (tag, JsonString(input))
     }
     var rtag = ""
-    var output: JsonValue = JsonObject()
+    var output: Any = 0
 
     try {
         var hint = CharToUInt8('N')
@@ -164,13 +164,13 @@ func resolve(tag: String, input: String): (String,JsonValue) {
                 case '.' =>
                     try {
                         let floatv = parseFloat64(input).getOrThrow()
-                        return (YamlFloatTag, JsonFloat(floatv))
+                        return (YamlFloatTag, floatv)
                     } catch (ignore: Exception) {}
                 case 'D' | 'S' =>
                     if (tag == "" || tag == YamlTimestampTag) {
                         let (t, ok) = parseTimestamp(input)
                         if (ok) {
-                            return (YamlTimestampTag, JsonString(t.toString()))
+                            return (YamlTimestampTag, t)
                         }
                     }
                     let r = Regex("_").matcher(input)
@@ -178,12 +178,16 @@ func resolve(tag: String, input: String): (String,JsonValue) {
                     let intv = parseInt64(plain)
                     match (intv) {
                         case None => ()
-                        case Some(v) => return (YamlIntTag, JsonInt(v))
+                        case Some(v) =>
+                            output = v
+                            return (YamlIntTag, v)
                     }
                     let uintv = parseUInt64(plain)
                     match (uintv) {
                         case None => ()
-                        case Some(v) => return (YamlIntTag, JsonInt(Int64(v)))
+                        case Some(v) =>
+                            output = v
+                            return (YamlIntTag, v)
                     }
                     let rv = yamlStyleFloat.matcher(input).find()
                     if (match (rv) {
@@ -193,14 +197,18 @@ func resolve(tag: String, input: String): (String,JsonValue) {
                         let floatv = parseFloat64(plain)
                         match (floatv) {
                             case None => ()
-                            case Some(v) => return (YamlFloatTag, JsonFloat(v))
+                            case Some(v) =>
+                                output = v
+                                return (YamlFloatTag, v)
                         }
                     }
                     if (plain.startsWith("0b") || plain.startsWith("-0b")) {
                         let intv = parseInt64(plain)
                         match (intv) {
                             case None => ()
-                            case Some(v) => return (YamlIntTag, JsonInt(v))
+                            case Some(v) =>
+                                output = v
+                                return (YamlIntTag, v)
                         }
                     }
                 case _ =>
@@ -213,18 +221,18 @@ func resolve(tag: String, input: String): (String,JsonValue) {
         }
         if (tag == YamlFloatTag) {
             if (rtag == YamlIntTag) {
-                match (output.asInt()) {
+                match (output as Int64) {
                     case None => ()
                     case Some(r) =>
                         rtag = YamlFloatTag
-                        return (rtag, JsonFloat(Float64(r.getValue())))
+                        return (rtag, Float64(r))
                 }
             }
         }
         failf("cannot decode ${shortTag(rtag)} `${input}` as a ${shortTag(tag)}")
         ()
     }
-    return (YamlStrTag, JsonString(input))
+    return (YamlStrTag, input)
 }
 
 /*

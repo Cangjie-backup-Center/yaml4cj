@@ -1,2 +1,6 @@
 /.vscode
 /.git
+/.idea
+/libyaml.a
+/main
+/yaml.cjo

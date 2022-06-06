@@ -177,28 +177,28 @@ func unmarshal(input: collection.ArrayList<UInt8>, strict: Bool): JsonValue {
     v
 }
 
-// func Marshal(input: JsonValue): ArrayList<UInt8> {
-//     let e = newEncoder()
-//     e.marshalDoc("", input)
-//     e.finish()
-//     e.out
-// }
+func Marshal(input: JsonValue): ArrayList<UInt8> {
+    let e = newEncoder()
+    e.marshalDoc("", input)
+    e.finish()
+    e.out
+}
 
-// class Encoder {
-//     public var encoder: encoder
+class Encoder {
+    public var encoder: encoder
 
-//     public init(w: StringStream) {
-//         this.encoder = newEncoderWithWriter(w)
-//     }
+    public init(w: StringStream) {
+        this.encoder = newEncoderWithWriter(w)
+    }
 
-//     public func encode(v: JsonValue): Unit {
-//         this.encoder.marshalDoc("", v)
-//     }
+    public func encode(v: JsonValue): Unit {
+        this.encoder.marshalDoc("", v)
+    }
 
-//     public func close(): Unit {
-//         this.encoder.finish()
-//     }
-// }
+    public func close(): Unit {
+        this.encoder.finish()
+    }
+}
 
 func handleErr(err: Exception): Unit {
     if (err is yamlError) {

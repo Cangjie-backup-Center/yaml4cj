@@ -94,8 +94,8 @@ interface Marshaler {
  * @return Type of JsonValue
  * @since 0.28.4
  */
-public func Unmarshal(input: collection.ArrayList<UInt8>, out: Any) {
-    unmarshal(input, out, false)
+public func Unmarshal(input: collection.ArrayList<UInt8>): JsonValue {
+    unmarshal(input, false)
 }
 
 /*
@@ -138,29 +138,29 @@ func UnmarshalStrict(input: collection.ArrayList<UInt8>): JsonValue {
 public class Decoder {
     public var strict: Bool = false
     public var parser: Parser
-    public var terrors: ?collection.ArrayList<String> = None
 
     public init(r: StringStream) {
         this.parser = Parser(r)
     }
 
-    func SetStrict(strict: Bool): Unit {
+    public func setStrict(strict: Bool): Unit {
         this.strict = strict
     }
 
-    func Decode(v: JsonValue): Unit {
+    public func decode(): JsonValue {
         let d = decoder(this.strict)
         let node = this.parser.parse()
         match (node.kind) {
             case None => throw EOF
             case Some(r) => ()
         }
-        d.unmarshal(node, v)
-        let terrlen = terrors.getOrThrow().size()
+        let (_, v) = d.unmarshal(node)
+        let terrlen = d.terrors.getOrThrow().size()
         if (terrlen > 0) {
-            let issues = terrors.getOrThrow()[terrlen..terrors.getOrThrow().size()]
+            let issues = d.terrors.getOrThrow()[terrlen..d.terrors.getOrThrow().size()]
             throw TypeException(issues)
         }
+        v
     }
 }
 
@@ -168,8 +168,7 @@ func unmarshal(input: collection.ArrayList<UInt8>, strict: Bool): JsonValue {
     let d = decoder(strict)
     let p = Parser(input)
     let node = p.parse()
-    let v = JsonObject()
-    d.unmarshal(node, v)
+    let (_, v) = d.unmarshal(node)
     let terrlen = d.terrors.getOrThrow().size()
     if (terrlen > 0) {
         let issues = d.terrors.getOrThrow()[terrlen..d.terrors.getOrThrow().size()]
@@ -178,23 +177,28 @@ func unmarshal(input: collection.ArrayList<UInt8>, strict: Bool): JsonValue {
     v
 }
 
-func Marshal(input: HashMap<String, Int64>): Unit {
-    let e = newEncoder()
-    e.marshalDoc("", input)
-    e.finish()
-}
+// func Marshal(input: JsonValue): ArrayList<UInt8> {
+//     let e = newEncoder()
+//     e.marshalDoc("", input)
+//     e.finish()
+//     e.out
+// }
 
-class Encoder {
-    public var encoder: ?encoder = None
+// class Encoder {
+//     public var encoder: encoder
 
-    func Encode(v: HashMap<String, Int64>): Unit {
-        this.encoder.getOrThrow().marshalDoc("", v)
-    }
+//     public init(w: StringStream) {
+//         this.encoder = newEncoderWithWriter(w)
+//     }
 
-    public func Close(): Unit {
-        this.encoder.getOrThrow().finish()
-    }
-}
+//     public func encode(v: JsonValue): Unit {
+//         this.encoder.marshalDoc("", v)
+//     }
+
+//     public func close(): Unit {
+//         this.encoder.finish()
+//     }
+// }
 
 func handleErr(err: Exception): Unit {
     if (err is yamlError) {
@@ -245,6 +249,10 @@ class fieldInfo {
     public var Id: Int64 = 0
     public var Inline: Array<Int64> = []
 }
+
+type JsonType = Int64
+
+let structMap = HashMap<JsonType, structInfo>()
 
 func FutureLineWrap() {
     disableLineWrapping = true

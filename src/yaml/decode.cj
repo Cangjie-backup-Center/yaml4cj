@@ -9,8 +9,9 @@
 package yaml
 
 from std import collection.*
+from encoding import base64.*
 
-enum DecodeNodeT <: ToString {
+public enum DecodeNodeT <: ToString {
     DocumentNode | MappingNode | SequenceNode | ScalarNode | AliasNode
 
     public func toString(): String {
@@ -37,7 +38,7 @@ enum DecodeNodeT <: ToString {
  * @author changeden
  * @since 0.28.4
  */
-class Node {
+public class Node {
     public var kind: ?DecodeNodeT = None
     public var line: Int64 = 0
     public var column: Int64 = 0
@@ -45,8 +46,8 @@ class Node {
     public var alias: ?Node = None
     public var value: String = ""
     public var implicit: Bool = false
-    public var children: ?collection.ArrayList<Node> = None
-    public var anchors: ?collection.HashMap<String, Node> = None
+    public var children: collection.ArrayList<Node> = collection.ArrayList<Node>()
+    public var anchors: collection.HashMap<String, Node> = collection.HashMap<String, Node>()
 }
 
 extend Node <: Hashable & Equatable<Node> {
@@ -72,7 +73,7 @@ extend Node <: Hashable & Equatable<Node> {
  * @author changeden
  * @since 0.28.4
  */
-class Parser {
+public class Parser {
     public var parser: ?YamlParserT = None
     public var event: ?YamlEventT = None
     public var doc: ?Node = None
@@ -132,13 +133,12 @@ class Parser {
     func destory() {
         match (getEventType()) {
             case YamlNoEvent =>
-                {
-                    let event  = this.event??YamlEventT()
-                    let pb = Box<YamlEventT>(event)
-                    yamlEventDelete(pb)
-                    this.event = Some(pb.value)
-                }
-            case _ => {}
+                let event = this.event ?? YamlEventT()
+                let pb = Box<YamlEventT>(event)
+                yamlEventDelete(pb)
+                this.event = Some(pb.value)
+
+            case _ => ()
         }
         let pb = Box<Option<YamlParserT>>(this.parser)
         yamlParserDelete(pb)
@@ -230,7 +230,7 @@ class Parser {
      */
     func anchor(n: Node, anchor: collection.ArrayList<UInt8>) {
         if (anchor.size() > 0) {
-            doc.getOrThrow().anchors.getOrThrow()[String.fromUtf8(Array<UInt8>(anchor))] = n
+            doc.getOrThrow().anchors[String.fromUtf8(Array<UInt8>(anchor))] = n
         }
     }
 
@@ -240,7 +240,7 @@ class Parser {
      * @return Type of Node
      * @since 0.28.4
      */
-    func parse(): Node {
+    public func parse(): Node {
         initialize()
         match (peek()) {
             case YamlScalarEvent => scalar()
@@ -268,7 +268,7 @@ class Parser {
         n.anchors = HashMap<String, Node>()
         this.doc = n
         expect(YamlDocumentStartEvent)
-        n.children.getOrThrow().append(parse())
+        n.children.append(parse())
         expect(YamlDocumentEndEvent)
         n
     }
@@ -276,7 +276,7 @@ class Parser {
     func alias(): Node {
         let n = node(AliasNode)
         n.value = String.fromUtf8(Array<UInt8>(event.getOrThrow().anchor.getOrThrow()))
-        n.alias = doc.getOrThrow().anchors.getOrThrow()[n.value]
+        n.alias = doc.getOrThrow().anchors[n.value]
         match (n.alias) {
             case None => failf("unknown anchor '${n.value}' referenced")
             case Some(r) => ()
@@ -300,7 +300,7 @@ class Parser {
         anchor(n, event.getOrThrow().anchor.getOrThrow())
         expect(YamlSequenceStartEvent)
         while (peek() != YamlSequenceEndEvent) {
-            n.children.getOrThrow().append(parse())
+            n.children.append(parse())
         }
         expect(YamlSequenceEndEvent)
         n
@@ -311,8 +311,8 @@ class Parser {
         anchor(n, event.getOrThrow().anchor.getOrThrow())
         expect(YamlMappingStartEvent)
         while (peek() != YamlMappingEndEvent) {
-            n.children.getOrThrow().append(parse())
-            n.children.getOrThrow().append(parse())
+            n.children.append(parse())
+            n.children.append(parse())
         }
         expect(YamlMappingEndEvent)
         n
@@ -321,6 +321,35 @@ class Parser {
 
 enum MapType {
     MapItemT | DurationT | DefaultMapT | InterfaceT | TimeT
+}
+
+public enum JsonTypeT {
+    ArrayT | BoolT | FloatT | IntT | NullT | ObjectT | StringT | ErrT
+}
+
+func sameJsonType(a: JsonValue, b: JsonValue): JsonTypeT {
+    if (a is JsonArray && b is JsonArray) {
+        return (ArrayT)
+    }
+    if (a is JsonBool && b is JsonBool) {
+        return (BoolT)
+    }
+    if (a is JsonFloat && b is JsonFloat) {
+        return (FloatT)
+    }
+    if (a is JsonInt && b is JsonInt) {
+        return (IntT)
+    }
+    if (a is JsonNull && b is JsonNull) {
+        return (NullT)
+    }
+    if (a is JsonObject && b is JsonObject) {
+        return (ObjectT)
+    }
+    if (a is JsonString && b is JsonString) {
+        return (StringT)
+    }
+    return (ErrT)
 }
 
 /*
@@ -339,24 +368,6 @@ class decoder {
     public var aliasDepth = 0
 
     public var parser: Parser = Parser()
-
-    func SetStrict(strict: Bool): Unit {
-        this.strict = strict
-    }
-
-    func Decode(fn: Any): Unit {
-        let d = Decoder(this.strict)
-        let node = this.parser.parse()
-        // if(node){
-        //     printException()
-        // }
-        d.unmarshal(node,(fn as JsonValue).getOrThrow())
-        let terrlen = terrors.getOrThrow().size()
-        if(terrlen > 0) {
-            let issues = terrors.getOrThrow()[terrlen..terrors.getOrThrow().size()]
-            throw TypeException(issues)
-        }
-    }
 
     /**
      * The Function is init constructor
@@ -464,7 +475,7 @@ class decoder {
         }
     }
 
-    func unmarshal(n: Node, out: JsonValue): Bool {
+    func unmarshal(n: Node): (Bool,JsonValue) {
         decodeCount++
         if (aliasDepth > 0) {
             aliasCount++
@@ -473,6 +484,47 @@ class decoder {
             decodeCount)) {
             failf("document contains excessive aliasing")
         }
+        var out: JsonValue = JsonObject()
+        match (n.kind.getOrThrow()) {
+            case DocumentNode => return document(n)
+            case AliasNode => return alias(n)
+            case _ => ()
+        }
+        var val: ((JsonValue,Bool,Bool)) = prepare(n, out)
+        var data: JsonValue = val[0]
+        var unmarshaled: Bool = val[1]
+        var good: Bool = val[2]
+        if (unmarshaled) {
+            return (good, out)
+        }
+        match (n.kind.getOrThrow()) {
+            case ScalarNode =>
+                let (g, o) = scalar(n)
+                good = g
+                out = o
+            case MappingNode =>
+                let (g, o) = mapping(n)
+                good = g
+                out = o
+            case SequenceNode =>
+                let (g, o) = sequence(n)
+                good = g
+                out = o
+            case _ => ()
+        }
+        return (good, out)
+    }
+
+    func unmarshal(n: Node, out: JsonValue): (Bool,JsonValue) {
+        decodeCount++
+        if (aliasDepth > 0) {
+            aliasCount++
+        }
+        if (aliasCount > 100 && decodeCount > 1000 && Float64(aliasCount) / Float64(decodeCount) > allowedAliasRatio(
+            decodeCount)) {
+            failf("document contains excessive aliasing")
+        }
+        var out: JsonValue = JsonObject()
         match (n.kind.getOrThrow()) {
             case DocumentNode => return document(n, out)
             case AliasNode => return alias(n, out)
@@ -483,41 +535,73 @@ class decoder {
         var unmarshaled: Bool = val[1]
         var good: Bool = val[2]
         if (unmarshaled) {
-            return good
+            return (good, out)
         }
         match (n.kind.getOrThrow()) {
-            case ScalarNode => good = scalar(n, out)
-            case MappingNode => good = mapping(n, out)
-            case SequenceNode => good = sequence(n, out)
+            case ScalarNode =>
+                let (g, o) = scalar(n, out)
+                good = g
+                out = o
+            case MappingNode =>
+                let (g, o) = mapping(n, out)
+                good = g
+                out = o
+            case SequenceNode =>
+                let (g, o) = sequence(n, out)
+                good = g
+                out = o
             case _ => ()
         }
-        return good
+        return (good, out)
     }
 
-    func document(n: Node, out: JsonValue): Bool {
-        if (n.children.getOrThrow().size() == 1) {
+    func document(n: Node): (Bool,JsonValue) {
+        if (n.children.size() == 1) {
             doc = n
-            unmarshal(n.children.getOrThrow()[0], out)
-            return true
+            let (_, o) = unmarshal(n.children[0])
+            return (true, o)
         }
-        return false
+        return (false, JsonObject())
     }
 
-    func alias(n: Node, out: JsonValue): Bool {
+    func document(n: Node, out: JsonValue): (Bool,JsonValue) {
+        if (n.children.size() == 1) {
+            doc = n
+            let (_, o) = unmarshal(n.children[0], out)
+            return (true, o)
+        }
+        return (false, out)
+    }
+
+    func alias(n: Node): (Bool,JsonValue) {
         if (aliases.getOrThrow().get(n).getOrThrow()) {
             failf("anchor '${n.value}' value contains itself")
         }
         aliases.getOrThrow().put(n, true)
         aliasDepth++
-        var good: Bool = unmarshal(n.alias.getOrThrow(), out)
+        var (good, out) = unmarshal(n.alias.getOrThrow())
         aliasDepth--
         aliases.getOrThrow().remove(n)
-        return good
+        return (good, out)
     }
 
-    func scalar(n: Node, out: JsonValue): Bool {
+    func alias(n: Node, out: JsonValue): (Bool,JsonValue) {
+        if (aliases.getOrThrow().get(n).getOrThrow()) {
+            failf("anchor '${n.value}' value contains itself")
+        }
+        aliases.getOrThrow().put(n, true)
+        aliasDepth++
+        var (good, o) = unmarshal(n.alias.getOrThrow(), out)
+        aliasDepth--
+        aliases.getOrThrow().remove(n)
+        return (good, o)
+    }
+
+    public let zeroValue: JsonValue = JsonNull()
+
+    func scalar(n: Node): (Bool,JsonValue) {
         var tag: String
-        var resolved: String
+        var resolved: ?Any = None
         if (n.tag.equals("") && !n.implicit) {
             tag = YamlStrTag
             resolved = n.value
@@ -525,58 +609,203 @@ class decoder {
             var tempvalue = resolve(n.tag, n.value)
             tag = tempvalue[0]
             resolved = tempvalue[1]
-            if (tag.equals(YamlBinaryTag)) {
-                var data: Array<UInt8> = resolved.toUtf8Array()
+            if (tag.equals(YamlBinaryTag) && resolved is ToString) {
+                var data = fromBase64String((resolved as ToString).getOrThrow().toString())
+                match (data) {
+                    case None => failf("!!binary value contains invalid base64 data")
+                    case Some(r) => resolved = String.fromUtf8(r)
+                }
             }
         }
-        if (resolved.isEmpty()) {
-            resetMap(out)
-            return true
+        match (resolved) {
+            case None => return (true, JsonNull())
+            case Some(v) =>
+                if (v is String) {
+                    if (tag == YamlBinaryTag) {
+                        return (true, JsonString((v as String).getOrThrow()))
+                    }
+                    return (true, JsonString(n.value))
+                } else if (v is Int8) {
+                    return (true, JsonInt(Int64((v as Int8).getOrThrow())))
+                } else if (v is Int16) {
+                    return (true, JsonInt(Int64((v as Int16).getOrThrow())))
+                } else if (v is Int32) {
+                    return (true, JsonInt(Int64((v as Int32).getOrThrow())))
+                } else if (v is Int64) {
+                    return (true, JsonInt(Int64((v as Int64).getOrThrow())))
+                } else if (v is UInt8) {
+                    return (true, JsonInt(Int64((v as UInt8).getOrThrow())))
+                } else if (v is UInt16) {
+                    return (true, JsonInt(Int64((v as UInt16).getOrThrow())))
+                } else if (v is UInt32) {
+                    return (true, JsonInt(Int64((v as UInt32).getOrThrow())))
+                } else if (v is UInt64) {
+                    return (true, JsonInt(Int64((v as UInt64).getOrThrow())))
+                } else if (v is Float16) {
+                    return (true, JsonFloat(Float64((v as Float16).getOrThrow())))
+                } else if (v is Float32) {
+                    return (true, JsonFloat(Float64((v as Float32).getOrThrow())))
+                } else if (v is Float64) {
+                    return (true, JsonFloat(Float64((v as Float64).getOrThrow())))
+                } else if (v is Bool) {
+                    return (true, JsonBool((v as Bool).getOrThrow()))
+                }
         }
-        var resolvedv: String = resolved
-        out.Set(resolvedv)
-        return true
+        terror(n, tag)
+        return (false, JsonNull())
     }
 
-    func sequence(n: Node, out: JsonValue): Bool {
-        var l: Int64 = n.children.getOrThrow().size()
-        out = settableValueOf(Array<UInt8>(l, item: 0).toString())
-        let et: JsonValue = out
+    func scalar(n: Node, out: JsonValue): (Bool,JsonValue) {
+        var tag: String
+        var resolved: ?Any = None
+        if (n.tag.equals("") && !n.implicit) {
+            tag = YamlStrTag
+            resolved = n.value
+        } else {
+            var tempvalue = resolve(n.tag, n.value)
+            tag = tempvalue[0]
+            resolved = tempvalue[1]
+            if (tag.equals(YamlBinaryTag) && resolved is ToString) {
+                var data = fromBase64String((resolved as ToString).getOrThrow().toString())
+                match (data) {
+                    case None => failf("!!binary value contains invalid base64 data")
+                    case Some(r) => resolved = String.fromUtf8(r)
+                }
+            }
+        }
+        match (resolved) {
+            case None =>
+                if (out is JsonObject) {
+                    var o = (out as JsonObject).getOrThrow()
+                    var f = o.getFields()
+                    for ((k, _) in f) {
+                        f[k] = zeroValue
+                    }
+                    return (true, out)
+                } else {
+                    return (true, JsonNull())
+                }
+            case Some(v) =>
+                if (v is String) {
+                    if (tag == YamlBinaryTag) {
+                        return (true, JsonString((v as String).getOrThrow()))
+                    }
+                    return (true, JsonString(n.value))
+                } else if (v is Int8) {
+                    return (true, JsonInt(Int64((v as Int8).getOrThrow())))
+                } else if (v is Int16) {
+                    return (true, JsonInt(Int64((v as Int16).getOrThrow())))
+                } else if (v is Int32) {
+                    return (true, JsonInt(Int64((v as Int32).getOrThrow())))
+                } else if (v is Int64) {
+                    return (true, JsonInt(Int64((v as Int64).getOrThrow())))
+                } else if (v is UInt8) {
+                    return (true, JsonInt(Int64((v as UInt8).getOrThrow())))
+                } else if (v is UInt16) {
+                    return (true, JsonInt(Int64((v as UInt16).getOrThrow())))
+                } else if (v is UInt32) {
+                    return (true, JsonInt(Int64((v as UInt32).getOrThrow())))
+                } else if (v is UInt64) {
+                    return (true, JsonInt(Int64((v as UInt64).getOrThrow())))
+                } else if (v is Float16) {
+                    return (true, JsonFloat(Float64((v as Float16).getOrThrow())))
+                } else if (v is Float32) {
+                    return (true, JsonFloat(Float64((v as Float32).getOrThrow())))
+                } else if (v is Float64) {
+                    return (true, JsonFloat(Float64((v as Float64).getOrThrow())))
+                } else if (v is Bool) {
+                    return (true, JsonBool((v as Bool).getOrThrow()))
+                }
+        }
+        terror(n, tag)
+        return (false, JsonNull())
+    }
+
+    func sequence(n: Node): (Bool,JsonValue) {
+        var l: Int64 = n.children.size()
+        var out = JsonArray()
         var j: Int64 = 0
         var i: Int64 = 0
         while (i < l) {
-            var e: JsonValue = et
-            if (unmarshal(n.children.getOrThrow()[i], e)) {
-                var list: ArrayList<JsonValue> = ArrayList<JsonValue>()
-                list.add(out)
-                list.add(e)
-                out = JsonValue.fromStr(outval)
+            var (b, e) = unmarshal(n.children[i])
+            if (b) {
+                out.add(e)
+                j++
             }
             i++
         }
-        return true
+        return (true, out)
     }
 
-    func mapping(n: Node, out: JsonValue): Bool {
-        var kt = out
-        var et = out.asObject().getOrThrow().get(out.toString())
-        var mapTypeVal = mapType
-        var l: Int64 = n.children.getOrThrow().size()
+    func sequence(n: Node, out: JsonValue): (Bool,JsonValue) {
+        var l = n.children.size()
+        var o: JsonArray = JsonArray()
+        if (!(out is JsonArray)) {
+            terror(n, YamlSeqTag)
+            return (false, out)
+        } else {
+            o = (out as JsonArray).getOrThrow()
+        }
+        var j: Int64 = 0
         var i: Int64 = 0
         while (i < l) {
-            if (isMerge(n.children.getOrThrow()[i])) {
-                merge(n.children.getOrThrow()[i + 1], out)
+            var (b, e) = unmarshal(n.children[i])
+            if (b) {
+                o.add(e)
+                j++
+            }
+            i++
+        }
+        return (true, o)
+    }
+
+    func mapping(n: Node): (Bool,JsonValue) {
+        var o: JsonValue = JsonObject()
+        var mapTypeVal = mapType
+        var l: Int64 = n.children.size()
+        var i: Int64 = 0
+        while (i < l) {
+            if (isMerge(n.children[i])) {
+                o = merge(n.children[i + 1], o)
                 continue
             }
-            if (unmarshal(n.children.getOrThrow()[i], kt)) {
-                if (unmarshal(n.children.getOrThrow()[i + 1], et)) {
-                    setMapIndex(n.children.getOrThrow()[i + 1], out, kt, et)
+            var (kb, kt) = unmarshal(n.children[i])
+            if (kb) {
+                var (eb, et) = unmarshal(n.children[i + 1])
+                if (eb) {
+                    setMapIndex(n.children[i + 1], o, kt, et)
                 }
             }
             i += 2
         }
         mapType = mapTypeVal
-        return true
+        return (true, o)
+    }
+
+    func mapping(n: Node, out: JsonValue): (Bool,JsonValue) {
+        if (out is JsonArray) {
+            return mappingSlice(n, out)
+        }
+        var o: JsonValue = JsonObject()
+        var mapTypeVal = mapType
+        var l: Int64 = n.children.size()
+        var i: Int64 = 0
+        while (i < l) {
+            if (isMerge(n.children[i])) {
+                o = merge(n.children[i + 1], out)
+                continue
+            }
+            var (kb, kt) = unmarshal(n.children[i])
+            if (kb) {
+                var (eb, et) = unmarshal(n.children[i + 1])
+                if (eb) {
+                    setMapIndex(n.children[i + 1], o, kt, et)
+                }
+            }
+            i += 2
+        }
+        mapType = mapTypeVal
+        return (true, o)
     }
 
     func setMapIndex(n: Node, out: JsonValue, k: JsonValue, v: JsonValue) {
@@ -584,22 +813,26 @@ class decoder {
             terrors.getOrThrow().append("line $(1line+1): key ${v.toString()} already set in map")
             return
         }
-        out.put(k, v)
+        out.asObject().getOrThrow().put(k.toString(), v)
     }
 
-    func merge(n: Node, out: JsonValue) {
+    func merge(n: Node, out: JsonValue): JsonValue {
         match (n.kind.getOrThrow()) {
-            case MappingNode => unmarshal(n, out)
+            case MappingNode =>
+                var (_, oo) = unmarshal(n, out)
+                return oo
             case AliasNode =>
                 match (n.alias.getOrThrow().kind.getOrThrow()) {
                     case MappingNode => failWantMap()
                     case _ => ()
                 }
-                unmarshal(n, out)
+                var (_, oo) = unmarshal(n, out)
+                return oo
             case SequenceNode =>
-                var i: Int64 = n.children.getOrThrow().size() - 1
+                var i: Int64 = n.children.size() - 1
+                var o = out
                 while (i >= 0) {
-                    var ni = n.children.getOrThrow()[i]
+                    var ni = n.children[i]
                     match (ni.kind.getOrThrow()) {
                         case AliasNode =>
                             match (ni.alias.getOrThrow().kind.getOrThrow()) {
@@ -609,11 +842,33 @@ class decoder {
                         case MappingNode => failWantMap()
                         case _ => ()
                     }
-                    unmarshal(ni, out)
+                    var (_, oo) = unmarshal(ni, o)
+                    o = oo
                     i--
                 }
+                return o
             case _ => failWantMap()
         }
+        out
+    }
+
+    func mappingSlice(n: Node, out: JsonValue): (Bool,JsonValue) {
+        var o = JsonArray()
+        var children = n.children
+        for (i in 0..children.size() : 2) {
+            if (isMerge(children[i])) {
+                merge(children[i + 1], out)
+                continue
+            }
+            var (kb, kt) = unmarshal(children[i])
+            if (kb) {
+                var (eb, et) = unmarshal(children[i + 1])
+                if (eb) {
+                    o.add(et)
+                }
+            }
+        }
+        return (true, o)
     }
 }
 
@@ -633,15 +888,6 @@ func allowedAliasRatio(decodeCount: Int64): Float64 {
 
 func settableValueOf(i: String): JsonValue {
     return JsonValue.fromStr(i)
-}
-
-public let zeroValue: JsonValue = JsonNull()
-
-func resetMap(out: JsonValue) {
-    var map = out.asObject().getOrThrow()
-    for (k in map.getFields().keys()) {
-        map.put(k, zeroValue)
-    }
 }
 
 func failWantMap() {

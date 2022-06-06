@@ -1,3 +1,5 @@
+package yaml
+
 /*
  * Copyright (c) Cangjie Library Team 2022-2022. All rights resvered.
  */
@@ -6,7 +8,6 @@
  * @file
  * This file is about yaml api.
  */
-package yaml
 
 /*
  * Yaml insert token
@@ -19,6 +20,7 @@ func yamlInsertToken(parser: YamlParserT, pos: Int64, token: YamlTokenT) {
     var tokens = parser.tokens.getOrThrow()
     let tokensSize = tokens.size()
     var tokensHead = parser.tokensHead
+
     // Check if we can move the queue at the beginning of the buffer.
     if (tokensHead > 0 && tokensSize == tokens.capacity()) {
         if (tokensHead != tokensSize) {
@@ -68,7 +70,7 @@ func yamlParserDelete(parser: Box<Option<YamlParserT>>) {
  *
  * @param parser of YamlParserT
  * @param buffer of Array<UInt8>
- * 
+ *
  * @return Int64*Bool
  */
 func yamlStringReadHandler(parser: YamlParserT, buffer: Array<UInt8>): (Int64,Bool) {
@@ -95,7 +97,7 @@ func yamlStringReadHandler(parser: YamlParserT, buffer: Array<UInt8>): (Int64,Bo
  *
  * @param parser of YamlParserT
  * @param buffer of Array<UInt8>
- * 
+ *
  * @return Int64*Bool
  */
 func yamlReaderReadHandler(parser: YamlParserT, buffer: Array<UInt8>): (Int64,Bool) {
@@ -151,7 +153,7 @@ func yamlParserSetEncoding(parser: YamlParserT, encoding: YamlEncodingT) {
     match (mEncoding) {
         case YamlAnyEncoding =>
             {
-
+                
             }
         case _ => throw Exception("must set the encoding only once")
     }
@@ -250,7 +252,7 @@ func yamlEmitterSeEncoding(emitter: YamlEmitterT, encoding: YamlEncodingT) {
     match (mEncoding) {
         case YamlAnyEncoding =>
             {
-
+                
             }
         case _ => throw Exception("must set the encoding only once")
     }

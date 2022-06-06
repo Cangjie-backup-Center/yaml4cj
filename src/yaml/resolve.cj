@@ -6,7 +6,6 @@
  * @file
  * This file ia about resolve
  */
-
 package yaml
 
 from std import math.*
@@ -21,21 +20,21 @@ from encoding import base64.*
  * @since 0.28.4
  */
 class ResolveMapItem {
-    public var value: ?Any = None
+    public var value: Any
     public var tag: String = ""
 
-    public ResolveMapItem(value: ?Any, tag: String) {
+    public ResolveMapItem(value: Any, tag: String) {
         this.value = value
         this.tag = tag
     }
 }
 
 record ResolveMapStruct {
-    public var v: Option<Any> = None
+    public var v: Any
     public let tag: String
     public let l: Array<String>
 
-    public ResolveMapStruct(v: Option<Any>, tag: String, l: Array<String>) {
+    public ResolveMapStruct(v: Any, tag: String, l: Array<String>) {
         this.v = v
         this.tag = tag
         this.l = l
@@ -66,18 +65,18 @@ func initResolve() {
 
     let negInf64 = Inf64 * -1.0
     let resolveMapList: Array<ResolveMapStruct> = [
-        ResolveMapStruct(true, YamlBoolTag, ["y", "Y", "yes", "Yes", "YES"]),
-        ResolveMapStruct(true, YamlBoolTag, ["true", "True", "TRUE"]),
-        ResolveMapStruct(true, YamlBoolTag, ["on", "On", "ON"]),
-        ResolveMapStruct(false, YamlBoolTag, ["n", "N", "no", "No", "NO"]),
-        ResolveMapStruct(false, YamlBoolTag, ["false", "False", "FALSE"]),
-        ResolveMapStruct(false, YamlBoolTag, ["off", "Off", "OFF"]),
-        ResolveMapStruct(None, YamlNullTag, ["", "~", "null", "Null", "NULL"]),
-        ResolveMapStruct(NaN64, YamlFloatTag, [".nan", ".NaN", ".NAN"]),
-        ResolveMapStruct(Inf64, YamlFloatTag, [".inf", ".Inf", ".INF"]),
-        ResolveMapStruct(Inf64, YamlFloatTag, ["+.inf", "+.Inf", "+.INF"]),
-        ResolveMapStruct(negInf64, YamlFloatTag, ["-.inf", "-.Inf", "-.INF"]),
-        ResolveMapStruct("<<", YamlMergeTag, ["<<"])
+        ResolveMapStruct(JsonBool(true), YamlBoolTag, ["y", "Y", "yes", "Yes", "YES"]),
+        ResolveMapStruct(JsonBool(true), YamlBoolTag, ["true", "True", "TRUE"]),
+        ResolveMapStruct(JsonBool(true), YamlBoolTag, ["on", "On", "ON"]),
+        ResolveMapStruct(JsonBool(false), YamlBoolTag, ["n", "N", "no", "No", "NO"]),
+        ResolveMapStruct(JsonBool(false), YamlBoolTag, ["false", "False", "FALSE"]),
+        ResolveMapStruct(JsonBool(false), YamlBoolTag, ["off", "Off", "OFF"]),
+        ResolveMapStruct(JsonNull(), YamlNullTag, ["", "~", "null", "Null", "NULL"]),
+        ResolveMapStruct(JsonFloat(NaN64), YamlFloatTag, [".nan", ".NaN", ".NAN"]),
+        ResolveMapStruct(JsonFloat(Inf64), YamlFloatTag, [".inf", ".Inf", ".INF"]),
+        ResolveMapStruct(JsonFloat(Inf64), YamlFloatTag, ["+.inf", "+.Inf", "+.INF"]),
+        ResolveMapStruct(JsonFloat(negInf64), YamlFloatTag, ["-.inf", "-.Inf", "-.INF"]),
+        ResolveMapStruct(JsonString("<<"), YamlMergeTag, ["<<"])
     ]
 
     for (item in resolveMapList) {
@@ -143,12 +142,12 @@ let yamlStyleFloat = Regex("^[-+]?(\\.[0-9]+|[0-9]+(\\.[0-9]*)?)([eE][-+]?[0-9]+
  * @return String*Any
  * @since 0.28.4
  */
-func resolve(tag: String, input: String): (String, Any) {
+func resolve(tag: String, input: String): (String,Any) {
+    if (!resolvableTag(tag)) {
+        return (tag, JsonString(input))
+    }
     var rtag = ""
     var output: Any = 0
-    if (!resolvableTag(tag)) {
-        return (tag, input)
-    }
 
     try {
         var hint = CharToUInt8('N')
@@ -180,15 +179,15 @@ func resolve(tag: String, input: String): (String, Any) {
                     match (intv) {
                         case None => ()
                         case Some(v) =>
-                            if (v == Int64(Int32(v))) {
-                                return (YamlIntTag, Int32(v))
-                            }
+                            output = v
                             return (YamlIntTag, v)
                     }
                     let uintv = parseUInt64(plain)
                     match (uintv) {
                         case None => ()
-                        case Some(v) => return (YamlIntTag, v)
+                        case Some(v) =>
+                            output = v
+                            return (YamlIntTag, v)
                     }
                     let rv = yamlStyleFloat.matcher(input).find()
                     if (match (rv) {
@@ -198,7 +197,9 @@ func resolve(tag: String, input: String): (String, Any) {
                         let floatv = parseFloat64(plain)
                         match (floatv) {
                             case None => ()
-                            case Some(v) => return (YamlFloatTag, v)
+                            case Some(v) =>
+                                output = v
+                                return (YamlFloatTag, v)
                         }
                     }
                     if (plain.startsWith("0b") || plain.startsWith("-0b")) {
@@ -206,14 +207,12 @@ func resolve(tag: String, input: String): (String, Any) {
                         match (intv) {
                             case None => ()
                             case Some(v) =>
-                                if (v == Int64(Int32(v))) {
-                                    return (YamlIntTag, Int32(v))
-                                }
+                                output = v
                                 return (YamlIntTag, v)
                         }
                     }
-                case _ => throw Exception(
-                        "resolveTable item not yet handled: " + chr(UInt32(hint)) + " (with " + input + ")")
+                case _ =>
+                    throw Exception("resolveTable item not yet handled: " + chr(UInt32(hint)) + " (with " + input + ")")
             }
         }
     } catch (e: Exception) {
@@ -222,20 +221,15 @@ func resolve(tag: String, input: String): (String, Any) {
         }
         if (tag == YamlFloatTag) {
             if (rtag == YamlIntTag) {
-                if (output is Int64) {
-                    rtag = YamlFloatTag
-                    var outputtemp = parseFloat64("${(output as Int64).getOrThrow()}").getOrThrow()
-                    output = outputtemp
-                    return (rtag, output)
-                } else if (output is Int32) {
-                    rtag = YamlFloatTag
-                    var outputtemp = parseFloat64("${(output as Int32).getOrThrow()}").getOrThrow()
-                    output = outputtemp
-                    return (rtag, output)
+                match (output as Int64) {
+                    case None => ()
+                    case Some(r) =>
+                        rtag = YamlFloatTag
+                        return (rtag, Float64(r))
                 }
             }
         }
-        failf("cannot decode %s `%s` as a %s", arr:[shortTag(rtag), input, shortTag(tag)])
+        failf("cannot decode ${shortTag(rtag)} `${input}` as a ${shortTag(tag)}")
         ()
     }
     return (YamlStrTag, input)
@@ -305,7 +299,7 @@ func copyArray(dist: Array<Char>, src: Array<Char>, startIndex: Int64): Int64 {
  *         Timestamp formats are defined at http://yaml.org/type/timestamp.html
  * @since 0.28.4
  */
-func parseTimestamp(s: String): (Time, Bool) {
+func parseTimestamp(s: String): (Time,Bool) {
     var i = 0
     while (i < s.size()) {
         let c = s.charAt(i)

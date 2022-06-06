@@ -1307,7 +1307,7 @@ public class YamlParserT {
      * @since 0.28.4
      */
     public func getStates(): collection.ArrayList<YamlParserStateT> {
-        let value = this.states.getOrDefault({collection.ArrayList<YamlParserStateT>()})
+        let value = this.states ?? collection.ArrayList<YamlParserStateT>()
         this.states = Some(value)
         value
     }
@@ -1331,7 +1331,7 @@ public class YamlParserT {
      * @since 0.28.4
      */
     public func getBuffer(): collection.ArrayList<UInt8> {
-        let value = this.buffer.getOrDefault({collection.ArrayList<UInt8>()})
+        let value = this.buffer ?? collection.ArrayList<UInt8>()
         this.buffer = Some(value)
         value
     }
@@ -1355,7 +1355,7 @@ public class YamlParserT {
      * @since 0.28.4
      */
     public func getRawBuffer(): collection.ArrayList<UInt8> {
-        let value = this.rawBuffer.getOrDefault({collection.ArrayList<UInt8>()})
+        let value = this.rawBuffer ?? collection.ArrayList<UInt8>()
         this.rawBuffer = Some(value)
         value
     }
@@ -1373,7 +1373,7 @@ public class YamlParserT {
     }
 
     public func getTagDirectives(): collection.ArrayList<YamlTagDirectiveT> {
-        let value = this.tagDirectives.getOrDefault({collection.ArrayList<YamlTagDirectiveT>()})
+        let value = this.tagDirectives ?? collection.ArrayList<YamlTagDirectiveT>()
         this.tagDirectives = Some(value)
         value
     }
@@ -1397,7 +1397,7 @@ public class YamlParserT {
      * @since 0.28.4
      */
     public func getMarks(): collection.ArrayList<YamlMarkT> {
-        let value = this.marks.getOrDefault({collection.ArrayList<YamlMarkT>()})
+        let value = this.marks ?? collection.ArrayList<YamlMarkT>()
         this.marks = Some(value)
         value
     }
@@ -1577,7 +1577,7 @@ class YamlEmitterT {
     }
 
     public func getTagDirectives(): collection.ArrayList<YamlTagDirectiveT> {
-        let value = this.tagDirectives.getOrDefault({collection.ArrayList<YamlTagDirectiveT>()})
+        let value = this.tagDirectives ?? collection.ArrayList<YamlTagDirectiveT>()
         this.tagDirectives = Some(value)
         value
     }
@@ -1588,7 +1588,7 @@ class YamlEmitterT {
     }
 
     public func getBuffer(): collection.ArrayList<UInt8> {
-        let value = this.buffer.getOrDefault({collection.ArrayList<UInt8>()})
+        let value = this.buffer ?? collection.ArrayList<UInt8>()
         this.buffer = Some(value)
         value
     }
@@ -1600,7 +1600,7 @@ class YamlEmitterT {
      * @since 0.28.4
      */
     public func getEvents(): collection.ArrayList<YamlEventT> {
-        let value = this.events.getOrDefault({collection.ArrayList<YamlEventT>()})
+        let value = this.events ?? collection.ArrayList<YamlEventT>()
         this.events = Some(value)
         value
     }
@@ -1612,7 +1612,7 @@ class YamlEmitterT {
      * @since 0.28.4
      */
     public func getIndents(): collection.ArrayList<Int64> {
-        let value = this.indents.getOrDefault({collection.ArrayList<Int64>()})
+        let value = this.indents ?? collection.ArrayList<Int64>()
         this.indents = Some(value)
         value
     }
@@ -1636,7 +1636,7 @@ class YamlEmitterT {
      * @since 0.28.4
      */
     public func getState(): YamlEmitterStateT {
-        let value = this.state.getOrDefault({YamlEmitEmptyState})
+        let value = this.state ?? YamlEmitEmptyState
         this.state = Some(value)
         value
     }
@@ -1660,7 +1660,7 @@ class YamlEmitterT {
      * @since 0.28.4
      */
     public func getEncoding(): YamlEncodingT {
-        this.encoding.getOrDefault({YamlAnyEncoding})
+        this.encoding ?? YamlAnyEncoding
     }
 
     /**
@@ -1670,7 +1670,7 @@ class YamlEmitterT {
      * @since 0.28.4
      */
     public func getLineBreak(): YamlBreakT {
-        this.lineBreak.getOrDefault({YamlAnyBreak})
+        this.lineBreak ?? YamlAnyBreak
     }
 
     /**
@@ -1692,7 +1692,7 @@ class YamlEmitterT {
      * @since 0.28.4
      */
     public func getStates(): collection.ArrayList<YamlEmitterStateT> {
-        let value = this.states.getOrDefault({collection.ArrayList<YamlEmitterStateT>()})
+        let value = this.states ?? collection.ArrayList<YamlEmitterStateT>()
         this.states = Some(value)
         value
     }
@@ -1716,7 +1716,7 @@ class YamlEmitterT {
      * @since 0.28.4
      */
     public func getAnchorData(): YamlEmitterAnchorDataT {
-        let value = this.anchorData.getOrDefault({YamlEmitterAnchorDataT()})
+        let value = this.anchorData ?? YamlEmitterAnchorDataT()
         this.anchorData = Some(value)
         value
     }
@@ -1741,7 +1741,7 @@ class YamlEmitterT {
      * @since 0.28.4
      */
     public func getTagData(): YamlEmitterTagDataT {
-        let value = this.tagData.getOrDefault({YamlEmitterTagDataT()})
+        let value = this.tagData ?? YamlEmitterTagDataT()
         this.tagData = Some(value)
         value
     }
@@ -1765,7 +1765,7 @@ class YamlEmitterT {
      * @since 0.28.4
      */
     public func getScalarData(): YamlEmitterScalarDataT {
-        let value = this.scalarData.getOrDefault({YamlEmitterScalarDataT()})
+        let value = this.scalarData ?? YamlEmitterScalarDataT()
         this.scalarData = Some(value)
         value
     }
@@ -1795,7 +1795,7 @@ class YamlEmitterAnchorDataT {
     public YamlEmitterAnchorDataT() {}
 
     public func getAnchor(): collection.ArrayList<UInt8> {
-        let value = this.anchor.getOrDefault({collection.ArrayList<UInt8>()})
+        let value = this.anchor ?? collection.ArrayList<UInt8>()
         this.anchor = Some(value)
         value
     }
@@ -1813,7 +1813,7 @@ class YamlEmitterTagDataT {
     public YamlEmitterTagDataT() {}
 
     public func getHandle() {
-        let value = this.handle.getOrDefault({collection.ArrayList<UInt8>()})
+        let value = this.handle ?? collection.ArrayList<UInt8>()
         this.handle = Some(value)
         value
     }
@@ -1829,7 +1829,7 @@ class YamlEmitterTagDataT {
      * @since 0.28.4
      */
     public func getSuffix() {
-        let value = this.suffix.getOrDefault({collection.ArrayList<UInt8>()})
+        let value = this.suffix ?? collection.ArrayList<UInt8>()
         this.suffix = Some(value)
         value
     }
@@ -1869,7 +1869,7 @@ class YamlEmitterScalarDataT {
      * @since 0.28.4
      */
     public func getValue() {
-        let value = this.value.getOrDefault({collection.ArrayList<UInt8>()})
+        let value = this.value ?? collection.ArrayList<UInt8>()
         this.value = Some(value)
         value
     }
@@ -1880,7 +1880,7 @@ class YamlEmitterScalarDataT {
      * @since 0.28.4
      */
     public func getStyle() {
-        let value = this.style.getOrDefault({YamlAnyScalarStyle})
+        let value = this.style ?? YamlAnyScalarStyle
         this.style = Some(value)
         value
     }

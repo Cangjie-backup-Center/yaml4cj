@@ -1,5 +1,5 @@
 <p align="center">
-<img src="./doc/assets/logo.png" width="55%" >
+<img src="./doc/assets/logo.jpg" width="55%" >
 </p>
 
 
@@ -12,7 +12,7 @@
 <img alt="" src="https://badg.now.sh/badge/project/open?color=green" style="display: inline-block;" />
 </p>
 
-## <img alt="" src="./doc/assets/readme-icon-introduction.png" style="display: inline-block;" width=3%/>简介
+## <img alt="" src="./doc/assets/readme-icon-introduction.png" style="display: inline-block;" width=3%/> 简介
 
 yaml 包使 cangjie 程序能够轻松地编码和解码 YAML 值，可以快速可靠地解析和生成 YAML 数据，参考地址：https://github.com/go-yaml/yaml/tree/v2。
 
@@ -76,7 +76,7 @@ yaml 包使 cangjie 程序能够轻松地编码和解码 YAML 值，可以快速
 - `src`是库源码目录
 - `test`是存放测试用例，包括HLT用例、LLT 用例和UT用例
 
-## <img alt="" src="./doc/assets/readme-icon-compile.png" style="display: inline-block;" width=3%/>编译运行
+## <img alt="" src="./doc/assets/readme-icon-compile.png" style="display: inline-block;" width=3%/> 编译运行
 
 ### 编译
 
@@ -98,6 +98,6 @@ import xxx.*
 
 ```
 
-## <img alt="" src="./doc/assets/readme-icon-contribute.png" style="display: inline-block;" width=3%/>参与贡献
+## <img alt="" src="./doc/assets/readme-icon-contribute.png" style="display: inline-block;" width=3%/> 参与贡献
 
 [@changeden](https://gitee.com/changeden)

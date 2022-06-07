@@ -177,7 +177,7 @@ func unmarshal(input: collection.ArrayList<UInt8>, strict: Bool): JsonValue {
     v
 }
 
-func Marshal(input: JsonValue): ArrayList<UInt8> {
+public func Marshal(input: JsonValue): ArrayList<UInt8> {
     let e = newEncoder()
     e.marshalDoc("", input)
     e.finish()

@@ -41,7 +41,7 @@ func yamlEmitterFlush(emitter: YamlEmitterT): Bool {
     }
 
     try {
-        emitter.writeHandler.getOrThrow()(emitter, emitter.getBuffer()[0..emitter.bufferPos])
+        emitter.writeHandler(emitter, emitter.getBuffer()[0..emitter.bufferPos])
     } catch (e: Exception) {
         return yamlEmitterSetWriterError(emitter, "write error: ${e}")
     }

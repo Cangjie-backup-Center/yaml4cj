@@ -486,39 +486,39 @@ public enum YamlTokenTypeT <: YamlStyleT & ToString {
  * @since 0.28.4
  */
 public class YamlTokenT {
-    public var typ: ?YamlTokenTypeT
-    public var startMark: ?YamlMarkT
-    public var endMark: ?YamlMarkT
-    public var encoding: ?YamlEncodingT
-    public var value: ?collection.ArrayList<UInt8>
-    public var suffix: ?collection.ArrayList<UInt8>
-    public var prefix: ?collection.ArrayList<UInt8>
-    public var style: YamlScalarStyleT
+    public var typ: YamlTokenTypeT = YamlNoToken
+    public var startMark: YamlMarkT = YamlMarkT()
+    public var endMark: YamlMarkT = YamlMarkT()
+    public var encoding: YamlEncodingT = YamlAnyEncoding
+    public var value: collection.ArrayList<UInt8> = collection.ArrayList<UInt8>()
+    public var suffix: collection.ArrayList<UInt8> = collection.ArrayList<UInt8>()
+    public var prefix: collection.ArrayList<UInt8> = collection.ArrayList<UInt8>()
+    public var style: YamlScalarStyleT = YamlAnyScalarStyle
     public var major: Int8 = 0
-    public var minor: Int8
+    public var minor: Int8 = 0
 
     public YamlTokenT(
-        typ!: ?YamlTokenTypeT = YamlTokenTypeNothing,
-        startMark!: ?YamlMarkT = None,
-        endMark!: ?YamlMarkT = None,
-        encoding!: ?YamlEncodingT = None,
-        value!: ?collection.ArrayList<UInt8> = None,
-        suffix!: ?collection.ArrayList<UInt8> = None,
-        prefix!: ?collection.ArrayList<UInt8> = None,
-        style!: YamlScalarStyleT = YamlScalarStyleT.YamlAnyScalarStyle,
-        major!: Int8 = 0,
-        minor!: Int8 = 0
+        typ!: ?YamlTokenTypeT = YamlNoToken,
+        startMark!: ?YamlMarkT = YamlMarkT(),
+        endMark!: ?YamlMarkT = YamlMarkT(),
+        encoding!: ?YamlEncodingT = YamlAnyEncoding,
+        value!: ?collection.ArrayList<UInt8> = collection.ArrayList<UInt8>(),
+        suffix!: ?collection.ArrayList<UInt8> = collection.ArrayList<UInt8>(),
+        prefix!: ?collection.ArrayList<UInt8> = collection.ArrayList<UInt8>(),
+        style!: ?YamlScalarStyleT = YamlAnyScalarStyle,
+        major!: ?Int8 = 0,
+        minor!: ?Int8 = 0
     ) {
-        this.typ = typ
-        this.startMark = startMark
-        this.endMark = endMark
-        this.encoding = encoding
-        this.value = value
-        this.suffix = suffix
-        this.prefix = prefix
-        this.style = style
-        this.major = major
-        this.minor = minor
+        this.typ = typ.getOrThrow()
+        this.startMark = startMark.getOrThrow()
+        this.endMark = endMark.getOrThrow()
+        this.encoding = encoding.getOrThrow()
+        this.value = value.getOrThrow()
+        this.suffix = suffix.getOrThrow()
+        this.prefix = prefix.getOrThrow()
+        this.style = style.getOrThrow()
+        this.major = major.getOrThrow()
+        this.minor = minor.getOrThrow()
     }
 
     /**
@@ -528,10 +528,7 @@ public class YamlTokenT {
      * @since 0.28.4
      */
     public func getType(): YamlTokenTypeT {
-        match (this.typ) {
-            case None => YamlTokenTypeNothing
-            case Some(r) => r
-        }
+        this.typ
     }
 
     /**
@@ -542,7 +539,7 @@ public class YamlTokenT {
      * @since 0.28.4
      */
     public func setType(typ: YamlTokenTypeT) {
-        this.typ = Some(typ)
+        this.typ = typ
         this
     }
 
@@ -554,9 +551,7 @@ public class YamlTokenT {
      * @since 0.28.4
      */
     public func getStartMark(): YamlMarkT {
-        let value = this.startMark ?? YamlMarkT()
-        this.startMark = Some(value)
-        value
+        this.startMark
     }
 
     /**
@@ -566,9 +561,7 @@ public class YamlTokenT {
      * @since 0.28.4
      */
     public func getEndMark(): YamlMarkT {
-        let value = this.endMark ?? YamlMarkT()
-        this.endMark = Some(value)
-        value
+        this.endMark
     }
 
     /**
@@ -578,9 +571,7 @@ public class YamlTokenT {
      * @since 0.28.4
      */
     public func getValue(): collection.ArrayList<UInt8> {
-        let value = this.value ?? collection.ArrayList<UInt8>()
-        this.value = Some(value)
-        value
+        this.value
     }
 
     /**
@@ -590,9 +581,7 @@ public class YamlTokenT {
      * @since 0.28.4
      */
     public func getSuffix(): collection.ArrayList<UInt8> {
-        let value = this.suffix ?? collection.ArrayList<UInt8>()
-        this.suffix = Some(value)
-        value
+        this.suffix
     }
 
     /**
@@ -602,9 +591,7 @@ public class YamlTokenT {
      * @since 0.28.4
      */
     public func getPrefix(): collection.ArrayList<UInt8> {
-        let value = this.prefix ?? collection.ArrayList<UInt8>()
-        this.prefix = Some(value)
-        value
+        this.prefix
     }
 }
 
@@ -670,18 +657,18 @@ public enum YamlEventTypeT <: ToString {
  * @since 0.28.4
  */
 public class YamlEventT {
-    public var typ: ?YamlEventTypeT = None
-    public var startMark: ?YamlMarkT = None
-    public var endMark: ?YamlMarkT = None
-    public var encoding: ?YamlEncodingT = None
-    public var versionDirective: ?YamlVersionDirectiveT = None
-    public var tagDirectives: ?collection.ArrayList<YamlTagDirectiveT> = None
-    public var anchor: ?collection.ArrayList<UInt8> = None
-    public var tag: ?collection.ArrayList<UInt8> = None
-    public var value: ?collection.ArrayList<UInt8> = None
+    public var typ: YamlEventTypeT = YamlNoEvent
+    public var startMark: YamlMarkT = YamlMarkT()
+    public var endMark: YamlMarkT = YamlMarkT()
+    public var encoding: YamlEncodingT = YamlAnyEncoding
+    public var versionDirective: YamlVersionDirectiveT = YamlVersionDirectiveT()
+    public var tagDirectives: collection.ArrayList<YamlTagDirectiveT> = collection.ArrayList<YamlTagDirectiveT>()
+    public var anchor: collection.ArrayList<UInt8> = collection.ArrayList<UInt8>()
+    public var tag: collection.ArrayList<UInt8> = collection.ArrayList<UInt8>()
+    public var value: collection.ArrayList<UInt8> = collection.ArrayList<UInt8>()
     public var implicit: Bool = false
     public var quotedImplicit: Bool = false
-    public var style: ?YamlStyleT = None
+    public var style: YamlStyleT = (YamlAnyScalarStyle as YamlStyleT).getOrThrow()
 
     public YamlEventT() {}
 
@@ -693,7 +680,7 @@ public class YamlEventT {
      * @since 0.28.4
      */
     public init(typ: YamlEventTypeT) {
-        this.typ = Some(typ)
+        this.typ = typ
     }
 
     /**
@@ -705,8 +692,8 @@ public class YamlEventT {
      * @since 0.28.4
      */
     public init(typ: YamlEventTypeT, encoding: YamlEncodingT) {
-        this.typ = Some(typ)
-        this.encoding = Some(encoding)
+        this.typ = typ
+        this.encoding = encoding
     }
 
     /**
@@ -718,7 +705,7 @@ public class YamlEventT {
      * @since 0.28.4
      */
     public init(typ: YamlEventTypeT, implicit: Bool) {
-        this.typ = Some(typ)
+        this.typ = typ
         this.implicit = implicit
     }
 
@@ -728,9 +715,9 @@ public class YamlEventT {
         tagDirectives: collection.ArrayList<YamlTagDirectiveT>,
         implicit: Bool
     ) {
-        this.typ = Some(typ)
-        this.versionDirective = Some(versionDirective)
-        this.tagDirectives = Some(tagDirectives)
+        this.typ = typ
+        this.versionDirective = versionDirective
+        this.tagDirectives = tagDirectives
         this.implicit = implicit
     }
 
@@ -741,11 +728,11 @@ public class YamlEventT {
         implicit: Bool,
         style: YamlSequenceStyleT
     ) {
-        this.typ = Some(typ)
-        this.anchor = Some(anchor)
-        this.tag = Some(tag)
+        this.typ = typ
+        this.anchor = anchor
+        this.tag = tag
         this.implicit = implicit
-        this.style = Some(style)
+        this.style = style
     }
 
     public init(
@@ -757,13 +744,13 @@ public class YamlEventT {
         quotedImplicit: Bool,
         style: YamlScalarStyleT
     ) {
-        this.typ = Some(typ)
-        this.anchor = Some(anchor)
-        this.tag = Some(tag)
-        this.value = Some(value)
+        this.typ = typ
+        this.anchor = anchor
+        this.tag = tag
+        this.value = value
         this.implicit = implicit
         this.quotedImplicit = quotedImplicit
-        this.style = Some(style)
+        this.style = style
     }
 
     /**
@@ -776,9 +763,9 @@ public class YamlEventT {
      * @since 0.28.4
      */
     public init(typ: YamlEventTypeT, startMark: ?YamlMarkT, endMark: ?YamlMarkT) {
-        this.typ = Some(typ)
-        this.startMark = startMark
-        this.endMark = endMark
+        this.typ = typ
+        this.startMark = startMark ?? YamlMarkT()
+        this.endMark = endMark ?? YamlMarkT()
     }
 
     public init(
@@ -788,7 +775,7 @@ public class YamlEventT {
         encoding: ?YamlEncodingT
     ) {
         this(typ, startMark, endMark)
-        this.encoding = encoding
+        this.encoding = encoding ?? YamlAnyEncoding
     }
 
     public init(
@@ -800,8 +787,8 @@ public class YamlEventT {
         implicit: Bool
     ) {
         this(typ, startMark, endMark)
-        this.versionDirective = Some(versionDirective)
-        this.tagDirectives = Some(tagDirectives)
+        this.versionDirective = versionDirective
+        this.tagDirectives = tagDirectives
         this.implicit = implicit
     }
 
@@ -812,7 +799,7 @@ public class YamlEventT {
         anchor: ?collection.ArrayList<UInt8>
     ) {
         this(typ, startMark, endMark)
-        this.anchor = anchor
+        this.anchor = anchor ?? collection.ArrayList<UInt8>()
     }
 
     public init(
@@ -835,9 +822,9 @@ public class YamlEventT {
         style: YamlStyleT
     ) {
         this(typ, startMark, endMark, implicit)
-        this.anchor = anchor
-        this.tag = tag
-        this.style = Some(style)
+        this.anchor = anchor ?? collection.ArrayList<UInt8>()
+        this.tag = tag ?? collection.ArrayList<UInt8>()
+        this.style = style
     }
 
     public init(
@@ -852,7 +839,7 @@ public class YamlEventT {
         style: YamlStyleT
     ) {
         this(typ, startMark, endMark, anchor, tag, implicit, style)
-        this.value = value
+        this.value = value ?? collection.ArrayList<UInt8>()
         this.quotedImplicit = quotedImplicit
     }
 
@@ -905,10 +892,7 @@ public class YamlEventT {
      * @since 0.28.4
      */
     public func getType(): YamlEventTypeT {
-        match (this.typ) {
-            case None => YamlUnknowEvent(404)
-            case Some(r) => r
-        }
+        this.typ
     }
 
     /**
@@ -917,7 +901,7 @@ public class YamlEventT {
      * @since 0.28.4
      */
     public func getEncoding() {
-        this.encoding ?? YamlAnyEncoding
+        this.encoding
     }
 
     /**
@@ -927,9 +911,7 @@ public class YamlEventT {
      * @since 0.28.4
      */
     public func getAnchor(): collection.ArrayList<UInt8> {
-        let value = this.anchor ?? collection.ArrayList<UInt8>()
-        this.anchor = Some(value)
-        value
+        this.anchor
     }
 
     /**
@@ -939,9 +921,7 @@ public class YamlEventT {
      * @since 0.28.4
      */
     public func getTag(): collection.ArrayList<UInt8> {
-        let value = this.tag ?? collection.ArrayList<UInt8>()
-        this.tag = Some(value)
-        value
+        this.tag
     }
 
     /**
@@ -951,27 +931,19 @@ public class YamlEventT {
      * @since 0.28.4
      */
     public func getTagDirectives(): collection.ArrayList<YamlTagDirectiveT> {
-        let value = this.tagDirectives ?? collection.ArrayList<YamlTagDirectiveT>()
-        this.tagDirectives = Some(value)
-        value
+        this.tagDirectives
     }
 
     public func getValue(): collection.ArrayList<UInt8> {
-        let value = this.value ?? collection.ArrayList<UInt8>()
-        this.value = Some(value)
-        value
+        this.value
     }
 
     public func getStartMark() {
-        let value = this.startMark ?? YamlMarkT()
-        this.startMark = Some(value)
-        value
+        this.startMark
     }
 
     public func getEndMark() {
-        let value = this.endMark ?? YamlMarkT()
-        this.endMark = Some(value)
-        value
+        this.endMark
     }
 }
 
@@ -1099,7 +1071,7 @@ public class YamlSimpleKeyT {
     public var possible: Bool = false
     public var required: Bool = false
     public var tokenNumber: Int64 = 0
-    public var mark: ?YamlMarkT = None
+    public var mark: YamlMarkT = YamlMarkT()
 
     public YamlSimpleKeyT() {}
 
@@ -1113,7 +1085,7 @@ public class YamlSimpleKeyT {
      *
      * @since 0.28.4
      */
-    public init(possible: Bool, required: Bool, tokenNumber: Int64, mark: ?YamlMarkT) {
+    public init(possible: Bool, required: Bool, tokenNumber: Int64, mark: YamlMarkT) {
         this.possible = possible
         this.required = required
         this.tokenNumber = tokenNumber
@@ -1145,7 +1117,8 @@ public enum YamlParserStateT <: ToString {
     YamlParseFlowMappingKeyState |
     YamlParseFlowMappingValueState |
     YamlParseFlowMappingEmptyValueState |
-    YamlParseEndState
+    YamlParseEndState |
+    YamlParseNoneState
 
     /**
      * The Function is toString
@@ -1178,6 +1151,7 @@ public enum YamlParserStateT <: ToString {
             case YamlParseFlowMappingValueState => "YamlParseFlowMappingValueState"
             case YamlParseFlowMappingEmptyValueState => "YamlParseFlowMappingEmptyValueState"
             case YamlParseEndState => "YamlParseEndState"
+            case YamlParseNoneState => "YamlParseNoneState"
         }
         // case _ => "<unknown parser state>"
     }
@@ -1228,62 +1202,62 @@ type YamlReadHandlerT = (YamlParserT, Array<UInt8>) -> ((Int64,Bool))
  * @since 0.28.4
  */
 public class YamlParserT {
-    public var error: ?YamlErrorTypeT = None
+    public var error: YamlErrorTypeT = YamlNoError
     public var problem: String = ""
 
     public var problemOffset: Int64 = 0
     public var problemValue: Int64 = 0
-    public var problemMark: ?YamlMarkT = None
+    public var problemMark: YamlMarkT = YamlMarkT()
 
     public var context: String = ""
-    public var contextMark: ?YamlMarkT = None
+    public var contextMark: YamlMarkT = YamlMarkT()
 
-    public var readHandler: ?YamlReadHandlerT = None
+    public var readHandler: YamlReadHandlerT = {p, b => (0, false)}
 
-    public var inputReader: ?io.StringStream = None
-    public var input: ?collection.ArrayList<UInt8> = None
+    public var inputReader: io.StringStream = io.StringStream("")
+    public var input: collection.ArrayList<UInt8> = collection.ArrayList<UInt8>()
     public var inputPos: Int64 = 0
 
     public var eof: Bool = false
 
-    private var buffer: ?collection.ArrayList<UInt8> = None
+    private var buffer: collection.ArrayList<UInt8> = collection.ArrayList<UInt8>()
     public var bufferPos: Int64 = 0
 
     public var unread: Int64 = 0
 
-    private var rawBuffer: ?collection.ArrayList<UInt8> = None
+    private var rawBuffer: collection.ArrayList<UInt8> = collection.ArrayList<UInt8>()
     public var rawBufferPos: Int64 = 0
 
-    public var encoding: ?YamlEncodingT = None
+    public var encoding: YamlEncodingT = YamlAnyEncoding
 
     public var offset: Int64 = 0
-    public var mark: ?YamlMarkT = None
+    public var mark: YamlMarkT = YamlMarkT()
 
     public var streamStartProduce: Bool = false
     public var streamEndProduce: Bool = false
 
     public var flowLevel: Int64 = 0
 
-    public var tokens: ?collection.ArrayList<YamlTokenT> = None
+    public var tokens: collection.ArrayList<YamlTokenT> = collection.ArrayList<YamlTokenT>()
     public var tokensHead: Int64 = 0
     public var tokensParsed: Int64 = 0
     public var tokenAvailable: Bool = false
 
     public var indent: Int64 = 0
-    public var indents: ?collection.ArrayList<Int64> = None
+    public var indents: collection.ArrayList<Int64> = collection.ArrayList<Int64>()
 
     public var simpleKeyAllowed: Bool = false
-    public var simpleKeys: ?collection.ArrayList<YamlSimpleKeyT> = None
-    public var simpleKeysByTok: ?collection.HashMap<Int64, Int64> = None
+    public var simpleKeys: collection.ArrayList<YamlSimpleKeyT> = collection.ArrayList<YamlSimpleKeyT>()
+    public var simpleKeysByTok: collection.HashMap<Int64, Int64> = collection.HashMap<Int64, Int64>()
 
-    public var state: ?YamlParserStateT = None
-    public var states: ?collection.ArrayList<YamlParserStateT> = None
-    public var marks: ?collection.ArrayList<YamlMarkT> = None
-    public var tagDirectives: ?collection.ArrayList<YamlTagDirectiveT> = None
+    public var state: YamlParserStateT = YamlParseStreamStartState
+    public var states: collection.ArrayList<YamlParserStateT> = collection.ArrayList<YamlParserStateT>()
+    public var marks: collection.ArrayList<YamlMarkT> = collection.ArrayList<YamlMarkT>()
+    public var tagDirectives: collection.ArrayList<YamlTagDirectiveT> = collection.ArrayList<YamlTagDirectiveT>()
 
-    public var aliases: ?collection.ArrayList<YamlAliasDataT> = None
+    public var aliases: collection.ArrayList<YamlAliasDataT> = collection.ArrayList<YamlAliasDataT>()
 
-    public var document: ?YamlDocumentT = None
+    public var document: YamlDocumentT = YamlDocumentT()
 
     public YamlParserT() {}
 
@@ -1296,8 +1270,8 @@ public class YamlParserT {
      * @since 0.28.4
      */
     public init(rawBufferSize: Int64, bufferSize: Int64) {
-        this.rawBuffer = Some(collection.ArrayList<UInt8>(rawBufferSize))
-        this.buffer = Some(collection.ArrayList<UInt8>(bufferSize))
+        this.rawBuffer = collection.ArrayList<UInt8>(rawBufferSize)
+        this.buffer = collection.ArrayList<UInt8>(bufferSize)
     }
 
     /**
@@ -1307,9 +1281,7 @@ public class YamlParserT {
      * @since 0.28.4
      */
     public func getStates(): collection.ArrayList<YamlParserStateT> {
-        let value = this.states ?? collection.ArrayList<YamlParserStateT>()
-        this.states = Some(value)
-        value
+        this.states
     }
 
     /**
@@ -1331,9 +1303,7 @@ public class YamlParserT {
      * @since 0.28.4
      */
     public func getBuffer(): collection.ArrayList<UInt8> {
-        let value = this.buffer ?? collection.ArrayList<UInt8>()
-        this.buffer = Some(value)
-        value
+        this.buffer
     }
 
     /**
@@ -1344,7 +1314,7 @@ public class YamlParserT {
      * @since 0.28.4
      */
     public func setBuffer(buffer: collection.ArrayList<UInt8>) {
-        this.buffer = Some(buffer)
+        this.buffer = buffer
         this
     }
 
@@ -1355,9 +1325,7 @@ public class YamlParserT {
      * @since 0.28.4
      */
     public func getRawBuffer(): collection.ArrayList<UInt8> {
-        let value = this.rawBuffer ?? collection.ArrayList<UInt8>()
-        this.rawBuffer = Some(value)
-        value
+        this.rawBuffer
     }
 
     /**
@@ -1368,14 +1336,12 @@ public class YamlParserT {
      * @since 0.28.4
      */
     public func setRawBuffer(buffer: collection.ArrayList<UInt8>) {
-        this.rawBuffer = Some(buffer)
+        this.rawBuffer = buffer
         return this
     }
 
     public func getTagDirectives(): collection.ArrayList<YamlTagDirectiveT> {
-        let value = this.tagDirectives ?? collection.ArrayList<YamlTagDirectiveT>()
-        this.tagDirectives = Some(value)
-        value
+        this.tagDirectives
     }
 
     /**
@@ -1386,7 +1352,7 @@ public class YamlParserT {
      * @since 0.28.4
      */
     public func setTagDirectives(tagDirectives: collection.ArrayList<YamlTagDirectiveT>) {
-        this.tagDirectives = Some(tagDirectives)
+        this.tagDirectives = tagDirectives
         this
     }
 
@@ -1397,9 +1363,7 @@ public class YamlParserT {
      * @since 0.28.4
      */
     public func getMarks(): collection.ArrayList<YamlMarkT> {
-        let value = this.marks ?? collection.ArrayList<YamlMarkT>()
-        this.marks = Some(value)
-        value
+        this.marks
     }
 
     /**
@@ -1410,7 +1374,7 @@ public class YamlParserT {
      * @since 0.28.4
      */
     public func setMarks(marks: collection.ArrayList<YamlMarkT>) {
-        this.marks = Some(marks)
+        this.marks = marks
         this
     }
 }
@@ -1495,21 +1459,21 @@ type YamlWriteHandlerT = (YamlEmitterT, collection.ArrayList<UInt8>) -> Unit
  * @since 0.28.4
  */
 class YamlEmitterT {
-    public var error: ?YamlErrorTypeT = None
+    public var error: YamlErrorTypeT = YamlNoError
     public var problem: String = ""
 
-    public var writeHandler: ?YamlWriteHandlerT = None
+    public var writeHandler: YamlWriteHandlerT = {e, b => ()}
 
-    public var outputBuffer: ?collection.ArrayList<UInt8> = None
-    public var outputWriter: ?io.StringStream = None
+    public var outputBuffer: collection.ArrayList<UInt8> = collection.ArrayList<UInt8>()
+    public var outputWriter: io.StringStream = io.StringStream("")
 
-    public var buffer: ?collection.ArrayList<UInt8> = None
+    public var buffer: collection.ArrayList<UInt8> = collection.ArrayList<UInt8>()
     public var bufferPos: Int64 = 0
 
-    public var rawBuffer: ?collection.ArrayList<UInt8> = None
+    public var rawBuffer: collection.ArrayList<UInt8> = collection.ArrayList<UInt8>()
     public var rawBufferPos: Int64 = 0
 
-    public var encoding: ?YamlEncodingT = None
+    public var encoding: YamlEncodingT = YamlAnyEncoding
 
     public var canonical: Bool = false
     public var bestIndent: Int64 = 0
@@ -1517,15 +1481,15 @@ class YamlEmitterT {
     public var unicode: Bool = false
     public var lineBreak: ?YamlBreakT = None
 
-    public var state: ?YamlEmitterStateT = None
-    public var states: ?collection.ArrayList<YamlEmitterStateT> = None
+    public var state: YamlEmitterStateT = YamlEmitStreamStartState
+    public var states: collection.ArrayList<YamlEmitterStateT> = collection.ArrayList<YamlEmitterStateT>()
 
-    public var events: ?collection.ArrayList<YamlEventT> = None
+    public var events: collection.ArrayList<YamlEventT> = collection.ArrayList<YamlEventT>()
     public var eventsHead: Int64 = 0
 
-    public var indents: ?collection.ArrayList<Int64> = None
+    public var indents: collection.ArrayList<Int64> = collection.ArrayList<Int64>()
 
-    public var tagDirectives: ?collection.ArrayList<YamlTagDirectiveT> = None
+    public var tagDirectives: collection.ArrayList<YamlTagDirectiveT> = collection.ArrayList<YamlTagDirectiveT>()
 
     public var indent: Int64 = 0
 
@@ -1542,20 +1506,20 @@ class YamlEmitterT {
     public var indention: Bool = false
     public var openEnded: Bool = false
 
-    public var anchorData: ?YamlEmitterAnchorDataT = None
+    public var anchorData: YamlEmitterAnchorDataT = YamlEmitterAnchorDataT()
 
-    public var tagData: ?YamlEmitterTagDataT = None
+    public var tagData: YamlEmitterTagDataT = YamlEmitterTagDataT()
 
-    public var scalarData: ?YamlEmitterScalarDataT = None
+    public var scalarData: YamlEmitterScalarDataT = YamlEmitterScalarDataT()
 
     public var opened: Bool = false
     public var closed: Bool = false
 
-    public var anchors: ?YamlEmitterAnchorT = None
+    public var anchors: YamlEmitterAnchorT = YamlEmitterAnchorT()
 
     public var lastAnchorId: Int64 = 0
 
-    public var document: ?YamlDocumentT = None
+    public var document: YamlDocumentT = YamlDocumentT()
 
     public YamlEmitterT() {}
 
@@ -1570,27 +1534,23 @@ class YamlEmitterT {
      * @since 0.28.4
      */
     public init(bufferSize: Int64, rawBufferSize: Int64, statesSize: Int64, eventsSize: Int64) {
-        this.buffer = Some(collection.ArrayList<UInt8>(bufferSize))
-        this.rawBuffer = Some(collection.ArrayList<UInt8>(rawBufferSize))
-        this.states = Some(collection.ArrayList<YamlEmitterStateT>(statesSize))
-        this.events = Some(collection.ArrayList<YamlEventT>(eventsSize))
+        this.buffer = collection.ArrayList<UInt8>(bufferSize)
+        this.rawBuffer = collection.ArrayList<UInt8>(rawBufferSize)
+        this.states = collection.ArrayList<YamlEmitterStateT>(statesSize)
+        this.events = collection.ArrayList<YamlEventT>(eventsSize)
     }
 
     public func getTagDirectives(): collection.ArrayList<YamlTagDirectiveT> {
-        let value = this.tagDirectives ?? collection.ArrayList<YamlTagDirectiveT>()
-        this.tagDirectives = Some(value)
-        value
+        this.tagDirectives
     }
 
     public func setTagDirectives(tagDirectives: collection.ArrayList<YamlTagDirectiveT>) {
-        this.tagDirectives = Some(tagDirectives)
+        this.tagDirectives = tagDirectives
         this
     }
 
     public func getBuffer(): collection.ArrayList<UInt8> {
-        let value = this.buffer ?? collection.ArrayList<UInt8>()
-        this.buffer = Some(value)
-        value
+        this.buffer
     }
 
     /**
@@ -1600,9 +1560,7 @@ class YamlEmitterT {
      * @since 0.28.4
      */
     public func getEvents(): collection.ArrayList<YamlEventT> {
-        let value = this.events ?? collection.ArrayList<YamlEventT>()
-        this.events = Some(value)
-        value
+        this.events
     }
 
     /**
@@ -1612,9 +1570,7 @@ class YamlEmitterT {
      * @since 0.28.4
      */
     public func getIndents(): collection.ArrayList<Int64> {
-        let value = this.indents ?? collection.ArrayList<Int64>()
-        this.indents = Some(value)
-        value
+        this.indents
     }
 
     /**
@@ -1625,7 +1581,7 @@ class YamlEmitterT {
      * @since 0.28.4
      */
     public func setIndents(indents: collection.ArrayList<Int64>) {
-        this.indents = Some(indents)
+        this.indents = indents
         this
     }
 
@@ -1636,9 +1592,7 @@ class YamlEmitterT {
      * @since 0.28.4
      */
     public func getState(): YamlEmitterStateT {
-        let value = this.state ?? YamlEmitEmptyState
-        this.state = Some(value)
-        value
+        this.state
     }
 
     /**
@@ -1649,7 +1603,7 @@ class YamlEmitterT {
      * @since 0.28.4
      */
     public func setState(state: YamlEmitterStateT) {
-        this.state = Some(state)
+        this.state = state
         this
     }
 
@@ -1660,7 +1614,7 @@ class YamlEmitterT {
      * @since 0.28.4
      */
     public func getEncoding(): YamlEncodingT {
-        this.encoding ?? YamlAnyEncoding
+        this.encoding
     }
 
     /**
@@ -1692,9 +1646,7 @@ class YamlEmitterT {
      * @since 0.28.4
      */
     public func getStates(): collection.ArrayList<YamlEmitterStateT> {
-        let value = this.states ?? collection.ArrayList<YamlEmitterStateT>()
-        this.states = Some(value)
-        value
+        this.states
     }
 
     /**
@@ -1705,7 +1657,7 @@ class YamlEmitterT {
      * @since 0.28.4
      */
     public func setStates(states: collection.ArrayList<YamlEmitterStateT>) {
-        this.states = Some(states)
+        this.states = states
         this
     }
 
@@ -1716,9 +1668,7 @@ class YamlEmitterT {
      * @since 0.28.4
      */
     public func getAnchorData(): YamlEmitterAnchorDataT {
-        let value = this.anchorData ?? YamlEmitterAnchorDataT()
-        this.anchorData = Some(value)
-        value
+        this.anchorData
     }
 
     /**
@@ -1729,7 +1679,7 @@ class YamlEmitterT {
      * @since 0.28.4
      */
     public func setAnchorData(anchorData: YamlEmitterAnchorDataT) {
-        this.anchorData = Some(anchorData)
+        this.anchorData = anchorData
         this
     }
 
@@ -1741,9 +1691,7 @@ class YamlEmitterT {
      * @since 0.28.4
      */
     public func getTagData(): YamlEmitterTagDataT {
-        let value = this.tagData ?? YamlEmitterTagDataT()
-        this.tagData = Some(value)
-        value
+        this.tagData
     }
 
     /**
@@ -1754,7 +1702,7 @@ class YamlEmitterT {
      * @since 0.28.4
      */
     public func setTagData(tagData: YamlEmitterTagDataT) {
-        this.tagData = Some(tagData)
+        this.tagData = tagData
         this
     }
 
@@ -1765,9 +1713,7 @@ class YamlEmitterT {
      * @since 0.28.4
      */
     public func getScalarData(): YamlEmitterScalarDataT {
-        let value = this.scalarData ?? YamlEmitterScalarDataT()
-        this.scalarData = Some(value)
-        value
+        this.scalarData
     }
 
     /**
@@ -1778,7 +1724,7 @@ class YamlEmitterT {
      * @since 0.28.4
      */
     public func setScalarData(scalarData: YamlEmitterScalarDataT) {
-        this.scalarData = Some(scalarData)
+        this.scalarData = scalarData
         this
     }
 }
@@ -1789,15 +1735,13 @@ class YamlEmitterT {
  * @since 0.28.4
  */
 class YamlEmitterAnchorDataT {
-    public var anchor: ?collection.ArrayList<UInt8> = None
+    public var anchor: collection.ArrayList<UInt8> = collection.ArrayList<UInt8>()
     public var alias: Bool = false
 
     public YamlEmitterAnchorDataT() {}
 
     public func getAnchor(): collection.ArrayList<UInt8> {
-        let value = this.anchor ?? collection.ArrayList<UInt8>()
-        this.anchor = Some(value)
-        value
+        this.anchor
     }
 }
 
@@ -1807,19 +1751,17 @@ class YamlEmitterAnchorDataT {
  * @since 0.28.4
  */
 class YamlEmitterTagDataT {
-    public var handle: ?collection.ArrayList<UInt8> = None
-    public var suffix: ?collection.ArrayList<UInt8> = None
+    public var handle: collection.ArrayList<UInt8> = collection.ArrayList<UInt8>()
+    public var suffix: collection.ArrayList<UInt8> = collection.ArrayList<UInt8>()
 
     public YamlEmitterTagDataT() {}
 
     public func getHandle() {
-        let value = this.handle ?? collection.ArrayList<UInt8>()
-        this.handle = Some(value)
-        value
+        this.handle
     }
 
     public func setHandle(handle: collection.ArrayList<UInt8>) {
-        this.handle = Some(handle)
+        this.handle = handle
         this
     }
 
@@ -1829,9 +1771,7 @@ class YamlEmitterTagDataT {
      * @since 0.28.4
      */
     public func getSuffix() {
-        let value = this.suffix ?? collection.ArrayList<UInt8>()
-        this.suffix = Some(value)
-        value
+        this.suffix
     }
 
     /**
@@ -1842,7 +1782,7 @@ class YamlEmitterTagDataT {
      * @since 0.28.4
      */
     public func setSuffix(suffix: collection.ArrayList<UInt8>) {
-        this.suffix = Some(suffix)
+        this.suffix = suffix
         this
     }
 }
@@ -1853,13 +1793,13 @@ class YamlEmitterTagDataT {
  * @since 0.28.4
  */
 class YamlEmitterScalarDataT {
-    public var value: ?collection.ArrayList<UInt8> = None
+    public var value: collection.ArrayList<UInt8> = collection.ArrayList<UInt8>()
     public var multiline: Bool = false
     public var flowPlainAllowed: Bool = false
     public var blockPlainAllowed: Bool = false
     public var singleQuotedAllowed: Bool = false
     public var blockAllowed: Bool = false
-    public var style: ?YamlScalarStyleT = None
+    public var style: YamlScalarStyleT = YamlAnyScalarStyle
 
     public YamlEmitterScalarDataT() {}
 
@@ -1869,9 +1809,7 @@ class YamlEmitterScalarDataT {
      * @since 0.28.4
      */
     public func getValue() {
-        let value = this.value ?? collection.ArrayList<UInt8>()
-        this.value = Some(value)
-        value
+        this.value
     }
 
     /**
@@ -1880,9 +1818,7 @@ class YamlEmitterScalarDataT {
      * @since 0.28.4
      */
     public func getStyle() {
-        let value = this.style ?? YamlAnyScalarStyle
-        this.style = Some(value)
-        value
+        this.style
     }
 
     /**
@@ -1893,7 +1829,7 @@ class YamlEmitterScalarDataT {
      * @since 0.28.4
      */
     public func setStyle(style: YamlScalarStyleT) {
-        this.style = Some(style)
+        this.style = style
         this
     }
 
@@ -1905,7 +1841,7 @@ class YamlEmitterScalarDataT {
      * @since 0.28.4
      */
     public func setValue(value: collection.ArrayList<UInt8>) {
-        this.value = Some(value)
+        this.value = value
         this
     }
 }

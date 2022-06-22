@@ -505,7 +505,7 @@ func cache(parser: YamlParserT, length: Int64): Bool {
  * @since 0.28.4
  */
 func skip(parser: YamlParserT) {
-    var mark = parser.mark.getOrThrow()
+    var mark = parser.mark
     mark.index++
     mark.column++
     parser.unread--
@@ -523,7 +523,7 @@ func skip(parser: YamlParserT) {
 func skipLine(parser: YamlParserT) {
     let buffer = parser.getBuffer()
     let bufferPos = parser.bufferPos
-    var mark = parser.mark.getOrThrow()
+    var mark = parser.mark
     if (isCrlf(buffer, bufferPos)) {
         mark.index = mark.index + 2
         mark.column = 0
@@ -567,7 +567,7 @@ func read(parser: YamlParserT, s: collection.ArrayList<UInt8>): collection.Array
         mS.appendAll(buffer[bufferPos..bufferPos + w])
         parser.bufferPos = bufferPos + w
     }
-    var mark = parser.mark.getOrThrow()
+    var mark = parser.mark
     mark.index++
     mark.column++
     parser.unread--
@@ -586,7 +586,7 @@ func read(parser: YamlParserT, s: collection.ArrayList<UInt8>): collection.Array
 func readLine(parser: YamlParserT, s: collection.ArrayList<UInt8>): collection.ArrayList<UInt8> {
     let buffer = parser.getBuffer()
     let bufferPos = parser.bufferPos
-    var mark = parser.mark.getOrThrow()
+    var mark = parser.mark
     if (buffer[bufferPos] == charRUInt8 && buffer[bufferPos + 1] == charNUInt8) {
         s.append(charNUInt8)
         parser.bufferPos = bufferPos + 2
@@ -620,7 +620,7 @@ func readLine(parser: YamlParserT, s: collection.ArrayList<UInt8>): collection.A
  * @since 0.28.4
  */
 func yamlParserScan(parser: YamlParserT, token: Box<YamlTokenT>): Bool {
-    if (parser.streamEndProduce || match (parser.error.getOrThrow()) {
+    if (parser.streamEndProduce || match (parser.error) {
         case YamlNoError => true
         case _ => false
     }) {
@@ -629,12 +629,12 @@ func yamlParserScan(parser: YamlParserT, token: Box<YamlTokenT>): Bool {
     if (!parser.tokenAvailable && !yamlParserFetchMoreTokens(parser)) {
         return false
     }
-    token.value = parser.tokens.getOrThrow()[parser.tokensHead]
+    token.value = parser.tokens[parser.tokensHead]
     parser.tokensHead++
     parser.tokensParsed++
     parser.tokenAvailable = false
 
-    match (token.value.typ.getOrThrow()) {
+    match (token.value.typ) {
         case YamlStreamEndToken =>
             {
                 parser.streamEndProduce = true
@@ -656,9 +656,9 @@ func yamlParserScan(parser: YamlParserT, token: Box<YamlTokenT>): Bool {
  * @since 0.28.4
  */
 func yamlParserSetScannerError(parser: YamlParserT, context: String, contextMark: YamlMarkT, problem: String): Bool {
-    parser.error = Some(YamlScannerError)
+    parser.error = YamlScannerError
     parser.context = context
-    parser.contextMark = Some(contextMark)
+    parser.contextMark = contextMark
     parser.problem = problem
     parser.problemMark = parser.mark
     false
@@ -694,13 +694,13 @@ func yamlParserSetScannerTagError(parser: YamlParserT, directive: Bool, contextM
  */
 func yamlParserFetchMoreTokens(parser: YamlParserT): Bool {
     while (true) {
-        if (parser.tokensHead != parser.tokens.getOrThrow().size()) {
-            let simpleKeysByTok = parser.simpleKeysByTok.getOrThrow()
+        if (parser.tokensHead != parser.tokens.size()) {
+            let simpleKeysByTok = parser.simpleKeysByTok
             if (!simpleKeysByTok.contains(parser.tokensParsed)) {
                 break
             }
             let headTokIdx = simpleKeysByTok[parser.tokensParsed]
-            let simpleKey = parser.simpleKeys.getOrThrow()[headTokIdx]
+            let simpleKey = parser.simpleKeys[headTokIdx]
             let (valid, mOk) = yamlSimpleKeyIsValid(parser, simpleKey)
             if (!mOk) {
                 return false
@@ -738,7 +738,7 @@ func yamlParserFetchNextToken(parser: YamlParserT): Bool {
         return false
     }
 
-    if (!yamlParserUnrollIndent(parser, parser.mark.getOrThrow().column)) {
+    if (!yamlParserUnrollIndent(parser, parser.mark.column)) {
         return false
     }
 
@@ -750,13 +750,13 @@ func yamlParserFetchNextToken(parser: YamlParserT): Bool {
         return yamlParserFetchStreamEnd(parser)
     }
 
-    if (parser.mark.getOrThrow().column == 0 && parser.getBuffer()[parser.bufferPos] == CharToUInt8('%')) {
+    if (parser.mark.column == 0 && parser.getBuffer()[parser.bufferPos] == CharToUInt8('%')) {
         return yamlParserFetchDirective(parser)
     }
 
     let buffer = parser.getBuffer()
     let bufferPos = parser.bufferPos
-    var mark = parser.mark.getOrThrow()
+    var mark = parser.mark
 
     var specialChar = CharToUInt8('-')
     if (mark.column == 0 && buffer[bufferPos] == specialChar && buffer[bufferPos + 1] == specialChar &&
@@ -857,8 +857,8 @@ func yamlSimpleKeyIsValid(parser: YamlParserT, simpleKey: YamlSimpleKeyT): (Bool
     if (!simpleKey.possible) {
         return (false, true)
     }
-    let simpleMark = simpleKey.mark.getOrThrow()
-    let parserMark = parser.mark.getOrThrow()
+    let simpleMark = simpleKey.mark
+    let parserMark = parser.mark
     if (simpleMark.line < parserMark.line || simpleMark.index + 1024 < parserMark.index) {
         if (simpleKey.required) {
             return (false, yamlParserSetScannerError(parser, "", simpleMark, ""))
@@ -883,16 +883,16 @@ func yamlParserSaveSimpleKey(parser: YamlParserT): Bool {
             return false
         }
 
-        let required = parser.flowLevel == 0 && parser.indent == parser.mark.getOrThrow().column
-        let tokenNumber = parser.tokensParsed + (parser.tokens.getOrThrow().size() - parser.tokensHead)
+        let required = parser.flowLevel == 0 && parser.indent == parser.mark.column
+        let tokenNumber = parser.tokensParsed + (parser.tokens.size() - parser.tokensHead)
 
-        parser.simpleKeys.getOrThrow()[parser.simpleKeys.getOrThrow().size() - 1] = YamlSimpleKeyT(
+        parser.simpleKeys[parser.simpleKeys.size() - 1] = YamlSimpleKeyT(
             true,
             required,
             tokenNumber,
             parser.mark
         )
-        parser.simpleKeysByTok.getOrThrow()[tokenNumber] = parser.simpleKeys.getOrThrow().size() - 1
+        parser.simpleKeysByTok[tokenNumber] = parser.simpleKeys.size() - 1
     }
     true
 }
@@ -906,19 +906,19 @@ func yamlParserSaveSimpleKey(parser: YamlParserT): Bool {
  * @since 0.28.4
  */
 func yamlParserRemoveSimpleKey(parser: YamlParserT): Bool {
-    let simpleKeys = parser.simpleKeys.getOrThrow()
+    let simpleKeys = parser.simpleKeys
     let simpleKey = simpleKeys[simpleKeys.size() - 1]
     if (simpleKey.possible) {
         if (simpleKey.required) {
             return yamlParserSetScannerError(
                 parser,
                 "while scanning a simple key",
-                simpleKey.mark.getOrThrow(),
+                simpleKey.mark,
                 "could not find expected ':'"
             )
         }
         simpleKey.possible = false
-        parser.simpleKeysByTok.getOrThrow().remove(simpleKey.tokenNumber)
+        parser.simpleKeysByTok.remove(simpleKey.tokenNumber)
     }
     true
 }
@@ -932,8 +932,8 @@ func yamlParserRemoveSimpleKey(parser: YamlParserT): Bool {
  * @since 0.28.4
  */
 func yamlParserIncreaseFlowLevel(parser: YamlParserT): Bool {
-    let tokenNumber = parser.tokensParsed + (parser.tokens.getOrThrow().size() - parser.tokensHead)
-    let simpleKeys = parser.simpleKeys ?? collection.ArrayList<YamlSimpleKeyT>()
+    let tokenNumber = parser.tokensParsed + (parser.tokens.size() - parser.tokensHead)
+    let simpleKeys = parser.simpleKeys
     simpleKeys.append(YamlSimpleKeyT(false, false, tokenNumber, parser.mark))
     parser.simpleKeys = simpleKeys
 
@@ -942,7 +942,7 @@ func yamlParserIncreaseFlowLevel(parser: YamlParserT): Bool {
         return yamlParserSetScannerError(
             parser,
             "while increasing flow level",
-            simpleKeys[simpleKeys.size() - 1].mark.getOrThrow(),
+            simpleKeys[simpleKeys.size() - 1].mark,
             "exceeded max depth of ${maxFlowLevel}"
         )
     }
@@ -960,10 +960,10 @@ func yamlParserIncreaseFlowLevel(parser: YamlParserT): Bool {
 func yamlParserDecreaseFlowLevel(parser: YamlParserT): Bool {
     if (parser.flowLevel > 0) {
         parser.flowLevel--
-        let simpleKeys = parser.simpleKeys.getOrThrow()
+        let simpleKeys = parser.simpleKeys
         let last = simpleKeys.size() - 1
-        parser.simpleKeysByTok.getOrThrow().remove(simpleKeys[last].tokenNumber)
-        parser.simpleKeys = Some(simpleKeys[0..last])
+        parser.simpleKeysByTok.remove(simpleKeys[last].tokenNumber)
+        parser.simpleKeys = simpleKeys[0..last]
     }
     true
 }
@@ -988,16 +988,16 @@ func yamlParserRollIndent(parser: YamlParserT, column: Int64, number: Int64, typ
     }
 
     if (parser.indent < column) {
-        let indents = parser.indents ?? collection.ArrayList<Int64>()
+        let indents = parser.indents 
         indents.append(parser.indent)
         parser.indents = indents
         parser.indent = column
         if (indents.size() > maxIndents) {
-            let simpleKeys = parser.simpleKeys.getOrThrow()
+            let simpleKeys = parser.simpleKeys
             return yamlParserSetScannerError(
                 parser,
                 "while increasing indent level",
-                simpleKeys[simpleKeys.size() - 1].mark.getOrThrow(),
+                simpleKeys[simpleKeys.size() - 1].mark,
                 "exceeded max depth of ${maxIndents}"
             )
         }
@@ -1029,12 +1029,12 @@ func yamlParserUnrollIndent(parser: YamlParserT, column: Int64): Bool {
         return true
     }
     if (parser.indent > column) {
-        let mark = parser.mark.getOrThrow()
+        let mark = parser.mark
 
 //         * yamlInsertToken(parser, -1, YamlTokenT(YamlBlockEndToken, mark, mark))
         yamlInsertToken(parser, -1, YamlTokenT(typ: YamlBlockEndToken, startMark: mark, endMark: mark))
 
-        let indents = parser.indents ?? collection.ArrayList<Int64>()
+        let indents = parser.indents
         parser.indent = indents[indents.size() - 1]
         parser.indents = indents[0..indents.size() - 1]
     }
@@ -1051,11 +1051,11 @@ func yamlParserUnrollIndent(parser: YamlParserT, column: Int64): Bool {
  */
 func yamlParserFetchStreamStart(parser: YamlParserT): Bool {
     parser.indent = -1
-    parser.simpleKeys.getOrThrow().append(YamlSimpleKeyT())
-    parser.simpleKeysByTok = Some(HashMap<Int64, Int64>())
+    parser.simpleKeys.append(YamlSimpleKeyT())
+    parser.simpleKeysByTok = HashMap<Int64, Int64>()
     parser.simpleKeyAllowed = true
     parser.streamStartProduce = true
-    let mark = parser.mark.getOrThrow()
+    let mark = parser.mark
 
  //    * yamlInsertToken(parser, -1, YamlTokenT(YamlStreamStartToken, mark, mark, parser.encoding.getOrThrow()))
     yamlInsertToken(
@@ -1075,7 +1075,7 @@ func yamlParserFetchStreamStart(parser: YamlParserT): Bool {
  * @since 0.28.4
  */
 func yamlParserFetchStreamEnd(parser: YamlParserT): Bool {
-    let mark = parser.mark.getOrThrow()
+    let mark = parser.mark
     if (mark.column != 0) {
         mark.column = 0
         mark.line++
@@ -1143,11 +1143,11 @@ func yamlParserFetchDocumentIndicator(parser: YamlParserT, typ: YamlTokenTypeT):
 
     parser.simpleKeyAllowed = false
 
-    let startMark = parser.mark.getOrThrow()
+    let startMark = parser.mark
     skip(parser)
     skip(parser)
     skip(parser)
-    let endMark = parser.mark.getOrThrow()
+    let endMark = parser.mark
 
 //     * yamlInsertToken(parser, -1, YamlTokenT(typ, startMark, endMark))
     yamlInsertToken(parser, -1, YamlTokenT(typ: typ, startMark: startMark, endMark: endMark))
@@ -1174,9 +1174,9 @@ func yamlParserFetchFlowCollectionStart(parser: YamlParserT, typ: YamlTokenTypeT
 
     parser.simpleKeyAllowed = true
 
-    let startMark = parser.mark.getOrThrow()
+    let startMark = parser.mark
     skip(parser)
-    let endMark = parser.mark.getOrThrow()
+    let endMark = parser.mark
 
 //     * yamlInsertToken(parser, -1, YamlTokenT(typ, startMark, endMark))
     yamlInsertToken(parser, -1, YamlTokenT(typ: typ, startMark: startMark, endMark: endMark))
@@ -1203,9 +1203,9 @@ func yamlParserFetchFlowCollectionEnd(parser: YamlParserT, typ: YamlTokenTypeT):
 
     parser.simpleKeyAllowed = true
 
-    let startMark = parser.mark.getOrThrow()
+    let startMark = parser.mark
     skip(parser)
-    let endMark = parser.mark.getOrThrow()
+    let endMark = parser.mark
 
 
     yamlInsertToken(parser, -1, YamlTokenT(typ: typ, startMark: startMark, endMark: endMark))
@@ -1227,9 +1227,9 @@ func yamlParserFetchFlowEntry(parser: YamlParserT): Bool {
 
     parser.simpleKeyAllowed = true
 
-    let startMark = parser.mark.getOrThrow()
+    let startMark = parser.mark
     skip(parser)
-    let endMark = parser.mark.getOrThrow()
+    let endMark = parser.mark
 
 
     yamlInsertToken(parser, -1, YamlTokenT(typ: YamlFlowEntryToken, startMark: startMark, endMark: endMark))
@@ -1245,7 +1245,7 @@ func yamlParserFetchFlowEntry(parser: YamlParserT): Bool {
  * @since 0.28.4
  */
 func yamlParserFetchBlockEntry(parser: YamlParserT): Bool {
-    let mark = parser.mark.getOrThrow()
+    let mark = parser.mark
     if (parser.flowLevel == 0) {
         if (!parser.simpleKeyAllowed) {
             return yamlParserSetScannerError(
@@ -1266,9 +1266,9 @@ func yamlParserFetchBlockEntry(parser: YamlParserT): Bool {
 
     parser.simpleKeyAllowed = true
 
-    let startMark = parser.mark.getOrThrow()
+    let startMark = parser.mark
     skip(parser)
-    let endMark = parser.mark.getOrThrow()
+    let endMark = parser.mark
 
  //    * yamlInsertToken(parser, -1, YamlTokenT(YamlBlockEntryToken, startMark, endMark))
     yamlInsertToken(parser, -1, YamlTokenT(typ: YamlBlockEntryToken, startMark: startMark, endMark: endMark))
@@ -1284,7 +1284,7 @@ func yamlParserFetchBlockEntry(parser: YamlParserT): Bool {
  * @since 0.28.4
  */
 func yamlParserFetchKey(parser: YamlParserT): Bool {
-    let mark = parser.mark.getOrThrow()
+    let mark = parser.mark
     if (parser.flowLevel == 0) {
         if (!parser.simpleKeyAllowed) {
             return yamlParserSetScannerError(
@@ -1305,9 +1305,9 @@ func yamlParserFetchKey(parser: YamlParserT): Bool {
 
     parser.simpleKeyAllowed = parser.flowLevel == 0
 
-    let startMark = parser.mark.getOrThrow()
+    let startMark = parser.mark
     skip(parser)
-    let endMark = parser.mark.getOrThrow()
+    let endMark = parser.mark
 
  //    * yamlInsertToken(parser, -1, YamlTokenT(YamlKeyToken, startMark, endMark))
     yamlInsertToken(parser, -1, YamlTokenT(typ: YamlKeyToken, startMark: startMark, endMark: endMark))
@@ -1323,14 +1323,14 @@ func yamlParserFetchKey(parser: YamlParserT): Bool {
  * @since 0.28.4
  */
 func yamlParserFetchValue(parser: YamlParserT): Bool {
-    let simpleKeys = parser.simpleKeys.getOrThrow()
+    let simpleKeys = parser.simpleKeys
     let simpleKey = simpleKeys[simpleKeys.size() - 1]
 
     let (valid, mOk) = yamlSimpleKeyIsValid(parser, simpleKey)
     if (!mOk) {
         return false
     }
-    var mark = simpleKey.mark.getOrThrow()
+    var mark = simpleKey.mark
     if (valid) {
    //      * yamlInsertToken(parser, simpleKey.tokenNumber - parser.tokensParsed, YamlTokenT(YamlKeyToken, mark, mark))
         yamlInsertToken(
@@ -1345,14 +1345,14 @@ func yamlParserFetchValue(parser: YamlParserT): Bool {
 
         simpleKey.possible = false
 
-        let simpleKeysByTok = parser.simpleKeysByTok ?? collection.HashMap<Int64, Int64>()
+        let simpleKeysByTok = parser.simpleKeysByTok 
         simpleKeysByTok.remove(simpleKey.tokenNumber)
-        parser.simpleKeysByTok = Some(simpleKeysByTok)
+        parser.simpleKeysByTok = simpleKeysByTok
 
         parser.simpleKeyAllowed = false
     } else {
         if (parser.flowLevel == 0) {
-            mark = parser.mark.getOrThrow()
+            mark = parser.mark
             if (!parser.simpleKeyAllowed) {
                 return yamlParserSetScannerError(
                     parser,
@@ -1368,9 +1368,9 @@ func yamlParserFetchValue(parser: YamlParserT): Bool {
         parser.simpleKeyAllowed = parser.flowLevel == 0
     }
 
-    let startMark = parser.mark.getOrThrow()
+    let startMark = parser.mark
     skip(parser)
-    let endMark = parser.mark.getOrThrow()
+    let endMark = parser.mark
 
  //    * yamlInsertToken(parser, -1, YamlTokenT(YamlValueToken, startMark, endMark))
     yamlInsertToken(parser, -1, YamlTokenT(typ: YamlValueToken, startMark: startMark, endMark: endMark))
@@ -1521,7 +1521,7 @@ func yamlParserScanToNextToken(parser: YamlParserT): Bool {
         if (checkUnreadAndUpdateBuffer(parser, 1)) {
             return false
         }
-        if (parser.mark.getOrThrow().column == 0 && isBom(parser.getBuffer(), parser.bufferPos)) {
+        if (parser.mark.column == 0 && isBom(parser.getBuffer(), parser.bufferPos)) {
             skip(parser)
         }
         if (checkUnreadAndUpdateBuffer(parser, 1)) {
@@ -1574,7 +1574,7 @@ func yamlParserScanToNextToken(parser: YamlParserT): Bool {
  * @since 0.28.4
  */
 func yamlParserScanDirective(parser: YamlParserT, token: Box<YamlTokenT>): Bool {
-    let startMark = parser.mark.getOrThrow()
+    let startMark = parser.mark
     skip(parser)
 
     let name = collection.ArrayList<UInt8>()
@@ -1588,7 +1588,7 @@ func yamlParserScanDirective(parser: YamlParserT, token: Box<YamlTokenT>): Bool 
         if (!yamlParserScanVersionDirectiveValue(parser, startMark, major, minor)) {
             return false
         }
-        let endMark = parser.mark.getOrThrow()
+        let endMark = parser.mark
 
 //         * token.value = YamlTokenT(YamlVersionDirectiveToken, startMark, endMark, major.value, minor.value)
         token.value = YamlTokenT(
@@ -1604,7 +1604,7 @@ func yamlParserScanDirective(parser: YamlParserT, token: Box<YamlTokenT>): Bool 
         if (!yamlParserScanTagDirectiveValue(parser, startMark, handle, prefix)) {
             return false
         }
-        let endMark = parser.mark.getOrThrow()
+        let endMark = parser.mark
 
 //         * token.value = YamlTokenT(YamlTagDirectiveToken, startMark, endMark, handle, prefix)
         token.value = YamlTokenT(
@@ -1907,7 +1907,7 @@ func yamlParserScanTagDirectiveValue(
  * @since 0.28.4
  */
 func yamlParserScanAnchor(parser: YamlParserT, token: Box<YamlTokenT>, typ: YamlTokenTypeT): Bool {
-    let startMark = parser.mark.getOrThrow()
+    let startMark = parser.mark
     skip(parser)
     if (checkUnreadAndUpdateBuffer(parser, 1)) {
         return false
@@ -1921,7 +1921,7 @@ func yamlParserScanAnchor(parser: YamlParserT, token: Box<YamlTokenT>, typ: Yaml
         }
     }
 
-    let endMark = parser.mark.getOrThrow()
+    let endMark = parser.mark
     let buffer = parser.getBuffer()
     let bufferPos = parser.bufferPos
     let bufferValue = UInt8ToChar(buffer[bufferPos])
@@ -1963,7 +1963,7 @@ func yamlParserScanTag(parser: YamlParserT, token: Box<YamlTokenT>): Bool {
     let handle = collection.ArrayList<UInt8>()
     let suffix = collection.ArrayList<UInt8>()
 
-    let startMark = parser.mark.getOrThrow()
+    let startMark = parser.mark
 
     if (parser.getBuffer()[parser.bufferPos + 1] == CharToUInt8('<')) {
         skip(parser)
@@ -2020,7 +2020,7 @@ func yamlParserScanTag(parser: YamlParserT, token: Box<YamlTokenT>): Bool {
         return false
     }
 
-    let endMark = parser.mark.getOrThrow()
+    let endMark = parser.mark
 
 //     * token.value = YamlTokenT(YamlTagToken, startMark, endMark, handle, suffix)
     token.value = YamlTokenT(typ: YamlTagToken, startMark: startMark, endMark: endMark, value: handle, suffix: suffix)
@@ -2235,7 +2235,7 @@ func yamlParserScanUriEscapes(
  * @since 0.28.4
  */
 func yamlParserScanBlockScalar(parser: YamlParserT, token: Box<YamlTokenT>, literal: Bool): Bool {
-    let startMark = parser.mark.getOrThrow()
+    let startMark = parser.mark
     skip(parser)
 
     if (checkUnreadAndUpdateBuffer(parser, 1)) {
@@ -2330,7 +2330,7 @@ func yamlParserScanBlockScalar(parser: YamlParserT, token: Box<YamlTokenT>, lite
         skipLine(parser)
     }
 
-    var endMark = parser.mark.getOrThrow()
+    var endMark = parser.mark
 
     var indent = 0
     if (increment > 0) {
@@ -2360,7 +2360,7 @@ func yamlParserScanBlockScalar(parser: YamlParserT, token: Box<YamlTokenT>, lite
     var leadingBlank = false
     var trailingBlank = false
 
-    while (parser.mark.getOrThrow().column == indent && !isZ(parser.getBuffer(), parser.bufferPos)) {
+    while (parser.mark.column == indent && !isZ(parser.getBuffer(), parser.bufferPos)) {
         trailingBlank = isBlank(parser.getBuffer(), parser.bufferPos)
 
         if (!literal && !leadingBlank && !trailingBlank && leadingBreak.size() > 0 && leadingBreak[0] == charNUInt8) {
@@ -2435,7 +2435,7 @@ func yamlParserScanBlockScalarBreaks(
     startMark: YamlMarkT,
     endMarkBox: Box<YamlMarkT>
 ): Bool {
-    endMarkBox.value = parser.mark.getOrThrow()
+    endMarkBox.value = parser.mark
 
     var maxIndent = 0
     var indent = 0
@@ -2444,7 +2444,7 @@ func yamlParserScanBlockScalarBreaks(
             return false
         }
         indent = indentBox.value
-        if ((indent == 0 || parser.mark.getOrThrow().column < indent) && isSpace(
+        if ((indent == 0 || parser.mark.column < indent) && isSpace(
             parser.getBuffer(),
             parser.bufferPos
         )) {
@@ -2453,11 +2453,11 @@ func yamlParserScanBlockScalarBreaks(
                 return false
             }
         }
-        if (parser.mark.getOrThrow().column > maxIndent) {
-            maxIndent = parser.mark.getOrThrow().column
+        if (parser.mark.column > maxIndent) {
+            maxIndent = parser.mark.column
         }
 
-        if ((indent == 0 || parser.mark.getOrThrow().column < indent) && isTab(
+        if ((indent == 0 || parser.mark.column < indent) && isTab(
             parser.getBuffer(),
             parser.bufferPos
         )) {
@@ -2478,7 +2478,7 @@ func yamlParserScanBlockScalarBreaks(
         }
 
         readLine(parser, breaks)
-        endMarkBox.value = parser.mark.getOrThrow()
+        endMarkBox.value = parser.mark
     }
 
     indent = indentBox.value
@@ -2508,7 +2508,7 @@ func yamlParserScanBlockScalarBreaks(
  * @since 0.28.4
  */
 func yamlParserScanFlowScalar(parser: YamlParserT, tokenBox: Box<YamlTokenT>, single: Bool): Bool {
-    let startMark = parser.mark.getOrThrow()
+    let startMark = parser.mark
     skip(parser)
 
     var s = collection.ArrayList<UInt8>()
@@ -2531,7 +2531,7 @@ func yamlParserScanFlowScalar(parser: YamlParserT, tokenBox: Box<YamlTokenT>, si
 
         buffer = parser.getBuffer()
         bufferPos = parser.bufferPos
-        if (parser.mark.getOrThrow().column == 0 && ((buffer[bufferPos] == char0 && buffer[bufferPos + 1] == char0 &&
+        if (parser.mark.column == 0 && ((buffer[bufferPos] == char0 && buffer[bufferPos + 1] == char0 &&
             buffer[bufferPos + 2] == char0) || (buffer[bufferPos] == char1 && buffer[bufferPos + 1] == char1 &&
             buffer[bufferPos + 2] == char1)) && isBlankz(buffer, bufferPos + 3)) {
             yamlParserSetScannerError(
@@ -2747,7 +2747,7 @@ func yamlParserScanFlowScalar(parser: YamlParserT, tokenBox: Box<YamlTokenT>, si
     }
 
     skip(parser)
-    let endMark = parser.mark.getOrThrow()
+    let endMark = parser.mark
 
 //     * let token = YamlTokenT(YamlScalarToken, startMark, endMark, s, YamlSingleQuotedScalarStyle)
     let token = YamlTokenT(
@@ -2780,8 +2780,8 @@ func yamlParserScanPlainScalar(parser: YamlParserT, tokenBox: Box<YamlTokenT>): 
     var trailingBreaks = collection.ArrayList<UInt8>()
     var whitespaces = collection.ArrayList<UInt8>()
 
-    let startMark = parser.mark.getOrThrow()
-    var endMark = parser.mark.getOrThrow()
+    let startMark = parser.mark
+    var endMark = parser.mark
 
     var buffer = parser.getBuffer()
     var bufferPos = parser.bufferPos
@@ -2800,7 +2800,7 @@ func yamlParserScanPlainScalar(parser: YamlParserT, tokenBox: Box<YamlTokenT>): 
 
         buffer = parser.getBuffer()
         bufferPos = parser.bufferPos
-        if (parser.mark.getOrThrow().column == 0 && ((buffer[bufferPos] == char0 && buffer[bufferPos + 1] == char0 &&
+        if (parser.mark.column == 0 && ((buffer[bufferPos] == char0 && buffer[bufferPos + 1] == char0 &&
             buffer[bufferPos + 2] == char0) || (buffer[bufferPos] == char1 && buffer[bufferPos + 1] == char1 &&
             buffer[bufferPos + 2] == char1)) && isBlankz(buffer, bufferPos + 3)) {
             break
@@ -2842,7 +2842,7 @@ func yamlParserScanPlainScalar(parser: YamlParserT, tokenBox: Box<YamlTokenT>): 
 
             s = read(parser, s)
 
-            endMark = parser.mark.getOrThrow()
+            endMark = parser.mark
             if (checkUnreadAndUpdateBuffer(parser, 2)) {
                 return false
             }
@@ -2861,7 +2861,7 @@ func yamlParserScanPlainScalar(parser: YamlParserT, tokenBox: Box<YamlTokenT>): 
                 parser.bufferPos
             )) {
             if (isBlank(parser.getBuffer(), parser.bufferPos)) {
-                if (leadingBlanks && parser.mark.getOrThrow().column < indent && isTab(
+                if (leadingBlanks && parser.mark.column < indent && isTab(
                     parser.getBuffer(),
                     parser.bufferPos
                 )) {
@@ -2895,7 +2895,7 @@ func yamlParserScanPlainScalar(parser: YamlParserT, tokenBox: Box<YamlTokenT>): 
             }
         }
 
-        if (parser.flowLevel == 0 && parser.mark.getOrThrow().column < indent) {
+        if (parser.flowLevel == 0 && parser.mark.column < indent) {
             break
         }
     }

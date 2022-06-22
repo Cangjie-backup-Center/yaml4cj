@@ -24,7 +24,7 @@ let bomUTF16BE = ArrayList<Char>(['þ', 'ÿ'])
  * @since 0.28.4
  */
 func yamlParserSetReaderError(parser: YamlParserT, problem: String, offset: Int64, value: Int64): Bool {
-    parser.error = Some(YamlReaderError)
+    parser.error = YamlReaderError
     parser.problem = problem
     parser.problemOffset = offset
     parser.problemValue = value
@@ -41,32 +41,32 @@ func yamlParserSetReaderError(parser: YamlParserT, problem: String, offset: Int6
  * @since 0.28.4
  */
 func yamlParserDetermineEncoding(parser: YamlParserT): Bool {
-    while (!parser.eof && parser.getRawBuffer().size() - parser.rawBufferPos < 3) {
+    while (!parser.eof && parser.getRawBuffer().size() - parser.rawBufferPos
+            < 3) {
         if (!yamlParserUpdateRawBuffer(parser)) {
             return false
         }
     }
-    
+
     let buf = parser.getRawBuffer()
     let bufPos = parser.rawBufferPos
     let bufOffset = parser.offset
     let avail = buf.size() - bufPos
     if (avail >= 2 && buf[bufPos] == CharToUInt8(bomUTF16LE[0]) && buf[bufPos + 1] == CharToUInt8(bomUTF16LE[1])) {
-        parser.encoding = Some(YamlUtf16leEncoding)
+        parser.encoding = YamlUtf16leEncoding
         parser.rawBufferPos = bufPos + 2
         parser.offset = bufOffset + 2
-    } else if (avail >= 2 && buf[bufPos] == CharToUInt8(bomUTF16BE[0]) && buf[bufPos + 1] == CharToUInt8(bomUTF16BE[1]))
-     {
-        parser.encoding = Some(YamlUtf16beEncoding)
+    } else if (avail >= 2 && buf[bufPos] == CharToUInt8(bomUTF16BE[0]) && buf[bufPos + 1] == CharToUInt8(bomUTF16BE[1])) {
+        parser.encoding = YamlUtf16beEncoding
         parser.rawBufferPos = bufPos + 2
         parser.offset = bufOffset + 2
     } else if (avail >= 3 && buf[bufPos] == CharToUInt8(bomUTF8[0]) && buf[bufPos + 1] == CharToUInt8(bomUTF8[1]) &&
-            buf[bufPos + 2] == CharToUInt8(bomUTF8[2])) {
-        parser.encoding = Some(YamlUtf8Encoding)
+        buf[bufPos + 2] == CharToUInt8(bomUTF8[2])) {
+        parser.encoding = YamlUtf8Encoding
         parser.rawBufferPos = bufPos + 3
         parser.offset = bufOffset + 3
     } else {
-        parser.encoding = Some(YamlUtf8Encoding)
+        parser.encoding = YamlUtf8Encoding
     }
     true
 }
@@ -99,7 +99,7 @@ func yamlParserUpdateRawBuffer(parser: YamlParserT): Bool {
     parser.rawBufferPos = 0
 
     let tBuffer = Array<UInt8>(rawBuffer.capacity() - rawBuffer.size(), item: 0)
-    let (sizeRead, eof) = parser.readHandler.getOrThrow()(parser, tBuffer)
+    let (sizeRead, eof) = parser.readHandler(parser, tBuffer)
     rawBuffer.clear()
     rawBuffer.appendAll(tBuffer[0..(tBuffer.size() + sizeRead)])
     parser.setRawBuffer(rawBuffer)
@@ -119,24 +119,16 @@ func yamlParserUpdateRawBuffer(parser: YamlParserT): Bool {
  * @since 0.28.4
  */
 func yamlParserUpdateBuffer(parser: YamlParserT, length: Int64): Bool {
-    match (parser.readHandler) {
-        case None =>
-            {
-                throw Exception("read handler must be set")
-            }
-        case _ => {}
-    }
-
     if (parser.eof && parser.rawBufferPos == parser.getRawBuffer().size()) {}
 
     if (parser.unread >= length) {
         return true
     }
 
-    if (match (parser.encoding.getOrThrow()) {
-            case YamlAnyEncoding => true
-            case _ => false
-        }) {
+    if (match (parser.encoding) {
+        case YamlAnyEncoding => true
+        case _ => false
+    }) {
         if (!yamlParserDetermineEncoding(parser)) {
             return false
         }
@@ -144,7 +136,8 @@ func yamlParserUpdateBuffer(parser: YamlParserT, length: Int64): Bool {
 
     var buffer = parser.getBuffer()
     var bufferLen = buffer.size()
-    if (parser.bufferPos > 0 && parser.bufferPos < bufferLen) {
+    if (parser.bufferPos > 0 && parser.bufferPos
+        < bufferLen) {
         let tBuffer = buffer[parser.bufferPos..bufferLen]
         for (i in 0..tBuffer.size()) {
             buffer[i] = tBuffer[i]
@@ -163,7 +156,8 @@ func yamlParserUpdateBuffer(parser: YamlParserT, length: Int64): Bool {
     var first = true
 
     var isBreakInner = false
-    while (parser.unread < length) {
+    while (parser.unread
+            < length) {
         if (!first || parser.rawBufferPos == parser.getRawBuffer().size()) {
             if (!yamlParserUpdateRawBuffer(parser)) {
                 buffer = parser.getBuffer()
@@ -181,7 +175,7 @@ func yamlParserUpdateBuffer(parser: YamlParserT, length: Int64): Bool {
 
             var rawUnread = parser.getRawBuffer().size() - parser.rawBufferPos
 
-            match (parser.encoding.getOrThrow()) {
+            match (parser.encoding) {
                 case YamlUtf8Encoding =>
                     var octet = parser.getRawBuffer()[parser.rawBufferPos]
                     width = match {
@@ -260,7 +254,7 @@ func yamlParserUpdateBuffer(parser: YamlParserT, length: Int64): Bool {
                         )
                     }
                 case YamlUtf16leEncoding | YamlUtf16beEncoding =>
-                    let (lowV, highV) = match (parser.encoding.getOrThrow()) {
+                    let (lowV, highV) = match (parser.encoding) {
                         case YamlUtf16leEncoding => (0, 1)
                         case _ => (1, 0)
                     }
@@ -312,8 +306,9 @@ func yamlParserUpdateBuffer(parser: YamlParserT, length: Int64): Bool {
                         if (isBreakInner) {
                             break
                         }
-                        let value2 = chr(UInt32(rawBuffer[rawBufferPos + low + 2]) +
-                                UInt32(rawBuffer[rawBufferPos + high + 2]) << 8)
+                        let value2 = chr(
+                            UInt32(rawBuffer[rawBufferPos + low + 2]) + UInt32(rawBuffer[rawBufferPos + high + 2]) << 8
+                        )
                         if ((ord(value2) & 0xFC00) == 0xDC00) {
                             return yamlParserSetReaderError(
                                 parser,
@@ -326,8 +321,7 @@ func yamlParserUpdateBuffer(parser: YamlParserT, length: Int64): Bool {
                     } else {
                         width = 2
                     }
-                case _ =>
-                    throw Exception("impossible")
+                case _ => throw Exception("impossible")
             }
             if (isBreakInner) { // 跳出循环 inner
                 isBreakInner = false
@@ -338,9 +332,8 @@ func yamlParserUpdateBuffer(parser: YamlParserT, length: Int64): Bool {
             match (valueInt) {
                 case 0x09 | 0x0A | 0x0D | 0x85 => ()
                 case _ =>
-                    if (!((valueInt >= 0x20 && valueInt <= 0x7E) || (valueInt >= 0xA0 && valueInt <= 0xD7FF) ||
-                            (valueInt >= 0xE000 && valueInt <= 0xFFFD) || (valueInt >= 0x10000 && valueInt <= 0x10FFFF))
-                    ) {
+                    if (!((valueInt >= 0x20 && valueInt <= 0x7E) || (valueInt >= 0xA0 && valueInt <= 0xD7FF) || (valueInt>=
+                        0xE000 && valueInt <= 0xFFFD) || (valueInt >= 0x10000 && valueInt <= 0x10FFFF))) {
                         return yamlParserSetReaderError(
                             parser,
                             "control characters are not allowed",

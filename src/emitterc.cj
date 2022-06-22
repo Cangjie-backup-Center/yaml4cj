@@ -148,7 +148,8 @@ func writeAll(emitter: YamlEmitterT, s: Array<UInt8>): Bool {
  */
 func writeAll(emitter: YamlEmitterT, s: collection.ArrayList<UInt8>): Bool {
     let i = Box<Int64>(0)
-    while (i.value < s.size()) {
+    while (i.value
+            < s.size()) {
         if (!write(emitter, s, i)) {
             return false
         }
@@ -190,7 +191,7 @@ func writeBreak(emitter: YamlEmitterT, s: collection.ArrayList<UInt8>, i: Box<In
  * @return Type of Bool
  */
 func yamlEmitterSetEmitterError(emitter: YamlEmitterT, problem: String): Bool {
-    emitter.error = Some(YamlEmitterError)
+    emitter.error = YamlEmitterError
     emitter.problem = problem
     false
 }
@@ -298,7 +299,8 @@ func yamlEmitterAppendTagDirective(emitter: YamlEmitterT, value: YamlTagDirectiv
 func yamlEmitterIncreaseIndent(emitter: YamlEmitterT, flow: Bool, indentless: Bool): Bool {
     let indents = emitter.getIndents()
     indents.append(emitter.indent)
-    if (emitter.indent < 0) {
+    if (emitter.indent
+        < 0) {
         emitter.indent = if (flow) {
             emitter.bestIndent
         } else {
@@ -358,8 +360,8 @@ func yamlEmitterStateMachine(emitter: YamlEmitterT, event: YamlEventT): Bool {
             )
         case YamlEmitBlockMappingValueState => yamlEmitterEmitBlockMappingValue(emitter, event, false)
         case YamlEmitEmitEndState => yamlEmitterSetEmitterError(emitter, "expected nothing after STREAM-END")
-        // case _ => throw Exception("invalid emitter state")
     }
+    // case _ => throw Exception("invalid emitter state")
 }
 
 /*
@@ -376,17 +378,19 @@ func yamlEmitterEmitStreamStart(emitter: YamlEmitterT, event: YamlEventT): Bool 
     }
     if (emitter.getEncoding() == YamlAnyEncoding) {
         emitter.encoding = if (event.getEncoding() == YamlAnyEncoding) {
-            Some(YamlUtf8Encoding)
+            YamlUtf8Encoding
         } else {
             event.encoding
         }
     }
-    if (emitter.bestIndent < 2 || emitter.bestIndent > 9) {
+    if (emitter.bestIndent
+        < 2 || emitter.bestIndent > 9) {
         emitter.bestIndent = 2
     }
     if (emitter.bestWidth >= 0 && emitter.bestWidth <= emitter.bestIndent * 2) {
         emitter.bestWidth = 80
-    } else if (emitter.bestWidth < 0) {
+    } else if (emitter.bestWidth
+        < 0) {
         emitter.bestWidth = 1 << 31 - 1
     }
     if (emitter.getLineBreak() == YamlAnyBreak) {
@@ -417,12 +421,8 @@ func yamlEmitterEmitStreamStart(emitter: YamlEmitterT, event: YamlEventT): Bool 
  */
 func yamlEmitterEmitDocumentStart(emitter: YamlEmitterT, event: YamlEventT, first: Bool): Bool {
     if (event.getType() == YamlDocumentStartEvent) {
-        match (event.versionDirective) {
-            case None => ()
-            case Some(r) =>
-                if (!yamlEmitterAnalyzeVersionDirective(emitter, r)) {
-                    return false
-                }
+        if (!yamlEmitterAnalyzeVersionDirective(emitter, event.versionDirective)) {
+            return false
         }
         var tagDirective: YamlTagDirectiveT
         var tagDirectives = event.getTagDirectives()
@@ -722,8 +722,11 @@ func yamlEmitterEmitFlowMappingValue(emitter: YamlEmitterT, event: YamlEventT, s
  */
 func yamlEmitterEmitBlockSequenceItem(emitter: YamlEmitterT, event: YamlEventT, first: Bool): Bool {
     if (first) {
-        if (!yamlEmitterIncreaseIndent(emitter, false, 
-        emitter.mappingContext && !emitter.indention)) {
+        if (!yamlEmitterIncreaseIndent(
+            emitter,
+            false,
+            emitter.mappingContext && !emitter.indention
+        )) {
             return false
         }
     }
@@ -942,7 +945,7 @@ func yamlEmitterEmitMappingStart(emitter: YamlEmitterT, event: YamlEventT): Bool
     }
     if (emitter.flowLevel > 0 || emitter.canonical || event.mappingStyle() == YamlFlowMappingStyle ||
         yamlEmitterCheckEmptyMapping(emitter)) {
-        emitter.setState(YamlEmitFlowMappingFirstKeyState)  //编译警告
+        emitter.setState(YamlEmitFlowMappingFirstKeyState) //编译警告
     }
     if (!(emitter.flowLevel > 0 || emitter.canonical || event.mappingStyle() == YamlFlowMappingStyle ||
         yamlEmitterCheckEmptyMapping(emitter))) {
@@ -1249,7 +1252,7 @@ func yamlEmitterAnalyzeAnchor(emitter: YamlEmitterT, anchor: collection.ArrayLis
         i += width(anchor[i])
     }
     let anchorData = emitter.getAnchorData()
-    anchorData.anchor = Some(anchor)
+    anchorData.anchor = anchor
     anchorData.alias = alias
     true
 }
@@ -1375,11 +1378,11 @@ func yamlEmitterAnalyzeScalar(emitter: YamlEmitterT, value: collection.ArrayList
  * @return Type of Bool
  */
 func yamlEmitterAnalyzeEvent(emitter: YamlEmitterT, event: YamlEventT): Bool {
-    emitter.getAnchorData().anchor = None
+    emitter.getAnchorData().anchor = collection.ArrayList<UInt8>()
     let tagData = emitter.getTagData()
-    tagData.handle = None
-    tagData.suffix = None
-    emitter.getScalarData().value = None
+    tagData.handle = collection.ArrayList<UInt8>()
+    tagData.suffix = collection.ArrayList<UInt8>()
+    emitter.getScalarData().value = collection.ArrayList<UInt8>()
 
     let anchor = event.getAnchor()
     let tag = event.getTag()
@@ -1446,7 +1449,8 @@ func yamlEmitterWriteBom(emitter: YamlEmitterT): Bool {
  * @return Type of Bool
  */
 func yamlEmitterWriteIndent(emitter: YamlEmitterT): Bool {
-    let indent = if (emitter.indent < 0) {
+    let indent = if (emitter.indent
+        < 0) {
         0
     } else {
         emitter.indent
@@ -1457,7 +1461,8 @@ func yamlEmitterWriteIndent(emitter: YamlEmitterT): Bool {
             return false
         }
     }
-    while (emitter.column < indent) {
+    while (emitter.column
+            < indent) {
         if (!put(emitter, charSpaceInt8)) {
             return false
         }

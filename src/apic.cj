@@ -17,7 +17,7 @@ package yaml
  * @param token of YamlTokenT
  */
 func yamlInsertToken(parser: YamlParserT, pos: Int64, token: YamlTokenT) {
-    var tokens = parser.tokens.getOrThrow()
+    var tokens = parser.tokens
     let tokensSize = tokens.size()
     var tokensHead = parser.tokensHead
 
@@ -28,12 +28,12 @@ func yamlInsertToken(parser: YamlParserT, pos: Int64, token: YamlTokenT) {
             tokens.clear()
             tokens.insertAll(0, tokensBuf)
         }
-        parser.tokens = Some(tokens[0..tokens.size() - tokensHead])
+        parser.tokens = tokens[0..tokens.size() - tokensHead]
         parser.tokensHead = 0
     }
-    tokens = parser.tokens.getOrThrow()
+    tokens = parser.tokens
     tokens.append(token)
-    parser.tokens = Some(tokens)
+    parser.tokens = tokens
     if (pos < 0) {
         return
     }
@@ -42,7 +42,7 @@ func yamlInsertToken(parser: YamlParserT, pos: Int64, token: YamlTokenT) {
         tokens[i + 1] = tokens[i]
     }
     tokens[tokensHead] = token
-    parser.tokens = Some(tokens)
+    parser.tokens = tokens
 }
 
 /*
@@ -74,7 +74,7 @@ func yamlParserDelete(parser: Box<Option<YamlParserT>>) {
  * @return Int64*Bool
  */
 func yamlStringReadHandler(parser: YamlParserT, buffer: Array<UInt8>): (Int64,Bool) {
-    let input = parser.input.getOrThrow()
+    let input = parser.input
     let inputPos = Int64(parser.inputPos)
     if (inputPos == input.size()) {
         return (0, true)
@@ -101,7 +101,7 @@ func yamlStringReadHandler(parser: YamlParserT, buffer: Array<UInt8>): (Int64,Bo
  * @return Int64*Bool
  */
 func yamlReaderReadHandler(parser: YamlParserT, buffer: Array<UInt8>): (Int64,Bool) {
-    let length = parser.inputReader.getOrThrow().read(buffer)
+    let length = parser.inputReader.read(buffer)
     (length, length < 0)
 }
 
@@ -112,15 +112,8 @@ func yamlReaderReadHandler(parser: YamlParserT, buffer: Array<UInt8>): (Int64,Bo
  * @param input of collection.ArrayList<UInt8>
  */
 func yamlParserSetInputString(parser: YamlParserT, input: collection.ArrayList<UInt8>) {
-    match (parser.readHandler) {
-        case None =>
-            {
-                throw Exception("must set the input source only once")
-            }
-        case _ => {}
-    }
-    parser.readHandler = Some(yamlStringReadHandler)
-    parser.input = Some(input)
+    parser.readHandler = yamlStringReadHandler
+    parser.input = input
     parser.inputPos = 0
 }
 
@@ -131,15 +124,8 @@ func yamlParserSetInputString(parser: YamlParserT, input: collection.ArrayList<U
  * @param r of io.StringStream
  */
 func yamlParserSetInputReader(parser: YamlParserT, r: io.StringStream) {
-    match (parser.readHandler) {
-        case None =>
-            {
-                throw Exception("must set the input source only once")
-            }
-        case _ => {}
-    }
-    parser.readHandler = Some(yamlReaderReadHandler)
-    parser.inputReader = Some(r)
+    parser.readHandler = yamlReaderReadHandler
+    parser.inputReader = r
 }
 
 /*
@@ -149,7 +135,7 @@ func yamlParserSetInputReader(parser: YamlParserT, r: io.StringStream) {
  * @param encoding of YamlEncodingT
  */
 func yamlParserSetEncoding(parser: YamlParserT, encoding: YamlEncodingT) {
-    let mEncoding = parser.encoding ?? YamlAnyEncoding
+    let mEncoding = parser.encoding
     match (mEncoding) {
         case YamlAnyEncoding =>
             {
@@ -157,7 +143,7 @@ func yamlParserSetEncoding(parser: YamlParserT, encoding: YamlEncodingT) {
             }
         case _ => throw Exception("must set the encoding only once")
     }
-    parser.encoding = Some(encoding)
+    parser.encoding = encoding
 }
 
 var disableLineWrapping = false
@@ -187,9 +173,9 @@ func yamlEmitterDelete() {
  * @param buffer of collection.ArrayList<UInt8>
  */
 func yamlStringWriteHandler(emitter: YamlEmitterT, buffer: collection.ArrayList<UInt8>) {
-    let outputBuffer = emitter.outputBuffer ?? collection.ArrayList<UInt8>()
+    let outputBuffer = emitter.outputBuffer
     outputBuffer.insertAll(outputBuffer.size(), buffer)
-    emitter.outputBuffer = Some(outputBuffer)
+    emitter.outputBuffer = outputBuffer
 }
 
 /*
@@ -199,9 +185,9 @@ func yamlStringWriteHandler(emitter: YamlEmitterT, buffer: collection.ArrayList<
  * @param buffer of collection.ArrayList<UInt8>
  */
 func yamlWriterWriteHandler(emitter: YamlEmitterT, buffer: collection.ArrayList<UInt8>) {
-    let outputWriter = emitter.outputWriter ?? io.StringStream("")
+    let outputWriter = emitter.outputWriter
     outputWriter.appends(buffer.toString())
-    emitter.outputWriter = Some(outputWriter)
+    emitter.outputWriter = outputWriter
     ()
 }
 
@@ -212,15 +198,8 @@ func yamlWriterWriteHandler(emitter: YamlEmitterT, buffer: collection.ArrayList<
  * @param outputBuffer of collection.ArrayList<UInt8>
  */
 func yamlEmitterSetOutputString(emitter: YamlEmitterT, outputBuffer: collection.ArrayList<UInt8>) {
-    match (emitter.writeHandler) {
-        case None =>
-            {
-                throw Exception("must set the output target only once")
-            }
-        case _ => {}
-    }
-    emitter.writeHandler = Some(yamlStringWriteHandler)
-    emitter.outputBuffer = Some(outputBuffer)
+    emitter.writeHandler = yamlStringWriteHandler
+    emitter.outputBuffer = outputBuffer
 }
 
 /*
@@ -230,15 +209,8 @@ func yamlEmitterSetOutputString(emitter: YamlEmitterT, outputBuffer: collection.
  * @param w of io.StringStream
  */
 func yamlEmitterSetOutputWriter(emitter: YamlEmitterT, w: io.StringStream) {
-    match (emitter.writeHandler) {
-        case None =>
-            {
-                throw Exception("must set the output target only once")
-            }
-        case _ => {}
-    }
-    emitter.writeHandler = Some(yamlWriterWriteHandler)
-    emitter.outputWriter = Some(w)
+    emitter.writeHandler = yamlWriterWriteHandler
+    emitter.outputWriter = w
 }
 
 /*
@@ -248,7 +220,7 @@ func yamlEmitterSetOutputWriter(emitter: YamlEmitterT, w: io.StringStream) {
  * @param encoding of YamlEncodingT
  */
 func yamlEmitterSeEncoding(emitter: YamlEmitterT, encoding: YamlEncodingT) {
-    let mEncoding = emitter.encoding ?? YamlAnyEncoding
+    let mEncoding = emitter.encoding
     match (mEncoding) {
         case YamlAnyEncoding =>
             {
@@ -256,7 +228,7 @@ func yamlEmitterSeEncoding(emitter: YamlEmitterT, encoding: YamlEncodingT) {
             }
         case _ => throw Exception("must set the encoding only once")
     }
-    emitter.encoding = Some(encoding)
+    emitter.encoding = encoding
 }
 
 /*

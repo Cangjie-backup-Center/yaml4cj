@@ -75,7 +75,7 @@ extend Node <: Hashable & Equatable<Node> {
  */
 public class Parser {
     public var parser: ?YamlParserT = None
-    public var event: ?YamlEventT = None
+    public var event: YamlEventT = YamlEventT()
     public var doc: ?Node = None
     public var doneInit: Bool = false
 
@@ -127,16 +127,16 @@ public class Parser {
     }
 
     func getEventType(): YamlEventTypeT {
-        event.getOrThrow().typ.getOrThrow()
+        event.typ
     }
 
     func destory() {
         match (getEventType()) {
             case YamlNoEvent =>
-                let event = this.event ?? YamlEventT()
+                let event = this.event 
                 let pb = Box<YamlEventT>(event)
                 yamlEventDelete(pb)
-                this.event = Some(pb.value)
+                this.event = pb.value
 
             case _ => ()
         }
@@ -155,7 +155,7 @@ public class Parser {
      */
     func expect(e: YamlEventTypeT) {
         if (getEventType() == YamlNoEvent) {
-            let eventBox = Box<YamlEventT>(event ?? YamlEventT())
+            let eventBox = Box<YamlEventT>(event)
             let r = yamlParserParse(parser.getOrThrow(), eventBox)
             event = eventBox.value
             if (!r) {
@@ -169,10 +169,10 @@ public class Parser {
             parser.getOrThrow().problem = "expected ${e} event but got ${getEventType()}"
             fail()
         }
-        let eventBox = Box<YamlEventT>(event ?? YamlEventT())
+        let eventBox = Box<YamlEventT>(event )
         yamlEventDelete(eventBox)
         event = eventBox.value
-        this.event.getOrThrow().typ = YamlNoEvent
+        this.event.typ = YamlNoEvent
     }
 
     /*
@@ -186,7 +186,7 @@ public class Parser {
         if (getEventType() != YamlNoEvent) {
             return getEventType()
         }
-        let eventBox = Box<YamlEventT>(event ?? YamlEventT())
+        let eventBox = Box<YamlEventT>(event )
         let r = yamlParserParse(parser.getOrThrow(), eventBox)
         event = eventBox.value
         if (!r) {
@@ -197,15 +197,15 @@ public class Parser {
 
     func fail() {
         var line = 0
-        if (parser.getOrThrow().problemMark.getOrThrow().line != 0) {
-            line = parser.getOrThrow().problemMark.getOrThrow().line
+        if (parser.getOrThrow().problemMark.line != 0) {
+            line = parser.getOrThrow().problemMark.line
 
             // Scanner errors don't iterate line before returning error
-            if (parser.getOrThrow().error.getOrThrow() == YamlScannerError) {
+            if (parser.getOrThrow().error == YamlScannerError) {
                 line++
             }
-        } else if (parser.getOrThrow().contextMark.getOrThrow().line != 0) {
-            line = parser.getOrThrow().contextMark.getOrThrow().line
+        } else if (parser.getOrThrow().contextMark.line != 0) {
+            line = parser.getOrThrow().contextMark.line
         }
         let whe = if (line != 0) {
             "line ${line}: "
@@ -256,7 +256,7 @@ public class Parser {
     func node(kind: DecodeNodeT): Node {
         let n = Node()
         n.children = collection.ArrayList<Node>()
-        let startMark = event.getOrThrow().getStartMark()
+        let startMark = event.getStartMark()
         n.kind = kind
         n.line = startMark.line
         n.column = startMark.column
@@ -275,7 +275,7 @@ public class Parser {
 
     func alias(): Node {
         let n = node(AliasNode)
-        n.value = String.fromUtf8(Array<UInt8>(event.getOrThrow().anchor.getOrThrow()))
+        n.value = String.fromUtf8(Array<UInt8>(event.anchor))
         n.alias = doc.getOrThrow().anchors[n.value]
         match (n.alias) {
             case None => failf("unknown anchor '${n.value}' referenced")
@@ -287,17 +287,17 @@ public class Parser {
 
     func scalar(): Node {
         let n = node(ScalarNode)
-        n.value = String.fromUtf8(Array<UInt8>(event.getOrThrow().value.getOrThrow()))
-        n.tag = String.fromUtf8(Array<UInt8>(event.getOrThrow().tag.getOrThrow()))
-        n.implicit = event.getOrThrow().implicit
-        anchor(n, event.getOrThrow().anchor.getOrThrow())
+        n.value = String.fromUtf8(Array<UInt8>(event.value))
+        n.tag = String.fromUtf8(Array<UInt8>(event.tag))
+        n.implicit = event.implicit
+        anchor(n, event.anchor)
         expect(YamlScalarEvent)
         n
     }
 
     func sequence(): Node {
         let n = node(SequenceNode)
-        anchor(n, event.getOrThrow().anchor.getOrThrow())
+        anchor(n, event.anchor)
         expect(YamlSequenceStartEvent)
         while (peek() != YamlSequenceEndEvent) {
             n.children.append(parse())
@@ -308,7 +308,7 @@ public class Parser {
 
     func mapping(): Node {
         let n = node(MappingNode)
-        anchor(n, event.getOrThrow().anchor.getOrThrow())
+        anchor(n, event.anchor)
         expect(YamlMappingStartEvent)
         while (peek() != YamlMappingEndEvent) {
             n.children.append(parse())

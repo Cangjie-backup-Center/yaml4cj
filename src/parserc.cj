@@ -46,7 +46,7 @@ let defaultTagDirectives: Array<YamlTagDirectiveT> = [
  */
 func peekToken(parser: YamlParserT): Option<YamlTokenT> {
     if (parser.tokenAvailable || yamlParserFetchMoreTokens(parser)) {
-        return Some(parser.tokens.getOrThrow()[parser.tokensHead])
+        return Some(parser.tokens[parser.tokensHead])
     }
     None
 }
@@ -59,7 +59,7 @@ func peekToken(parser: YamlParserT): Option<YamlTokenT> {
 func skipToken(parser: YamlParserT) {
     parser.tokenAvailable = false
     parser.tokensParsed++
-    parser.streamEndProduce = match (parser.tokens.getOrThrow()[parser.tokensHead].typ.getOrThrow()) {
+    parser.streamEndProduce = match (parser.tokens[parser.tokensHead].typ) {
         case YamlStreamEndToken => true
         case _ => false
     }
@@ -77,13 +77,7 @@ func skipToken(parser: YamlParserT) {
 func yamlParserParse(parser: YamlParserT, event: Box<YamlEventT>): Bool {
     event.value = YamlEventT()
 
-    if (parser.streamEndProduce || match (parser.error.getOrThrow()) {
-        case YamlNoError => false
-        case _ => true
-    } || match (parser.state.getOrThrow()) {
-        case YamlParseEndState => true
-        case _ => false
-    }) {
+    if (parser.streamEndProduce || parser.error != YamlNoError || parser.state == YamlParseEndState) {
         return true
     }
 
@@ -100,9 +94,9 @@ func yamlParserParse(parser: YamlParserT, event: Box<YamlEventT>): Bool {
  * @return Type of Bool
  */
 func yamlParserSetParserError(parser: YamlParserT, problem: String, problemMark: YamlMarkT): Bool {
-    parser.error = Some(YamlParserError)
+    parser.error = YamlParserError
     parser.problem = problem
-    parser.problemMark = Some(problemMark)
+    parser.problemMark = problemMark
     false
 }
 
@@ -124,11 +118,11 @@ func yamlParserSetParserErrorContext(
     problem: String,
     problemMark: YamlMarkT
 ): Bool {
-    parser.error = Some(YamlParserError)
+    parser.error = YamlParserError
     parser.context = context
-    parser.contextMark = Some(contextMark)
+    parser.contextMark = contextMark
     parser.problem = problem
-    parser.problemMark = Some(problemMark)
+    parser.problemMark = problemMark
     return false
 }
 
@@ -141,7 +135,7 @@ func yamlParserSetParserErrorContext(
  * @return Type of Bool
  */
 func yamlParserStateMachine(parser: YamlParserT, event: Box<YamlEventT>): Bool {
-    let result = match (parser.state.getOrThrow()) {
+    let result = match (parser.state) {
         case YamlParseStreamStartState => yamlParserParseStreamStart(parser, event)
         case YamlParseImplicitDocumentStartState => yamlParserParseDocumentStart(parser, event, true)
         case YamlParseDocumentStartState => yamlParserParseDocumentStart(parser, event, false)
@@ -198,16 +192,16 @@ func yamlParserParseStreamStart(parser: YamlParserT, event: Box<YamlEventT>): Bo
         case _ => ()
     }
     let tokenValue = token.getOrThrow()
-    match (tokenValue.typ.getOrThrow()) {
+    match (tokenValue.typ) {
         case YamlStreamStartToken => ()
         case _ =>
             return yamlParserSetParserError(
                 parser,
                 "did not find expected <stream-start>",
-                tokenValue.startMark.getOrThrow()
+                tokenValue.startMark
             )
     }
-    parser.state = Some(YamlParseImplicitDocumentStartState)
+    parser.state = YamlParseImplicitDocumentStartState
     event.value = YamlEventT(YamlStreamStartEvent, tokenValue.startMark, tokenValue.endMark, tokenValue.encoding)
     skipToken(parser)
     true
@@ -232,7 +226,7 @@ func yamlParserParseDocumentStart(parser: YamlParserT, event: Box<YamlEventT>, i
     }
     var tokenValue = token.getOrThrow()
     if (!implicit) {
-        while (match (tokenValue.typ.getOrThrow()) {
+        while (match (tokenValue.typ) {
                 case YamlDocumentEndToken =>
                     skipToken(parser)
                     var token = peekToken(parser)
@@ -283,7 +277,7 @@ func yamlParserParseDocumentStart(parser: YamlParserT, event: Box<YamlEventT>, i
             return false
         }
         parser.getStates().append(YamlParseDocumentEndState)
-        parser.state = Some(YamlParseDocumentContentState)
+        parser.state = YamlParseDocumentContentState
         let endMark = tokenValue.getEndMark()
 
         event.value = YamlEventT(
@@ -296,7 +290,7 @@ func yamlParserParseDocumentStart(parser: YamlParserT, event: Box<YamlEventT>, i
         )
         skipToken(parser)
     } else {
-        parser.state = Some(YamlParseEndState)
+        parser.state = YamlParseEndState
         event.value = YamlEventT(YamlStreamEndEvent, tokenValue.startMark, tokenValue.endMark)
         skipToken(parser)
     }
@@ -322,7 +316,7 @@ func yamlParserParseDocumentContent(parser: YamlParserT, event: Box<YamlEventT>)
     match (tokenValue.getType()) {
         case YamlVersionDirectiveToken | YamlTagDirectiveToken | YamlDocumentStartToken | YamlDocumentEndToken | YamlStreamEndToken =>
             let status = parser.getStates()
-            parser.state = Some(status[status.size() - 1])
+            parser.state = status[status.size() - 1]
             parser.setStates(status[0..(status.size() - 1)])
             ()
         case _ => ()
@@ -358,7 +352,7 @@ func yamlParserParseDocumentEnd(parser: YamlParserT, event: Box<YamlEventT>): Bo
 
     parser.getTagDirectives().clear()
 
-    parser.state = Some(YamlParseDocumentStartState)
+    parser.state = YamlParseDocumentStartState
     event.value = YamlEventT(YamlDocumentEndEvent, startMark, endMark, implicit)
     true
 }
@@ -386,10 +380,10 @@ func yamlParserParseDocumentEnd(parser: YamlParserT, event: Box<YamlEventT>): Bo
  *                            *
  * properties           ::= TAG ANCHOR? | ANCHOR TAG?
  *                          *************************
- * block_content        ::= block_collection | flow_collection | SCALAR 
+ * block_content        ::= block_collection | flow_collection | SCALAR
  *                                                              ******
  * flow_content         ::= flow_collection | SCALAR
- * 
+ *
  *
  * @param parser of YamlParserT
  * @param event of Box<YamlEventT>
@@ -408,7 +402,7 @@ func yamlParserParseNode(parser: YamlParserT, event: Box<YamlEventT>, block: Boo
 
     if (tokenValue.getType() == YamlAliasToken) {
         let states = parser.getStates()
-        parser.state = Some(states[states.size() - 1])
+        parser.state = states[states.size() - 1]
         parser.setStates(states[0..(states.size() - 1)])
         event.value = YamlEventT(YamlAliasEvent, tokenValue.startMark, tokenValue.endMark, tokenValue.value)
         skipToken(parser)
@@ -503,7 +497,7 @@ func yamlParserParseNode(parser: YamlParserT, event: Box<YamlEventT>, block: Boo
     let tokenType = tokenValue.getType()
     if (indentlessSequence && tokenType == YamlBlockEntryToken) {
         endMark = tokenValue.getEndMark()
-        parser.state = Some(YamlParseIndentlessSequenceEntryState)
+        parser.state = YamlParseIndentlessSequenceEntryState
         event.value = YamlEventT(
             YamlSequenceStartEvent,
             Some(startMark),
@@ -526,7 +520,7 @@ func yamlParserParseNode(parser: YamlParserT, event: Box<YamlEventT>, block: Boo
             quotedImplicit = true
         }
         let states = parser.getStates()
-        parser.state = Some(states[states.size() - 1])
+        parser.state = states[states.size() - 1]
         parser.setStates(states[0..(states.size() - 1)])
 
         event.value = YamlEventT(
@@ -544,7 +538,7 @@ func yamlParserParseNode(parser: YamlParserT, event: Box<YamlEventT>, block: Boo
     }
     if (tokenType == YamlFlowSequenceStartToken) {
         endMark = tokenValue.getEndMark()
-        parser.state = Some(YamlParseFlowSequenceFirstEntryState)
+        parser.state = YamlParseFlowSequenceFirstEntryState
         event.value = YamlEventT(
             YamlSequenceStartEvent,
             Some(startMark),
@@ -558,7 +552,7 @@ func yamlParserParseNode(parser: YamlParserT, event: Box<YamlEventT>, block: Boo
     }
     if (tokenType == YamlFlowMappingStartToken) {
         endMark = tokenValue.getEndMark()
-        parser.state = Some(YamlParseFlowMappingFirstKeyState)
+        parser.state = YamlParseFlowMappingFirstKeyState
         event.value = YamlEventT(
             YamlMappingStartEvent,
             Some(startMark),
@@ -572,7 +566,7 @@ func yamlParserParseNode(parser: YamlParserT, event: Box<YamlEventT>, block: Boo
     }
     if (tokenType == YamlBlockSequenceStartToken) {
         endMark = tokenValue.getEndMark()
-        parser.state = Some(YamlParseBlockSequenceFirstEntryState)
+        parser.state = YamlParseBlockSequenceFirstEntryState
         event.value = YamlEventT(
             YamlSequenceStartEvent,
             Some(startMark),
@@ -586,7 +580,7 @@ func yamlParserParseNode(parser: YamlParserT, event: Box<YamlEventT>, block: Boo
     }
     if (tokenType == YamlBlockMappingStartToken) {
         endMark = tokenValue.getEndMark()
-        parser.state = Some(YamlParseBlockMappingFirstKeyState)
+        parser.state = YamlParseBlockMappingFirstKeyState
         event.value = YamlEventT(
             YamlMappingStartEvent,
             Some(startMark),
@@ -600,7 +594,7 @@ func yamlParserParseNode(parser: YamlParserT, event: Box<YamlEventT>, block: Boo
     }
     if (anchor.size() > 0 || tag.size() > 0) {
         let states = parser.getStates()
-        parser.state = Some(states[states.size() - 1])
+        parser.state = states[states.size() - 1]
         parser.setStates(states[0..(states.size() - 1)])
 
         event.value = YamlEventT(
@@ -675,12 +669,12 @@ func yamlParserParseBlockSequenceEntry(parser: YamlParserT, event: Box<YamlEvent
             parser.getStates().append(YamlParseBlockSequenceEntryState)
             return yamlParserParseNode(parser, event, true, false)
         }
-        parser.state = Some(YamlParseBlockSequenceEntryState)
+        parser.state = YamlParseBlockSequenceEntryState
         return yamlParserProcessEmptyScalar(parser, event, mark)
     }
     if (tokenType == YamlBlockEndToken) {
         let states = parser.getStates()
-        parser.state = Some(states[states.size() - 1])
+        parser.state = states[states.size() - 1]
         parser.setStates(states[0..(states.size() - 1)])
         let marks = parser.getMarks()
         parser.setMarks(marks[0..(marks.size() - 1)])
@@ -733,7 +727,7 @@ func yamlParserParseIndentlessSequenceEntry(parser: YamlParserT, event: Box<Yaml
         tokenType = tokenValue.getType()
         match (tokenType) {
             case YamlBlockEntryToken | YamlKeyToken | YamlValueToken | YamlBlockEndToken =>
-                parser.state = Some(YamlParseIndentlessSequenceEntryState)
+                parser.state = YamlParseIndentlessSequenceEntryState
                 return yamlParserProcessEmptyScalar(parser, event, mark)
             case _ =>
                 parser.getStates().append(YamlParseIndentlessSequenceEntryState)
@@ -741,7 +735,7 @@ func yamlParserParseIndentlessSequenceEntry(parser: YamlParserT, event: Box<Yaml
         }
     }
     let states = parser.getStates()
-    parser.state = Some(states[states.size() - 1])
+    parser.state = states[states.size() - 1]
     parser.setStates(states[0..(states.size() - 1)])
     true
 }
@@ -792,7 +786,7 @@ func yamlParserParseBlockMappingKey(parser: YamlParserT, event: Box<YamlEventT>,
         tokenType = tokenValue.getType()
         match (tokenType) {
             case YamlKeyToken | YamlValueToken | YamlBlockEndToken =>
-                parser.state = Some(YamlParseBlockMappingValueState)
+                parser.state = YamlParseBlockMappingValueState
                 return yamlParserProcessEmptyScalar(parser, event, mark)
             case _ =>
                 parser.getStates().append(YamlParseBlockMappingValueState)
@@ -800,7 +794,7 @@ func yamlParserParseBlockMappingKey(parser: YamlParserT, event: Box<YamlEventT>,
         }
     } else if (tokenType == YamlBlockEndToken) {
         let states = parser.getStates()
-        parser.state = Some(states[states.size() - 1])
+        parser.state = states[states.size() - 1]
         parser.setStates(states[0..(states.size() - 1)])
         let marks = parser.getMarks()
         parser.setMarks(marks[0..(marks.size() - 1)])
@@ -855,14 +849,14 @@ func yamlParserParseBlockMappingValue(parser: YamlParserT, event: Box<YamlEventT
         tokenType = tokenValue.getType()
         match (tokenType) {
             case YamlKeyToken | YamlValueToken | YamlBlockEndToken =>
-                parser.state = Some(YamlParseBlockMappingKeyState)
+                parser.state = YamlParseBlockMappingKeyState
                 return yamlParserProcessEmptyScalar(parser, event, mark)
             case _ =>
                 parser.getStates().append(YamlParseBlockMappingKeyState)
                 return yamlParserParseNode(parser, event, true, true)
         }
     }
-    parser.state = Some(YamlParseBlockMappingKeyState)
+    parser.state = YamlParseBlockMappingKeyState
     return yamlParserProcessEmptyScalar(parser, event, tokenValue.getStartMark())
 }
 
@@ -927,7 +921,7 @@ func yamlParserParseFlowSequenceEntry(parser: YamlParserT, event: Box<YamlEventT
         }
 
         if (tokenType == YamlKeyToken) {
-            parser.state = Some(YamlParseFlowSequenceEntryMappingKeyState)
+            parser.state = YamlParseFlowSequenceEntryMappingKeyState
             event.value = YamlEventT(
                 YamlMappingStartEvent,
                 tokenValue.startMark,
@@ -945,7 +939,7 @@ func yamlParserParseFlowSequenceEntry(parser: YamlParserT, event: Box<YamlEventT
         }
     }
     let states = parser.getStates()
-    parser.state = Some(states[states.size() - 1])
+    parser.state = states[states.size() - 1]
     parser.setStates(states[0..(states.size() - 1)])
     let marks = parser.getMarks()
     parser.setMarks(marks[0..(marks.size() - 1)])
@@ -976,7 +970,7 @@ func yamlParserParseFlowSequenceEntryMappingKey(parser: YamlParserT, event: Box<
         case YamlValueToken | YamlFlowEntryToken | YamlFlowSequenceEndToken =>
             let mark = tokenValue.getEndMark()
             skipToken(parser)
-            parser.state = Some(YamlParseFlowSequenceEntryMappingValueState)
+            parser.state = YamlParseFlowSequenceEntryMappingValueState
             return yamlParserProcessEmptyScalar(parser, event, mark)
         case _ =>
             parser.getStates().append(YamlParseFlowSequenceEntryMappingValueState)
@@ -1018,7 +1012,7 @@ func yamlParserParseFlowSequenceEntryMappingValue(parser: YamlParserT, event: Bo
                 return yamlParserParseNode(parser, event, false, false)
         }
     }
-    parser.state = Some(YamlParseFlowSequenceEntryMappingEndState)
+    parser.state = YamlParseFlowSequenceEntryMappingEndState
     return yamlParserProcessEmptyScalar(parser, event, tokenValue.getStartMark())
 }
 
@@ -1038,7 +1032,7 @@ func yamlParserParseFlowSequenceEntryMappingEnd(parser: YamlParserT, event: Box<
         case _ => ()
     }
     var tokenValue = token.getOrThrow()
-    parser.state = Some(YamlParseFlowSequenceEntryState)
+    parser.state = YamlParseFlowSequenceEntryState
     event.value = YamlEventT(YamlMappingEndEvent, tokenValue.startMark, tokenValue.endMark)
     true
 }
@@ -1113,7 +1107,7 @@ func yamlParserParseFlowMappingKey(parser: YamlParserT, event: Box<YamlEventT>, 
             tokenType = tokenValue.getType()
             match (tokenType) {
                 case YamlValueToken | YamlFlowEntryToken | YamlFlowMappingEndToken =>
-                    parser.state = Some(YamlParseFlowMappingValueState)
+                    parser.state = YamlParseFlowMappingValueState
                     return yamlParserProcessEmptyScalar(parser, event, tokenValue.getStartMark())
                 case _ =>
                     parser.getStates().append(YamlParseFlowMappingValueState)
@@ -1125,7 +1119,7 @@ func yamlParserParseFlowMappingKey(parser: YamlParserT, event: Box<YamlEventT>, 
         }
     }
     let states = parser.getStates()
-    parser.state = Some(states[states.size() - 1])
+    parser.state = states[states.size() - 1]
     parser.setStates(states[0..(states.size() - 1)])
     let marks = parser.getMarks()
     parser.setMarks(marks[0..(marks.size() - 1)])
@@ -1153,7 +1147,7 @@ func yamlParserParseFlowMappingValue(parser: YamlParserT, event: Box<YamlEventT>
     }
     var tokenValue = token.getOrThrow()
     if (empty) {
-        parser.state = Some(YamlParseFlowMappingKeyState)
+        parser.state = YamlParseFlowMappingKeyState
         return yamlParserProcessEmptyScalar(parser, event, tokenValue.getStartMark())
     }
     var tokenType = tokenValue.getType()
@@ -1173,7 +1167,7 @@ func yamlParserParseFlowMappingValue(parser: YamlParserT, event: Box<YamlEventT>
                 return yamlParserParseNode(parser, event, false, false)
         }
     }
-    parser.state = Some(YamlParseFlowMappingKeyState)
+    parser.state = YamlParseFlowMappingKeyState
     return yamlParserProcessEmptyScalar(parser, event, tokenValue.getStartMark())
 }
 

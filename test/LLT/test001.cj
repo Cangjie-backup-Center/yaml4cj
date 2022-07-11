@@ -6,19 +6,17 @@ from std import os.posix.*
 from std import collection.*
 from std import io.*
 
-// Unmarshal(collection.ArrayList<UInt8>)
-// Marshal(input: JsonValue)
+// decode(collection.ArrayList<UInt8>)
+// encode(input: JsonValue)
 main() {
     var path: String = getcwd()
     let pathname: String = "${path}/testlist.yaml"
     var fs: FileStream = FileStream(pathname)
     if (fs.openFile()) {
-        println(fs.readAllText())
         var res = fs.readAllBytes()
-        var res2: ArrayList<UInt8> = ArrayList<UInt8>()
-        res2.appendAll(res)
-        println("1=> ${res2.toString()}")
-        var jv = Unmarshal(res2)
+        fs.close()
+        println(String.fromUtf8(res))
+        var jv = decode(res)
         println(jv.toString())
     } else {
         println("open fail")

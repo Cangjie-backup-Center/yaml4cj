@@ -51,20 +51,37 @@ yaml 包使 cangjie 程序能够轻松地编码和解码 YAML 值，可以快速
 ├── doc    
 │   └── assets 
 ├── src
-│   ├── main.cj	
+│   ├── common
+│       ├── alias_data.cj
+│       ├── document.cj
+│       ├── encoding_type.cj
+│       ├── error.cj
+│       ├── error_type.cj
+│       ├── event_type.cj
+│       ├── helper.cj
+│       ├── mark.cj
+│       ├── node.cj
+│       ├── node_pair.cj
+│       ├── node_type.cj
+│       ├── parser.cj
+│       ├── parser_state_type.cj
+│       ├── privateh.cj
+│       ├── simple_key.cj
+│       ├── style_type.cj
+│       ├── tag_directive.cj
+│       ├── token.cj
+│       ├── token_type.cj
+│       ├── util.cj
+│       ├── version_directive.cj
+│       └── yaml_event.cj
 │   └── yaml
-│       ├── apic.cj
+│       ├── api.cj
 │       ├── decode.cj
-│       ├── emitterc.cj
-│       ├── encode.cj
-│       ├── parserc.cj
-│       ├── readerc.cj
+│       ├── extends.cj
+│       ├── parser.cj
+│       ├── reader.cj
 │       ├── resolve.cj
-│       ├── scannerc.cj
-│       ├── writerc.cj
-│       ├── yaml.cj
-│       ├── yamlh.cj
-│       └── yamlprivateh.cj
+│       └── scanner.cj
 └── test   
     ├── HLT
     ├── LLT

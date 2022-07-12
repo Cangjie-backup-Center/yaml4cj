@@ -95,7 +95,7 @@ func resolve(tag: String, input: String): (String,JsonValue) {
     } else {
         'N'
     }
-    
+
     if (hint != Char(0) && tag != yaml_STR_TAG && tag != yaml_BINARY_TAG) {
         match (resolveMap.get(input)) {
             case Some(item) => return (item.tag, item.value)
@@ -181,4 +181,8 @@ func parseTimestamp(s: String): (?Time,String) {
         } catch (e: Exception) {}
     }
     (None, "")
+}
+
+func encodeBase64(s: String): String {
+    toBase64String(s.toUtf8Array())
 }

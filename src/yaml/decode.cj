@@ -13,17 +13,22 @@ public func decode(data: Array<UInt8>): JsonValue {
 public func decode(data: Array<UInt8>, strict: Bool): JsonValue {
     initResolve()
     let p = Parser(data)
-    let r = p.parse()
-    match (r) {
-        case Some(n) =>
-            // println(n)
-            let d = Decoder(strict)
-            let (out, _) = d.decode(n)
-            if (d.terrors.size() > 0) {
-                throw TypeError(d.terrors.toArray())
-            }
-            return out
-        case _ => return JsonNull()
+    try {
+        let r = p.parse()
+        match (r) {
+            case Some(n) =>
+                let d = Decoder(strict)
+                let (out, _) = d.decode(n)
+                if (d.terrors.size() > 0) {
+                    throw TypeError(d.terrors.toArray())
+                }
+                return out
+            case _ => return JsonNull()
+        }
+    } catch (err: Exception) {
+        throw err
+    } finally {
+        p.destroy()
     }
 }
 

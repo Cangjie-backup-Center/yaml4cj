@@ -163,9 +163,9 @@ public enum yaml_mapping_style_t <: yaml_style_t & Hashable {
 
     static public func getValues(): Array<yaml_style_t> {
         [
-            yaml_ANY_SEQUENCE_STYLE,
-            yaml_BLOCK_SEQUENCE_STYLE,
-            yaml_FLOW_SEQUENCE_STYLE
+            yaml_ANY_MAPPING_STYLE,
+            yaml_BLOCK_MAPPING_STYLE,
+            yaml_FLOW_MAPPING_STYLE
         ]
     }
 

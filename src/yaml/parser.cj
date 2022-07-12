@@ -212,6 +212,13 @@ class Parser {
         expect(yaml_DOCUMENT_END_EVENT)
         n
     }
+
+    func destroy() {
+        if (this.event.typ != yaml_NO_EVENT) {
+            this.event = yaml_event_delete()
+        }
+        this.parser = yaml_parser_delete()
+    }
 }
 
 func yaml_string_read_handler(parser: yaml_parser_t, buffer: Array<UInt8>): Int64 {
@@ -327,7 +334,7 @@ func yaml_parser_parse(parser: yaml_parser_t): (yaml_event_t,Bool) {
 }
 
 func yaml_parser_state_machine(parser: yaml_parser_t, event: yaml_event_t): (yaml_event_t,Bool) {
-    println("parser.state=${parser.state}")
+    // println("parser.state=${parser.state} ${event.typ}")
     match (parser.state) {
         case yaml_PARSE_STREAM_START_STATE => yaml_parser_parse_stream_start(parser, event)
         case yaml_PARSE_IMPLICIT_DOCUMENT_START_STATE => yaml_parser_parse_document_start(parser, event, true)
@@ -345,12 +352,12 @@ func yaml_parser_state_machine(parser: yaml_parser_t, event: yaml_event_t): (yam
         case yaml_PARSE_BLOCK_MAPPING_VALUE_STATE => yaml_parser_parse_block_mapping_value(parser, event)
         case yaml_PARSE_FLOW_SEQUENCE_FIRST_ENTRY_STATE => yaml_parser_parse_flow_sequence_entry(parser, event, true)
         case yaml_PARSE_FLOW_SEQUENCE_ENTRY_STATE => yaml_parser_parse_flow_sequence_entry(parser, event, false)
-        case yaml_PARSE_FLOW_SEQUENCE_ENTRY_MAPPING_KEY_STATE => yaml_parser_parse_flow_sequence_entry_mapping_key(
+        case yaml_PARSE_FLOW_SEQUENCE_ENTRY_MAPPING_KEY_STATE =>
+            yaml_parser_parse_flow_sequence_entry_mapping_key(parser, event)
+        case yaml_PARSE_FLOW_SEQUENCE_ENTRY_MAPPING_VALUE_STATE => yaml_parser_parse_flow_sequence_entry_mapping_value(
                 parser, event)
-        case yaml_PARSE_FLOW_SEQUENCE_ENTRY_MAPPING_VALUE_STATE =>
-            yaml_parser_parse_flow_sequence_entry_mapping_value(parser, event)
-        case yaml_PARSE_FLOW_SEQUENCE_ENTRY_MAPPING_END_STATE => yaml_parser_parse_flow_sequence_entry_mapping_end(
-                parser, event)
+        case yaml_PARSE_FLOW_SEQUENCE_ENTRY_MAPPING_END_STATE =>
+            yaml_parser_parse_flow_sequence_entry_mapping_end(parser, event)
         case yaml_PARSE_FLOW_MAPPING_FIRST_KEY_STATE => yaml_parser_parse_flow_mapping_key(parser, event, true)
         case yaml_PARSE_FLOW_MAPPING_KEY_STATE => yaml_parser_parse_flow_mapping_key(parser, event, false)
         case yaml_PARSE_FLOW_MAPPING_VALUE_STATE => yaml_parser_parse_flow_mapping_value(parser, event, false)
@@ -858,16 +865,14 @@ func yaml_parser_parse_block_sequence_entry(parser: yaml_parser_t, o_event: yaml
 
     var event = o_event
     match (peek_token(parser)) {
-        case None =>
-            return (event, false)
+        case None => return (event, false)
         case Some(tok) =>
             var token = tok
             if (token.typ == yaml_BLOCK_ENTRY_TOKEN) {
                 let mark = token.end_mark
                 skip_token(parser)
                 match (peek_token(parser)) {
-                    case None =>
-                        return (event, false)
+                    case None => return (event, false)
                     case Some(tok0) => token = tok0
                 }
                 if (token.typ != yaml_BLOCK_ENTRY_TOKEN && token.typ != yaml_BLOCK_END_TOKEN) {

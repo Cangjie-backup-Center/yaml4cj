@@ -91,7 +91,7 @@ func resolve(tag: String, input: String): (String,JsonValue) {
     }
 
     let hint: Char = if (input != "") {
-        Char(UInt32(resolveTable[Int64(UInt32(input.charAt(0)))]))
+        Char(UInt32(resolveTable[Int64(input.toUtf8Array()[0])]))
     } else {
         'N'
     }

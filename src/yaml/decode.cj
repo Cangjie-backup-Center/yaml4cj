@@ -92,7 +92,10 @@ class Decoder {
     }
 
     func alias(n: Node): (JsonValue,Bool) {
-        if (this.aliases[n]) {
+        if (match (this.aliases.get(n)) {
+            case Some(r) => r
+            case _ => false
+        }) {
             failf("anchor '${n.value}' value contains itself")
         }
         this.aliases[n] = true
@@ -114,7 +117,7 @@ class Decoder {
             tag = t
             resolved = r
             if (tag == yaml_BINARY_TAG) {
-                let data = fromBase64String(resolved.asString().getOrThrow().getValue())
+                let data = fromBase64String(resolved.asString().getOrThrow().getValue().replace("\n", ""))
                 match (data) {
                     case Some(d) => resolved = JsonString(String.fromUtf8(d))
                     case _ => failf("!!binary value contains invalid base64 data")
@@ -135,7 +138,10 @@ class Decoder {
             if (kok) {
                 let (v, vok) = decode(children[i + 1].getOrThrow())
                 if (vok) {
-                    parent.put(k.asString().getOrThrow().getValue(), v)
+                    let ks = if (k is JsonArray) {
+                        (k as JsonArray).getOrThrow()
+                    }
+                    parent.put(decodeKey(k), v)
                 }
             }
         }
@@ -172,4 +178,25 @@ func allowedAliasRatio(decodeCount: Int64): Float64 {
 
 func isMerge(n: Node): Bool {
     return n.kind == scalar_node && n.value == "<<" && (n.implicit == true || n.tag == yaml_MERGE_TAG)
+}
+
+func decodeKey(k: JsonValue): String {
+    if (k is JsonArray) {
+        var s = ""
+        var i = 0
+        for (v in k.asArray().getOrThrow().getItems()) {
+            if (i > 0) {
+                s += ","
+            }
+            s += decodeKey(v)
+            i++
+        }
+        s
+    } else if (k is JsonObject) {
+        k.asObject().getOrThrow().toJsonString()
+    } else if (k is JsonString) {
+        k.asString().getOrThrow().getValue()
+    } else {
+        k.toString()
+    }
 }

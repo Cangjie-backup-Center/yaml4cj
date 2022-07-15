@@ -108,8 +108,8 @@ public func startsWith(s: Array<UInt8>, prefix: Array<UInt8>): Bool {
 }
 
 public let RuneSelf: UInt32 = 0x80
-let locb : UInt8= 0b10000000
-let hicb : UInt8= 0b10111111
+let locb: UInt8 = 0b10000000
+let hicb: UInt8 = 0b10111111
 let xx: UInt8 = 0xF1
 let asx: UInt8 = 0xF0
 let s1: UInt8 = 0x02
@@ -386,42 +386,48 @@ let acceptRanges: Array<Array<UInt8>> = [
 ]
 
 public func utf8ValidString(ns: String): Bool {
-    var s = ns
-    while (s.size() >= 8) {
-        let first32 = (UInt32(s[0])) | (UInt32(s[1]) << 8) | (UInt32(s[2]) << 16) | (UInt32(s[3]) << 24)
-        let second32 = (UInt32(s[4])) | (UInt32(s[5]) << 8) | (UInt32(s[6]) << 16) | (UInt32(s[7]) << 24)
+    var p = ns.toUtf8Array()
+    var i = 0
+    while ((p.size() - i) >= 8) {
+        let first32 = UInt32(p[i + 0]) | (UInt32(p[i + 1]) << 8) | (UInt32(p[i + 2]) << 16) | (UInt32(p[i + 3]) << 24)
+        let second32 = UInt32(p[i + 4]) | (UInt32(p[i + 5]) << 8) | (UInt32(p[i + 6]) << 16) | (UInt32(p[i + 7]) << 24)
         if (((first32 | second32) & 0x80808080) != 0) {
             break
         }
-        s = s[8..s.size()]
+        i += 8
     }
-    let n = s.size()
-    var i = 0
+    p = if (i >= p.size()) {
+        []
+    } else {
+        p[i..p.size()]
+    }
+    i = 0
+    let n = p.size()
     while (i < n) {
-        let si = UInt32(s[i])
-        if (si < RuneSelf) {
+        let pi = p[i]
+        if (UInt32(pi) < RuneSelf) {
             i++
             continue
         }
-        let x = first[Int64(si)]
+        let x = first[Int64(pi)]
         if (x == xx) {
-            return false // Illegal starter byte.
+            return false
         }
-        let size = Int64(x & 7)
+        var size = Int64(x & 7)
         if (i + size > n) {
-            return false // Short or invalid.
+            return false
         }
-        let accept = acceptRanges[Int64(x) >> 4]
-        if (UInt32(s[i + 1]) < UInt32(accept[0]) || UInt32(accept[1]) < UInt32(s[i + 1])) {
+        let accept = acceptRanges[Int64(x >> 4)]
+        if (p[i + 1] < accept[0] || accept[1] < p[i + 1]) {
             return false
         } else if (size == 2) {}
-        else if (UInt32(s[i + 2]) < UInt32(locb) || UInt32(hicb) < UInt32(s[i + 2])) {
+        else if (p[i + 2] < locb || hicb < p[i + 2]) {
             return false
         } else if (size == 3) {}
-        else if (UInt32(s[i + 3]) < UInt32(locb) || UInt32(hicb) < UInt32(s[i + 3])) {
+        else if (p[i + 3] < locb || hicb < p[i + 3]) {
             return false
         }
         i += size
     }
-    return true
+    true
 }

@@ -1,3 +1,11 @@
+/*
+ * Copyright (c) Cangjie Library Team 2022-2022. All rights resvered.
+ */
+
+/**
+ * @file
+ * This file is about parse.
+ */
 package yaml
 
 import common.*
@@ -21,6 +29,12 @@ enum node_type <: ToString {
         }
     }
 
+    /**
+     * The Function is toString
+     *
+     * @return Type of String
+     * @since 0.30.4
+     */
     public func toString(): String {
         match (this) {
             case zero_node => "zero_node"
@@ -32,10 +46,26 @@ enum node_type <: ToString {
         }
     }
 
+    /**
+     * The Function is ==
+     *
+     * @param rhs of node_type
+     *
+     * @return Type of Bool
+     * @since 0.30.4
+     */
     public operator func ==(rhs: node_type): Bool {
         getCode() == rhs.getCode()
     }
 
+    /**
+     * The Function is !=
+     *
+     * @param rhs of node_type
+     *
+     * @return Type of Bool
+     * @since 0.30.4
+     */
     public operator func !=(rhs: node_type): Bool {
         getCode() != rhs.getCode()
     }
@@ -245,6 +275,12 @@ class Node <: ToString & Hashable & Equatable<Node> {
     var children: ArrayList<?Node> = ArrayList<?Node>()
     var anchors: HashMap<String, Node> = HashMap<String, Node>()
 
+    /**
+     * The Function is toString
+     *
+     * @return Type of String
+     * @since 0.30.4
+     */
     public func toString(): String {
         """
         {
@@ -261,6 +297,12 @@ class Node <: ToString & Hashable & Equatable<Node> {
         """
     }
 
+    /**
+     * The Function is hashCode
+     *
+     * @return Type of Int64
+     * @since 0.30.4
+     */
     public func hashCode(): Int64 {
         var dfh: DefaultHasher = DefaultHasher()
         dfh.write("name=Node")
@@ -279,13 +321,30 @@ class Node <: ToString & Hashable & Equatable<Node> {
         return dfh.finish()
     }
 
+    /**
+     * The Function is ==
+     *
+     * @param rhs of Node
+     *
+     * @return Type of Bool
+     * @since 0.30.4
+     */
     public operator func ==(rhs: Node): Bool {
         hashCode() == rhs.hashCode()
     }
 
+    /**
+     * The Function is !=
+     *
+     * @param rhs of Node
+     *
+     * @return Type of Bool
+     * @since 0.30.4
+     */
     public operator func !=(rhs: Node): Bool {
         hashCode() != rhs.hashCode()
     }
+    
 }
 
 func peek_token(parser: yaml_parser_t): ?yaml_token_t {

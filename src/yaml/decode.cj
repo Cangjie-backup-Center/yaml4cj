@@ -1,3 +1,11 @@
+/*
+ * Copyright (c) Cangjie Library Team 2022-2022. All rights resvered.
+ */
+
+/**
+ * @file
+ * This file is about yaml decode.
+ */
 package yaml
 
 from std import collection.*
@@ -5,11 +13,28 @@ from encoding import json.*
 from encoding import base64.*
 import common.*
 
+/**
+ * The Function is decode
+ *
+ * @param data of Array<UInt8>
+ *
+ * @return Type of JsonValue
+ * @since 0.30.4
+ */
 public func decode(data: Array<UInt8>): JsonValue {
     initResolve()
     decode(data, false)
 }
 
+/**
+ * The Function is decode
+ *
+ * @param data of Array<UInt8>
+ * @param strict of Bool
+ *
+ * @return Type of JsonValue
+ * @since 0.30.4
+ */
 public func decode(data: Array<UInt8>, strict: Bool): JsonValue {
     initResolve()
     let p = Parser(data)
@@ -45,7 +70,7 @@ class Decoder {
         this.strict = strict
         this.aliases = HashMap<Node, Bool>()
     }
-
+    
     func terror(n: Node, tag: String) {
         let mtag = if (n.tag == "") {
             tag
@@ -62,16 +87,18 @@ class Decoder {
         }
         this.terrors.append("line ${n.line+1}: cannot decode ${shortTag(mtag)}")
     }
-
+    
     func decode(n: Node): (JsonValue,Bool) {
         this.decodeCount++
         if (this.aliasDepth > 0) {
             this.aliasCount++
         }
+        
         if (this.aliasCount > 100 && this.decodeCount > 1000 && (Float64(this.aliasCount) / Float64(this.decodeCount)) >
             allowedAliasRatio(this.decodeCount)) {
-            failf("document contains excessive aliasing")
-        }
+                failf("document contains excessive aliasing")
+            }
+        
         match (n.kind) {
             case document_node => return document(n)
             case alias_node => return alias(n)

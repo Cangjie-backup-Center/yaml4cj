@@ -1,0 +1,11 @@
+// EXEC: cjc %import-path %L %l %f
+// EXEC: ./main
+
+from yaml import common.*
+from std import collection.*
+
+main() {
+    let res = yaml_simple_key_t()
+    println(res.toString())//possible=false required=false token_number=0 mark=        { index=0, line=0, column=0 }
+    return 0
+}

@@ -1,5 +1,18 @@
+/*
+ * Copyright (c) Cangjie Library Team 2022-2022. All rights resvered.
+ */
+
+/**
+ * @file
+ * This file is about yaml null style.
+ */
 package common
 
+/**
+ * The interface is yaml_style_t inherited from ToString
+ * @author changeden
+ * @since 0.30.4
+ */
 public interface yaml_style_t <: ToString {
     static func getValues(): Array<yaml_style_t>
     func getCode(): Int64
@@ -8,26 +21,66 @@ public interface yaml_style_t <: ToString {
 public enum yaml_null_style_t <: yaml_style_t & Hashable {
     yaml_NULL_STYLE
 
+    /**
+     * The Function is getValues
+     *
+     * @return Type of Array<yaml_style_t>
+     * @since 0.30.4
+     */
     static public func getValues(): Array<yaml_style_t> {
         [yaml_NULL_STYLE]
     }
 
+    /**
+     * The Function is getCode
+     *
+     * @return Type of Int64
+     * @since 0.30.4
+     */
     public func getCode(): Int64 {
         0
     }
 
+    /**
+     * The Function is hashCode
+     *
+     * @return Type of Int64
+     * @since 0.30.4
+     */
     public func hashCode(): Int64 {
         genHashCode([getCode()], name: "yaml_null_style_t")
     }
 
+    /**
+     * The Function is ==
+     *
+     * @param b of yaml_style_t
+     *
+     * @return Type of Bool
+     * @since 0.30.4
+     */
     public operator func ==(b: yaml_style_t): Bool {
         eq(getCode(), b.getCode())
     }
 
+    /**
+     * The Function is !=
+     *
+     * @param b of yaml_style_t
+     *
+     * @return Type of Bool
+     * @since 0.30.4
+     */
     public operator func !=(b: yaml_style_t): Bool {
         ne(getCode(), b.getCode())
     }
 
+    /**
+     * The Function is toString
+     *
+     * @return Type of String
+     * @since 0.30.4
+     */
     public func toString(): String {
         "yaml_NULL_STYLE"
     }
@@ -41,6 +94,14 @@ public enum yaml_scalar_style_t <: yaml_style_t & Hashable {
     yaml_LITERAL_SCALAR_STYLE |
     yaml_FOLDED_SCALAR_STYLE
 
+    /**
+     * The Function is get
+     *
+     * @param i of yaml_style_t
+     *
+     * @return Type of yaml_scalar_style_t
+     * @since 0.30.4
+     */
     static public func get(i: yaml_style_t): yaml_scalar_style_t {
         for (v in getValues()) {
             if (v.getCode() == i.getCode()) {
@@ -50,6 +111,12 @@ public enum yaml_scalar_style_t <: yaml_style_t & Hashable {
         yaml_ANY_SCALAR_STYLE
     }
 
+    /**
+     * The Function is getValues
+     *
+     * @return Type of Array<yaml_style_t>
+     * @since 0.30.4
+     */
     static public func getValues(): Array<yaml_style_t> {
         [
             yaml_ANY_SCALAR_STYLE,
@@ -61,6 +128,12 @@ public enum yaml_scalar_style_t <: yaml_style_t & Hashable {
         ]
     }
 
+    /**
+     * The Function is getCode
+     *
+     * @return Type of Int64
+     * @since 0.30.4
+     */
     public func getCode(): Int64 {
         match (this) {
             case yaml_ANY_SCALAR_STYLE => 0
@@ -72,18 +145,46 @@ public enum yaml_scalar_style_t <: yaml_style_t & Hashable {
         }
     }
 
+    /**
+     * The Function is hashCode
+     *
+     * @return Type of Int64
+     * @since 0.30.4
+     */
     public func hashCode(): Int64 {
         genHashCode([getCode()], name: "yaml_scalar_style_t")
     }
 
+    /**
+     * The Function is ==
+     *
+     * @param b of yaml_style_t
+     *
+     * @return Type of Bool
+     * @since 0.30.4
+     */
     public operator func ==(b: yaml_style_t): Bool {
         eq(getCode(), b.getCode())
     }
 
+    /**
+     * The Function is !=
+     *
+     * @param b of yaml_style_t
+     *
+     * @return Type of Bool
+     * @since 0.30.4
+     */
     public operator func !=(b: yaml_style_t): Bool {
         ne(getCode(), b.getCode())
     }
 
+    /**
+     * The Function is toString
+     *
+     * @return Type of String
+     * @since 0.30.4
+     */
     public func toString(): String {
         match (this) {
             case yaml_ANY_SCALAR_STYLE => "yaml_ANY_SCALAR_STYLE"
@@ -101,6 +202,14 @@ public enum yaml_sequence_style_t <: yaml_style_t & Hashable {
     yaml_BLOCK_SEQUENCE_STYLE |
     yaml_FLOW_SEQUENCE_STYLE
 
+    /**
+     * The Function is get
+     *
+     * @param i of yaml_style_t
+     *
+     * @return Type of yaml_sequence_style_t
+     * @since 0.30.4
+     */
     static public func get(i: yaml_style_t): yaml_sequence_style_t {
         for (v in getValues()) {
             if (v.getCode() == i.getCode()) {
@@ -110,6 +219,12 @@ public enum yaml_sequence_style_t <: yaml_style_t & Hashable {
         yaml_ANY_SEQUENCE_STYLE
     }
 
+    /**
+     * The Function is getValues
+     *
+     * @return Type of Array<yaml_style_t>
+     * @since 0.30.4
+     */
     static public func getValues(): Array<yaml_style_t> {
         [
             yaml_ANY_SEQUENCE_STYLE,
@@ -118,6 +233,12 @@ public enum yaml_sequence_style_t <: yaml_style_t & Hashable {
         ]
     }
 
+    /**
+     * The Function is getCode
+     *
+     * @return Type of Int64
+     * @since 0.30.4
+     */
     public func getCode(): Int64 {
         match (this) {
             case yaml_ANY_SEQUENCE_STYLE => 0
@@ -126,18 +247,46 @@ public enum yaml_sequence_style_t <: yaml_style_t & Hashable {
         }
     }
 
+    /**
+     * The Function is hashCode
+     *
+     * @return Type of Int64
+     * @since 0.30.4
+     */
     public func hashCode(): Int64 {
         genHashCode([getCode()], name: "yaml_sequence_style_t")
     }
 
+    /**
+     * The Function is ==
+     *
+     * @param b of yaml_style_t
+     *
+     * @return Type of Bool
+     * @since 0.30.4
+     */
     public operator func ==(b: yaml_style_t): Bool {
         eq(getCode(), b.getCode())
     }
 
+    /**
+     * The Function is !=
+     *
+     * @param b of yaml_style_t
+     *
+     * @return Type of Bool
+     * @since 0.30.4
+     */
     public operator func !=(b: yaml_style_t): Bool {
         ne(getCode(), b.getCode())
     }
 
+    /**
+     * The Function is toString
+     *
+     * @return Type of String
+     * @since 0.30.4
+     */
     public func toString(): String {
         match (this) {
             case yaml_ANY_SEQUENCE_STYLE => "yaml_ANY_SEQUENCE_STYLE"
@@ -152,6 +301,14 @@ public enum yaml_mapping_style_t <: yaml_style_t & Hashable {
     yaml_BLOCK_MAPPING_STYLE |
     yaml_FLOW_MAPPING_STYLE
 
+    /**
+     * The Function is get
+     *
+     * @param i of yaml_style_t
+     *
+     * @return Type of yaml_mapping_style_t
+     * @since 0.30.4
+     */
     static public func get(i: yaml_style_t): yaml_mapping_style_t {
         for (v in getValues()) {
             if (v.getCode() == i.getCode()) {
@@ -161,6 +318,12 @@ public enum yaml_mapping_style_t <: yaml_style_t & Hashable {
         yaml_ANY_MAPPING_STYLE
     }
 
+    /**
+     * The Function is getValues
+     *
+     * @return Type of Array<yaml_style_t>
+     * @since 0.30.4
+     */
     static public func getValues(): Array<yaml_style_t> {
         [
             yaml_ANY_MAPPING_STYLE,
@@ -169,6 +332,12 @@ public enum yaml_mapping_style_t <: yaml_style_t & Hashable {
         ]
     }
 
+    /**
+     * The Function is getCode
+     *
+     * @return Type of Int64
+     * @since 0.30.4
+     */
     public func getCode(): Int64 {
         match (this) {
             case yaml_ANY_MAPPING_STYLE => 0
@@ -177,18 +346,46 @@ public enum yaml_mapping_style_t <: yaml_style_t & Hashable {
         }
     }
 
+    /**
+     * The Function is hashCode
+     *
+     * @return Type of Int64
+     * @since 0.30.4
+     */
     public func hashCode(): Int64 {
         genHashCode([getCode()], name: "yaml_mapping_style_t")
     }
 
+    /**
+     * The Function is ==
+     *
+     * @param b of yaml_style_t
+     *
+     * @return Type of Bool
+     * @since 0.30.4
+     */
     public operator func ==(b: yaml_style_t): Bool {
         eq(getCode(), b.getCode())
     }
 
+    /**
+     * The Function is !=
+     *
+     * @param b of yaml_style_t
+     *
+     * @return Type of Bool
+     * @since 0.30.4
+     */
     public operator func !=(b: yaml_style_t): Bool {
         ne(getCode(), b.getCode())
     }
 
+    /**
+     * The Function is toString
+     *
+     * @return Type of String
+     * @since 0.30.4
+     */
     public func toString(): String {
         match (this) {
             case yaml_ANY_MAPPING_STYLE => "yaml_ANY_MAPPING_STYLE"

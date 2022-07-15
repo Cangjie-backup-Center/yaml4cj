@@ -1,3 +1,11 @@
+/*
+ * Copyright (c) Cangjie Library Team 2022-2022. All rights resvered.
+ */
+
+/**
+ * @file
+ * This file is about yaml event type.
+ */
 package common
 
 public enum yaml_event_type_t <: Hashable & ToString {
@@ -13,6 +21,12 @@ public enum yaml_event_type_t <: Hashable & ToString {
     yaml_MAPPING_START_EVENT |
     yaml_MAPPING_END_EVENT
 
+    /**
+     * The Function is hashCode
+     *
+     * @return Type of Int64
+     * @since 0.30.4
+     */
     public func hashCode(): Int64 {
         match (this) {
             case yaml_NO_EVENT => 0
@@ -29,14 +43,36 @@ public enum yaml_event_type_t <: Hashable & ToString {
         }
     }
 
+    /**
+     * The Function is ==
+     *
+     * @param b of yaml_event_type_t
+     *
+     * @return Type of Bool
+     * @since 0.30.4
+     */
     public operator func ==(b: yaml_event_type_t): Bool {
         eq(this, b)
     }
 
+    /**
+     * The Function is !=
+     *
+     * @param b of yaml_event_type_t
+     *
+     * @return Type of Bool
+     * @since 0.30.4
+     */
     public operator func !=(b: yaml_event_type_t): Bool {
         ne(this, b)
     }
 
+    /**
+     * The Function is toString
+     *
+     * @return Type of String
+     * @since 0.30.4
+     */
     public func toString(): String {
         match (this) {
             case yaml_NO_EVENT => "yaml_NO_EVENT"

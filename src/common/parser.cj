@@ -1,9 +1,22 @@
+/*
+ * Copyright (c) Cangjie Library Team 2022-2022. All rights resvered.
+ */
+
+/**
+ * @file
+ * This file is about yaml parser.
+ */
 package common
 
 from std import io.*
 
 type yaml_read_handler_t = (yaml_parser_t, Array<UInt8>) -> Int64
 
+/**
+ * The class is yaml_parser_t
+ * @author changeden
+ * @since 0.30.4
+ */
 public class yaml_parser_t {
     public var error: yaml_error_type_t = yaml_NO_ERROR
 

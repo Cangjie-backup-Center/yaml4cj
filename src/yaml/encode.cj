@@ -1,8 +1,24 @@
+/*
+ * Copyright (c) Cangjie Library Team 2022-2022. All rights resvered.
+ */
+
+/**
+ * @file
+ * This file is about yaml encode.
+ */
 package yaml
 
 from encoding import json.*
 import common.*
 
+/**
+ * The Function is encode
+ *
+ * @param input of JsonValue
+ *
+ * @return Type of Array<UInt8>
+ * @since 0.30.4
+ */
 public func encode(input: JsonValue): Array<UInt8> {
     initResolve()
     let e = Encoder()

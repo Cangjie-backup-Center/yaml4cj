@@ -1171,9 +1171,17 @@ func yaml_emitter_write_double_quoted_scalar(emitter: yaml_emitter_t, value: Arr
     if (!yaml_emitter_write_indicator(emitter, [0x22], true, false, false)) {
         return false
     }
+
     var i = 0
     while (i < value.size()) {
-        if (!is_printable(value, i) || (!emitter.unicode && !is_ascii(value, i)) || is_bom(value, i) || is_break(
+        if (containsChinese(value)) {
+            let (c, ok) = write(emitter, value, i)
+            i = c
+            if (!ok) {
+                return false
+            }
+            spaces = false
+        } else if (!is_printable(value, i) || (!emitter.unicode && !is_ascii(value, i)) || is_bom(value, i) || is_break(
             value,
             i
         ) || value[i] == 0x22 || value[i] == 0x5C) {

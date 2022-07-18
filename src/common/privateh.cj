@@ -206,3 +206,18 @@ public func width(b: UInt8): Int64 {
         0
     }
 }
+
+public func containsChinese(b: Array<UInt8>): Bool {
+    if (b.size() == 0) {
+        return false
+    }
+    let str = String.fromUtf8(b)
+    let arr = str.toCharArray()
+    for (c in arr) {
+        let f = UInt32(c)
+        if (f >= 0x4E00 && f <= 0x9FA5) {
+            return true
+        }
+    }
+    false
+}

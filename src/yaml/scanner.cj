@@ -1720,6 +1720,9 @@ func yaml_parser_scan_flow_scalar(parser: yaml_parser_t, single: Bool): (yaml_to
             } else {
                 s.appendAll(read(parser))
             }
+            if (parser.unread < 2 && !yaml_parser_update_buffer(parser, 2)) {
+                return (token, false)
+            }
         }
 
         if (parser.unread < 1 && !yaml_parser_update_buffer(parser, 1)) {

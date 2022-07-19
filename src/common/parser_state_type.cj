@@ -1,3 +1,11 @@
+/*
+ * Copyright (c) Cangjie Library Team 2022-2022. All rights resvered.
+ */
+
+/**
+ * @file
+ * This file is about yaml parser state.
+ */
 package common
 
 public enum yaml_parser_state_t <: Hashable & ToString {
@@ -26,6 +34,12 @@ public enum yaml_parser_state_t <: Hashable & ToString {
     yaml_PARSE_FLOW_MAPPING_EMPTY_VALUE_STATE |
     yaml_PARSE_END_STATE
 
+    /**
+     * The Function is getValues
+     *
+     * @return Type of Array<yaml_parser_state_t>
+     * @since 0.30.4
+     */
     static public func getValues(): Array<yaml_parser_state_t> {
         [
             yaml_PARSE_STREAM_START_STATE,
@@ -55,6 +69,12 @@ public enum yaml_parser_state_t <: Hashable & ToString {
         ]
     }
 
+    /**
+     * The Function is getCode
+     *
+     * @return Type of Int64
+     * @since 0.30.4
+     */
     public func getCode(): Int64 {
         match (this) {
             case yaml_PARSE_STREAM_START_STATE => 0
@@ -84,18 +104,46 @@ public enum yaml_parser_state_t <: Hashable & ToString {
         }
     }
 
+    /**
+     * The Function is hashCode
+     *
+     * @return Type of Int64
+     * @since 0.30.4
+     */
     public func hashCode(): Int64 {
         genHashCode([getCode()], name: "yaml_parser_state_t")
     }
 
+    /**
+     * The Function is ==
+     *
+     * @param b of yaml_parser_state_t
+     *
+     * @return Type of Bool
+     * @since 0.30.4
+     */
     public operator func ==(b: yaml_parser_state_t): Bool {
         eq(getCode(), b.getCode())
     }
 
+    /**
+     * The Function is !=
+     *
+     * @param b of yaml_parser_state_t
+     *
+     * @return Type of Bool
+     * @since 0.30.4
+     */
     public operator func !=(b: yaml_parser_state_t): Bool {
         ne(getCode(), b.getCode())
     }
 
+    /**
+     * The Function is toString
+     *
+     * @return Type of String
+     * @since 0.30.4
+     */
     public func toString(): String {
         match (this) {
             case yaml_PARSE_STREAM_START_STATE => "yaml_PARSE_STREAM_START_STATE"

@@ -2,12 +2,11 @@
 <img src="./doc/assets/logo.jpg" width="55%" >
 </p>
 
-
 <p align="center">
 <img alt="" src="https://img.shields.io/badge/release-v0.0.1-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/build-pass-brightgreen" style="display: inline-block;" />
-<img alt="" src="https://img.shields.io/badge/cjc-v0.29.3-brightgreen" style="display: inline-block;" />
-<img alt="" src="https://img.shields.io/badge/cjcov-90%25-brightgreen" style="display: inline-block;" />
+<img alt="" src="https://img.shields.io/badge/cjc-v0.30.4-brightgreen" style="display: inline-block;" />
+<img alt="" src="https://img.shields.io/badge/cjcov-89%25-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/project-open-brightgreen" style="display: inline-block;" />
 </p>
 
@@ -31,7 +30,7 @@ yaml 包使 cangjie 程序能够轻松地编码和解码 YAML 值，可以快速
 <img src="./doc/assets/milestone.png" width="100%" >
 </p>
 
-##    <img alt="" src="./doc/assets/readme-icon-framework.png" style="display: inline-block;" width=3%/> 架构
+## <img alt="" src="./doc/assets/readme-icon-framework.png" style="display: inline-block;" width=3%/> 架构
 
 ### 架构图：
 
@@ -50,6 +49,7 @@ yaml 包使 cangjie 程序能够轻松地编码和解码 YAML 值，可以快速
 ├── README.md
 ├── doc    
 │   └── assets 
+│   └── cjcov 
 ├── src
 │   ├── common
 │       ├── alias_data.cj
@@ -88,9 +88,17 @@ yaml 包使 cangjie 程序能够轻松地编码和解码 YAML 值，可以快速
     └── UT
 ```
 
-- `doc`是库的设计文档、提案、库的使用文档
-- `src`是库源码目录
-- `test`是存放测试用例，包括HLT用例、LLT 用例和UT用例
+- `doc` 是库的设计文档、提案、库的使用文档、LLT 用例覆盖报告(部分文件 api 不对外暴露，无法覆盖，所以屏蔽了)
+- `src` 是库源码目录
+- `test` 是存放测试用例，包括 HLT 用例、LLT 用例和 UT 用例
+
+### 主要函数说明
+
+```cangjie
+public func decode(data: Array<UInt8>): JsonValue
+public func decode(data: Array<UInt8>, strict: Bool): JsonValue
+public func encode(input: JsonValue): Array<UInt8>
+```
 
 ## <img alt="" src="./doc/assets/readme-icon-compile.png" style="display: inline-block;" width=3%/> 编译运行
 
@@ -101,17 +109,69 @@ cpm update
 cpm build
 ```
 
-### 安装
+### 示例
 
-```shell
-
-```
-
-### 示例1
+yaml 解码示例
 
 ```cangjie
-import xxx.*
+from yaml import yaml.*
+from std import os.posix.*
+from std import io.*
 
+main() {
+    var path: String = getcwd()
+    let pathname: String = "${path}/test_all.yaml"
+    var fs: FileStream = FileStream(pathname)
+    if (fs.openFile()) {
+        var res: Array<UInt8> = fs.readAllBytes()
+        fs.close()
+        var jv = decode(res)
+        println("---解码后---${jv.toString()}")
+    } else {
+        println("open fail")
+    }
+    return 0
+}
+
+```
+执行结果如下：
+
+```shell
+---解码后---{"username":"xiaoming","password":123456,"info":"配置","NAME_PSW":{"name":"xiaoming","password":123456},"list":["Ruby","Perl","Python"],"lists":[10,20,[100,200],10,20,{"name":"tom","password":123456}],"name":"TOM","info1":[10,20,30],"info2":"HELLO word","info3":"HELLO\nwoord","name1":"tom","name2":"tom","DATA":"conf.yaml"}
+```
+
+yaml 编码示例
+
+```cangjie
+from yaml import yaml.*
+from std import os.posix.*
+from std import io.*
+from encoding import json.*
+
+main() {
+    var path: String = getcwd()
+    let pathname: String = "${path}/test_all.json"
+    var fs: FileStream = FileStream(pathname)
+    if (fs.openFile()) {
+        var res: String = fs.readAllText()
+        fs.close()
+        var encodeRes: Array<UInt8> = encode(JsonValue.fromStr(res))
+        var decodeRes: String = decode(encodeRes).toString()
+        if(res == decodeRes) {
+            println("---success---")
+        }
+
+    } else {
+        println("open fail")
+    }
+    return 0
+}
+
+```
+执行结果如下：
+
+```shell
+---success---
 ```
 
 ## <img alt="" src="./doc/assets/readme-icon-contribute.png" style="display: inline-block;" width=3%/> 参与贡献

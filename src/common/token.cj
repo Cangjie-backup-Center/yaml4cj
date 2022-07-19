@@ -1,5 +1,18 @@
+/*
+ * Copyright (c) Cangjie Library Team 2022-2022. All rights resvered.
+ */
+
+/**
+ * @file
+ * This file is about yaml token.
+ */
 package common
 
+/**
+ * The class is yaml_token_t inherited from ToString
+ * @author changeden
+ * @since 0.30.4
+ */
 public class yaml_token_t <: ToString{
     public var typ: yaml_token_type_t = yaml_NO_TOKEN
     public var start_mark: yaml_mark_t = yaml_mark_t()
@@ -18,6 +31,12 @@ public class yaml_token_t <: ToString{
     public var major: Int8 = 0
     public var minor: Int8 = 0
 
+    /**
+     * The Function is toString
+     *
+     * @return Type of String
+     * @since 0.30.4
+     */
     public func toString():String{
         """
         {

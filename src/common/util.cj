@@ -1,23 +1,76 @@
+/*
+ * Copyright (c) Cangjie Library Team 2022-2022. All rights resvered.
+ */
+
+/**
+ * @file
+ * This file is about judgement function.
+ */
 package common
 
 from std import collection.*
 
+/**
+ * The Function is eq
+ *
+ * @param a of Int64
+ * @param b of Int64
+ *
+ * @return Type of Bool
+ * @since 0.30.4
+ */
 public func eq(a: Int64, b: Int64): Bool {
     a == b
 }
 
+/**
+ * The Function is ne
+ *
+ * @param a of Int64
+ * @param b of Int64
+ *
+ * @return Type of Bool
+ * @since 0.30.4
+ */
 public func ne(a: Int64, b: Int64): Bool {
     a != b
 }
 
+/**
+ * The Function is eq
+ *
+ * @param a of Hashable
+ * @param b of Hashable
+ *
+ * @return Type of Bool
+ * @since 0.30.4
+ */
 public func eq(a: Hashable, b: Hashable): Bool {
     a.hashCode() == b.hashCode()
 }
 
+/**
+ * The Function is ne
+ *
+ * @param a of Hashable
+ * @param b of Hashable
+ *
+ * @return Type of Bool
+ * @since 0.30.4
+ */
 public func ne(a: Hashable, b: Hashable): Bool {
     a.hashCode() != b.hashCode()
 }
 
+/**
+ * The Function is genHashCode
+ *
+ * @param arr of Array<Hashable>
+ * @param name of String, and the Default value is ""
+ *
+ * @return Type of Int64
+ * @since 0.30.4
+ */
 public func genHashCode(arr: Array<Hashable>, name!: String = ""): Int64 {
     var dfh: DefaultHasher = DefaultHasher()
     dfh.write("name=${name}:{")
@@ -28,6 +81,15 @@ public func genHashCode(arr: Array<Hashable>, name!: String = ""): Int64 {
     return dfh.finish()
 }
 
+/**
+ * The Function is min
+ *
+ * @param x of Int64
+ * @param y of Int64
+ *
+ * @return Type of Int64
+ * @since 0.30.4
+ */
 public func min(x: Int64, y: Int64): Int64 {
     if (x > y) {
         y
@@ -36,6 +98,19 @@ public func min(x: Int64, y: Int64): Int64 {
     }
 }
 
+/**
+ * The Function is copy<T>
+ *
+ * @param dst of Array<T>
+ * @param src of Array<T>
+ * @param dstStart of Int64, and the Default value is 0
+ * @param dstEnd of Int64, and the Default value is dst.size()
+ * @param srcStart of Int64, and the Default value is 0
+ * @param srcEnd of Int64, and the Default value is src.size()
+ *
+ * @return Type of Int64
+ * @since 0.30.4
+ */
 public func copy<T>(
     dst: Array<T>,
     src: Array<T>,
@@ -51,6 +126,19 @@ public func copy<T>(
     n
 }
 
+/**
+ * The Function is copy<T>
+ *
+ * @param dst of ArrayList<T>
+ * @param src of ArrayList<T>
+ * @param dstStart of Int64, and the Default value is 0
+ * @param dstEnd of Int64, and the Default value is dst.size()
+ * @param srcStart of Int64, and the Default value is 0
+ * @param srcEnd of Int64, and the Default value is src.size()
+ *
+ * @return Type of Int64
+ * @since 0.30.4
+ */
 public func copy<T>(
     dst: ArrayList<T>,
     src: ArrayList<T>,
@@ -66,6 +154,19 @@ public func copy<T>(
     n
 }
 
+/**
+ * The Function is copy<T>
+ *
+ * @param dst of ArrayList<T>
+ * @param src of Array<T>
+ * @param dstStart of Int64, and the Default value is 0
+ * @param dstEnd of Int64, and the Default value is dst.size()
+ * @param srcStart of Int64, and the Default value is 0
+ * @param srcEnd of Int64, and the Default value is src.size()
+ *
+ * @return Type of Int64
+ * @since 0.30.4
+ */
 public func copy<T>(
     dst: ArrayList<T>,
     src: Array<T>,
@@ -81,6 +182,19 @@ public func copy<T>(
     n
 }
 
+/**
+ * The Function is copy<T>
+ *
+ * @param dst of Array<T>
+ * @param src of ArrayList<T>
+ * @param dstStart of Int64, and the Default value is 0
+ * @param dstEnd of Int64, and the Default value is dst.size()
+ * @param srcStart of Int64, and the Default value is 0
+ * @param srcEnd of Int64, and the Default value is src.size()
+ *
+ * @return Type of Int64
+ * @since 0.30.4
+ */
 public func copy<T>(
     dst: Array<T>,
     src: ArrayList<T>,
@@ -96,10 +210,27 @@ public func copy<T>(
     n
 }
 
+/**
+ * The Function is failf
+ *
+ * @param msg of String
+ *
+ * @return Type of Unit
+ * @since 0.30.4
+ */
 public func failf(msg: String): Unit {
     throw yaml_error("yaml: ${msg}")
 }
 
+/**
+ * The Function is startsWith
+ *
+ * @param s of Array<UInt8>
+ * @param prefix of Array<UInt8>
+ *
+ * @return Type of Bool
+ * @since 0.30.4
+ */
 public func startsWith(s: Array<UInt8>, prefix: Array<UInt8>): Bool {
     if (s.size() < prefix.size()) {
         return false
@@ -385,6 +516,14 @@ let acceptRanges: Array<Array<UInt8>> = [
     [locb, 0x8F]
 ]
 
+/**
+ * The Function is utf8ValidString
+ *
+ * @param ns of String
+ *
+ * @return Type of Bool
+ * @since 0.30.4
+ */
 public func utf8ValidString(ns: String): Bool {
     var p = ns.toUtf8Array()
     var i = 0

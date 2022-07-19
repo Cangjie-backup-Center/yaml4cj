@@ -1,0 +1,34 @@
+// DEPENDENCE: test_node.yaml
+// DEPENDENCE: test_node01.yaml
+// EXEC: cjc %import-path %L %l %f
+// EXEC: ./main
+
+from yaml import yaml.*
+from std import os.posix.*
+from std import collection.*
+from std import io.*
+
+//public func decode(data: Array<UInt8>): JsonValue
+//public func decode(data: Array<UInt8>, strict: Bool): JsonValue
+main() {
+    var path: String = getcwd()
+    var arr: Array<String> = [
+        "${path}/test_node.yaml",
+        "${path}/test_node01.yaml"
+        ]
+    
+    for(i in 0..arr.size()) {
+        var fs: FileStream = FileStream(arr[i])
+        if (fs.openFile()) {
+            var res = fs.readAllBytes()
+            fs.close()
+            var jv = decode(res)
+            println(jv.toString())
+
+        } else {
+            println("open fail")
+        }
+    }
+  
+    return 0
+}

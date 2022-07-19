@@ -76,7 +76,9 @@ func yaml_parser_update_raw_buffer(parser: yaml_parser_t): Bool {
         } else {
             parser.eof = true
         }
-        parser.raw_buffer = parser.raw_buffer[0..(writeStart + size_read)]
+        let temp_raw_buf = ArrayList<UInt8>(input_raw_buffer_size)
+        temp_raw_buf.appendAll(parser.raw_buffer[0..(writeStart + size_read)])
+        parser.raw_buffer = temp_raw_buf
     } catch (e: Exception) {
         return yaml_parser_set_reader_error(parser, "input error: ${e}", parser.offset, -1)
     }

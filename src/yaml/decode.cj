@@ -71,23 +71,6 @@ class Decoder {
         this.aliases = HashMap<Node, Bool>()
     }
     
-    func terror(n: Node, tag: String) {
-        let mtag = if (n.tag == "") {
-            tag
-        } else {
-            n.tag
-        }
-        var value = n.value
-        if (mtag != yaml_SEQ_TAG && mtag != yaml_MAP_TAG) {
-            value = if (value.size() > 10) {
-                " `${value[0..7]}...` "
-            } else {
-                " `${value}` "
-            }
-        }
-        this.terrors.append("line ${n.line+1}: cannot decode ${shortTag(mtag)}")
-    }
-    
     func decode(n: Node): (JsonValue,Bool) {
         this.decodeCount++
         if (this.aliasDepth > 0) {

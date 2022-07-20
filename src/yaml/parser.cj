@@ -260,10 +260,6 @@ func yaml_string_read_handler(parser: yaml_parser_t, buffer: Array<UInt8>): Int6
     return n
 }
 
-func yaml_reader_read_handler(parser: yaml_parser_t, buffer: Array<UInt8>): Int64 {
-    parser.input_reader.getOrThrow().read(buffer)
-}
-
 class Node <: ToString & Hashable & Equatable<Node> {
     var kind: node_type = zero_node
     var line: Int64 = 0

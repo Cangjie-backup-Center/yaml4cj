@@ -149,6 +149,7 @@ public func is_hex(b: ArrayList<UInt8>, i: Int64): Bool {
  * @return Type of Int64
  * @since 0.30.4
  */
+@overflowWrapping
 public func as_hex(b: Array<UInt8>, i: Int64): Int64 {
     let bi = b[i]
     let bc = Char(UInt32(bi))
@@ -170,6 +171,7 @@ public func as_hex(b: Array<UInt8>, i: Int64): Int64 {
  * @return Type of Int64
  * @since 0.30.4
  */
+@overflowWrapping
 public func as_hex(b: ArrayList<UInt8>, i: Int64): Int64 {
     let bi = b[i]
     let bc = Char(UInt32(bi))

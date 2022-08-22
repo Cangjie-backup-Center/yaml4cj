@@ -29,7 +29,6 @@ public class yaml_parser_t {
     public var context_mark: yaml_mark_t = yaml_mark_t()
 
     public var read_handler: ?yaml_read_handler_t = None
-    public var input_reader: ?ReadStream = None
     public var input: Array<UInt8> = Array<UInt8>()
     public var input_pos: Int64 = 0
 

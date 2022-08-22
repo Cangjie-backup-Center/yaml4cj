@@ -127,7 +127,7 @@ class Decoder {
             tag = t
             resolved = r
             if (tag == yaml_BINARY_TAG) {
-                let data = fromBase64String(resolved.asString().getOrThrow().getValue().replace("\n", ""))
+                let data = fromBase64String(resolved.asString().getValue().replace("\n", ""))
                 match (data) {
                     case Some(d) => resolved = JsonString(String.fromUtf8(d))
                     case _ => failf("!!binary value contains invalid base64 data")
@@ -194,7 +194,7 @@ func decodeKey(k: JsonValue): String {
     if (k is JsonArray) {
         var s = ""
         var i = 0
-        for (v in k.asArray().getOrThrow().getItems()) {
+        for (v in k.asArray().getItems()) {
             if (i > 0) {
                 s += ","
             }
@@ -203,9 +203,9 @@ func decodeKey(k: JsonValue): String {
         }
         s
     } else if (k is JsonObject) {
-        k.asObject().getOrThrow().toJsonString()
+        k.asObject().toJsonString()
     } else if (k is JsonString) {
-        k.asString().getOrThrow().getValue()
+        k.asString().getValue()
     } else {
         k.toString()
     }

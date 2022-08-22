@@ -64,9 +64,9 @@ func initResolve() {
         resolve_map_list_item(JsonBool(false), yaml_BOOL_TAG, ["false", "False", "FALSE"]),
         resolve_map_list_item(JsonBool(false), yaml_BOOL_TAG, ["off", "Off", "OFF"]),
         resolve_map_list_item(JsonNull(), yaml_NULL_TAG, ["", "~", "null", "Null", "NULL"]),
-        resolve_map_list_item(JsonFloat(math.Inf64), yaml_FLOAT_TAG, [".inf", ".Inf", ".INF"]),
-        resolve_map_list_item(JsonFloat(math.Inf64), yaml_FLOAT_TAG, ["+.inf", "+.Inf", "+.INF"]),
-        resolve_map_list_item(JsonFloat(-math.Inf64), yaml_FLOAT_TAG, ["-.inf", "-.Inf", "-.INF"]),
+        resolve_map_list_item(JsonFloat(Float64.Inf), yaml_FLOAT_TAG, [".inf", ".Inf", ".INF"]),
+        resolve_map_list_item(JsonFloat(Float64.Inf), yaml_FLOAT_TAG, ["+.inf", "+.Inf", "+.INF"]),
+        resolve_map_list_item(JsonFloat(-Float64.Inf), yaml_FLOAT_TAG, ["-.inf", "-.Inf", "-.INF"]),
         resolve_map_list_item(JsonString("<<"), yaml_MERGE_TAG, ["<<"])
     ]
 

@@ -110,7 +110,7 @@ class Encoder {
         emit()
     }
 
-    func encodeValue(tag: String, input: JsonValue) {
+    func encodeValue(tag: String, input: JsonValue): Unit {
         if (input is JsonNull) {
             nilv()
         } else if (input is JsonObject) {
@@ -227,11 +227,11 @@ class Encoder {
 
     func floatv(tag: String, input: JsonFloat) {
         let v = input.getValue()
-        let s = if (math.Inf64 == v) {
+        let s = if (Float64.Inf == v) {
             ".inf"
-        } else if (-math.Inf64 == v) {
+        } else if (-Float64.Inf == v) {
             "-.inf"
-        } else if (math.NaN64 == v) {
+        } else if (Float64.NaN == v) {
             ".nan"
         } else {
             "${v}"

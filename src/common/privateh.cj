@@ -91,6 +91,7 @@ public func is_digit(b: ArrayList<UInt8>, i: Int64): Bool {
  * @return Type of Int64
  * @since 0.30.4
  */
+@overflowWrapping
 public func as_digit(b: Array<UInt8>, i: Int64): Int64 {
     Int64(UInt32(b[i]) - UInt32('0'))
 }
@@ -104,6 +105,7 @@ public func as_digit(b: Array<UInt8>, i: Int64): Int64 {
  * @return Type of Int64
  * @since 0.30.4
  */
+@overflowWrapping
 public func as_digit(b: ArrayList<UInt8>, i: Int64): Int64 {
     Int64(UInt32(b[i]) - UInt32('0'))
 }
@@ -235,6 +237,7 @@ public func is_printable(b: ArrayList<UInt8>, i: Int64): Bool {
         (b[i] == 0xED && b[i + 1] < 0xA0) || (b[i] == 0xEE) || (b[i] == 0xEF && !(b[i + 1] == 0xBB && b[i + 2] == 0xBF) &&
         !(b[i + 1] == 0xBF && (b[i + 2] == 0xBE || b[i + 2] == 0xBF)))
 }
+
 /**
  * The Function is is_z
  *

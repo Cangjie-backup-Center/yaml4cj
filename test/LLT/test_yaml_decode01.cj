@@ -9,9 +9,9 @@ from std import io.*
 main() {
     var path: String = getcwd()
     let pathname: String = "${path}/testunknownnode.yaml"
-    var fs: FileStream = FileStream(pathname)
-    if (fs.openFile()) {
-        var res: Array<UInt8> = fs.readAllBytes()
+    var fs: File = File(pathname, ReadWrite, OpenOrCreate)
+    if (fs.canRead()) {
+        var res: Array<UInt8> = fs.readToEnd()
         fs.close()
         try{
             var jv = decode(res)

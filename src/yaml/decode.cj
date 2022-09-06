@@ -44,7 +44,7 @@ public func decode(data: Array<UInt8>, strict: Bool): JsonValue {
             case Some(n) =>
                 let d = Decoder(strict)
                 let (out, _) = d.decode(n)
-                if (d.terrors.size() > 0) {
+                if (d.terrors.size > 0) {
                     throw TypeError(d.terrors.toArray())
                 }
                 return out
@@ -93,7 +93,7 @@ class Decoder {
     }
 
     func document(n: Node): (JsonValue,Bool) {
-        if (n.children.size() == 1) {
+        if (n.children.size == 1) {
             this.doc = n
             let (out, _) = decode(n.children[0].getOrThrow())
             return (out, true)
@@ -140,7 +140,7 @@ class Decoder {
     func mapping(n: Node): (JsonValue,Bool) {
         let parent = JsonObject()
         let children = n.children
-        for (i in 0..children.size() : 2) {
+        for (i in 0..children.size : 2) {
             if (isMerge(children[i].getOrThrow())) {
                 continue
             }

@@ -9,14 +9,14 @@ from std import io.*
 main() {
     var path: String = getcwd()
     let pathname: String = "${path}/empty.yaml"
-    var fs: FileStream = FileStream(pathname)
-    if (fs.openFile()) {
-        var res: Array<UInt8> = fs.readAllBytes()
+    var fs: File = File(pathname, ReadWrite, OpenOrCreate)
+    if (fs.canRead()) {
+        var res: Array<UInt8> = fs.readToEnd()
         fs.close()
         var jv = decode(res)
         println(jv.toString())
     } else {
         println("open fail")
     }
-    return 1
+    return 0
 }

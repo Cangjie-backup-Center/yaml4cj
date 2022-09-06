@@ -4,7 +4,6 @@
 // DEPENDENCE: emitter4.json
 // EXEC: cjc %import-path %L %l %f
 // EXEC: ./main
-
 from yaml import yaml.*
 from std import os.posix.*
 from std import io.*
@@ -20,22 +19,21 @@ main() {
         "${path}/emitter4.json"
     ]
 
-    for(i in 0..arr.size()) {
-        var fs: FileStream = FileStream(arr[i])
-        if (fs.openFile()) {
-            var res: String = fs.readAllText()
+    for (i in 0..arr.size) {
+        var fs: File = File(arr[i], ReadWrite, OpenOrCreate)
+        if (fs.canRead()) {
+            var res: String = String.fromUtf8(fs.readToEnd())
             fs.close()
             var encodeRes: Array<UInt8> = encode(JsonValue.fromStr(res))
 
             var decodeRes: String = decode(encodeRes).toString()
-            if(res != decodeRes) {
-                return -1
+            if (res != decodeRes) {
+                return 1
             }
         } else {
             println("open fail")
         }
-        }
+    }
 
-   
     return 0
 }

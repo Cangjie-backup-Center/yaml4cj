@@ -124,8 +124,8 @@ public class yaml_error <: Exception & ToString {
      *
      * @since 0.30.4
      */
-    public override func getMessage() {
-        this.err.getMessage()
+    public func getMessage() {
+        this.err.message
     }
 
     /**

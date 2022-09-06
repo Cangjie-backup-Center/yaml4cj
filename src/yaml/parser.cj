@@ -82,7 +82,7 @@ class Parser {
         parser.raw_buffer = ArrayList<UInt8>(input_raw_buffer_size)
         parser.buffer = ArrayList<UInt8>(input_buffer_size)
         parser.buffer_temp = parser.buffer
-        let mb: Array<UInt8> = if (b.size() == 0) {
+        let mb: Array<UInt8> = if (b.size == 0) {
             [10]
         } else {
             b
@@ -154,7 +154,7 @@ class Parser {
         if (line != 0) {
             w = "line ${line}: "
         }
-        let m = if (this.parser.problem.size() > 0) {
+        let m = if (this.parser.problem.size > 0) {
             this.parser.problem
         } else {
             "unknown problem parsing YAML content"
@@ -183,7 +183,7 @@ class Parser {
     }
 
     func anchor(n: Node, anchor: Array<UInt8>) {
-        if (anchor.size() > 0) {
+        if (anchor.size > 0) {
             this.doc.getOrThrow().anchors[String.fromUtf8(anchor)] = n
         }
     }
@@ -252,7 +252,7 @@ class Parser {
 }
 
 func yaml_string_read_handler(parser: yaml_parser_t, buffer: Array<UInt8>): Int64 {
-    if (parser.input_pos == parser.input.size()) {
+    if (parser.input_pos == parser.input.size) {
         return 0
     }
     let n = copy(buffer, parser.input, srcStart: parser.input_pos)
@@ -601,8 +601,8 @@ func yaml_parser_append_tag_directive(
     }
 
     let value_copy = yaml_tag_directive_t()
-    value_copy.handle = Array<UInt8>(value.handle.size(), item: 0)
-    value_copy.prefix = Array<UInt8>(value.prefix.size(), item: 0)
+    value_copy.handle = Array<UInt8>(value.handle.size, item: 0)
+    value_copy.prefix = Array<UInt8>(value.prefix.size, item: 0)
     copy(value_copy.handle, value.handle)
     copy(value_copy.prefix, value.prefix)
     parser.tag_directives.append(value_copy)
@@ -616,8 +616,8 @@ func yaml_parser_parse_document_content(parser: yaml_parser_t, event: yaml_event
             var token = tok
             if (token.typ == yaml_VERSION_DIRECTIVE_TOKEN || token.typ == yaml_TAG_DIRECTIVE_TOKEN || token.typ ==
                 yaml_DOCUMENT_START_TOKEN || token.typ == yaml_DOCUMENT_END_TOKEN || token.typ == yaml_STREAM_END_TOKEN) {
-                parser.state = parser.states[parser.states.size() - 1]
-                parser.states = parser.states[0..(parser.states.size() - 1)]
+                parser.state = parser.states[parser.states.size - 1]
+                parser.states = parser.states[0..(parser.states.size - 1)]
                 return yaml_parser_process_empty_scalar(token.start_mark)
             }
             yaml_parser_parse_node(parser, event, true, false)
@@ -643,8 +643,8 @@ func yaml_parser_parse_node(parser: yaml_parser_t, o_event: yaml_event_t, block:
         case Some(tok) =>
             var token = tok
             if (token.typ == yaml_ALIAS_TOKEN) {
-                parser.state = parser.states[parser.states.size() - 1]
-                parser.states = parser.states[0..(parser.states.size() - 1)]
+                parser.state = parser.states[parser.states.size - 1]
+                parser.states = parser.states[0..(parser.states.size - 1)]
                 event = yaml_event_t()
 
                 event.typ = yaml_ALIAS_EVENT
@@ -710,7 +710,7 @@ func yaml_parser_parse_node(parser: yaml_parser_t, o_event: yaml_event_t, block:
             }
             let tag = ArrayList<UInt8>()
             if (tag_token) {
-                if (tag_handle.size() == 0) {
+                if (tag_handle.size == 0) {
                     tag.clear()
                     tag.appendAll(tag_suffix)
                     tag_suffix = []
@@ -724,7 +724,7 @@ func yaml_parser_parse_node(parser: yaml_parser_t, o_event: yaml_event_t, block:
                             break
                         }
                     }
-                    if (tag.size() == 0) {
+                    if (tag.size == 0) {
                         yaml_parser_set_parser_error_context(
                             parser,
                             "while parsing a node",
@@ -737,7 +737,7 @@ func yaml_parser_parse_node(parser: yaml_parser_t, o_event: yaml_event_t, block:
                 }
             }
 
-            let implicit = tag.size() == 0
+            let implicit = tag.size == 0
             if (indentless_sequence && token.typ == yaml_BLOCK_ENTRY_TOKEN) {
                 end_mark = token.end_mark
                 parser.state = yaml_PARSE_INDENTLESS_SEQUENCE_ENTRY_STATE
@@ -758,13 +758,13 @@ func yaml_parser_parse_node(parser: yaml_parser_t, o_event: yaml_event_t, block:
                 var plain_implicit = false
                 var quoted_implicit = false
                 end_mark = token.end_mark
-                if ((tag.size() == 0 && token.style == yaml_PLAIN_SCALAR_STYLE) || (tag.size() == 1 && tag[0] == 0x21)) {
+                if ((tag.size == 0 && token.style == yaml_PLAIN_SCALAR_STYLE) || (tag.size == 1 && tag[0] == 0x21)) {
                     plain_implicit = true
-                } else if (tag.size() == 0) {
+                } else if (tag.size == 0) {
                     quoted_implicit = true
                 }
-                parser.state = parser.states[parser.states.size() - 1]
-                parser.states = parser.states[0..(parser.states.size() - 1)]
+                parser.state = parser.states[parser.states.size - 1]
+                parser.states = parser.states[0..(parser.states.size - 1)]
 
                 event = yaml_event_t()
 
@@ -846,9 +846,9 @@ func yaml_parser_parse_node(parser: yaml_parser_t, o_event: yaml_event_t, block:
                 return (event, true)
             }
 
-            if (anchor.size() > 0 || tag.size() > 0) {
-                parser.state = parser.states[parser.states.size() - 1]
-                parser.states = parser.states[0..(parser.states.size() - 1)]
+            if (anchor.size > 0 || tag.size > 0) {
+                parser.state = parser.states[parser.states.size - 1]
+                parser.states = parser.states[0..(parser.states.size - 1)]
 
                 event = yaml_event_t()
 
@@ -939,9 +939,9 @@ func yaml_parser_parse_block_sequence_entry(parser: yaml_parser_t, o_event: yaml
                 }
             }
             if (token.typ == yaml_BLOCK_END_TOKEN) {
-                parser.state = parser.states[parser.states.size() - 1]
-                parser.states = parser.states[0..(parser.states.size() - 1)]
-                parser.marks = parser.marks[0..(parser.marks.size() - 1)]
+                parser.state = parser.states[parser.states.size - 1]
+                parser.states = parser.states[0..(parser.states.size - 1)]
+                parser.marks = parser.marks[0..(parser.marks.size - 1)]
 
                 event = yaml_event_t()
 
@@ -953,8 +953,8 @@ func yaml_parser_parse_block_sequence_entry(parser: yaml_parser_t, o_event: yaml
                 return (event, true)
             }
 
-            let context_mark = parser.marks[parser.marks.size() - 1]
-            parser.marks = parser.marks[0..(parser.marks.size() - 1)]
+            let context_mark = parser.marks[parser.marks.size - 1]
+            parser.marks = parser.marks[0..(parser.marks.size - 1)]
             return (event, yaml_parser_set_parser_error_context(
                     parser,
                     "while parsing a block collection",
@@ -987,8 +987,8 @@ func yaml_parser_parse_indentless_sequence_entry(parser: yaml_parser_t, o_event:
                 parser.state = yaml_PARSE_INDENTLESS_SEQUENCE_ENTRY_STATE
                 return yaml_parser_process_empty_scalar(mark)
             }
-            parser.state = parser.states[parser.states.size() - 1]
-            parser.states = parser.states[0..(parser.states.size() - 1)]
+            parser.state = parser.states[parser.states.size - 1]
+            parser.states = parser.states[0..(parser.states.size - 1)]
 
             event = yaml_event_t()
 
@@ -1026,9 +1026,9 @@ func yaml_parser_parse_block_mapping_key(parser: yaml_parser_t, o_event: yaml_ev
                     return yaml_parser_process_empty_scalar(mark)
                 }
             } else if (token.typ == yaml_BLOCK_END_TOKEN) {
-                parser.state = parser.states[parser.states.size() - 1]
-                parser.states = parser.states[0..(parser.states.size() - 1)]
-                parser.marks = parser.marks[0..(parser.marks.size() - 1)]
+                parser.state = parser.states[parser.states.size - 1]
+                parser.states = parser.states[0..(parser.states.size - 1)]
+                parser.marks = parser.marks[0..(parser.marks.size - 1)]
                 event = yaml_event_t()
 
                 event.typ = yaml_MAPPING_END_EVENT
@@ -1038,8 +1038,8 @@ func yaml_parser_parse_block_mapping_key(parser: yaml_parser_t, o_event: yaml_ev
                 skip_token(parser)
                 return (event, true)
             }
-            let context_mark = parser.marks[parser.marks.size() - 1]
-            parser.marks = parser.marks[0..(parser.marks.size() - 1)]
+            let context_mark = parser.marks[parser.marks.size - 1]
+            parser.marks = parser.marks[0..(parser.marks.size - 1)]
             (event, yaml_parser_set_parser_error_context(
                     parser,
                     "while parsing a block mapping",
@@ -1099,8 +1099,8 @@ func yaml_parser_parse_flow_sequence_entry(parser: yaml_parser_t, o_event: yaml_
                             case Some(tok0) => token = tok0
                         }
                     } else {
-                        let context_mark = parser.marks[parser.marks.size() - 1]
-                        parser.marks = parser.marks[0..(parser.marks.size() - 1)]
+                        let context_mark = parser.marks[parser.marks.size - 1]
+                        parser.marks = parser.marks[0..(parser.marks.size - 1)]
                         return (event, yaml_parser_set_parser_error_context(
                                 parser,
                                 "while parsing a flow sequence",
@@ -1129,9 +1129,9 @@ func yaml_parser_parse_flow_sequence_entry(parser: yaml_parser_t, o_event: yaml_
                 }
             }
 
-            parser.state = parser.states[parser.states.size() - 1]
-            parser.states = parser.states[0..(parser.states.size() - 1)]
-            parser.marks = parser.marks[0..(parser.marks.size() - 1)]
+            parser.state = parser.states[parser.states.size - 1]
+            parser.states = parser.states[0..(parser.states.size - 1)]
+            parser.marks = parser.marks[0..(parser.marks.size - 1)]
 
             event = yaml_event_t()
 
@@ -1222,8 +1222,8 @@ func yaml_parser_parse_flow_mapping_key(parser: yaml_parser_t, o_event: yaml_eve
                             case Some(tok0) => token = tok0
                         }
                     } else {
-                        let context_mark = parser.marks[parser.marks.size() - 1]
-                        parser.marks = parser.marks[0..(parser.marks.size() - 1)]
+                        let context_mark = parser.marks[parser.marks.size - 1]
+                        parser.marks = parser.marks[0..(parser.marks.size - 1)]
                         return (event, yaml_parser_set_parser_error_context(
                                 parser,
                                 "while parsing a flow mapping",
@@ -1254,9 +1254,9 @@ func yaml_parser_parse_flow_mapping_key(parser: yaml_parser_t, o_event: yaml_eve
                 }
             }
 
-            parser.state = parser.states[parser.states.size() - 1]
-            parser.states = parser.states[0..(parser.states.size() - 1)]
-            parser.marks = parser.marks[0..(parser.marks.size() - 1)]
+            parser.state = parser.states[parser.states.size - 1]
+            parser.states = parser.states[0..(parser.states.size - 1)]
+            parser.marks = parser.marks[0..(parser.marks.size - 1)]
             event = yaml_event_t()
 
             event.typ = yaml_MAPPING_END_EVENT

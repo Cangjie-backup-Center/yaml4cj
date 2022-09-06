@@ -74,10 +74,10 @@ public func ne(a: Hashable, b: Hashable): Bool {
 public func genHashCode(arr: Array<Hashable>, name!: String = ""): Int64 {
     var dfh: DefaultHasher = DefaultHasher()
     dfh.write("name=${name}:{")
-    for (i in 0..arr.size()) {
+    for (i in 0..arr.size) {
         dfh.write("index=${i}:code=${arr[i].hashCode()}")
     }
-    dfh.write("}[length=${arr.size()}]")
+    dfh.write("}[length=${arr.size}]")
     return dfh.finish()
 }
 
@@ -104,9 +104,9 @@ public func min(x: Int64, y: Int64): Int64 {
  * @param dst of Array<T>
  * @param src of Array<T>
  * @param dstStart of Int64, and the Default value is 0
- * @param dstEnd of Int64, and the Default value is dst.size()
+ * @param dstEnd of Int64, and the Default value is dst.size
  * @param srcStart of Int64, and the Default value is 0
- * @param srcEnd of Int64, and the Default value is src.size()
+ * @param srcEnd of Int64, and the Default value is src.size
  *
  * @return Type of Int64
  * @since 0.30.4
@@ -115,11 +115,11 @@ public func copy<T>(
     dst: Array<T>,
     src: Array<T>,
     dstStart!: Int64 = 0,
-    dstEnd!: Int64 = dst.size(),
+    dstEnd!: Int64 = dst.size,
     srcStart!: Int64 = 0,
-    srcEnd!: Int64 = src.size()
+    srcEnd!: Int64 = src.size
 ): Int64 {
-    let n = min(min(dst.size(), dstEnd - dstStart), min(src.size(), srcEnd - srcStart))
+    let n = min(min(dst.size, dstEnd - dstStart), min(src.size, srcEnd - srcStart))
     for (i in 0..n) {
         dst[i + dstStart] = src[i + srcStart]
     }
@@ -132,9 +132,9 @@ public func copy<T>(
  * @param dst of ArrayList<T>
  * @param src of ArrayList<T>
  * @param dstStart of Int64, and the Default value is 0
- * @param dstEnd of Int64, and the Default value is dst.size()
+ * @param dstEnd of Int64, and the Default value is dst.size
  * @param srcStart of Int64, and the Default value is 0
- * @param srcEnd of Int64, and the Default value is src.size()
+ * @param srcEnd of Int64, and the Default value is src.size
  *
  * @return Type of Int64
  * @since 0.30.4
@@ -143,11 +143,11 @@ public func copy<T>(
     dst: ArrayList<T>,
     src: ArrayList<T>,
     dstStart!: Int64 = 0,
-    dstEnd!: Int64 = dst.size(),
+    dstEnd!: Int64 = dst.size,
     srcStart!: Int64 = 0,
-    srcEnd!: Int64 = src.size()
+    srcEnd!: Int64 = src.size
 ): Int64 {
-    let n = min(min(dst.size(), dstEnd - dstStart), min(src.size(), srcEnd - srcStart))
+    let n = min(min(dst.size, dstEnd - dstStart), min(src.size, srcEnd - srcStart))
     for (i in 0..n) {
         dst[i + dstStart] = src[i + srcStart]
     }
@@ -160,9 +160,9 @@ public func copy<T>(
  * @param dst of ArrayList<T>
  * @param src of Array<T>
  * @param dstStart of Int64, and the Default value is 0
- * @param dstEnd of Int64, and the Default value is dst.size()
+ * @param dstEnd of Int64, and the Default value is dst.size
  * @param srcStart of Int64, and the Default value is 0
- * @param srcEnd of Int64, and the Default value is src.size()
+ * @param srcEnd of Int64, and the Default value is src.size
  *
  * @return Type of Int64
  * @since 0.30.4
@@ -171,11 +171,11 @@ public func copy<T>(
     dst: ArrayList<T>,
     src: Array<T>,
     dstStart!: Int64 = 0,
-    dstEnd!: Int64 = dst.size(),
+    dstEnd!: Int64 = dst.size,
     srcStart!: Int64 = 0,
-    srcEnd!: Int64 = src.size()
+    srcEnd!: Int64 = src.size
 ): Int64 {
-    let n = min(min(dst.size(), dstEnd - dstStart), min(src.size(), srcEnd - srcStart))
+    let n = min(min(dst.size, dstEnd - dstStart), min(src.size, srcEnd - srcStart))
     for (i in 0..n) {
         dst[i + dstStart] = src[i + srcStart]
     }
@@ -188,9 +188,9 @@ public func copy<T>(
  * @param dst of Array<T>
  * @param src of ArrayList<T>
  * @param dstStart of Int64, and the Default value is 0
- * @param dstEnd of Int64, and the Default value is dst.size()
+ * @param dstEnd of Int64, and the Default value is dst.size
  * @param srcStart of Int64, and the Default value is 0
- * @param srcEnd of Int64, and the Default value is src.size()
+ * @param srcEnd of Int64, and the Default value is src.size
  *
  * @return Type of Int64
  * @since 0.30.4
@@ -199,11 +199,11 @@ public func copy<T>(
     dst: Array<T>,
     src: ArrayList<T>,
     dstStart!: Int64 = 0,
-    dstEnd!: Int64 = dst.size(),
+    dstEnd!: Int64 = dst.size,
     srcStart!: Int64 = 0,
-    srcEnd!: Int64 = src.size()
+    srcEnd!: Int64 = src.size
 ): Int64 {
-    let n = min(min(dst.size(), dstEnd - dstStart), min(src.size(), srcEnd - srcStart))
+    let n = min(min(dst.size, dstEnd - dstStart), min(src.size, srcEnd - srcStart))
     for (i in 0..n) {
         dst[i + dstStart] = src[i + srcStart]
     }
@@ -232,10 +232,10 @@ public func failf(msg: String): Unit {
  * @since 0.30.4
  */
 public func startsWith(s: Array<UInt8>, prefix: Array<UInt8>): Bool {
-    if (s.size() < prefix.size()) {
+    if (s.size < prefix.size) {
         return false
     }
-    String.fromUtf8(prefix).equals(String.fromUtf8(s[0..prefix.size()]))
+    String.fromUtf8(prefix).equals(String.fromUtf8(s[0..prefix.size]))
 }
 
 public let RuneSelf: UInt32 = 0x80
@@ -527,7 +527,7 @@ let acceptRanges: Array<Array<UInt8>> = [
 public func utf8ValidString(ns: String): Bool {
     var p = ns.toUtf8Array()
     var i = 0
-    while ((p.size() - i) >= 8) {
+    while ((p.size - i) >= 8) {
         let first32 = UInt32(p[i + 0]) | (UInt32(p[i + 1]) << 8) | (UInt32(p[i + 2]) << 16) | (UInt32(p[i + 3]) << 24)
         let second32 = UInt32(p[i + 4]) | (UInt32(p[i + 5]) << 8) | (UInt32(p[i + 6]) << 16) | (UInt32(p[i + 7]) << 24)
         if (((first32 | second32) & 0x80808080) != 0) {
@@ -535,13 +535,13 @@ public func utf8ValidString(ns: String): Bool {
         }
         i += 8
     }
-    p = if (i >= p.size()) {
+    p = if (i >= p.size) {
         []
     } else {
-        p[i..p.size()]
+        p[i..p.size]
     }
     i = 0
-    let n = p.size()
+    let n = p.size
     while (i < n) {
         let pi = p[i]
         if (UInt32(pi) < RuneSelf) {

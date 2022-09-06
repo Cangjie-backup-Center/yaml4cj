@@ -12,7 +12,7 @@ import common.*
 
 func yaml_parser_fetch_more_tokens(parser: yaml_parser_t): Bool {
     while (true) {
-        if (parser.tokens_head != parser.tokens.size()) {
+        if (parser.tokens_head != parser.tokens.size) {
             let head_tok_idx = parser.simple_keys_by_tok.get(parser.tokens_parsed)
             match (head_tok_idx) {
                 case None => break
@@ -379,8 +379,8 @@ func yaml_parser_unroll_indent(parser: yaml_parser_t, column: Int64): Bool {
 
         yaml_insert_token(parser, -1, token)
 
-        parser.indent = parser.indents[parser.indents.size() - 1]
-        parser.indents = parser.indents[0..(parser.indents.size() - 1)]
+        parser.indent = parser.indents[parser.indents.size - 1]
+        parser.indents = parser.indents[0..(parser.indents.size - 1)]
     }
     true
 }
@@ -412,7 +412,7 @@ func yaml_parser_fetch_stream_end(parser: yaml_parser_t): Bool {
 }
 
 func yaml_parser_remove_simple_key(parser: yaml_parser_t): Bool {
-    let i = parser.simple_keys.size() - 1
+    let i = parser.simple_keys.size - 1
     if (parser.simple_keys[i].possible) {
         if (parser.simple_keys[i].required) {
             return yaml_parser_set_scanner_error(
@@ -545,7 +545,7 @@ func yaml_parser_scan_directive_name(parser: yaml_parser_t, start_mark: yaml_mar
             return ([], false)
         }
     }
-    if (s.size() == 0) {
+    if (s.size == 0) {
         yaml_parser_set_scanner_error(
             parser,
             "while scanning a directive",
@@ -742,11 +742,11 @@ func yaml_parser_scan_tag_uri(parser: yaml_parser_t, directive: Bool, head: ?Arr
     var hasTag = false
     match (head) {
         case Some(h) =>
-            if (h.size() > 0) {
+            if (h.size > 0) {
                 hasTag = true
             }
-            if (h.size() > 1) {
-                s.appendAll(h[1..h.size()])
+            if (h.size > 1) {
+                s.appendAll(h[1..h.size])
             }
         case _ => ()
     }
@@ -890,14 +890,14 @@ func yaml_parser_save_simple_key(parser: yaml_parser_t): Bool {
 
         simple_key.possible = true
         simple_key.required = required
-        simple_key.token_number = parser.tokens_parsed + (parser.tokens.size() - parser.tokens_head)
+        simple_key.token_number = parser.tokens_parsed + (parser.tokens.size - parser.tokens_head)
         simple_key.mark = parser.mark.clone()
 
         if (!yaml_parser_remove_simple_key(parser)) {
             return false
         }
-        parser.simple_keys[parser.simple_keys.size() - 1] = simple_key
-        parser.simple_keys_by_tok[simple_key.token_number] = parser.simple_keys.size() - 1
+        parser.simple_keys[parser.simple_keys.size - 1] = simple_key
+        parser.simple_keys_by_tok[simple_key.token_number] = parser.simple_keys.size - 1
     }
     true
 }
@@ -908,7 +908,7 @@ func yaml_parser_increase_flow_level(parser: yaml_parser_t): Bool {
     let simple_key = yaml_simple_key_t()
     simple_key.possible = false
     simple_key.required = false
-    simple_key.token_number = parser.tokens_parsed + (parser.tokens.size() - parser.tokens_head)
+    simple_key.token_number = parser.tokens_parsed + (parser.tokens.size - parser.tokens_head)
     simple_key.mark = parser.mark
     parser.simple_keys.append(simple_key)
 
@@ -917,7 +917,7 @@ func yaml_parser_increase_flow_level(parser: yaml_parser_t): Bool {
         return yaml_parser_set_scanner_error(
             parser,
             "while increasing flow level",
-            parser.simple_keys[parser.simple_keys.size() - 1].mark,
+            parser.simple_keys[parser.simple_keys.size - 1].mark,
             "exceeded max depth of ${max_flow_level}"
         )
     }
@@ -951,7 +951,7 @@ func yaml_parser_fetch_flow_collection_end(parser: yaml_parser_t, typ: yaml_toke
 func yaml_parser_decrease_flow_level(parser: yaml_parser_t): Bool {
     if (parser.flow_level > 0) {
         parser.flow_level--
-        let last = parser.simple_keys.size() - 1
+        let last = parser.simple_keys.size - 1
         parser.simple_keys_by_tok.remove(parser.simple_keys[last].token_number)
         parser.simple_keys = parser.simple_keys[0..last]
     }
@@ -1023,11 +1023,11 @@ func yaml_parser_roll_indent(
     if (parser.indent < column) {
         parser.indents.append(parser.indent)
         parser.indent = column
-        if (parser.indents.size() > max_indents) {
+        if (parser.indents.size > max_indents) {
             return yaml_parser_set_scanner_error(
                 parser,
                 "while increasing indent level",
-                parser.simple_keys[parser.simple_keys.size() - 1].mark,
+                parser.simple_keys[parser.simple_keys.size - 1].mark,
                 "exceeded max depth of ${max_indents}"
             )
         }
@@ -1079,7 +1079,7 @@ func yaml_parser_fetch_key(parser: yaml_parser_t): Bool {
 }
 
 func yaml_parser_fetch_value(parser: yaml_parser_t): Bool {
-    let simple_key = parser.simple_keys[parser.simple_keys.size() - 1]
+    let simple_key = parser.simple_keys[parser.simple_keys.size - 1]
     let (valid, ok) = yaml_simple_key_is_valid(parser, simple_key)
     if (!ok) {
         return false
@@ -1154,7 +1154,7 @@ func yaml_parser_scan_anchor(parser: yaml_parser_t, typ: yaml_token_type_t): (ya
     let end_mark = parser.mark
 
     let bc = Char(UInt32(parser.buffer[parser.buffer_pos]))
-    if (s.size() == 0 ||
+    if (s.size == 0 ||
         !(is_blankz(parser.buffer, parser.buffer_pos) || bc == '?' || bc == ':' || bc == ',' || bc == ']' || bc == '}' ||
         bc == '%' || bc == '@' || bc == '`')) {
         let context = if (typ == yaml_ANCHOR_TOKEN) {
@@ -1232,7 +1232,7 @@ func yaml_parser_scan_tag(parser: yaml_parser_t): (yaml_token_t,Bool) {
         if (!ok) {
             return (yaml_token_t(), false)
         }
-        if (handle[0] == 0x21 && handle.size() > 1 && handle[handle.size() - 1] == 0x21) {
+        if (handle[0] == 0x21 && handle.size > 1 && handle[handle.size - 1] == 0x21) {
             let (suffix, sok) = yaml_parser_scan_tag_uri(parser, false, None, start_mark)
             suf = suffix
             if (!sok) {
@@ -1247,7 +1247,7 @@ func yaml_parser_scan_tag(parser: yaml_parser_t): (yaml_token_t,Bool) {
 
             han = [0x21]
 
-            if (suf.size() == 0) {
+            if (suf.size == 0) {
                 let (nhandle, nsuffix) = (suf, han)
                 han = nhandle
                 suf = nsuffix
@@ -1424,8 +1424,8 @@ func yaml_parser_scan_block_scalar(parser: yaml_parser_t, literal: Bool): (yaml_
     while (parser.mark.column == indent && !is_z(parser.buffer, parser.buffer_pos)) {
         trailing_blank = is_blank(parser.buffer, parser.buffer_pos)
 
-        if (!literal && !leading_blank && !trailing_blank && leading_break.size() > 0 && leading_break[0] == 0xA) {
-            if (trailing_breaks.size() == 0) {
+        if (!literal && !leading_blank && !trailing_blank && leading_break.size > 0 && leading_break[0] == 0xA) {
+            if (trailing_breaks.size == 0) {
                 s.append(0x20)
             }
         } else {
@@ -1773,8 +1773,8 @@ func yaml_parser_scan_flow_scalar(parser: yaml_parser_t, single: Bool): (yaml_to
         }
 
         if (leading_blanks) {
-            if (leading_break.size() > 0 && leading_break[0] == 0x0A) {
-                if (trailing_breaks.size() == 0) {
+            if (leading_break.size > 0 && leading_break[0] == 0x0A) {
+                if (trailing_breaks.size == 0) {
                     s.append(0x20)
                 } else {
                     s.appendAll(trailing_breaks)
@@ -1837,10 +1837,10 @@ func yaml_parser_scan_plain_scalar(parser: yaml_parser_t): (yaml_token_t,Bool) {
                 break
             }
 
-            if (leading_blanks || whitespaces.size() > 0) {
+            if (leading_blanks || whitespaces.size > 0) {
                 if (leading_blanks) {
                     if (leading_break[0] == 0x0A) {
-                        if (trailing_breaks.size() == 0) {
+                        if (trailing_breaks.size == 0) {
                             s.append(0x20)
                         } else {
                             s.appendAll(trailing_breaks)

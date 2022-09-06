@@ -21,7 +21,7 @@ main() {
     ]
 
     for(i in 0..arr.size) {
-        var fs: File = File(arr[i])
+        var fs: File = File(arr[i], ReadWrite, OpenOrCreate)
         if (fs.openFile()) {
             var res: String = fs.readAllText()
             fs.close()

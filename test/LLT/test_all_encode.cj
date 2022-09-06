@@ -13,7 +13,7 @@ from encoding import json.*
 main() {
     var path: String = getcwd()
     let pathname: String = "${path}/test_all.json"
-    var fs: File = File(pathname)
+    var fs: File = File(pathname, ReadWrite, OpenOrCreate)
     if (fs.openFile()) {
         var res: String = fs.readAllText()
         fs.close()

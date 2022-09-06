@@ -9,7 +9,7 @@ from std import io.*
 main() {
     var path: String = getcwd()
     let pathname: String = "${path}/testunknownnode.yaml"
-    var fs: FileStream = FileStream(pathname)
+    var fs: File = File(pathname)
     if (fs.openFile()) {
         var res: Array<UInt8> = fs.readAllBytes()
         fs.close()

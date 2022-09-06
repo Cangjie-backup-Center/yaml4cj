@@ -52,7 +52,7 @@ main() {
         ]
     
     for(i in 0..arr.size()) {
-        var fs: FileStream = FileStream(arr[i])
+        var fs: File = File(arr[i])
         if (fs.openFile()) {
             var res = fs.readAllBytes()
             fs.close()

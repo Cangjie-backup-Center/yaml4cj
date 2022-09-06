@@ -29,7 +29,7 @@ main() {
         "${path}/test_stream07.yaml"
         ]
     
-    for(i in 0..arr.size()) {
+    for(i in 0..arr.size) {
         var fs: File = File(arr[i])
         if (fs.openFile()) {
             var res = fs.readAllBytes()

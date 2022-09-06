@@ -20,7 +20,7 @@ main() {
         "${path}/emitter4.json"
     ]
 
-    for(i in 0..arr.size()) {
+    for(i in 0..arr.size) {
         var fs: File = File(arr[i])
         if (fs.openFile()) {
             var res: String = fs.readAllText()

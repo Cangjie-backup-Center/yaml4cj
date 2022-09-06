@@ -16,7 +16,7 @@ main() {
     let pathname: String = "${path}/test_other_encode.json"
     var fs: File = File(pathname, ReadWrite, OpenOrCreate)
     if (fs.canRead()) {
-        var res: String = fs.readAllText()
+        var res: String = String.fromUtf8(fs.readToEnd())
         fs.close()
         var encodeRes: Array<UInt8> = encode(JsonValue.fromStr(res))
         var decodeRes: String = decode(encodeRes).toString()

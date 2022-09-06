@@ -18,5 +18,5 @@ main() {
     } else {
         println("open fail")
     }
-    return 1
+    return 0
 }

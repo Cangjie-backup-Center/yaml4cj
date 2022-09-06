@@ -10,8 +10,8 @@ main() {
     var path: String = getcwd()
     let pathname: String = "${path}/testunknownnode.yaml"
     var fs: File = File(pathname, ReadWrite, OpenOrCreate)
-    if (fs.openFile()) {
-        var res: Array<UInt8> = fs.readAllBytes()
+    if (fs.canRead()) {
+        var res: Array<UInt8> = fs.readToEnd()
         fs.close()
         try{
             var jv = decode(res)

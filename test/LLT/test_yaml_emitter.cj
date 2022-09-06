@@ -22,7 +22,7 @@ main() {
 
     for(i in 0..arr.size) {
         var fs: File = File(arr[i], ReadWrite, OpenOrCreate)
-        if (fs.openFile()) {
+        if (fs.canRead()) {
             var res: String = fs.readAllText()
             fs.close()
             var encodeRes: Array<UInt8> = encode(JsonValue.fromStr(res))

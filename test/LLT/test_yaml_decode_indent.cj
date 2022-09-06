@@ -19,8 +19,8 @@ main() {
     
     for(i in 0..arr.size) {
         var fs: File = File(arr[i], ReadWrite, OpenOrCreate)
-        if (fs.openFile()) {
-            var res = fs.readAllBytes()
+        if (fs.canRead()) {
+            var res = fs.readToEnd()
             fs.close()
             var jv = decode(res)
             println(jv.toString())

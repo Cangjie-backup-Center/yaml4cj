@@ -17,7 +17,7 @@ extend ArrayList<T> where T <: UInt8 {
      * @param length of Int64, and the Default value is (this.capacity()-this.size)
      *
      * @return Type of Unit
-     * @since 0.32.5
+     * @since 0.30.4
      */
     public func fill(length!: Int64 = (this.capacity() - this.size)): Unit {
         if (this.size == this.capacity() || length <= 0) {

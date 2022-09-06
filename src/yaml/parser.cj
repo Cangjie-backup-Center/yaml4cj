@@ -33,7 +33,7 @@ enum node_type <: ToString {
      * The Function is toString
      *
      * @return Type of String
-     * @since 0.32.5
+     * @since 0.30.4
      */
     public func toString(): String {
         match (this) {
@@ -52,7 +52,7 @@ enum node_type <: ToString {
      * @param rhs of node_type
      *
      * @return Type of Bool
-     * @since 0.32.5
+     * @since 0.30.4
      */
     public operator func ==(rhs: node_type): Bool {
         getCode() == rhs.getCode()
@@ -64,7 +64,7 @@ enum node_type <: ToString {
      * @param rhs of node_type
      *
      * @return Type of Bool
-     * @since 0.32.5
+     * @since 0.30.4
      */
     public operator func !=(rhs: node_type): Bool {
         getCode() != rhs.getCode()
@@ -275,7 +275,7 @@ class Node <: ToString & Hashable & Equatable<Node> {
      * The Function is toString
      *
      * @return Type of String
-     * @since 0.32.5
+     * @since 0.30.4
      */
     public func toString(): String {
         """
@@ -297,7 +297,7 @@ class Node <: ToString & Hashable & Equatable<Node> {
      * The Function is hashCode
      *
      * @return Type of Int64
-     * @since 0.32.5
+     * @since 0.30.4
      */
     public func hashCode(): Int64 {
         var dfh: DefaultHasher = DefaultHasher()
@@ -323,7 +323,7 @@ class Node <: ToString & Hashable & Equatable<Node> {
      * @param rhs of Node
      *
      * @return Type of Bool
-     * @since 0.32.5
+     * @since 0.30.4
      */
     public operator func ==(rhs: Node): Bool {
         hashCode() == rhs.hashCode()
@@ -335,7 +335,7 @@ class Node <: ToString & Hashable & Equatable<Node> {
      * @param rhs of Node
      *
      * @return Type of Bool
-     * @since 0.32.5
+     * @since 0.30.4
      */
     public operator func !=(rhs: Node): Bool {
         hashCode() != rhs.hashCode()

@@ -11,7 +11,7 @@ package common
 /**
  * The class is yaml_document_t
  * @author changeden
- * @since 0.32.5
+ * @since 0.30.4
  */
 public class yaml_document_t {
     var nodes: Array<yaml_node_t> = Array<yaml_node_t>()

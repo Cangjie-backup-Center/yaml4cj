@@ -18,7 +18,7 @@ public enum yaml_node_typeT <: Hashable {
      * The Function is getValues
      *
      * @return Type of Array<yaml_node_typeT>
-     * @since 0.32.5
+     * @since 0.30.4
      */
     static public func getValues(): Array<yaml_node_typeT> {
         [
@@ -33,7 +33,7 @@ public enum yaml_node_typeT <: Hashable {
      * The Function is getCode
      *
      * @return Type of Int64
-     * @since 0.32.5
+     * @since 0.30.4
      */
     public func getCode(): Int64 {
         match (this) {
@@ -48,7 +48,7 @@ public enum yaml_node_typeT <: Hashable {
      * The Function is hashCode
      *
      * @return Type of Int64
-     * @since 0.32.5
+     * @since 0.30.4
      */
     public func hashCode(): Int64 {
         genHashCode([getCode()], name: "yaml_node_typeT")
@@ -60,7 +60,7 @@ public enum yaml_node_typeT <: Hashable {
      * @param b of yaml_node_typeT
      *
      * @return Type of Bool
-     * @since 0.32.5
+     * @since 0.30.4
      */
     public operator func ==(b: yaml_node_typeT): Bool {
         eq(getCode(), b.getCode())
@@ -72,7 +72,7 @@ public enum yaml_node_typeT <: Hashable {
      * @param b of yaml_node_typeT
      *
      * @return Type of Bool
-     * @since 0.32.5
+     * @since 0.30.4
      */
     public operator func !=(b: yaml_node_typeT): Bool {
         ne(getCode(), b.getCode())

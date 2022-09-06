@@ -19,7 +19,7 @@ import common.*
  * @param data of Array<UInt8>
  *
  * @return Type of JsonValue
- * @since 0.32.5
+ * @since 0.30.4
  */
 public func decode(data: Array<UInt8>): JsonValue {
     initResolve()
@@ -33,7 +33,7 @@ public func decode(data: Array<UInt8>): JsonValue {
  * @param strict of Bool
  *
  * @return Type of JsonValue
- * @since 0.32.5
+ * @since 0.30.4
  */
 public func decode(data: Array<UInt8>, strict: Bool): JsonValue {
     initResolve()

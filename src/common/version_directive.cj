@@ -11,7 +11,7 @@ package common
 /**
  * The class is yaml_version_directive_t
  * @author changeden
- * @since 0.32.5
+ * @since 0.30.4
  */
 public class yaml_version_directive_t {
     public var major: Int8 = 0

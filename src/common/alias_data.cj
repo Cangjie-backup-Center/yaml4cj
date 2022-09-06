@@ -11,7 +11,7 @@ package common
 /**
  * The class is yaml_alias_data_t
  * @author changeden
- * @since 0.32.5
+ * @since 0.30.4
  */
 public class yaml_alias_data_t {
     var anchor: Array<UInt8> = Array<UInt8>()

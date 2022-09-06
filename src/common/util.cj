@@ -17,7 +17,7 @@ from std import collection.*
  * @param b of Int64
  *
  * @return Type of Bool
- * @since 0.32.5
+ * @since 0.30.4
  */
 public func eq(a: Int64, b: Int64): Bool {
     a == b
@@ -30,7 +30,7 @@ public func eq(a: Int64, b: Int64): Bool {
  * @param b of Int64
  *
  * @return Type of Bool
- * @since 0.32.5
+ * @since 0.30.4
  */
 public func ne(a: Int64, b: Int64): Bool {
     a != b
@@ -43,7 +43,7 @@ public func ne(a: Int64, b: Int64): Bool {
  * @param b of Hashable
  *
  * @return Type of Bool
- * @since 0.32.5
+ * @since 0.30.4
  */
 public func eq(a: Hashable, b: Hashable): Bool {
     a.hashCode() == b.hashCode()
@@ -56,7 +56,7 @@ public func eq(a: Hashable, b: Hashable): Bool {
  * @param b of Hashable
  *
  * @return Type of Bool
- * @since 0.32.5
+ * @since 0.30.4
  */
 public func ne(a: Hashable, b: Hashable): Bool {
     a.hashCode() != b.hashCode()
@@ -69,7 +69,7 @@ public func ne(a: Hashable, b: Hashable): Bool {
  * @param name of String, and the Default value is ""
  *
  * @return Type of Int64
- * @since 0.32.5
+ * @since 0.30.4
  */
 public func genHashCode(arr: Array<Hashable>, name!: String = ""): Int64 {
     var dfh: DefaultHasher = DefaultHasher()
@@ -88,7 +88,7 @@ public func genHashCode(arr: Array<Hashable>, name!: String = ""): Int64 {
  * @param y of Int64
  *
  * @return Type of Int64
- * @since 0.32.5
+ * @since 0.30.4
  */
 public func min(x: Int64, y: Int64): Int64 {
     if (x > y) {
@@ -109,7 +109,7 @@ public func min(x: Int64, y: Int64): Int64 {
  * @param srcEnd of Int64, and the Default value is src.size
  *
  * @return Type of Int64
- * @since 0.32.5
+ * @since 0.30.4
  */
 public func copy<T>(
     dst: Array<T>,
@@ -137,7 +137,7 @@ public func copy<T>(
  * @param srcEnd of Int64, and the Default value is src.size
  *
  * @return Type of Int64
- * @since 0.32.5
+ * @since 0.30.4
  */
 public func copy<T>(
     dst: ArrayList<T>,
@@ -165,7 +165,7 @@ public func copy<T>(
  * @param srcEnd of Int64, and the Default value is src.size
  *
  * @return Type of Int64
- * @since 0.32.5
+ * @since 0.30.4
  */
 public func copy<T>(
     dst: ArrayList<T>,
@@ -193,7 +193,7 @@ public func copy<T>(
  * @param srcEnd of Int64, and the Default value is src.size
  *
  * @return Type of Int64
- * @since 0.32.5
+ * @since 0.30.4
  */
 public func copy<T>(
     dst: Array<T>,
@@ -216,7 +216,7 @@ public func copy<T>(
  * @param msg of String
  *
  * @return Type of Unit
- * @since 0.32.5
+ * @since 0.30.4
  */
 public func failf(msg: String): Unit {
     throw yaml_error("yaml: ${msg}")
@@ -229,7 +229,7 @@ public func failf(msg: String): Unit {
  * @param prefix of Array<UInt8>
  *
  * @return Type of Bool
- * @since 0.32.5
+ * @since 0.30.4
  */
 public func startsWith(s: Array<UInt8>, prefix: Array<UInt8>): Bool {
     if (s.size < prefix.size) {
@@ -522,7 +522,7 @@ let acceptRanges: Array<Array<UInt8>> = [
  * @param ns of String
  *
  * @return Type of Bool
- * @since 0.32.5
+ * @since 0.30.4
  */
 public func utf8ValidString(ns: String): Bool {
     var p = ns.toUtf8Array()

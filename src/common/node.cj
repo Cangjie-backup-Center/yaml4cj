@@ -13,7 +13,7 @@ public type yaml_node_item_t = Int64
 /**
  * The class is yaml_node_t
  * @author changeden
- * @since 0.32.5
+ * @since 0.30.4
  */
 public class yaml_node_t {
     var typ: yaml_node_typeT = yaml_NO_NODE
@@ -28,7 +28,7 @@ public class yaml_node_t {
 /**
  * The class is yaml_node_scalar_t
  * @author changeden
- * @since 0.32.5
+ * @since 0.30.4
  */
 public class yaml_node_scalar_t {
     var value: Array<UInt8> = Array<UInt8>()
@@ -39,7 +39,7 @@ public class yaml_node_scalar_t {
 /**
  * The class is yaml_node_sequence_t
  * @author changeden
- * @since 0.32.5
+ * @since 0.30.4
  */
 public class yaml_node_sequence_t {
     var items_data: Array<yaml_node_item_t> = Array<yaml_node_item_t>()
@@ -49,7 +49,7 @@ public class yaml_node_sequence_t {
 /**
  * The class is yaml_node_mapping_t
  * @author changeden
- * @since 0.32.5
+ * @since 0.30.4
  */
 public class yaml_node_mapping_t {
     var pairs_data: Array<yaml_node_pair_t> = Array<yaml_node_pair_t>()

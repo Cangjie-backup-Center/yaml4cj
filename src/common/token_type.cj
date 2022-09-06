@@ -36,7 +36,7 @@ public enum yaml_token_type_t <: Hashable & ToString {
      * The Function is getValues
      *
      * @return Type of Array<yaml_token_type_t>
-     * @since 0.32.5
+     * @since 0.30.4
      */
     static public func getValues(): Array<yaml_token_type_t> {
         [
@@ -69,7 +69,7 @@ public enum yaml_token_type_t <: Hashable & ToString {
      * The Function is getCode
      *
      * @return Type of Int64
-     * @since 0.32.5
+     * @since 0.30.4
      */
     public func getCode(): Int64 {
         match (this) {
@@ -102,7 +102,7 @@ public enum yaml_token_type_t <: Hashable & ToString {
      * The Function is hashCode
      *
      * @return Type of Int64
-     * @since 0.32.5
+     * @since 0.30.4
      */
     public func hashCode(): Int64 {
         genHashCode([getCode()], name: "yaml_token_type_t")
@@ -114,7 +114,7 @@ public enum yaml_token_type_t <: Hashable & ToString {
      * @param b of yaml_token_type_t
      *
      * @return Type of Bool
-     * @since 0.32.5
+     * @since 0.30.4
      */
     public operator func ==(b: yaml_token_type_t): Bool {
         eq(getCode(), b.getCode())
@@ -126,7 +126,7 @@ public enum yaml_token_type_t <: Hashable & ToString {
      * @param b of yaml_token_type_t
      *
      * @return Type of Bool
-     * @since 0.32.5
+     * @since 0.30.4
      */
     public operator func !=(b: yaml_token_type_t): Bool {
         ne(getCode(), b.getCode())
@@ -136,7 +136,7 @@ public enum yaml_token_type_t <: Hashable & ToString {
      * The Function is toString
      *
      * @return Type of String
-     * @since 0.32.5
+     * @since 0.30.4
      */
     public func toString(): String {
         match (this) {

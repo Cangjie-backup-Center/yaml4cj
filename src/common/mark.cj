@@ -11,7 +11,7 @@ package common
 /**
  * The class is yaml_mark_t inherited from ToString
  * @author changeden
- * @since 0.32.5
+ * @since 0.30.4
  */
 public class yaml_mark_t <: ToString {
     public var index: Int64 = 0
@@ -22,7 +22,7 @@ public class yaml_mark_t <: ToString {
      * The Function is clone
      *
      * @return Type of yaml_mark_t
-     * @since 0.32.5
+     * @since 0.30.4
      */
     public func clone(): yaml_mark_t {
         let m = yaml_mark_t()
@@ -36,7 +36,7 @@ public class yaml_mark_t <: ToString {
      * The Function is toString
      *
      * @return Type of String
-     * @since 0.32.5
+     * @since 0.30.4
      */
     public func toString(): String {
         """

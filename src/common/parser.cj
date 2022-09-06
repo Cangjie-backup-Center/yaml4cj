@@ -15,7 +15,7 @@ type yaml_read_handler_t = (yaml_parser_t, Array<UInt8>) -> Int64
 /**
  * The class is yaml_parser_t
  * @author changeden
- * @since 0.30.4
+ * @since 0.32.5
  */
 public class yaml_parser_t {
     public var error: yaml_error_type_t = yaml_NO_ERROR

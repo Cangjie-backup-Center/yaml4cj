@@ -29,7 +29,7 @@ public let initial_string_size = 16
  * @param i of Int64
  *
  * @return Type of Bool
- * @since 0.30.4
+ * @since 0.32.5
  */
 public func is_alpha(b: Array<UInt8>, i: Int64): Bool {
     let bi = b[i]
@@ -44,7 +44,7 @@ public func is_alpha(b: Array<UInt8>, i: Int64): Bool {
  * @param i of Int64
  *
  * @return Type of Bool
- * @since 0.30.4
+ * @since 0.32.5
  */
 public func is_alpha(b: ArrayList<UInt8>, i: Int64): Bool {
     let bi = b[i]
@@ -59,7 +59,7 @@ public func is_alpha(b: ArrayList<UInt8>, i: Int64): Bool {
  * @param i of Int64
  *
  * @return Type of Bool
- * @since 0.30.4
+ * @since 0.32.5
  */
 public func is_digit(b: Array<UInt8>, i: Int64): Bool {
     let bi = b[i]
@@ -74,7 +74,7 @@ public func is_digit(b: Array<UInt8>, i: Int64): Bool {
  * @param i of Int64
  *
  * @return Type of Bool
- * @since 0.30.4
+ * @since 0.32.5
  */
 public func is_digit(b: ArrayList<UInt8>, i: Int64): Bool {
     let bi = b[i]
@@ -89,7 +89,7 @@ public func is_digit(b: ArrayList<UInt8>, i: Int64): Bool {
  * @param i of Int64
  *
  * @return Type of Int64
- * @since 0.30.4
+ * @since 0.32.5
  */
 @overflowWrapping
 public func as_digit(b: Array<UInt8>, i: Int64): Int64 {
@@ -103,7 +103,7 @@ public func as_digit(b: Array<UInt8>, i: Int64): Int64 {
  * @param i of Int64
  *
  * @return Type of Int64
- * @since 0.30.4
+ * @since 0.32.5
  */
 @overflowWrapping
 public func as_digit(b: ArrayList<UInt8>, i: Int64): Int64 {
@@ -117,7 +117,7 @@ public func as_digit(b: ArrayList<UInt8>, i: Int64): Int64 {
  * @param i of Int64
  *
  * @return Type of Bool
- * @since 0.30.4
+ * @since 0.32.5
  */
 public func is_hex(b: Array<UInt8>, i: Int64): Bool {
     let bi = b[i]
@@ -132,7 +132,7 @@ public func is_hex(b: Array<UInt8>, i: Int64): Bool {
  * @param i of Int64
  *
  * @return Type of Bool
- * @since 0.30.4
+ * @since 0.32.5
  */
 public func is_hex(b: ArrayList<UInt8>, i: Int64): Bool {
     let bi = b[i]
@@ -147,7 +147,7 @@ public func is_hex(b: ArrayList<UInt8>, i: Int64): Bool {
  * @param i of Int64
  *
  * @return Type of Int64
- * @since 0.30.4
+ * @since 0.32.5
  */
 @overflowWrapping
 public func as_hex(b: Array<UInt8>, i: Int64): Int64 {
@@ -169,7 +169,7 @@ public func as_hex(b: Array<UInt8>, i: Int64): Int64 {
  * @param i of Int64
  *
  * @return Type of Int64
- * @since 0.30.4
+ * @since 0.32.5
  */
 @overflowWrapping
 public func as_hex(b: ArrayList<UInt8>, i: Int64): Int64 {
@@ -191,7 +191,7 @@ public func as_hex(b: ArrayList<UInt8>, i: Int64): Int64 {
  * @param i of Int64
  *
  * @return Type of Bool
- * @since 0.30.4
+ * @since 0.32.5
  */
 public func is_ascii(b: Array<UInt8>, i: Int64): Bool {
     b[i] <= 0x7F
@@ -204,7 +204,7 @@ public func is_ascii(b: Array<UInt8>, i: Int64): Bool {
  * @param i of Int64
  *
  * @return Type of Bool
- * @since 0.30.4
+ * @since 0.32.5
  */
 public func is_ascii(b: ArrayList<UInt8>, i: Int64): Bool {
     b[i] <= 0x7F
@@ -217,7 +217,7 @@ public func is_ascii(b: ArrayList<UInt8>, i: Int64): Bool {
  * @param i of Int64
  *
  * @return Type of Bool
- * @since 0.30.4
+ * @since 0.32.5
  */
 public func is_printable(b: Array<UInt8>, i: Int64): Bool {
     (b[i] == 0x0A) || (b[i] >= 0x20 && b[i] <= 0x7E) || (b[i] == 0xC2 && b[i + 1] >= 0xA0) || (b[i] > 0xC2 && b[i] < 0xED)||
@@ -232,7 +232,7 @@ public func is_printable(b: Array<UInt8>, i: Int64): Bool {
  * @param i of Int64
  *
  * @return Type of Bool
- * @since 0.30.4
+ * @since 0.32.5
  */
 public func is_printable(b: ArrayList<UInt8>, i: Int64): Bool {
     (b[i] == 0x0A) || (b[i] >= 0x20 && b[i] <= 0x7E) || (b[i] == 0xC2 && b[i + 1] >= 0xA0) || (b[i] > 0xC2 && b[i] < 0xED)||
@@ -247,7 +247,7 @@ public func is_printable(b: ArrayList<UInt8>, i: Int64): Bool {
  * @param i of Int64
  *
  * @return Type of Bool
- * @since 0.30.4
+ * @since 0.32.5
  */
 public func is_z(b: Array<UInt8>, i: Int64): Bool {
     b[i] == 0x00
@@ -260,7 +260,7 @@ public func is_z(b: Array<UInt8>, i: Int64): Bool {
  * @param i of Int64
  *
  * @return Type of Bool
- * @since 0.30.4
+ * @since 0.32.5
  */
 public func is_z(b: ArrayList<UInt8>, i: Int64): Bool {
     b[i] == 0x00
@@ -273,7 +273,7 @@ public func is_z(b: ArrayList<UInt8>, i: Int64): Bool {
  * @param i of Int64
  *
  * @return Type of Bool
- * @since 0.30.4
+ * @since 0.32.5
  */
 public func is_bom(b: Array<UInt8>, i: Int64): Bool {
     b[0] == 0xEF && b[1] == 0xBB && b[2] == 0xBF
@@ -286,7 +286,7 @@ public func is_bom(b: Array<UInt8>, i: Int64): Bool {
  * @param i of Int64
  *
  * @return Type of Bool
- * @since 0.30.4
+ * @since 0.32.5
  */
 public func is_bom(b: ArrayList<UInt8>, i: Int64): Bool {
     b[0] == 0xEF && b[1] == 0xBB && b[2] == 0xBF
@@ -299,7 +299,7 @@ public func is_bom(b: ArrayList<UInt8>, i: Int64): Bool {
  * @param i of Int64
  *
  * @return Type of Bool
- * @since 0.30.4
+ * @since 0.32.5
  */
 public func is_space(b: Array<UInt8>, i: Int64): Bool {
     UInt32(b[i]) == UInt32(' ')
@@ -312,7 +312,7 @@ public func is_space(b: Array<UInt8>, i: Int64): Bool {
  * @param i of Int64
  *
  * @return Type of Bool
- * @since 0.30.4
+ * @since 0.32.5
  */
 public func is_space(b: ArrayList<UInt8>, i: Int64): Bool {
     UInt32(b[i]) == UInt32(' ')
@@ -325,7 +325,7 @@ public func is_space(b: ArrayList<UInt8>, i: Int64): Bool {
  * @param i of Int64
  *
  * @return Type of Bool
- * @since 0.30.4
+ * @since 0.32.5
  */
 public func is_tab(b: Array<UInt8>, i: Int64): Bool {
     UInt32(b[i]) == UInt32('\t')
@@ -338,7 +338,7 @@ public func is_tab(b: Array<UInt8>, i: Int64): Bool {
  * @param i of Int64
  *
  * @return Type of Bool
- * @since 0.30.4
+ * @since 0.32.5
  */
 public func is_tab(b: ArrayList<UInt8>, i: Int64): Bool {
     UInt32(b[i]) == UInt32('\t')
@@ -351,7 +351,7 @@ public func is_tab(b: ArrayList<UInt8>, i: Int64): Bool {
  * @param i of Int64
  *
  * @return Type of Bool
- * @since 0.30.4
+ * @since 0.32.5
  */
 public func is_blank(b: Array<UInt8>, i: Int64): Bool {
     is_space(b, i) || is_tab(b, i)
@@ -364,7 +364,7 @@ public func is_blank(b: Array<UInt8>, i: Int64): Bool {
  * @param i of Int64
  *
  * @return Type of Bool
- * @since 0.30.4
+ * @since 0.32.5
  */
 public func is_blank(b: ArrayList<UInt8>, i: Int64): Bool {
     is_space(b, i) || is_tab(b, i)
@@ -377,7 +377,7 @@ public func is_blank(b: ArrayList<UInt8>, i: Int64): Bool {
  * @param i of Int64
  *
  * @return Type of Bool
- * @since 0.30.4
+ * @since 0.32.5
  */
 public func is_break(b: Array<UInt8>, i: Int64): Bool {
     let bi = b[i]
@@ -393,7 +393,7 @@ public func is_break(b: Array<UInt8>, i: Int64): Bool {
  * @param i of Int64
  *
  * @return Type of Bool
- * @since 0.30.4
+ * @since 0.32.5
  */
 public func is_break(b: ArrayList<UInt8>, i: Int64): Bool {
     let bi = b[i]
@@ -409,7 +409,7 @@ public func is_break(b: ArrayList<UInt8>, i: Int64): Bool {
  * @param i of Int64
  *
  * @return Type of Bool
- * @since 0.30.4
+ * @since 0.32.5
  */
 public func is_crlf(b: Array<UInt8>, i: Int64): Bool {
     UInt32(b[i]) == UInt32('\r') && UInt32(b[i + 1]) == UInt32('\n')
@@ -422,7 +422,7 @@ public func is_crlf(b: Array<UInt8>, i: Int64): Bool {
  * @param i of Int64
  *
  * @return Type of Bool
- * @since 0.30.4
+ * @since 0.32.5
  */
 public func is_crlf(b: ArrayList<UInt8>, i: Int64): Bool {
     UInt32(b[i]) == UInt32('\r') && UInt32(b[i + 1]) == UInt32('\n')
@@ -435,7 +435,7 @@ public func is_crlf(b: ArrayList<UInt8>, i: Int64): Bool {
  * @param i of Int64
  *
  * @return Type of Bool
- * @since 0.30.4
+ * @since 0.32.5
  */
 public func is_breakz(b: Array<UInt8>, i: Int64): Bool {
     let bi = b[i]
@@ -452,7 +452,7 @@ public func is_breakz(b: Array<UInt8>, i: Int64): Bool {
  * @param i of Int64
  *
  * @return Type of Bool
- * @since 0.30.4
+ * @since 0.32.5
  */
 public func is_breakz(b: ArrayList<UInt8>, i: Int64): Bool {
     let bi = b[i]
@@ -469,7 +469,7 @@ public func is_breakz(b: ArrayList<UInt8>, i: Int64): Bool {
  * @param i of Int64
  *
  * @return Type of Bool
- * @since 0.30.4
+ * @since 0.32.5
  */
 public func is_blankz(b: ArrayList<UInt8>, i: Int64): Bool {
     let bi = b[i]
@@ -485,7 +485,7 @@ public func is_blankz(b: ArrayList<UInt8>, i: Int64): Bool {
  * @param i of Int64
  *
  * @return Type of Bool
- * @since 0.30.4
+ * @since 0.32.5
  */
 public func is_blankz(b: Array<UInt8>, i: Int64): Bool {
     let bi = b[i]
@@ -500,7 +500,7 @@ public func is_blankz(b: Array<UInt8>, i: Int64): Bool {
  * @param b of UInt8
  *
  * @return Type of Int64
- * @since 0.30.4
+ * @since 0.32.5
  */
 public func width(b: UInt8): Int64 {
     if ((b & 0x80) == 0x00) {
@@ -522,10 +522,10 @@ public func width(b: UInt8): Int64 {
  * @param b of Array<UInt8>
  *
  * @return Type of Bool
- * @since 0.30.4
+ * @since 0.32.5
  */
 public func containsChinese(b: Array<UInt8>): Bool {
-    if (b.size() == 0) {
+    if (b.size == 0) {
         return false
     }
     let str = String.fromUtf8(b)

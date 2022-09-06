@@ -11,7 +11,7 @@ package common
 /**
  * The class is yaml_tag_directive_t
  * @author changeden
- * @since 0.30.4
+ * @since 0.32.5
  */
 public class yaml_tag_directive_t {
     public var handle: Array<UInt8>
@@ -20,7 +20,7 @@ public class yaml_tag_directive_t {
     /**
      * The Function is init constructor
      *
-     * @since 0.30.4
+     * @since 0.32.5
      */
     public init() {
         this(Array<UInt8>(), Array<UInt8>())
@@ -31,7 +31,7 @@ public class yaml_tag_directive_t {
      *
      * @param handle of Array<UInt8>
      * @param prefix of Array<UInt8>
-     * @since 0.30.4
+     * @since 0.32.5
      */
     public init(handle: Array<UInt8>, prefix: Array<UInt8>) {
         this.handle = handle

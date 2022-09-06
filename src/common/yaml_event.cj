@@ -13,7 +13,7 @@ from std import collection.*
 /**
  * The class is yaml_event_t
  * @author changeden
- * @since 0.30.4
+ * @since 0.32.5
  */
 public class yaml_event_t {
     public var typ: yaml_event_type_t = yaml_NO_EVENT
@@ -33,7 +33,7 @@ public class yaml_event_t {
      * The Function is scalar_style
      *
      * @return Type of yaml_scalar_style_t
-     * @since 0.30.4
+     * @since 0.32.5
      */
     public func scalar_style(): yaml_scalar_style_t {
         yaml_scalar_style_t.get(this.style)
@@ -43,7 +43,7 @@ public class yaml_event_t {
      * The Function is sequence_style
      *
      * @return Type of yaml_sequence_style_t
-     * @since 0.30.4
+     * @since 0.32.5
      */
     public func sequence_style(): yaml_sequence_style_t {
         yaml_sequence_style_t.get(this.style)
@@ -53,7 +53,7 @@ public class yaml_event_t {
      * The Function is mapping_style
      *
      * @return Type of yaml_mapping_style_t
-     * @since 0.30.4
+     * @since 0.32.5
      */
     public func mapping_style(): yaml_mapping_style_t {
         yaml_mapping_style_t.get(this.style)

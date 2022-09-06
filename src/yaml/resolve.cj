@@ -79,7 +79,7 @@ func initResolve() {
 
 func shortTag(tag: String): String {
     if (tag.startsWith(longTagPrefix)) {
-        return "!!${tag[longTagPrefix.size()..tag.size()]}"
+        return "!!${tag[longTagPrefix.size..tag.size]}"
     }
     return tag
 }
@@ -142,12 +142,12 @@ func resolve(tag: String, input: String): (String,JsonValue) {
                     case _ => ()
                 }
                 if (input.startsWith("0b")) {
-                    match (parseInt64(plain[2..plain.size()])) {
+                    match (parseInt64(plain[2..plain.size])) {
                         case Some(i) => return (yaml_INT_TAG, JsonInt(i))
                         case _ => ()
                     }
                 } else if (input.startsWith("-0b")) {
-                    match (parseInt64("-${plain[2..plain.size()]}")) {
+                    match (parseInt64("-${plain[2..plain.size]}")) {
                         case Some(i) => return (yaml_INT_TAG, JsonInt(i))
                         case _ => ()
                     }

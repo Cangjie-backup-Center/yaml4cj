@@ -23,7 +23,7 @@ func yaml_parser_set_reader_error(parser: yaml_parser_t, problem: String, offset
 }
 
 func yaml_parser_determine_encoding(parser: yaml_parser_t): Bool {
-    while (!parser.eof && parser.raw_buffer.size() - parser.raw_buffer_pos < 3) {
+    while (!parser.eof && parser.raw_buffer.size - parser.raw_buffer_pos < 3) {
         if (!yaml_parser_update_raw_buffer(parser)) {
             return false
         }
@@ -31,7 +31,7 @@ func yaml_parser_determine_encoding(parser: yaml_parser_t): Bool {
 
     let buf = parser.raw_buffer
     let pos = parser.raw_buffer_pos
-    let avail = buf.size() - pos
+    let avail = buf.size - pos
     if (avail >= 2 && buf[pos] == bom_UTF16LE[0] && buf[pos + 1] == bom_UTF16LE[1]) {
         parser.encoding = yaml_UTF16LE_ENCODING
         parser.raw_buffer_pos += 2
@@ -51,7 +51,7 @@ func yaml_parser_determine_encoding(parser: yaml_parser_t): Bool {
 }
 
 func yaml_parser_update_raw_buffer(parser: yaml_parser_t): Bool {
-    if (parser.raw_buffer_pos == 0 && parser.raw_buffer.size() == parser.raw_buffer.capacity()) {
+    if (parser.raw_buffer_pos == 0 && parser.raw_buffer.size == parser.raw_buffer.capacity()) {
         return true
     }
 
@@ -60,14 +60,14 @@ func yaml_parser_update_raw_buffer(parser: yaml_parser_t): Bool {
     }
 
     try {
-        if (parser.raw_buffer_pos > 0 && parser.raw_buffer_pos < parser.raw_buffer.size()) {
+        if (parser.raw_buffer_pos > 0 && parser.raw_buffer_pos < parser.raw_buffer.size) {
             copy(parser.raw_buffer, parser.raw_buffer, srcStart: parser.raw_buffer_pos)
         }
 
-        if (parser.raw_buffer.size() - parser.raw_buffer_pos <= 0) {
+        if (parser.raw_buffer.size - parser.raw_buffer_pos <= 0) {
             parser.raw_buffer.clear()
         } else {
-            let t = parser.raw_buffer[0..(parser.raw_buffer.size() - parser.raw_buffer_pos)]
+            let t = parser.raw_buffer[0..(parser.raw_buffer.size - parser.raw_buffer_pos)]
             parser.raw_buffer = ArrayList<UInt8>(input_raw_buffer_size)
             for (v in t) {
                 parser.raw_buffer.append(v)
@@ -75,7 +75,7 @@ func yaml_parser_update_raw_buffer(parser: yaml_parser_t): Bool {
         }
         parser.raw_buffer_pos = 0
 
-        let writeStart = parser.raw_buffer.size()
+        let writeStart = parser.raw_buffer.size
         let temp_raw_buffer = Array<UInt8>(parser.raw_buffer.capacity() - writeStart, item: 0)
         let size_read = parser.read_handler.getOrThrow()(parser, temp_raw_buffer)
         if (size_read > 0) {
@@ -109,7 +109,7 @@ func yaml_parser_update_buffer(parser: yaml_parser_t, length: Int64): Bool {
         }
     }
 
-    var buffer_len = parser.buffer.size()
+    var buffer_len = parser.buffer.size
     if (parser.buffer_pos > 0 && parser.buffer_pos < buffer_len) {
         copy(parser.buffer_temp, parser.buffer_temp, srcStart: parser.buffer_pos, srcEnd: buffer_len)
         buffer_len -= parser.buffer_pos
@@ -118,7 +118,7 @@ func yaml_parser_update_buffer(parser: yaml_parser_t, length: Int64): Bool {
         buffer_len = 0
         parser.buffer_pos = 0
     }
-    if (parser.buffer_temp.size() >= input_buffer_size) {
+    if (parser.buffer_temp.size >= input_buffer_size) {
         parser.buffer = parser.buffer_temp
     } else {
         let t_buffer = ArrayList<UInt8>(input_buffer_size)
@@ -130,10 +130,10 @@ func yaml_parser_update_buffer(parser: yaml_parser_t, length: Int64): Bool {
     var first = true
 
     func inner(): ?Bool {
-        while (parser.raw_buffer_pos != parser.raw_buffer.size()) {
+        while (parser.raw_buffer_pos != parser.raw_buffer.size) {
             var value: Char
             var width: Int64
-            let raw_unread = parser.raw_buffer.size() - parser.raw_buffer_pos
+            let raw_unread = parser.raw_buffer.size - parser.raw_buffer_pos
 
             match (parser.encoding) {
                 case yaml_UTF8_ENCODING =>
@@ -320,7 +320,7 @@ func yaml_parser_update_buffer(parser: yaml_parser_t, length: Int64): Bool {
     }
 
     while (parser.unread < length) {
-        if (!first || parser.raw_buffer_pos == parser.raw_buffer.size()) {
+        if (!first || parser.raw_buffer_pos == parser.raw_buffer.size) {
             if (!yaml_parser_update_raw_buffer(parser)) {
                 parser.buffer = parser.buffer[0..buffer_len]
                 return false

@@ -17,7 +17,7 @@ import common.*
  * @param input of JsonValue
  *
  * @return Type of Array<UInt8>
- * @since 0.30.4
+ * @since 0.32.5
  */
 public func encode(input: JsonValue): Array<UInt8> {
     initResolve()

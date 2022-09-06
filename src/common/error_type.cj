@@ -22,7 +22,7 @@ public enum yaml_error_type_t <: Hashable {
      * The Function is getValues
      *
      * @return Type of Array<yaml_error_type_t>
-     * @since 0.30.4
+     * @since 0.32.5
      */
     static public func getValues(): Array<yaml_error_type_t> {
         [
@@ -41,7 +41,7 @@ public enum yaml_error_type_t <: Hashable {
      * The Function is getCode
      *
      * @return Type of Int64
-     * @since 0.30.4
+     * @since 0.32.5
      */
     public func getCode(): Int64 {
         match (this) {
@@ -60,7 +60,7 @@ public enum yaml_error_type_t <: Hashable {
      * The Function is hashCode
      *
      * @return Type of Int64
-     * @since 0.30.4
+     * @since 0.32.5
      */
     public func hashCode(): Int64 {
         genHashCode([getCode()], name: "yaml_error_type_t")
@@ -72,7 +72,7 @@ public enum yaml_error_type_t <: Hashable {
      * @param b of yaml_error_type_t
      *
      * @return Type of Bool
-     * @since 0.30.4
+     * @since 0.32.5
      */
     public operator func ==(b: yaml_error_type_t): Bool {
         eq(getCode(), b.getCode())
@@ -84,7 +84,7 @@ public enum yaml_error_type_t <: Hashable {
      * @param b of yaml_error_type_t
      *
      * @return Type of Bool
-     * @since 0.30.4
+     * @since 0.32.5
      */
     public operator func !=(b: yaml_error_type_t): Bool {
         ne(getCode(), b.getCode())
@@ -94,7 +94,7 @@ public enum yaml_error_type_t <: Hashable {
 /**
  * The class is yaml_error inherited from Exception & ToString
  * @author changeden
- * @since 0.30.4
+ * @since 0.32.5
  */
 public class yaml_error <: Exception & ToString {
     var err: Exception
@@ -103,7 +103,7 @@ public class yaml_error <: Exception & ToString {
      * The Function is init constructor
      *
      * @param err of Exception
-     * @since 0.30.4
+     * @since 0.32.5
      */
     public init(err: Exception) {
         this.err = err
@@ -113,7 +113,7 @@ public class yaml_error <: Exception & ToString {
      * The Function is init constructor
      *
      * @param err of String
-     * @since 0.30.4
+     * @since 0.32.5
      */
     public init(err: String) {
         this(Exception(err))
@@ -122,17 +122,17 @@ public class yaml_error <: Exception & ToString {
     /**
      * The Function is getMessage
      *
-     * @since 0.30.4
+     * @since 0.32.5
      */
-    public override func getMessage() {
-        this.err.getMessage()
+    public func getMessage() {
+        this.err.message
     }
 
     /**
      * The Function is toString
      *
      * @return Type of String
-     * @since 0.30.4
+     * @since 0.32.5
      */
     public override func toString(): String {
         this.err.toString()

@@ -11,7 +11,7 @@ package common
 /**
  * The class is yaml_node_pair_t
  * @author changeden
- * @since 0.30.4
+ * @since 0.32.5
  */
 public class yaml_node_pair_t {
     var key: Int64 = 0

@@ -25,7 +25,7 @@ public enum yaml_event_type_t <: Hashable & ToString {
      * The Function is hashCode
      *
      * @return Type of Int64
-     * @since 0.30.4
+     * @since 0.32.5
      */
     public func hashCode(): Int64 {
         match (this) {
@@ -49,7 +49,7 @@ public enum yaml_event_type_t <: Hashable & ToString {
      * @param b of yaml_event_type_t
      *
      * @return Type of Bool
-     * @since 0.30.4
+     * @since 0.32.5
      */
     public operator func ==(b: yaml_event_type_t): Bool {
         eq(this, b)
@@ -61,7 +61,7 @@ public enum yaml_event_type_t <: Hashable & ToString {
      * @param b of yaml_event_type_t
      *
      * @return Type of Bool
-     * @since 0.30.4
+     * @since 0.32.5
      */
     public operator func !=(b: yaml_event_type_t): Bool {
         ne(this, b)
@@ -71,7 +71,7 @@ public enum yaml_event_type_t <: Hashable & ToString {
      * The Function is toString
      *
      * @return Type of String
-     * @since 0.30.4
+     * @since 0.32.5
      */
     public func toString(): String {
         match (this) {

@@ -54,9 +54,10 @@ main() {
         if (fs.canRead()) {
             var res = fs.readToEnd()
             fs.close()
-            println(String.fromUtf8(res))
             var jv = decode(res)
-            println(jv.toString())
+            if(jv.toString().size == 0) {
+                return -1
+            }
 
         } else {
             println("open fail")

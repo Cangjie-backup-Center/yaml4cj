@@ -88,6 +88,11 @@ main () {
 }
 ```
 
+执行结果
+
+```
+{"a":{"b":["c","d","e"]},"f":"ghi"}
+```
 ### 编码示例
 
 ```cangjie
@@ -102,4 +107,10 @@ main () {
     println(String.fromUtf8(data))
 }
 
+```
+执行结果
+
+```
+strKey: strValue
+intKey: 1008
 ```

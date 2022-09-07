@@ -2,6 +2,7 @@
 // EXEC: ./main
 
 from yaml import common.*
+from std import collection.*
 
 main() {
     let res1 = yaml_node_typeT.yaml_NO_NODE     
@@ -9,26 +10,29 @@ main() {
     let res3 = yaml_node_typeT.yaml_SEQUENCE_NODE                 
     let res4 = yaml_node_typeT.yaml_MAPPING_NODE 
     
-    println("yaml_NO_NODE.getCode(): ${res1.getCode()}")
-    println("yaml_SCALAR_NODE.getCode(): ${res2.getCode()}")
-    println("yaml_SEQUENCE_NODE.getCode(): ${res3.getCode()}")
-    println("yaml_MAPPING_NODE.getCode(): ${res4.getCode()}")
-
-    println("yaml_MAPPING_NODE.hashCode(): ${res1.hashCode()}")
-    
-
-    println(res1 != res2)
-    println(res1 == res2)
-
     let arr = yaml_node_typeT.getValues()
+    var resArr: ArrayList<Int64> = ArrayList<Int64>()
     for (i in arr) {
-        println("The element is ${i.getCode()}") 
+        resArr.append(i.getCode())
     }
 
     let ye1 = yaml_error(Exception("error"))
     let ye2 = yaml_error("this is error")
-    println(ye1.getMessage())
-    println(ye2.toString())
+
+    if(
+        res1.getCode() != 0 ||
+        res2.getCode() != 1 ||
+        res3.getCode() != 2 ||
+        res4.getCode() != 3 ||
+        res1.hashCode() != 7735157941695098723 ||
+        (res1 != res2) != true ||
+        (res1 == res2) != false ||
+        resArr.toString() != "[0, 1, 2, 3]" ||
+        ye1.getMessage() != "error" ||
+        ye2.toString() != "Exception: this is error"
+    ) {
+        return -1
+    }
     
     return 0
 }

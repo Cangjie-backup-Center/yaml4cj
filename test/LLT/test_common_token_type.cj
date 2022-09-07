@@ -30,34 +30,37 @@ main() {
     let r20 = yaml_token_type_t.yaml_TAG_TOKEN   
     let r21 = yaml_token_type_t.yaml_SCALAR_TOKEN  
 
-    println("${r0.toString()}: ${r0.hashCode()}")   
-    println("${r1.toString()}: ${r1.hashCode()}")   
-    println("${r2.toString()}: ${r2.hashCode()}")   
-    println("${r3.toString()}: ${r3.hashCode()}")   
-    println("${r4.toString()}: ${r4.hashCode()}")  
-    println("${r5.toString()}: ${r5.hashCode()}")  
-    println("${r6.toString()}: ${r6.hashCode()}")  
-    println("${r7.toString()}: ${r7.hashCode()}")  
-    println("${r8.toString()}: ${r8.hashCode()}")  
-    println("${r9.toString()}: ${r9.hashCode()}")  
-    println("${r10.toString()}: ${r10.hashCode()}")  
-    println("${r11.toString()}: ${r11.hashCode()}")  
-    println("${r12.toString()}: ${r12.hashCode()}")  
-    println("${r13.toString()}: ${r13.hashCode()}")  
-    println("${r14.toString()}: ${r14.hashCode()}")  
-    println("${r15.toString()}: ${r15.hashCode()}")  
-    println("${r16.toString()}: ${r16.hashCode()}")  
-    println("${r17.toString()}: ${r17.hashCode()}")  
-    println("${r18.toString()}: ${r18.hashCode()}")  
-    println("${r19.toString()}: ${r19.hashCode()}")  
-    println("${r20.toString()}: ${r20.hashCode()}")  
-    println("${r21.toString()}: ${r21.hashCode()}")
-
-    println(r3 == r3)   
-    println(r3 == r4)   
-    println(r3 != r4)   
-
     yaml_token_type_t.getValues()
+
+    if(
+        ((r0.toString() != "yaml_NO_TOKEN") && (r0.hashCode() != 7735159979539179959)) ||
+        ((r1.toString() != "yaml_STREAM_START_TOKEN") && (r1.hashCode() != 7735159979539180022)) ||
+        ((r2.toString() != "yaml_STREAM_END_TOKEN") && (r2.hashCode() != 7735159979539182380)) ||
+        ((r3.toString() != "yaml_VERSION_DIRECTIVE_TOKEN") && (r3.hashCode() != 7735159979539182445)) ||
+        ((r4.toString() != "yaml_TAG_DIRECTIVE_TOKEN") && (r4.hashCode() != 7735159979539182766)) ||
+        ((r5.toString() != "yaml_DOCUMENT_START_TOKEN") && (r5.hashCode() != 7735159979539182831)) ||
+        ((r6.toString() != "yaml_DOCUMENT_END_TOKEN") && (r6.hashCode() != 7735159979539182119)) ||
+        ((r7.toString() != "yaml_BLOCK_SEQUENCE_START_TOKEN") && (r7.hashCode() != 7735159979539182182)) ||
+        ((r8.toString() != "yaml_BLOCK_MAPPING_START_TOKEN") && (r8.hashCode() != 7735159979539182501)) ||
+        ((r9.toString() != "yaml_BLOCK_END_TOKEN") && (r9.hashCode() != 7735159979539182564)) ||
+        ((r10.toString() != "yaml_FLOW_SEQUENCE_START_TOKEN") && (r10.hashCode() != 7735158986444029650)) ||
+        ((r11.toString() != "yaml_FLOW_SEQUENCE_END_TOKEN") && (r11.hashCode() != 7735158986444027040)) ||
+        ((r12.toString() != "yaml_FLOW_MAPPING_START_TOKEN") && (r12.hashCode() != 7735158986444027233)) ||
+        ((r13.toString() != "yaml_FLOW_MAPPING_END_TOKEN") && (r13.hashCode() != 7735158986444027170)) ||
+        ((r14.toString() != "yaml_BLOCK_ENTRY_TOKEN") && (r14.hashCode() != 7735158986444027363)) ||
+        ((r15.toString() != "yaml_FLOW_ENTRY_TOKEN") && (r15.hashCode() != 7735158986444027811)) ||
+        ((r16.toString() != "yaml_KEY_TOKEN") && (r16.hashCode() != 7735158986444026978)) ||
+        ((r17.toString() != "yaml_VALUE_TOKEN") && (r17.hashCode() != 7735158986444026913)) ||
+        ((r18.toString() != "yaml_ALIAS_TOKEN") && (r18.hashCode() != 7735158986444027104)) ||
+        ((r19.toString() != "yaml_ANCHOR_TOKEN") && (r19.hashCode() != 7735158986444026538)) ||
+        ((r20.toString() != "yaml_TAG_TOKEN") && (r20.hashCode() != 7735158986444017080)) ||
+        ((r21.toString() != "yaml_SCALAR_TOKEN") && (r21.hashCode() != 7735158986444017145)) ||
+        (r3 == r3) != true ||
+        (r3 == r4) != false ||
+        (r3 != r4) != true
+    ) {
+        return -1
+    }
 
     return 0
 }

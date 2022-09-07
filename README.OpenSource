@@ -1,0 +1,11 @@
+[
+    {
+        "Name": " yaml ",
+        "License": " Apache License ",
+        "License File": " LICENSE ",
+        "Version Number": " 2.0 ",
+        "Owner": " Kirill Simonov "
+        "Upstream URL": " https://github.com/go-yaml/yaml/blob/v2 ",
+        "Description": " Encode and decode YAML values "
+    }
+]

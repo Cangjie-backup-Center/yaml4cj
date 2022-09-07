@@ -16,21 +16,23 @@ main() {
     let res10 = yaml_event_type_t.yaml_MAPPING_START_EVENT             
     let res11 = yaml_event_type_t.yaml_MAPPING_END_EVENT      
     
-    println("${res1.toString()}.hashCode(): ${res1.hashCode()}")
-    println("${res2.toString()}.hashCode(): ${res2.hashCode()}")
-    println("${res3.toString()}.hashCode(): ${res3.hashCode()}")
-    println("${res4.toString()}.hashCode(): ${res4.hashCode()}")
-    println("${res5.toString()}.hashCode(): ${res5.hashCode()}")
-    println("${res6.toString()}.hashCode(): ${res6.hashCode()}")
-    println("${res7.toString()}.hashCode(): ${res7.hashCode()}")
-    println("${res8.toString()}.hashCode(): ${res8.hashCode()}")
-    println("${res9.toString()}.hashCode(): ${res9.hashCode()}")
-    println("${res10.toString()}.hashCode(): ${res10.hashCode()}")
-    println("${res11.toString()}.hashCode(): ${res11.hashCode()}")
-    
-
-    println(res1 != res2)
-    println(res1 == res2)
+    if(
+        ((res1.toString() != "yaml_NO_EVENT") && (res1.hashCode() != 0)) || 
+        ((res2.toString() != "yaml_STREAM_START_EVENT") && (res2.hashCode() != 1)) || 
+        ((res3.toString() != "yaml_STREAM_END_EVENT") && (res3.hashCode() != 2)) || 
+        ((res4.toString() != "yaml_DOCUMENT_START_EVENT") && (res4.hashCode() != 3)) || 
+        ((res5.toString() != "yaml_DOCUMENT_END_EVENT") && (res5.hashCode() != 4)) || 
+        ((res6.toString() != "yaml_ALIAS_EVENT") && (res6.hashCode() != 5)) || 
+        ((res7.toString() != "yaml_SCALAR_EVENT") && (res7.hashCode() != 6)) || 
+        ((res8.toString() != "yaml_SEQUENCE_START_EVENT") && (res8.hashCode() != 7)) || 
+        ((res9.toString() != "yaml_SEQUENCE_END_EVENT") && (res9.hashCode() != 8)) || 
+        ((res10.toString() != "yaml_MAPPING_START_EVENT") && (res10.hashCode() != 9)) || 
+        ((res11.toString() != "yaml_MAPPING_END_EVENT") && (res11.hashCode() != 10)) ||
+        (res1 != res2) != true ||
+        (res1 == res2) != false
+    ) {
+        return -1
+    }
     
     return 0
 }

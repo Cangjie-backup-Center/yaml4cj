@@ -5,7 +5,7 @@
 <p align="center">
 <img alt="" src="https://img.shields.io/badge/release-v0.0.1-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/build-pass-brightgreen" style="display: inline-block;" />
-<img alt="" src="https://img.shields.io/badge/cjc-v0.30.4-brightgreen" style="display: inline-block;" />
+<img alt="" src="https://img.shields.io/badge/cjc-v0.32.5-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/cjcov-74%25-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/project-open-brightgreen" style="display: inline-block;" />
 </p>
@@ -94,19 +94,21 @@ yaml 包使 cangjie 程序能够轻松地编码和解码 YAML 值，可以快速
 
 ### 主要函数说明
 
-```cangjie
-public func decode(data: Array<UInt8>): JsonValue
-public func decode(data: Array<UInt8>, strict: Bool): JsonValue
-public func encode(input: JsonValue): Array<UInt8>
-```
+详情见[API](./doc/api.md)
 
 ## <img alt="" src="./doc/assets/readme-icon-compile.png" style="display: inline-block;" width=3%/> 编译运行
 
 ### 编译
 
-```shell
-cpm update
-cpm build
+引入 testJekins 包,保持原目录结构
+
+地址：https://gitee.com/HW-PLLab/testJekins 将 src 下 ci_test 放入 yaml 根目录下
+
+```
+git clone https://gitee.com/HW-PLLab/testJekins
+apt-get install python3
+python3 ci_test/main.py build
+python3 ci_test/main.py test
 ```
 
 ### 示例
@@ -114,6 +116,9 @@ cpm build
 yaml 解码示例
 
 ```cangjie
+// DEPENDENCE: test_all.yaml
+// EXEC: cjc %import-path %L %l %f
+// EXEC: ./main
 from yaml import yaml.*
 from std import os.posix.*
 from std import io.*
@@ -121,9 +126,9 @@ from std import io.*
 main() {
     var path: String = getcwd()
     let pathname: String = "${path}/test_all.yaml"
-    var fs: FileStream = FileStream(pathname)
-    if (fs.openFile()) {
-        var res: Array<UInt8> = fs.readAllBytes()
+    var fs: File = File(pathname, ReadWrite, OpenOrCreate)
+    if (fs.canRead()) {
+        var res: Array<UInt8> = fs.readToEnd()
         fs.close()
         var jv = decode(res)
         println("---解码后---${jv.toString()}")
@@ -132,17 +137,19 @@ main() {
     }
     return 0
 }
-
 ```
 执行结果如下：
 
 ```shell
----解码后---{"username":"xiaoming","password":123456,"info":"配置","NAME_PSW":{"name":"xiaoming","password":123456},"list":["Ruby","Perl","Python"],"lists":[10,20,[100,200],10,20,{"name":"tom","password":123456}],"name":"TOM","info1":[10,20,30],"info2":"HELLO word","info3":"HELLO\nwoord","name1":"tom","name2":"tom","DATA":"conf.yaml"}
+---解码后---{"username":"xiaoming","password":123456,"info":"配置","NAME_PSW":{"name":"xiaoming","password":123456},"list":["Ruby","Perl","Python"],"lists":[10,20,[100,200],10,20,{"name":"tom","password":123456}],"name":"TOM","info1":[10,20,30],"info2":"HELLO word","info3":"HELLO\nwoord","name1":"tom","name2":"tom","DATA":"conf.yaml","key":"a b c"}
 ```
 
 yaml 编码示例
 
 ```cangjie
+// DEPENDENCE: test_all.json
+// EXEC: cjc %import-path %L %l %f
+// EXEC: ./main
 from yaml import yaml.*
 from std import os.posix.*
 from std import io.*
@@ -151,9 +158,9 @@ from encoding import json.*
 main() {
     var path: String = getcwd()
     let pathname: String = "${path}/test_all.json"
-    var fs: FileStream = FileStream(pathname)
-    if (fs.openFile()) {
-        var res: String = fs.readAllText()
+    var fs: File = File(pathname, ReadWrite, OpenOrCreate)
+    if (fs.canRead()) {
+        var res: String = String.fromUtf8(fs.readToEnd())
         fs.close()
         var encodeRes: Array<UInt8> = encode(JsonValue.fromStr(res))
         var decodeRes: String = decode(encodeRes).toString()
@@ -166,7 +173,6 @@ main() {
     }
     return 0
 }
-
 ```
 执行结果如下：
 

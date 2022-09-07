@@ -22,29 +22,32 @@ main() {
     let res16 = yaml_emitter_state_t.yaml_EMIT_BLOCK_MAPPING_SIMPLE_VALUE_STATE          
     let res17 = yaml_emitter_state_t.yaml_EMIT_BLOCK_MAPPING_VALUE_STATE            
     let res18 = yaml_emitter_state_t.yaml_EMIT_END_STATE          
-    
-    println("${res1.toString()}.hashCode(): ${res1.hashCode()}")
-    println("${res2.toString()}.hashCode(): ${res2.hashCode()}")
-    println("${res3.toString()}.hashCode(): ${res3.hashCode()}")
-    println("${res4.toString()}.hashCode(): ${res4.hashCode()}")
-    println("${res5.toString()}.hashCode(): ${res5.hashCode()}")
-    println("${res6.toString()}.hashCode(): ${res6.hashCode()}")
-    println("${res7.toString()}.hashCode(): ${res7.hashCode()}")
-    println("${res8.toString()}.hashCode(): ${res8.hashCode()}")
-    println("${res9.toString()}.hashCode(): ${res9.hashCode()}")
-    println("${res10.toString()}.hashCode(): ${res10.hashCode()}")
-    println("${res11.toString()}.hashCode(): ${res11.hashCode()}")
-    println("${res12.toString()}.hashCode(): ${res12.hashCode()}")
-    println("${res13.toString()}.hashCode(): ${res13.hashCode()}")
-    println("${res14.toString()}.hashCode(): ${res14.hashCode()}")
-    println("${res15.toString()}.hashCode(): ${res15.hashCode()}")
-    println("${res16.toString()}.hashCode(): ${res16.hashCode()}")
-    println("${res17.toString()}.hashCode(): ${res17.hashCode()}")
-    println("${res18.toString()}.hashCode(): ${res18.hashCode()}")
-    
+     
     var e = yaml_event_type_t.yaml_NO_EVENT 
-    println(res1 != e)
-    println(res1 == e)
-    
+  
+    if(
+       ( (res1.toString() != "yaml_EMIT_STREAM_START_STATE") && (res1.hashCode() != 0)) ||
+        ((res2.toString() != "yaml_EMIT_FIRST_DOCUMENT_START_STATE.hashCode") && (res2.hashCode() != 1)) ||
+        ((res3.toString() != "yaml_EMIT_DOCUMENT_START_STATE") && (res3.hashCode() != 2)) ||
+        ((res4.toString() != "yaml_EMIT_DOCUMENT_CONTENT_STATE") && (res4.hashCode() != 3)) ||
+        ((res5.toString() != "yaml_EMIT_DOCUMENT_END_STATE") && (res5.hashCode() != 4)) ||
+        ((res6.toString() != "yaml_EMIT_FLOW_SEQUENCE_FIRST_ITEM_STATE") && (res6.hashCode() != 5)) ||
+        ((res7.toString() != "yaml_EMIT_FLOW_SEQUENCE_ITEM_STATE") && (res7.hashCode() != 6)) ||
+        ((res8.toString() != "yaml_EMIT_FLOW_MAPPING_FIRST_KEY_STATE") && (res8.hashCode() != 7)) ||
+        ((res9.toString() != "yaml_EMIT_FLOW_MAPPING_KEY_STATE") && (res9.hashCode() != 8)) ||
+        ((res10.toString() != "yaml_EMIT_FLOW_MAPPING_SIMPLE_VALUE_STATE") && (res10.hashCode() != 9)) ||
+        ((res11.toString() != "yaml_EMIT_FLOW_MAPPING_VALUE_STATE") && (res11.hashCode() != 10)) ||
+        ((res12.toString() != "yaml_EMIT_BLOCK_SEQUENCE_FIRST_ITEM_STATE") && (res12.hashCode() != 11)) ||
+        ((res13.toString() != "yaml_EMIT_BLOCK_SEQUENCE_ITEM_STATE") && (res13.hashCode() != 12)) ||
+        ((res14.toString() != "yaml_EMIT_BLOCK_MAPPING_FIRST_KEY_STATE") && (res14.hashCode() != 13)) ||
+        ((res15.toString() != "yaml_EMIT_BLOCK_MAPPING_KEY_STATE.hashCode") && (res15.hashCode() != 14)) ||
+        ((res16.toString() != "yaml_EMIT_BLOCK_MAPPING_SIMPLE_VALUE_STATE") && (res16.hashCode() != 15)) ||
+        ((res17.toString() != "yaml_EMIT_BLOCK_MAPPING_VALUE_STATE") && (res17.hashCode() != 16)) ||
+        ((res18.toString() != "yaml_MAPPING_END_EVENT") && (res18.hashCode() != 17)) ||
+        (res1 != e) != false ||
+        (res1 == e) != true
+    ) {
+        return -1
+    }
     return 0
 }

@@ -21,7 +21,9 @@ main() {
             var res = fs.readToEnd()
             fs.close()
             var jv = decode(res)
-            println(jv.toString())
+            if(jv.toString().size == 0) {
+                return -1
+            }
 
         } else {
             println("open fail")

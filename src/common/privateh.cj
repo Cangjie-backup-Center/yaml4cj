@@ -151,15 +151,7 @@ public func is_hex(b: ArrayList<UInt8>, i: Int64): Bool {
  */
 @overflowWrapping
 public func as_hex(b: Array<UInt8>, i: Int64): Int64 {
-    let bi = b[i]
-    let bc = Char(UInt32(bi))
-    if (bc >= 'A' && bc <= 'F') {
-        Int64(UInt32(bi) - UInt32('A') + 10)
-    } else if (bc >= 'a' && bc <= 'f') {
-        Int64(UInt32(bi) - UInt32('a') + 10)
-    } else {
-        Int64(UInt32(bi) - UInt32('0'))
-    }
+    as_hex(b[i])
 }
 
 /**
@@ -173,7 +165,11 @@ public func as_hex(b: Array<UInt8>, i: Int64): Int64 {
  */
 @overflowWrapping
 public func as_hex(b: ArrayList<UInt8>, i: Int64): Int64 {
-    let bi = b[i]
+    as_hex(b[i])
+}
+
+@overflowWrapping
+public func as_hex(bi:UInt8): Int64 {
     let bc = Char(UInt32(bi))
     if (bc >= 'A' && bc <= 'F') {
         Int64(UInt32(bi) - UInt32('A') + 10)

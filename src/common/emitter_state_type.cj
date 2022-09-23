@@ -65,7 +65,7 @@ public enum yaml_emitter_state_t<: Hashable & ToString {
      * @return Type of Bool
      * @since 0.30.4
      */
-    public operator func ==(b: yaml_event_type_t): Bool {
+    public operator func ==(b: yaml_emitter_state_t): Bool {
         eq(this, b)
     }
 
@@ -77,7 +77,7 @@ public enum yaml_emitter_state_t<: Hashable & ToString {
      * @return Type of Bool
      * @since 0.30.4
      */
-    public operator func !=(b: yaml_event_type_t): Bool {
+    public operator func !=(b: yaml_emitter_state_t): Bool {
         ne(this, b)
     }
 

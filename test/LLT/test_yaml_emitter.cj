@@ -6,7 +6,7 @@
 // EXEC: ./main
 from yaml import yaml.*
 from std import os.posix.*
-from std import io.*
+from std import fs.*
 from std import collection.*
 from encoding import json.*
 
@@ -20,7 +20,7 @@ main() {
     ]
 
     for (i in 0..arr.size) {
-        var fs: File = File(arr[i], ReadWrite, OpenOrCreate)
+        var fs: File = File(arr[i], Open(true, true))
         if (fs.canRead()) {
             var res: String = String.fromUtf8(fs.readToEnd())
             fs.close()

@@ -5,7 +5,7 @@
 from yaml import yaml.*
 from std import os.posix.*
 from std import collection.*
-from std import io.*
+from std import fs.*
 from encoding import json.*
 
 //public func decode(data: Array<UInt8>): JsonValue
@@ -14,7 +14,7 @@ from encoding import json.*
 main() {
     var path: String = getcwd()
     let pathname: String = "${path}/test_other_encode.json"
-    var fs: File = File(pathname, ReadWrite, OpenOrCreate)
+    var fs: File = File(pathname, Open(true, true))
     if (fs.canRead()) {
         var res: String = String.fromUtf8(fs.readToEnd())
         fs.close()

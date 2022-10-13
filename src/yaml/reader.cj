@@ -285,28 +285,25 @@ func yaml_parser_update_buffer_inner(parser: yaml_parser_t, buffer_len_box: Box<
 }
 
 func yaml_parser_update_buffer(parser: yaml_parser_t, length: Int64): Bool {
-    match (parser.read_handler) {
-        case None => throw Exception("read handler must be set")
-        case _ => ()
+    if (let None = parser.read_handler) {
+        throw Exception("read handler must be set")
     }
 
     if (parser.unread >= length) {
         return true
     }
 
-    if (parser.encoding == yaml_ANY_ENCODING) {
-        if (!yaml_parser_determine_encoding(parser)) {
-            return false
-        }
+    if (parser.encoding == yaml_ANY_ENCODING && !yaml_parser_determine_encoding(parser)) {
+        return false
     }
 
-    var buffer_len = parser.buffer.size
-    if (parser.buffer_pos > 0 && parser.buffer_pos < buffer_len) {
-        copy(parser.buffer_temp, parser.buffer_temp, srcStart: parser.buffer_pos, srcEnd: buffer_len)
-        buffer_len -= parser.buffer_pos
+    var buffer_len = Box<Int64>(parser.buffer.size)
+    if (parser.buffer_pos > 0 && parser.buffer_pos < buffer_len.value) {
+        copy(parser.buffer_temp, parser.buffer_temp, srcStart: parser.buffer_pos, srcEnd: buffer_len.value)
+        buffer_len.value -= parser.buffer_pos
         parser.buffer_pos = 0
-    } else if (parser.buffer_pos == buffer_len) {
-        buffer_len = 0
+    } else if (parser.buffer_pos == buffer_len.value) {
+        buffer_len.value = 0
         parser.buffer_pos = 0
     }
     if (parser.buffer_temp.size >= input_buffer_size) {
@@ -320,35 +317,30 @@ func yaml_parser_update_buffer(parser: yaml_parser_t, length: Int64): Bool {
 
     var first = true
 
-    let buffer_len_box = Box<Int64>(buffer_len)
     while (parser.unread < length) {
-        if (!first || parser.raw_buffer_pos == parser.raw_buffer.size) {
-            if (!yaml_parser_update_raw_buffer(parser)) {
-                parser.buffer = parser.buffer[0..buffer_len]
-                return false
-            }
+        if (!first || parser.raw_buffer_pos == parser.raw_buffer.size && !yaml_parser_update_raw_buffer(parser)) {
+            parser.buffer = parser.buffer[0..buffer_len.value]
+            return false
         }
 
         first = false
 
-        match (yaml_parser_update_buffer_inner(parser, buffer_len_box)) {
-            case Some(b) => return b
-            case _ => ()
+        if (let Some(b) = yaml_parser_update_buffer_inner(parser, buffer_len)) {
+            return b
         }
-        buffer_len = buffer_len_box.value
 
         if (parser.eof) {
-            parser.buffer[buffer_len] = 0
-            buffer_len++
+            parser.buffer[buffer_len.value] = 0
+            buffer_len.value++
             parser.unread++
             break
         }
     }
 
-    while (buffer_len < length) {
-        parser.buffer[buffer_len] = 0
-        buffer_len++
+    while (buffer_len.value < length) {
+        parser.buffer[buffer_len.value] = 0
+        buffer_len.value++
     }
-    parser.buffer = parser.buffer[0..buffer_len]
+    parser.buffer = parser.buffer[0..buffer_len.value]
     true
 }

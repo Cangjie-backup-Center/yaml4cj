@@ -4,7 +4,7 @@
 from yaml import common.*
 from std import os.posix.*
 from std import collection.*
-from std import io.*
+from std import fs.*
 
 
 main() {

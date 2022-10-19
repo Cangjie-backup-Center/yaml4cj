@@ -98,6 +98,23 @@ public func min(x: Int64, y: Int64): Int64 {
     }
 }
 
+public interface Indexable<T> {
+    operator func [](idx: Int64): T
+    operator func [](idx: Int64, value!: T): Unit
+
+    func length(): Int64
+}
+extend Array<T> <: Indexable<T> {
+    public func length(): Int64 {
+        this.size
+    }
+}
+extend ArrayList<T> <: Indexable<T> {
+    public func length(): Int64 {
+        this.size
+    }
+}
+
 /**
  * The Function is copy<T>
  *
@@ -112,98 +129,14 @@ public func min(x: Int64, y: Int64): Int64 {
  * @since 0.30.4
  */
 public func copy<T>(
-    dst: Array<T>,
-    src: Array<T>,
+    dst: Indexable<T>,
+    src: Indexable<T>,
     dstStart!: Int64 = 0,
-    dstEnd!: Int64 = dst.size,
+    dstEnd!: Int64 = dst.length(),
     srcStart!: Int64 = 0,
-    srcEnd!: Int64 = src.size
+    srcEnd!: Int64 = src.length()
 ): Int64 {
-    let n = min(min(dst.size, dstEnd - dstStart), min(src.size, srcEnd - srcStart))
-    for (i in 0..n) {
-        dst[i + dstStart] = src[i + srcStart]
-    }
-    n
-}
-
-/**
- * The Function is copy<T>
- *
- * @param dst of ArrayList<T>
- * @param src of ArrayList<T>
- * @param dstStart of Int64, and the Default value is 0
- * @param dstEnd of Int64, and the Default value is dst.size
- * @param srcStart of Int64, and the Default value is 0
- * @param srcEnd of Int64, and the Default value is src.size
- *
- * @return Type of Int64
- * @since 0.30.4
- */
-public func copy<T>(
-    dst: ArrayList<T>,
-    src: ArrayList<T>,
-    dstStart!: Int64 = 0,
-    dstEnd!: Int64 = dst.size,
-    srcStart!: Int64 = 0,
-    srcEnd!: Int64 = src.size
-): Int64 {
-    let n = min(min(dst.size, dstEnd - dstStart), min(src.size, srcEnd - srcStart))
-    for (i in 0..n) {
-        dst[i + dstStart] = src[i + srcStart]
-    }
-    n
-}
-
-/**
- * The Function is copy<T>
- *
- * @param dst of ArrayList<T>
- * @param src of Array<T>
- * @param dstStart of Int64, and the Default value is 0
- * @param dstEnd of Int64, and the Default value is dst.size
- * @param srcStart of Int64, and the Default value is 0
- * @param srcEnd of Int64, and the Default value is src.size
- *
- * @return Type of Int64
- * @since 0.30.4
- */
-public func copy<T>(
-    dst: ArrayList<T>,
-    src: Array<T>,
-    dstStart!: Int64 = 0,
-    dstEnd!: Int64 = dst.size,
-    srcStart!: Int64 = 0,
-    srcEnd!: Int64 = src.size
-): Int64 {
-    let n = min(min(dst.size, dstEnd - dstStart), min(src.size, srcEnd - srcStart))
-    for (i in 0..n) {
-        dst[i + dstStart] = src[i + srcStart]
-    }
-    n
-}
-
-/**
- * The Function is copy<T>
- *
- * @param dst of Array<T>
- * @param src of ArrayList<T>
- * @param dstStart of Int64, and the Default value is 0
- * @param dstEnd of Int64, and the Default value is dst.size
- * @param srcStart of Int64, and the Default value is 0
- * @param srcEnd of Int64, and the Default value is src.size
- *
- * @return Type of Int64
- * @since 0.30.4
- */
-public func copy<T>(
-    dst: Array<T>,
-    src: ArrayList<T>,
-    dstStart!: Int64 = 0,
-    dstEnd!: Int64 = dst.size,
-    srcStart!: Int64 = 0,
-    srcEnd!: Int64 = src.size
-): Int64 {
-    let n = min(min(dst.size, dstEnd - dstStart), min(src.size, srcEnd - srcStart))
+    let n = min(min(dst.length(), dstEnd - dstStart), min(src.length(), srcEnd - srcStart))
     for (i in 0..n) {
         dst[i + dstStart] = src[i + srcStart]
     }

@@ -1,5 +1,5 @@
 {
-  "cjc_version": "0.32.5",
+  "cjc_version": "0.33.3",
   "organization": "changeden",
   "name": "yaml",
   "description": "YAML解析工具",

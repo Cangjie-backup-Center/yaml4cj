@@ -186,7 +186,7 @@ class Encoder {
         must(ok0)
         emit()
         for (i in 0..input.size()) {
-            encodeValue("", input.get(i))
+            encodeValue("", input[i])
         }
         let (eve1, ok1) = yaml_sequence_end_event_initialize()
         this.event = eve1

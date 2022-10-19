@@ -23,7 +23,7 @@ main() {
     let res17 = yaml_emitter_state_t.yaml_EMIT_BLOCK_MAPPING_VALUE_STATE            
     let res18 = yaml_emitter_state_t.yaml_EMIT_END_STATE          
      
-    var e = yaml_event_type_t.yaml_NO_EVENT 
+    var e = yaml_emitter_state_t.yaml_EMIT_STREAM_START_STATE 
   
     if(
        ( (res1.toString() != "yaml_EMIT_STREAM_START_STATE") && (res1.hashCode() != 0)) ||

@@ -11,12 +11,12 @@ package yaml
 import common.*
 
 enum node_type <: ToString {
-    zero_node |
-    document_node |
-    mapping_node |
-    sequence_node |
-    scalar_node |
-    alias_node
+    | zero_node
+    | document_node
+    | mapping_node
+    | sequence_node
+    | scalar_node
+    | alias_node
 
     func getCode(): Int64 {
         match (this) {
@@ -340,7 +340,6 @@ class Node <: ToString & Hashable & Equatable<Node> {
     public operator func !=(rhs: Node): Bool {
         hashCode() != rhs.hashCode()
     }
-    
 }
 
 func peek_token(parser: yaml_parser_t): ?yaml_token_t {
@@ -380,7 +379,7 @@ func yaml_parser_set_parser_error_context(
     false
 }
 
-func yaml_parser_parse(parser: yaml_parser_t): (yaml_event_t,Bool) {
+func yaml_parser_parse(parser: yaml_parser_t): (yaml_event_t, Bool) {
     let event = yaml_event_t()
     if (parser.stream_end_produced || parser.error != yaml_NO_ERROR || parser.state == yaml_PARSE_END_STATE) {
         return (yaml_event_t(), true)
@@ -388,7 +387,7 @@ func yaml_parser_parse(parser: yaml_parser_t): (yaml_event_t,Bool) {
     yaml_parser_state_machine(parser, event)
 }
 
-func yaml_parser_state_machine(parser: yaml_parser_t, event: yaml_event_t): (yaml_event_t,Bool) {
+func yaml_parser_state_machine(parser: yaml_parser_t, event: yaml_event_t): (yaml_event_t, Bool) {
     // println("parser.state=${parser.state} ${event.typ}")
     match (parser.state) {
         case yaml_PARSE_STREAM_START_STATE => yaml_parser_parse_stream_start(parser, event)
@@ -407,12 +406,12 @@ func yaml_parser_state_machine(parser: yaml_parser_t, event: yaml_event_t): (yam
         case yaml_PARSE_BLOCK_MAPPING_VALUE_STATE => yaml_parser_parse_block_mapping_value(parser, event)
         case yaml_PARSE_FLOW_SEQUENCE_FIRST_ENTRY_STATE => yaml_parser_parse_flow_sequence_entry(parser, event, true)
         case yaml_PARSE_FLOW_SEQUENCE_ENTRY_STATE => yaml_parser_parse_flow_sequence_entry(parser, event, false)
-        case yaml_PARSE_FLOW_SEQUENCE_ENTRY_MAPPING_KEY_STATE =>
-            yaml_parser_parse_flow_sequence_entry_mapping_key(parser, event)
-        case yaml_PARSE_FLOW_SEQUENCE_ENTRY_MAPPING_VALUE_STATE => yaml_parser_parse_flow_sequence_entry_mapping_value(
+        case yaml_PARSE_FLOW_SEQUENCE_ENTRY_MAPPING_KEY_STATE => yaml_parser_parse_flow_sequence_entry_mapping_key(
                 parser, event)
-        case yaml_PARSE_FLOW_SEQUENCE_ENTRY_MAPPING_END_STATE =>
-            yaml_parser_parse_flow_sequence_entry_mapping_end(parser, event)
+        case yaml_PARSE_FLOW_SEQUENCE_ENTRY_MAPPING_VALUE_STATE =>
+            yaml_parser_parse_flow_sequence_entry_mapping_value(parser, event)
+        case yaml_PARSE_FLOW_SEQUENCE_ENTRY_MAPPING_END_STATE => yaml_parser_parse_flow_sequence_entry_mapping_end(
+                parser, event)
         case yaml_PARSE_FLOW_MAPPING_FIRST_KEY_STATE => yaml_parser_parse_flow_mapping_key(parser, event, true)
         case yaml_PARSE_FLOW_MAPPING_KEY_STATE => yaml_parser_parse_flow_mapping_key(parser, event, false)
         case yaml_PARSE_FLOW_MAPPING_VALUE_STATE => yaml_parser_parse_flow_mapping_value(parser, event, false)
@@ -421,7 +420,7 @@ func yaml_parser_state_machine(parser: yaml_parser_t, event: yaml_event_t): (yam
     }
 }
 
-func yaml_parser_parse_stream_start(parser: yaml_parser_t, event: yaml_event_t): (yaml_event_t,Bool) {
+func yaml_parser_parse_stream_start(parser: yaml_parser_t, event: yaml_event_t): (yaml_event_t, Bool) {
     match (peek_token(parser)) {
         case None => (event, false)
         case Some(token) =>
@@ -443,7 +442,7 @@ func yaml_parser_parse_stream_start(parser: yaml_parser_t, event: yaml_event_t):
     }
 }
 
-func yaml_parser_parse_document_start(parser: yaml_parser_t, oevent: yaml_event_t, implicit: Bool): (yaml_event_t,Bool) {
+func yaml_parser_parse_document_start(parser: yaml_parser_t, oevent: yaml_event_t, implicit: Bool): (yaml_event_t, Bool) {
     var event = oevent
     match (peek_token(parser)) {
         case None => (event, false)
@@ -525,7 +524,7 @@ let default_tag_directives: Array<yaml_tag_directive_t> = [
     )
 ]
 
-func yaml_parser_process_directives(parser: yaml_parser_t): (?yaml_version_directive_t,ArrayList<yaml_tag_directive_t>,
+func yaml_parser_process_directives(parser: yaml_parser_t): (?yaml_version_directive_t, ArrayList<yaml_tag_directive_t>, 
     Bool) {
     var version_directive: ?yaml_version_directive_t = None
     let tag_directives = ArrayList<yaml_tag_directive_t>()
@@ -609,7 +608,7 @@ func yaml_parser_append_tag_directive(
     true
 }
 
-func yaml_parser_parse_document_content(parser: yaml_parser_t, event: yaml_event_t): (yaml_event_t,Bool) {
+func yaml_parser_parse_document_content(parser: yaml_parser_t, event: yaml_event_t): (yaml_event_t, Bool) {
     match (peek_token(parser)) {
         case None => (event, false)
         case Some(tok) =>
@@ -624,7 +623,7 @@ func yaml_parser_parse_document_content(parser: yaml_parser_t, event: yaml_event
     }
 }
 
-func yaml_parser_process_empty_scalar(mark: yaml_mark_t): (yaml_event_t,Bool) {
+func yaml_parser_process_empty_scalar(mark: yaml_mark_t): (yaml_event_t, Bool) {
     let event = yaml_event_t()
     event.typ = yaml_SCALAR_EVENT
     event.start_mark = mark
@@ -635,252 +634,278 @@ func yaml_parser_process_empty_scalar(mark: yaml_mark_t): (yaml_event_t,Bool) {
     (event, true)
 }
 
-func yaml_parser_parse_node(parser: yaml_parser_t, o_event: yaml_event_t, block: Bool, indentless_sequence: Bool): (yaml_event_t,
-    Bool) {
-    var event = o_event
-    match (peek_token(parser)) {
-        case None => return (event, false)
-        case Some(tok) =>
-            var token = tok
-            if (token.typ == yaml_ALIAS_TOKEN) {
-                parser.state = parser.states[parser.states.size - 1]
-                parser.states = parser.states[0..(parser.states.size - 1)]
-                event = yaml_event_t()
-
-                event.typ = yaml_ALIAS_EVENT
-                event.start_mark = token.start_mark
-                event.end_mark = token.end_mark
-                event.anchor = token.value
-
-                skip_token(parser)
-                return (event, true)
+func yaml_parser_parse_node_reslove_0(
+    parser: yaml_parser_t,
+    event: yaml_event_t,
+    tag: ArrayList<UInt8>,
+    tag_handle: Array<UInt8>,
+    tag_suffix_box: Box<Array<UInt8>>,
+    start_mark: yaml_mark_t,
+    tag_mark: yaml_mark_t
+): (?yaml_event_t, Bool) {
+    if (tag_handle.size == 0) {
+        tag.clear()
+        tag.appendAll(tag_suffix_box.value)
+        tag_suffix_box.value = []
+    } else {
+        let tag_handle_str = String.fromUtf8(tag_handle)
+        for (v in parser.tag_directives) {
+            if (tag_handle_str.equals(String.fromUtf8(v.handle))) {
+                tag.clear()
+                tag.appendAll(v.prefix)
+                tag.appendAll(tag_suffix_box.value)
+                break
             }
-
-            var start_mark = token.start_mark
-            var end_mark = token.start_mark
-
-            var tag_token = false
-            var tag_handle: Array<UInt8> = []
-            var tag_suffix: Array<UInt8> = []
-            var anchor: Array<UInt8> = []
-            var tag_mark = yaml_mark_t()
-
-            if (token.typ == yaml_ANCHOR_TOKEN) {
-                anchor = token.value
-                start_mark = token.start_mark
-                end_mark = token.end_mark
-                skip_token(parser)
-                match (peek_token(parser)) {
-                    case None => return (event, false)
-                    case Some(tok0) => token = tok0
-                }
-            }
-            if (token.typ == yaml_TAG_TOKEN) {
-                tag_token = true
-                tag_handle = token.value
-                tag_suffix = token.suffix
-                tag_mark = token.start_mark
-                end_mark = token.end_mark
-                skip_token(parser)
-                match (peek_token(parser)) {
-                    case None => return (event, false)
-                    case Some(tok1) => token = tok1
-                }
-            } else if (token.typ == yaml_TAG_TOKEN) {
-                tag_token = true
-                tag_handle = token.value
-                tag_suffix = token.suffix
-                start_mark = token.start_mark
-                tag_mark = token.start_mark
-                end_mark = token.end_mark
-                skip_token(parser)
-                match (peek_token(parser)) {
-                    case None => return (event, false)
-                    case Some(tok2) => token = tok2
-                }
-                if (token.typ == yaml_ANCHOR_TOKEN) {
-                    anchor = token.value
-                    end_mark = token.end_mark
-                    skip_token(parser)
-                    match (peek_token(parser)) {
-                        case None => return (event, false)
-                        case Some(tok3) => token = tok3
-                    }
-                }
-            }
-            let tag = ArrayList<UInt8>()
-            if (tag_token) {
-                if (tag_handle.size == 0) {
-                    tag.clear()
-                    tag.appendAll(tag_suffix)
-                    tag_suffix = []
-                } else {
-                    let tag_handle_str = String.fromUtf8(tag_handle)
-                    for (v in parser.tag_directives) {
-                        if (tag_handle_str.equals(String.fromUtf8(v.handle))) {
-                            tag.clear()
-                            tag.appendAll(v.prefix)
-                            tag.appendAll(tag_suffix)
-                            break
-                        }
-                    }
-                    if (tag.size == 0) {
-                        yaml_parser_set_parser_error_context(
-                            parser,
-                            "while parsing a node",
-                            start_mark,
-                            "found undefined tag handle",
-                            tag_mark
-                        )
-                        return (event, false)
-                    }
-                }
-            }
-
-            let implicit = tag.size == 0
-            if (indentless_sequence && token.typ == yaml_BLOCK_ENTRY_TOKEN) {
-                end_mark = token.end_mark
-                parser.state = yaml_PARSE_INDENTLESS_SEQUENCE_ENTRY_STATE
-                event = yaml_event_t()
-
-                event.typ = yaml_SEQUENCE_START_EVENT
-                event.start_mark = start_mark
-                event.end_mark = end_mark
-                event.anchor = anchor
-                event.tag = tag.toArray()
-                event.implicit = implicit
-                event.style = yaml_BLOCK_SEQUENCE_STYLE
-
-                return (event, true)
-            }
-
-            if (token.typ == yaml_SCALAR_TOKEN) {
-                var plain_implicit = false
-                var quoted_implicit = false
-                end_mark = token.end_mark
-                if ((tag.size == 0 && token.style == yaml_PLAIN_SCALAR_STYLE) || (tag.size == 1 && tag[0] == 0x21)) {
-                    plain_implicit = true
-                } else if (tag.size == 0) {
-                    quoted_implicit = true
-                }
-                parser.state = parser.states[parser.states.size - 1]
-                parser.states = parser.states[0..(parser.states.size - 1)]
-
-                event = yaml_event_t()
-
-                event.typ = yaml_SCALAR_EVENT
-                event.start_mark = start_mark
-                event.end_mark = end_mark
-                event.anchor = anchor
-                event.tag = tag.toArray()
-                event.value = token.value
-                event.implicit = plain_implicit
-                event.quoted_implicit = quoted_implicit
-                event.style = token.style
-
-                skip_token(parser)
-                return (event, true)
-            }
-
-            if (token.typ == yaml_FLOW_SEQUENCE_START_TOKEN) {
-                end_mark = token.end_mark
-                parser.state = yaml_PARSE_FLOW_SEQUENCE_FIRST_ENTRY_STATE
-                event = yaml_event_t()
-
-                event.typ = yaml_SEQUENCE_START_EVENT
-                event.start_mark = start_mark
-                event.end_mark = end_mark
-                event.anchor = anchor
-                event.tag = tag.toArray()
-                event.implicit = implicit
-                event.style = yaml_FLOW_SEQUENCE_STYLE
-
-                return (event, true)
-            }
-
-            if (token.typ == yaml_FLOW_MAPPING_START_TOKEN) {
-                end_mark = token.end_mark
-                parser.state = yaml_PARSE_FLOW_MAPPING_FIRST_KEY_STATE
-                event = yaml_event_t()
-
-                event.typ = yaml_MAPPING_START_EVENT
-                event.start_mark = start_mark
-                event.end_mark = end_mark
-                event.anchor = anchor
-                event.tag = tag.toArray()
-                event.implicit = implicit
-                event.style = yaml_FLOW_MAPPING_STYLE
-
-                return (event, true)
-            }
-
-            if (block && token.typ == yaml_BLOCK_SEQUENCE_START_TOKEN) {
-                end_mark = token.end_mark
-                parser.state = yaml_PARSE_BLOCK_SEQUENCE_FIRST_ENTRY_STATE
-                event = yaml_event_t()
-
-                event.typ = yaml_SEQUENCE_START_EVENT
-                event.start_mark = start_mark
-                event.end_mark = end_mark
-                event.anchor = anchor
-                event.tag = tag.toArray()
-                event.implicit = implicit
-                event.style = yaml_BLOCK_SEQUENCE_STYLE
-
-                return (event, true)
-            }
-
-            if (block && token.typ == yaml_BLOCK_MAPPING_START_TOKEN) {
-                end_mark = token.end_mark
-                parser.state = yaml_PARSE_BLOCK_MAPPING_FIRST_KEY_STATE
-                event = yaml_event_t()
-
-                event.typ = yaml_MAPPING_START_EVENT
-                event.start_mark = start_mark
-                event.end_mark = end_mark
-                event.anchor = anchor
-                event.tag = tag.toArray()
-                event.implicit = implicit
-                event.style = yaml_BLOCK_MAPPING_STYLE
-
-                return (event, true)
-            }
-
-            if (anchor.size > 0 || tag.size > 0) {
-                parser.state = parser.states[parser.states.size - 1]
-                parser.states = parser.states[0..(parser.states.size - 1)]
-
-                event = yaml_event_t()
-
-                event.typ = yaml_SCALAR_EVENT
-                event.start_mark = start_mark
-                event.end_mark = end_mark
-                event.anchor = anchor
-                event.tag = tag.toArray()
-                event.implicit = implicit
-                event.quoted_implicit = false
-                event.style = yaml_PLAIN_SCALAR_STYLE
-
-                return (event, true)
-            }
-
-            let context = if (block) {
-                "while parsing a block node"
-            } else {
-                "while parsing a flow node"
-            }
+        }
+        if (tag.size == 0) {
             yaml_parser_set_parser_error_context(
                 parser,
-                context,
+                "while parsing a node",
                 start_mark,
-                "did not find expected node content",
-                token.start_mark
+                "found undefined tag handle",
+                tag_mark
             )
-            (event, false)
+            return (event, false)
+        }
     }
+    (None, false)
 }
 
-func yaml_parser_parse_document_end(parser: yaml_parser_t, o_event: yaml_event_t): (yaml_event_t,Bool) {
+func yaml_parser_parse_node(parser: yaml_parser_t, o_event: yaml_event_t, block: Bool, indentless_sequence: Bool): (yaml_event_t, 
+    Bool) {
+    var event = o_event
+    if (let Some(tok) = peek_token(parser)) {
+        var token = tok
+        if (token.typ == yaml_ALIAS_TOKEN) {
+            parser.state = parser.states[parser.states.size - 1]
+            parser.states = parser.states[0..(parser.states.size - 1)]
+            event = yaml_event_t()
+
+            event.typ = yaml_ALIAS_EVENT
+            event.start_mark = token.start_mark
+            event.end_mark = token.end_mark
+            event.anchor = token.value
+
+            skip_token(parser)
+            return (event, true)
+        }
+
+        var start_mark = token.start_mark
+        var end_mark = token.start_mark
+
+        var tag_token = false
+        var tag_handle: Array<UInt8> = []
+        var tag_suffix: Array<UInt8> = []
+        var anchor: Array<UInt8> = []
+        var tag_mark = yaml_mark_t()
+
+        if (token.typ == yaml_ANCHOR_TOKEN) {
+            anchor = token.value
+            start_mark = token.start_mark
+            end_mark = token.end_mark
+            skip_token(parser)
+            if (let Some(tok) = peek_token(parser)) {
+                token = tok
+            } else {
+                return (event, false)
+            }
+        }
+        if (token.typ == yaml_TAG_TOKEN) {
+            tag_token = true
+            tag_handle = token.value
+            tag_suffix = token.suffix
+            tag_mark = token.start_mark
+            end_mark = token.end_mark
+            skip_token(parser)
+            if (let Some(tok) = peek_token(parser)) {
+                token = tok
+            } else {
+                return (event, false)
+            }
+        } else if (token.typ == yaml_TAG_TOKEN) {
+            tag_token = true
+            tag_handle = token.value
+            tag_suffix = token.suffix
+            start_mark = token.start_mark
+            tag_mark = token.start_mark
+            end_mark = token.end_mark
+            skip_token(parser)
+            if (let Some(tok) = peek_token(parser)) {
+                token = tok
+            } else {
+                return (event, false)
+            }
+            if (token.typ == yaml_ANCHOR_TOKEN) {
+                anchor = token.value
+                end_mark = token.end_mark
+                skip_token(parser)
+                if (let Some(tok) = peek_token(parser)) {
+                    token = tok
+                } else {
+                    return (event, false)
+                }
+            }
+        }
+        let tag = ArrayList<UInt8>()
+        if (tag_token) {
+            let tag_suffix_box = Box<Array<UInt8>>(tag_suffix)
+            if (let (Some(e), ok) = yaml_parser_parse_node_reslove_0(
+                parser,
+                event,
+                tag,
+                tag_handle,
+                tag_suffix_box,
+                start_mark,
+                tag_mark
+            )) {
+                return (e, ok)
+            }
+            tag_suffix = tag_suffix_box.value
+        }
+
+        let implicit = tag.size == 0
+        if (indentless_sequence && token.typ == yaml_BLOCK_ENTRY_TOKEN) {
+            end_mark = token.end_mark
+            parser.state = yaml_PARSE_INDENTLESS_SEQUENCE_ENTRY_STATE
+            event = yaml_event_t()
+
+            event.typ = yaml_SEQUENCE_START_EVENT
+            event.start_mark = start_mark
+            event.end_mark = end_mark
+            event.anchor = anchor
+            event.tag = tag.toArray()
+            event.implicit = implicit
+            event.style = yaml_BLOCK_SEQUENCE_STYLE
+
+            return (event, true)
+        }
+
+        if (token.typ == yaml_SCALAR_TOKEN) {
+            var plain_implicit = false
+            var quoted_implicit = false
+            end_mark = token.end_mark
+            if ((tag.size == 0 && token.style == yaml_PLAIN_SCALAR_STYLE) || (tag.size == 1 && tag[0] == 0x21)) {
+                plain_implicit = true
+            } else if (tag.size == 0) {
+                quoted_implicit = true
+            }
+            parser.state = parser.states[parser.states.size - 1]
+            parser.states = parser.states[0..(parser.states.size - 1)]
+
+            event = yaml_event_t()
+
+            event.typ = yaml_SCALAR_EVENT
+            event.start_mark = start_mark
+            event.end_mark = end_mark
+            event.anchor = anchor
+            event.tag = tag.toArray()
+            event.value = token.value
+            event.implicit = plain_implicit
+            event.quoted_implicit = quoted_implicit
+            event.style = token.style
+
+            skip_token(parser)
+            return (event, true)
+        }
+
+        if (token.typ == yaml_FLOW_SEQUENCE_START_TOKEN) {
+            end_mark = token.end_mark
+            parser.state = yaml_PARSE_FLOW_SEQUENCE_FIRST_ENTRY_STATE
+            event = yaml_event_t()
+
+            event.typ = yaml_SEQUENCE_START_EVENT
+            event.start_mark = start_mark
+            event.end_mark = end_mark
+            event.anchor = anchor
+            event.tag = tag.toArray()
+            event.implicit = implicit
+            event.style = yaml_FLOW_SEQUENCE_STYLE
+
+            return (event, true)
+        }
+
+        if (token.typ == yaml_FLOW_MAPPING_START_TOKEN) {
+            end_mark = token.end_mark
+            parser.state = yaml_PARSE_FLOW_MAPPING_FIRST_KEY_STATE
+            event = yaml_event_t()
+
+            event.typ = yaml_MAPPING_START_EVENT
+            event.start_mark = start_mark
+            event.end_mark = end_mark
+            event.anchor = anchor
+            event.tag = tag.toArray()
+            event.implicit = implicit
+            event.style = yaml_FLOW_MAPPING_STYLE
+
+            return (event, true)
+        }
+
+        if (block && token.typ == yaml_BLOCK_SEQUENCE_START_TOKEN) {
+            end_mark = token.end_mark
+            parser.state = yaml_PARSE_BLOCK_SEQUENCE_FIRST_ENTRY_STATE
+            event = yaml_event_t()
+
+            event.typ = yaml_SEQUENCE_START_EVENT
+            event.start_mark = start_mark
+            event.end_mark = end_mark
+            event.anchor = anchor
+            event.tag = tag.toArray()
+            event.implicit = implicit
+            event.style = yaml_BLOCK_SEQUENCE_STYLE
+
+            return (event, true)
+        }
+
+        if (block && token.typ == yaml_BLOCK_MAPPING_START_TOKEN) {
+            end_mark = token.end_mark
+            parser.state = yaml_PARSE_BLOCK_MAPPING_FIRST_KEY_STATE
+            event = yaml_event_t()
+
+            event.typ = yaml_MAPPING_START_EVENT
+            event.start_mark = start_mark
+            event.end_mark = end_mark
+            event.anchor = anchor
+            event.tag = tag.toArray()
+            event.implicit = implicit
+            event.style = yaml_BLOCK_MAPPING_STYLE
+
+            return (event, true)
+        }
+
+        if (anchor.size > 0 || tag.size > 0) {
+            parser.state = parser.states[parser.states.size - 1]
+            parser.states = parser.states[0..(parser.states.size - 1)]
+
+            event = yaml_event_t()
+
+            event.typ = yaml_SCALAR_EVENT
+            event.start_mark = start_mark
+            event.end_mark = end_mark
+            event.anchor = anchor
+            event.tag = tag.toArray()
+            event.implicit = implicit
+            event.quoted_implicit = false
+            event.style = yaml_PLAIN_SCALAR_STYLE
+
+            return (event, true)
+        }
+
+        var context = "while parsing a flow node"
+        if (block) {
+            context = "while parsing a block node"
+        }
+        yaml_parser_set_parser_error_context(
+            parser,
+            context,
+            start_mark,
+            "did not find expected node content",
+            token.start_mark
+        )
+    }
+    return (event, false)
+}
+
+func yaml_parser_parse_document_end(parser: yaml_parser_t, o_event: yaml_event_t): (yaml_event_t, Bool) {
     var event = o_event
     match (peek_token(parser)) {
         case None => (event, false)
@@ -910,7 +935,7 @@ func yaml_parser_parse_document_end(parser: yaml_parser_t, o_event: yaml_event_t
     }
 }
 
-func yaml_parser_parse_block_sequence_entry(parser: yaml_parser_t, o_event: yaml_event_t, first: Bool): (yaml_event_t,
+func yaml_parser_parse_block_sequence_entry(parser: yaml_parser_t, o_event: yaml_event_t, first: Bool): (yaml_event_t, 
     Bool) {
     if (first) {
         let token = peek_token(parser)
@@ -965,7 +990,7 @@ func yaml_parser_parse_block_sequence_entry(parser: yaml_parser_t, o_event: yaml
     }
 }
 
-func yaml_parser_parse_indentless_sequence_entry(parser: yaml_parser_t, o_event: yaml_event_t): (yaml_event_t,Bool) {
+func yaml_parser_parse_indentless_sequence_entry(parser: yaml_parser_t, o_event: yaml_event_t): (yaml_event_t, Bool) {
     var event = o_event
     match (peek_token(parser)) {
         case None => (event, false)
@@ -1000,7 +1025,7 @@ func yaml_parser_parse_indentless_sequence_entry(parser: yaml_parser_t, o_event:
     }
 }
 
-func yaml_parser_parse_block_mapping_key(parser: yaml_parser_t, o_event: yaml_event_t, first: Bool): (yaml_event_t,Bool) {
+func yaml_parser_parse_block_mapping_key(parser: yaml_parser_t, o_event: yaml_event_t, first: Bool): (yaml_event_t, Bool) {
     if (first) {
         let token = peek_token(parser)
         parser.marks.append(token.getOrThrow().start_mark)
@@ -1050,7 +1075,7 @@ func yaml_parser_parse_block_mapping_key(parser: yaml_parser_t, o_event: yaml_ev
     }
 }
 
-func yaml_parser_parse_block_mapping_value(parser: yaml_parser_t, o_event: yaml_event_t): (yaml_event_t,Bool) {
+func yaml_parser_parse_block_mapping_value(parser: yaml_parser_t, o_event: yaml_event_t): (yaml_event_t, Bool) {
     var event = o_event
     match (peek_token(parser)) {
         case None => (event, false)
@@ -1076,7 +1101,7 @@ func yaml_parser_parse_block_mapping_value(parser: yaml_parser_t, o_event: yaml_
     }
 }
 
-func yaml_parser_parse_flow_sequence_entry(parser: yaml_parser_t, o_event: yaml_event_t, first: Bool): (yaml_event_t,
+func yaml_parser_parse_flow_sequence_entry(parser: yaml_parser_t, o_event: yaml_event_t, first: Bool): (yaml_event_t, 
     Bool) {
     if (first) {
         let token = peek_token(parser)
@@ -1144,7 +1169,8 @@ func yaml_parser_parse_flow_sequence_entry(parser: yaml_parser_t, o_event: yaml_
     }
 }
 
-func yaml_parser_parse_flow_sequence_entry_mapping_key(parser: yaml_parser_t, o_event: yaml_event_t): (yaml_event_t,Bool) {
+func yaml_parser_parse_flow_sequence_entry_mapping_key(parser: yaml_parser_t, o_event: yaml_event_t): (yaml_event_t, 
+    Bool) {
     var event = o_event
     match (peek_token(parser)) {
         case None => (event, false)
@@ -1162,7 +1188,7 @@ func yaml_parser_parse_flow_sequence_entry_mapping_key(parser: yaml_parser_t, o_
     }
 }
 
-func yaml_parser_parse_flow_sequence_entry_mapping_value(parser: yaml_parser_t, o_event: yaml_event_t): (yaml_event_t,
+func yaml_parser_parse_flow_sequence_entry_mapping_value(parser: yaml_parser_t, o_event: yaml_event_t): (yaml_event_t, 
     Bool) {
     var event = o_event
     match (peek_token(parser)) {
@@ -1185,7 +1211,8 @@ func yaml_parser_parse_flow_sequence_entry_mapping_value(parser: yaml_parser_t, 
     }
 }
 
-func yaml_parser_parse_flow_sequence_entry_mapping_end(parser: yaml_parser_t, o_event: yaml_event_t): (yaml_event_t,Bool) {
+func yaml_parser_parse_flow_sequence_entry_mapping_end(parser: yaml_parser_t, o_event: yaml_event_t): (yaml_event_t, 
+    Bool) {
     var event = o_event
     match (peek_token(parser)) {
         case None => (event, false)
@@ -1200,7 +1227,7 @@ func yaml_parser_parse_flow_sequence_entry_mapping_end(parser: yaml_parser_t, o_
     }
 }
 
-func yaml_parser_parse_flow_mapping_key(parser: yaml_parser_t, o_event: yaml_event_t, first: Bool): (yaml_event_t,Bool) {
+func yaml_parser_parse_flow_mapping_key(parser: yaml_parser_t, o_event: yaml_event_t, first: Bool): (yaml_event_t, Bool) {
     if (first) {
         let token = peek_token(parser)
         parser.marks.append(token.getOrThrow().start_mark)
@@ -1268,7 +1295,8 @@ func yaml_parser_parse_flow_mapping_key(parser: yaml_parser_t, o_event: yaml_eve
     }
 }
 
-func yaml_parser_parse_flow_mapping_value(parser: yaml_parser_t, o_event: yaml_event_t, empty: Bool): (yaml_event_t,Bool) {
+func yaml_parser_parse_flow_mapping_value(parser: yaml_parser_t, o_event: yaml_event_t, empty: Bool): (yaml_event_t, 
+    Bool) {
     var event = o_event
     match (peek_token(parser)) {
         case None => (event, false)

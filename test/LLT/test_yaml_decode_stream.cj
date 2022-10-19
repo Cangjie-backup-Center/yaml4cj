@@ -12,7 +12,7 @@
 from yaml import yaml.*
 from std import os.posix.*
 from std import collection.*
-from std import io.*
+from std import fs.*
 
 //public func decode(data: Array<UInt8>): JsonValue
 //public func decode(data: Array<UInt8>, strict: Bool): JsonValue
@@ -30,7 +30,7 @@ main() {
         ]
     
     for(i in 0..arr.size) {
-        var fs: File = File(arr[i], ReadWrite, OpenOrCreate)
+        var fs: File = File(arr[i], Open(true, true))
         if (fs.canRead()) {
             var res = fs.readToEnd()
             fs.close()

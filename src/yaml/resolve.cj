@@ -6,6 +6,7 @@
  * @file
  * This file is about resolve.
  */
+
 package yaml
 
 from std import math.*
@@ -93,7 +94,7 @@ func resolvableTag(tag: String): Bool {
     }
 }
 
-func resolve(tag: String, input: String): (String,JsonValue) {
+func resolve(tag: String, input: String): (String, JsonValue) {
     if (!resolvableTag(tag)) {
         return (tag, JsonString(input))
     }
@@ -105,16 +106,14 @@ func resolve(tag: String, input: String): (String,JsonValue) {
     }
 
     if (hint != Char(0) && tag != yaml_STR_TAG && tag != yaml_BINARY_TAG) {
-        match (resolveMap.get(input)) {
-            case Some(item) => return (item.tag, item.value)
-            case _ => ()
+        if (let Some(item) = resolveMap.get(input)) {
+            return (item.tag, item.value)
         }
         match (hint) {
             case 'M' => ()
             case '.' =>
-                match (parseFloat64(input)) {
-                    case Some(f) => return (yaml_FLOAT_TAG, JsonFloat(f))
-                    case _ => ()
+                if (let Some(f) = Float64.tryParse(input)) {
+                    return (yaml_FLOAT_TAG, JsonFloat(f))
                 }
             case 'D' | 'S' =>
                 if (tag == "" || tag == yaml_TIMESTAMP_TAG) {
@@ -125,31 +124,24 @@ func resolve(tag: String, input: String): (String,JsonValue) {
                     }
                 }
                 let plain = input.replace("_", "")
-                match (parseInt64(plain)) {
-                    case Some(i) => return (yaml_INT_TAG, JsonInt(i))
-                    case _ => ()
+                if (let Some(i) = Int64.tryParse(plain)) {
+                    return (yaml_INT_TAG, JsonInt(i))
                 }
-                match (parseUInt64(plain)) {
-                    case Some(i) => return (yaml_INT_TAG, JsonInt(Int64(i)))
-                    case _ => ()
+                if (let Some(i) = UInt64.tryParse(plain)) {
+                    return (yaml_INT_TAG, JsonInt(Int64(i)))
                 }
-                match (yamlStyleFloat.matches(input)) {
-                    case Some(r) =>
-                        match (parseFloat64(input)) {
-                            case Some(f) => return (yaml_FLOAT_TAG, JsonFloat(f))
-                            case _ => ()
-                        }
-                    case _ => ()
+                if (let Some(r) = yamlStyleFloat.matches(input)) {
+                    if (let Some(f) = Float64.tryParse(input)) {
+                        return (yaml_FLOAT_TAG, JsonFloat(f))
+                    }
                 }
                 if (input.startsWith("0b")) {
-                    match (parseInt64(plain[2..plain.size])) {
-                        case Some(i) => return (yaml_INT_TAG, JsonInt(i))
-                        case _ => ()
+                    if (let Some(i) = Int64.tryParse(plain[2..plain.size])) {
+                        return (yaml_INT_TAG, JsonInt(i))
                     }
                 } else if (input.startsWith("-0b")) {
-                    match (parseInt64("-${plain[2..plain.size]}")) {
-                        case Some(i) => return (yaml_INT_TAG, JsonInt(i))
-                        case _ => ()
+                    if (let Some(i) = Int64.tryParse("-${plain[2..plain.size]}")) {
+                        return (yaml_INT_TAG, JsonInt(i))
                     }
                 }
             case _ => throw Exception("resolveTable item not yet handled: ${hint} (with ${input})")
@@ -181,7 +173,7 @@ let allowedTimestampFormats = [
     "HH:mm:ss"
 ]
 
-func parseTimestamp(s: String): (?Time,String) {
+func parseTimestamp(s: String): (?Time, String) {
     for (t in allowedTimestampFormats) {
         try {
             let n = Time.parse(s, t)

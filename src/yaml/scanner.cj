@@ -270,7 +270,7 @@ func yaml_parser_fetch_plain_scalar(parser: yaml_parser_t): Bool {
 
     parser.simple_key_allowed = false
 
-    let (token, ok) = yaml_parser_scan_plain_scalar(parser)
+    let (token, ok) = parserScanPlainScalar(parser)
     if (!ok) {
         return false
     }
@@ -2192,7 +2192,7 @@ func yaml_parser_scan_plain_scalar_loop(
     return None
 }
 
-func yaml_parser_scan_plain_scalar(parser: yaml_parser_t): (yaml_token_t, Bool) {
+func parserScanPlainScalar(parser: yaml_parser_t): (yaml_token_t, Bool) {
     let token = yaml_token_t()
     let s = ArrayList<UInt8>()
     let leading_break = ArrayList<UInt8>()

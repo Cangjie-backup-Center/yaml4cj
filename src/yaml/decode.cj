@@ -6,6 +6,7 @@
  * @file
  * This file is about yaml decode.
  */
+
 package yaml
 
 from std import collection.*
@@ -70,18 +71,18 @@ class Decoder {
         this.strict = strict
         this.aliases = HashMap<Node, Bool>()
     }
-    
-    func decode(n: Node): (JsonValue,Bool) {
+
+    func decode(n: Node): (JsonValue, Bool) {
         this.decodeCount++
         if (this.aliasDepth > 0) {
             this.aliasCount++
         }
-        
+
         if (this.aliasCount > 100 && this.decodeCount > 1000 && (Float64(this.aliasCount) / Float64(this.decodeCount)) >
             allowedAliasRatio(this.decodeCount)) {
-                failf("document contains excessive aliasing")
-            }
-        
+            failf("document contains excessive aliasing")
+        }
+
         match (n.kind) {
             case document_node => return document(n)
             case alias_node => return alias(n)
@@ -92,7 +93,7 @@ class Decoder {
         }
     }
 
-    func document(n: Node): (JsonValue,Bool) {
+    func document(n: Node): (JsonValue, Bool) {
         if (n.children.size == 1) {
             this.doc = n
             let (out, _) = decode(n.children[0].getOrThrow())
@@ -101,7 +102,7 @@ class Decoder {
         return (JsonNull(), false)
     }
 
-    func alias(n: Node): (JsonValue,Bool) {
+    func alias(n: Node): (JsonValue, Bool) {
         if (match (this.aliases.get(n)) {
             case Some(r) => r
             case _ => false
@@ -116,7 +117,7 @@ class Decoder {
         return (out, good)
     }
 
-    func scalar(n: Node): (JsonValue,Bool) {
+    func scalar(n: Node): (JsonValue, Bool) {
         var tag = ""
         var resolved: JsonValue = JsonNull()
         if (n.tag == "" && !n.implicit) {
@@ -129,7 +130,13 @@ class Decoder {
             if (tag == yaml_BINARY_TAG) {
                 let data = fromBase64String(resolved.asString().getValue().replace("\n", ""))
                 match (data) {
-                    case Some(d) => resolved = JsonString(String.fromUtf8(d))
+                    case Some(d) =>
+                        let resolve = JsonArray()
+                        for (i in d) {
+                            resolve.add(JsonInt(Int64(i)))
+                        }
+                        resolved = resolve
+
                     case _ => failf("!!binary value contains invalid base64 data")
                 }
             }
@@ -137,7 +144,7 @@ class Decoder {
         return (resolved, true)
     }
 
-    func mapping(n: Node): (JsonValue,Bool) {
+    func mapping(n: Node): (JsonValue, Bool) {
         let parent = JsonObject()
         let children = n.children
         for (i in 0..children.size : 2) {
@@ -158,7 +165,7 @@ class Decoder {
         (parent, true)
     }
 
-    func sequence(n: Node): (JsonValue,Bool) {
+    func sequence(n: Node): (JsonValue, Bool) {
         let parent = JsonArray()
         for (v in n.children) {
             let (item, ok) = decode(v.getOrThrow())

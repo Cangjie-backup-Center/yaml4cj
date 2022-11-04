@@ -6,6 +6,7 @@
  * @file
  * This file is about scanner.
  */
+
 package yaml
 
 import common.*
@@ -269,7 +270,7 @@ func yaml_parser_fetch_plain_scalar(parser: yaml_parser_t): Bool {
 
     parser.simple_key_allowed = false
 
-    let (token, ok) = yaml_parser_scan_plain_scalar(parser)
+    let (token, ok) = parserScanPlainScalar(parser)
     if (!ok) {
         return false
     }
@@ -1452,7 +1453,7 @@ func yaml_parser_scan_block_scalar_reslove_1(
     start_mark: yaml_mark_t,
     end_mark_box: Box<yaml_mark_t>
 ): (?yaml_token_t, Bool) {
-    var leading_break: Array<UInt8> = []
+    var leading_break: ArrayList<UInt8> = ArrayList<UInt8>()
     var leading_blank = false
     var trailing_blank = false
 
@@ -1466,7 +1467,7 @@ func yaml_parser_scan_block_scalar_reslove_1(
         } else {
             s.appendAll(leading_break)
         }
-        leading_break = []
+        leading_break.clear()
         s.appendAll(trailing_breaks_box.value)
         trailing_breaks_box.value = []
 
@@ -1483,7 +1484,7 @@ func yaml_parser_scan_block_scalar_reslove_1(
             return (yaml_token_t(), false)
         }
 
-        leading_break = read_line(parser)
+        leading_break.appendAll(read_line(parser))
 
         let (n_trailing_breaks, n_end_mark, n_tok) = yaml_parser_scan_block_scalar_breaks(
             parser,
@@ -1630,18 +1631,18 @@ func yaml_parser_scan_block_scalar_breaks(
     indent: Box<Int64>,
     start_mark: yaml_mark_t
 ): (Array<UInt8>, yaml_mark_t, Bool) {
-    var breaks: Array<UInt8> = []
+    var breaks: ArrayList<UInt8> = ArrayList<UInt8>()
     var end_mark = parser.mark
 
     var max_indent = 0
     while (true) {
         if (parser.unread < 1 && !yaml_parser_update_buffer(parser, 1)) {
-            return (breaks, end_mark, false)
+            return (breaks.toArray(), end_mark, false)
         }
         while ((indent.value == 0 || parser.mark.column < indent.value) && is_space(parser.buffer, parser.buffer_pos)) {
             skip(parser)
             if (parser.unread < 1 && !yaml_parser_update_buffer(parser, 1)) {
-                return (breaks, end_mark, false)
+                return (breaks.toArray(), end_mark, false)
             }
         }
         if (parser.mark.column > max_indent) {
@@ -1649,7 +1650,7 @@ func yaml_parser_scan_block_scalar_breaks(
         }
 
         if ((indent.value == 0 || parser.mark.column < indent.value) && is_tab(parser.buffer, parser.buffer_pos)) {
-            return (breaks, end_mark, yaml_parser_set_scanner_error(
+            return (breaks.toArray(), end_mark, yaml_parser_set_scanner_error(
                     parser,
                     "while scanning a block scalar",
                     start_mark,
@@ -1662,10 +1663,10 @@ func yaml_parser_scan_block_scalar_breaks(
         }
 
         if (parser.unread < 2 && !yaml_parser_update_buffer(parser, 2)) {
-            return (breaks, end_mark, false)
+            return (breaks.toArray(), end_mark, false)
         }
 
-        breaks = read_line(parser)
+        breaks.appendAll(read_line(parser))
         end_mark = parser.mark
     }
 
@@ -1678,7 +1679,7 @@ func yaml_parser_scan_block_scalar_breaks(
             indent.value = 1
         }
     }
-    (breaks, end_mark, true)
+    (breaks.toArray(), end_mark, true)
 }
 
 func yaml_parser_fetch_flow_scalar(parser: yaml_parser_t, single: Bool): Bool {
@@ -2191,7 +2192,7 @@ func yaml_parser_scan_plain_scalar_loop(
     return None
 }
 
-func yaml_parser_scan_plain_scalar(parser: yaml_parser_t): (yaml_token_t, Bool) {
+func parserScanPlainScalar(parser: yaml_parser_t): (yaml_token_t, Bool) {
     let token = yaml_token_t()
     let s = ArrayList<UInt8>()
     let leading_break = ArrayList<UInt8>()

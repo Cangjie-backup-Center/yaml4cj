@@ -19,9 +19,9 @@ let longTagPrefix = "tag:yaml.org,2002:"
 
 var resolveInited = false
 let resolveTable = Array<UInt8>(256, item: 0)
-let resolveMap = HashMap<String, resolve_map_item>()
+let resolveMap = HashMap<String, ResolveMapItem>()
 
-open class resolve_map_item {
+open class ResolveMapItem {
     let value: JsonValue
     let tag: String
 
@@ -31,7 +31,7 @@ open class resolve_map_item {
     }
 }
 
-class resolve_map_list_item <: resolve_map_item {
+class ResolveMapListItem <: ResolveMapItem {
     let list: Array<String>
 
     init(value: JsonValue, tag: String, list: Array<String>) {
@@ -58,22 +58,22 @@ func initResolve() {
     resolveTable[0x2E] = 0x2E // . => .
 
     let resolveMapList = [
-        resolve_map_list_item(JsonBool(true), yaml_BOOL_TAG, ["y", "Y", "yes", "Yes", "YES"]),
-        resolve_map_list_item(JsonBool(true), yaml_BOOL_TAG, ["true", "True", "TRUE"]),
-        resolve_map_list_item(JsonBool(true), yaml_BOOL_TAG, ["on", "On", "ON"]),
-        resolve_map_list_item(JsonBool(false), yaml_BOOL_TAG, ["n", "N", "no", "No", "NO"]),
-        resolve_map_list_item(JsonBool(false), yaml_BOOL_TAG, ["false", "False", "FALSE"]),
-        resolve_map_list_item(JsonBool(false), yaml_BOOL_TAG, ["off", "Off", "OFF"]),
-        resolve_map_list_item(JsonNull(), yaml_NULL_TAG, ["", "~", "null", "Null", "NULL"]),
-        resolve_map_list_item(JsonFloat(Float64.Inf), yaml_FLOAT_TAG, [".inf", ".Inf", ".INF"]),
-        resolve_map_list_item(JsonFloat(Float64.Inf), yaml_FLOAT_TAG, ["+.inf", "+.Inf", "+.INF"]),
-        resolve_map_list_item(JsonFloat(-Float64.Inf), yaml_FLOAT_TAG, ["-.inf", "-.Inf", "-.INF"]),
-        resolve_map_list_item(JsonString("<<"), yaml_MERGE_TAG, ["<<"])
+        ResolveMapListItem(JsonBool(true), yaml_BOOL_TAG, ["y", "Y", "yes", "Yes", "YES"]),
+        ResolveMapListItem(JsonBool(true), yaml_BOOL_TAG, ["true", "True", "TRUE"]),
+        ResolveMapListItem(JsonBool(true), yaml_BOOL_TAG, ["on", "On", "ON"]),
+        ResolveMapListItem(JsonBool(false), yaml_BOOL_TAG, ["n", "N", "no", "No", "NO"]),
+        ResolveMapListItem(JsonBool(false), yaml_BOOL_TAG, ["false", "False", "FALSE"]),
+        ResolveMapListItem(JsonBool(false), yaml_BOOL_TAG, ["off", "Off", "OFF"]),
+        ResolveMapListItem(JsonNull(), yaml_NULL_TAG, ["", "~", "null", "Null", "NULL"]),
+        ResolveMapListItem(JsonFloat(Float64.Inf), yaml_FLOAT_TAG, [".inf", ".Inf", ".INF"]),
+        ResolveMapListItem(JsonFloat(Float64.Inf), yaml_FLOAT_TAG, ["+.inf", "+.Inf", "+.INF"]),
+        ResolveMapListItem(JsonFloat(-Float64.Inf), yaml_FLOAT_TAG, ["-.inf", "-.Inf", "-.INF"]),
+        ResolveMapListItem(JsonString("<<"), yaml_MERGE_TAG, ["<<"])
     ]
 
     for (item in resolveMapList) {
         for (s in item.list) {
-            resolveMap[s] = resolve_map_item(item.value, item.tag)
+            resolveMap[s] = ResolveMapItem(item.value, item.tag)
         }
     }
 }

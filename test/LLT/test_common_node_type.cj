@@ -5,12 +5,12 @@ from yaml import common.*
 from std import collection.*
 
 main() {
-    let res1 = yaml_node_typeT.yaml_NO_NODE     
-    let res2 = yaml_node_typeT.yaml_SCALAR_NODE           
-    let res3 = yaml_node_typeT.yaml_SEQUENCE_NODE                 
-    let res4 = yaml_node_typeT.yaml_MAPPING_NODE 
+    let res1 = NodeTypeT.yaml_NO_NODE     
+    let res2 = NodeTypeT.yaml_SCALAR_NODE           
+    let res3 = NodeTypeT.yaml_SEQUENCE_NODE                 
+    let res4 = NodeTypeT.yaml_MAPPING_NODE 
     
-    let arr = yaml_node_typeT.getValues()
+    let arr = NodeTypeT.getValues()
     var resArr: ArrayList<Int64> = ArrayList<Int64>()
     for (i in arr) {
         resArr.append(i.getCode())

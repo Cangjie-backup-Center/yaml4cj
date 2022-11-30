@@ -9,16 +9,16 @@
 package common
 
 /**
- * The class is yaml_token_t inherited from ToString
+ * The class is TokenT inherited from ToString
  * @author changeden
  * @since 0.30.4
  */
-public class yaml_token_t <: ToString{
-    public var typ: yaml_token_type_t = yaml_NO_TOKEN
-    public var start_mark: yaml_mark_t = yaml_mark_t()
-    public var end_mark: yaml_mark_t = yaml_mark_t()
+public class TokenT <: ToString{
+    public var typ: TokenTypeT = yaml_NO_TOKEN
+    public var start_mark: MarkT = MarkT()
+    public var end_mark: MarkT = MarkT()
 
-    public var encoding: yaml_encoding_t = yaml_ANY_ENCODING
+    public var encoding: EncodingT = yaml_ANY_ENCODING
 
     public var value: Array<UInt8> = Array<UInt8>()
 
@@ -26,7 +26,7 @@ public class yaml_token_t <: ToString{
 
     public var prefix: Array<UInt8> = Array<UInt8>()
 
-    public var style: yaml_scalar_style_t = yaml_ANY_SCALAR_STYLE
+    public var style: ScalarStyleT = yaml_ANY_SCALAR_STYLE
 
     public var major: Int8 = 0
     public var minor: Int8 = 0

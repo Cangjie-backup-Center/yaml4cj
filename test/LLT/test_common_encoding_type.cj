@@ -4,10 +4,10 @@
 from yaml import common.*
 
 main() {
-    let res1 = yaml_encoding_t.yaml_ANY_ENCODING    
-    let res2 = yaml_encoding_t.yaml_UTF8_ENCODING          
-    let res3 = yaml_encoding_t.yaml_UTF16LE_ENCODING                
-    let res4 = yaml_encoding_t.yaml_UTF16BE_ENCODING      
+    let res1 = EncodingT.yaml_ANY_ENCODING    
+    let res2 = EncodingT.yaml_UTF8_ENCODING          
+    let res3 = EncodingT.yaml_UTF16LE_ENCODING                
+    let res4 = EncodingT.yaml_UTF16BE_ENCODING      
     
     if(
         ((res1.toString() != "yaml_ANY_ENCODING") && (res1.hashCode() != 0)) ||

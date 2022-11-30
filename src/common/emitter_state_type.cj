@@ -6,27 +6,28 @@
  * @file
  * This file is about yaml emitter state.
  */
+
 package common
 
-public enum yaml_emitter_state_t<: Hashable & ToString {
-    yaml_EMIT_STREAM_START_STATE |
-	yaml_EMIT_FIRST_DOCUMENT_START_STATE      |
-	yaml_EMIT_DOCUMENT_START_STATE            |
-	yaml_EMIT_DOCUMENT_CONTENT_STATE         |
-	yaml_EMIT_DOCUMENT_END_STATE              |
-	yaml_EMIT_FLOW_SEQUENCE_FIRST_ITEM_STATE  |
-	yaml_EMIT_FLOW_SEQUENCE_ITEM_STATE       |
-	yaml_EMIT_FLOW_MAPPING_FIRST_KEY_STATE    |
-	yaml_EMIT_FLOW_MAPPING_KEY_STATE          |
-	yaml_EMIT_FLOW_MAPPING_SIMPLE_VALUE_STATE  |
-	yaml_EMIT_FLOW_MAPPING_VALUE_STATE         |
-	yaml_EMIT_BLOCK_SEQUENCE_FIRST_ITEM_STATE  |
-	yaml_EMIT_BLOCK_SEQUENCE_ITEM_STATE        |
-	yaml_EMIT_BLOCK_MAPPING_FIRST_KEY_STATE  |
-	yaml_EMIT_BLOCK_MAPPING_KEY_STATE    |
-	yaml_EMIT_BLOCK_MAPPING_SIMPLE_VALUE_STATE|
-	yaml_EMIT_BLOCK_MAPPING_VALUE_STATE  |
-	yaml_EMIT_END_STATE
+public enum EmitterStateT <: Hashable & ToString {
+    | yaml_EMIT_STREAM_START_STATE
+    | yaml_EMIT_FIRST_DOCUMENT_START_STATE
+    | yaml_EMIT_DOCUMENT_START_STATE
+    | yaml_EMIT_DOCUMENT_CONTENT_STATE
+    | yaml_EMIT_DOCUMENT_END_STATE
+    | yaml_EMIT_FLOW_SEQUENCE_FIRST_ITEM_STATE
+    | yaml_EMIT_FLOW_SEQUENCE_ITEM_STATE
+    | yaml_EMIT_FLOW_MAPPING_FIRST_KEY_STATE
+    | yaml_EMIT_FLOW_MAPPING_KEY_STATE
+    | yaml_EMIT_FLOW_MAPPING_SIMPLE_VALUE_STATE
+    | yaml_EMIT_FLOW_MAPPING_VALUE_STATE
+    | yaml_EMIT_BLOCK_SEQUENCE_FIRST_ITEM_STATE
+    | yaml_EMIT_BLOCK_SEQUENCE_ITEM_STATE
+    | yaml_EMIT_BLOCK_MAPPING_FIRST_KEY_STATE
+    | yaml_EMIT_BLOCK_MAPPING_KEY_STATE
+    | yaml_EMIT_BLOCK_MAPPING_SIMPLE_VALUE_STATE
+    | yaml_EMIT_BLOCK_MAPPING_VALUE_STATE
+    | yaml_EMIT_END_STATE
 
     /**
      * The Function is hashCode
@@ -60,24 +61,24 @@ public enum yaml_emitter_state_t<: Hashable & ToString {
     /**
      * The Function is ==
      *
-     * @param b of yaml_event_type_t
+     * @param b of EmitterStateT
      *
      * @return Type of Bool
      * @since 0.30.4
      */
-    public operator func ==(b: yaml_emitter_state_t): Bool {
+    public operator func ==(b: EmitterStateT): Bool {
         eq(this, b)
     }
 
     /**
      * The Function is !=
      *
-     * @param b of yaml_event_type_t
+     * @param b of EmitterStateT
      *
      * @return Type of Bool
      * @since 0.30.4
      */
-    public operator func !=(b: yaml_emitter_state_t): Bool {
+    public operator func !=(b: EmitterStateT): Bool {
         ne(this, b)
     }
 

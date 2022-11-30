@@ -8,53 +8,53 @@
  */
 package common
 
-public type yaml_node_item_t = Int64
+public type NodeItemT = Int64
 
 /**
- * The class is yaml_node_t
+ * The class is NodeT
  * @author changeden
  * @since 0.30.4
  */
-public class yaml_node_t {
-    var typ: yaml_node_typeT = yaml_NO_NODE
+public class NodeT {
+    var typ: NodeTypeT = yaml_NO_NODE
     var tag: Array<UInt8> = Array<UInt8>()
-    var scalar: yaml_node_scalar_t = yaml_node_scalar_t()
-    var sequence: yaml_node_sequence_t = yaml_node_sequence_t()
-    var mapping: yaml_node_mapping_t = yaml_node_mapping_t()
-    var start_mark: yaml_mark_t = yaml_mark_t()
-    var end_mark: yaml_mark_t = yaml_mark_t()
+    var scalar: NodeScalarT = NodeScalarT()
+    var sequence: NodeSequenceT = NodeSequenceT()
+    var mapping: NodeMappingT = NodeMappingT()
+    var start_mark: MarkT = MarkT()
+    var end_mark: MarkT = MarkT()
 }
 
 /**
- * The class is yaml_node_scalar_t
+ * The class is NodeScalarT
  * @author changeden
  * @since 0.30.4
  */
-public class yaml_node_scalar_t {
+public class NodeScalarT {
     var value: Array<UInt8> = Array<UInt8>()
     var length: Int64 = 0
-    var style: yaml_scalar_style_t = yaml_ANY_SCALAR_STYLE
+    var style: ScalarStyleT = yaml_ANY_SCALAR_STYLE
 }
 
 /**
- * The class is yaml_node_sequence_t
+ * The class is NodeSequenceT
  * @author changeden
  * @since 0.30.4
  */
-public class yaml_node_sequence_t {
-    var items_data: Array<yaml_node_item_t> = Array<yaml_node_item_t>()
-    var style: yaml_sequence_style_t = yaml_ANY_SEQUENCE_STYLE
+public class NodeSequenceT {
+    var items_data: Array<NodeItemT> = Array<NodeItemT>()
+    var style: SequenceStyleT = yaml_ANY_SEQUENCE_STYLE
 }
 
 /**
- * The class is yaml_node_mapping_t
+ * The class is NodeMappingT
  * @author changeden
  * @since 0.30.4
  */
-public class yaml_node_mapping_t {
-    var pairs_data: Array<yaml_node_pair_t> = Array<yaml_node_pair_t>()
-    var pairs_start: yaml_node_pair_t = yaml_node_pair_t()
-    var pairs_end: yaml_node_pair_t = yaml_node_pair_t()
-    var pairs_top: yaml_node_pair_t = yaml_node_pair_t()
-    var style: yaml_mapping_style_t = yaml_ANY_MAPPING_STYLE
+public class NodeMappingT {
+    var pairs_data: Array<NodePairT> = Array<NodePairT>()
+    var pairs_start: NodePairT = NodePairT()
+    var pairs_end: NodePairT = NodePairT()
+    var pairs_top: NodePairT = NodePairT()
+    var style: MappingStyleT = yaml_ANY_MAPPING_STYLE
 }

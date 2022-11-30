@@ -8,7 +8,7 @@
  */
 package common
 
-public enum yaml_error_type_t <: Hashable {
+public enum ErrorTypeT <: Hashable {
     yaml_NO_ERROR |
     yaml_MEMORY_ERROR |
     yaml_READER_ERROR |
@@ -21,10 +21,10 @@ public enum yaml_error_type_t <: Hashable {
     /**
      * The Function is getValues
      *
-     * @return Type of Array<yaml_error_type_t>
+     * @return Type of Array<ErrorTypeT>
      * @since 0.30.4
      */
-    static public func getValues(): Array<yaml_error_type_t> {
+    static public func getValues(): Array<ErrorTypeT> {
         [
             yaml_NO_ERROR,
             yaml_MEMORY_ERROR,
@@ -63,30 +63,30 @@ public enum yaml_error_type_t <: Hashable {
      * @since 0.30.4
      */
     public func hashCode(): Int64 {
-        genHashCode([getCode()], name: "yaml_error_type_t")
+        genHashCode([getCode()], name: "ErrorTypeT")
     }
 
     /**
      * The Function is ==
      *
-     * @param b of yaml_error_type_t
+     * @param b of ErrorTypeT
      *
      * @return Type of Bool
      * @since 0.30.4
      */
-    public operator func ==(b: yaml_error_type_t): Bool {
+    public operator func ==(b: ErrorTypeT): Bool {
         eq(getCode(), b.getCode())
     }
 
     /**
      * The Function is !=
      *
-     * @param b of yaml_error_type_t
+     * @param b of ErrorTypeT
      *
      * @return Type of Bool
      * @since 0.30.4
      */
-    public operator func !=(b: yaml_error_type_t): Bool {
+    public operator func !=(b: ErrorTypeT): Bool {
         ne(getCode(), b.getCode())
     }
 }

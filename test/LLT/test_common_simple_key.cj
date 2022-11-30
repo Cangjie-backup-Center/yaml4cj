@@ -5,7 +5,7 @@ from yaml import common.*
 from std import collection.*
 
 main() {
-    let res = yaml_simple_key_t()
+    let res = SimpleKeyT()
     var s: String = """
         { index=0, line=0, column=0 }
         """

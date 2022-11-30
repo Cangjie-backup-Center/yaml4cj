@@ -9,11 +9,11 @@
 package common
 
 /**
- * The class is yaml_mark_t inherited from ToString
+ * The class is MarkT inherited from ToString
  * @author changeden
  * @since 0.30.4
  */
-public class yaml_mark_t <: ToString {
+public class MarkT <: ToString {
     public var index: Int64 = 0
     public var line: Int64 = 0
     public var column: Int64 = 0
@@ -21,11 +21,11 @@ public class yaml_mark_t <: ToString {
     /**
      * The Function is clone
      *
-     * @return Type of yaml_mark_t
+     * @return Type of MarkT
      * @since 0.30.4
      */
-    public func clone(): yaml_mark_t {
-        let m = yaml_mark_t()
+    public func clone(): MarkT {
+        let m = MarkT()
         m.index = index
         m.line = line
         m.column = column

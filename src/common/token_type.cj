@@ -8,12 +8,12 @@
  */
 package common
 
-public enum yaml_token_type_t <: Hashable & ToString {
+public enum TokenTypeT <: Hashable & ToString {
     yaml_NO_TOKEN |
     yaml_STREAM_START_TOKEN |
     yaml_STREAM_END_TOKEN |
-    yaml_VERSION_DIRECTIVE_TOKEN |
-    yaml_TAG_DIRECTIVE_TOKEN |
+    VersionDirectiveTOKEN |
+    TagDirectiveTOKEN |
     yaml_DOCUMENT_START_TOKEN |
     yaml_DOCUMENT_END_TOKEN |
     yaml_BLOCK_SEQUENCE_START_TOKEN |
@@ -35,16 +35,16 @@ public enum yaml_token_type_t <: Hashable & ToString {
     /**
      * The Function is getValues
      *
-     * @return Type of Array<yaml_token_type_t>
+     * @return Type of Array<TokenTypeT>
      * @since 0.30.4
      */
-    static public func getValues(): Array<yaml_token_type_t> {
+    static public func getValues(): Array<TokenTypeT> {
         [
             yaml_NO_TOKEN,
             yaml_STREAM_START_TOKEN,
             yaml_STREAM_END_TOKEN,
-            yaml_VERSION_DIRECTIVE_TOKEN,
-            yaml_TAG_DIRECTIVE_TOKEN,
+            VersionDirectiveTOKEN,
+            TagDirectiveTOKEN,
             yaml_DOCUMENT_START_TOKEN,
             yaml_DOCUMENT_END_TOKEN,
             yaml_BLOCK_SEQUENCE_START_TOKEN,
@@ -76,8 +76,8 @@ public enum yaml_token_type_t <: Hashable & ToString {
             case yaml_NO_TOKEN => 0
             case yaml_STREAM_START_TOKEN => 1
             case yaml_STREAM_END_TOKEN => 2
-            case yaml_VERSION_DIRECTIVE_TOKEN => 3
-            case yaml_TAG_DIRECTIVE_TOKEN => 4
+            case VersionDirectiveTOKEN => 3
+            case TagDirectiveTOKEN => 4
             case yaml_DOCUMENT_START_TOKEN => 5
             case yaml_DOCUMENT_END_TOKEN => 6
             case yaml_BLOCK_SEQUENCE_START_TOKEN => 7
@@ -105,30 +105,30 @@ public enum yaml_token_type_t <: Hashable & ToString {
      * @since 0.30.4
      */
     public func hashCode(): Int64 {
-        genHashCode([getCode()], name: "yaml_token_type_t")
+        genHashCode([getCode()], name: "TokenTypeT")
     }
 
     /**
      * The Function is ==
      *
-     * @param b of yaml_token_type_t
+     * @param b of TokenTypeT
      *
      * @return Type of Bool
      * @since 0.30.4
      */
-    public operator func ==(b: yaml_token_type_t): Bool {
+    public operator func ==(b: TokenTypeT): Bool {
         eq(getCode(), b.getCode())
     }
 
     /**
      * The Function is !=
      *
-     * @param b of yaml_token_type_t
+     * @param b of TokenTypeT
      *
      * @return Type of Bool
      * @since 0.30.4
      */
-    public operator func !=(b: yaml_token_type_t): Bool {
+    public operator func !=(b: TokenTypeT): Bool {
         ne(getCode(), b.getCode())
     }
 
@@ -143,8 +143,8 @@ public enum yaml_token_type_t <: Hashable & ToString {
             case yaml_NO_TOKEN => "yaml_NO_TOKEN"
             case yaml_STREAM_START_TOKEN => "yaml_STREAM_START_TOKEN"
             case yaml_STREAM_END_TOKEN => "yaml_STREAM_END_TOKEN"
-            case yaml_VERSION_DIRECTIVE_TOKEN => "yaml_VERSION_DIRECTIVE_TOKEN"
-            case yaml_TAG_DIRECTIVE_TOKEN => "yaml_TAG_DIRECTIVE_TOKEN"
+            case VersionDirectiveTOKEN => "VersionDirectiveTOKEN"
+            case TagDirectiveTOKEN => "TagDirectiveTOKEN"
             case yaml_DOCUMENT_START_TOKEN => "yaml_DOCUMENT_START_TOKEN"
             case yaml_DOCUMENT_END_TOKEN => "yaml_DOCUMENT_END_TOKEN"
             case yaml_BLOCK_SEQUENCE_START_TOKEN => "yaml_BLOCK_SEQUENCE_START_TOKEN"

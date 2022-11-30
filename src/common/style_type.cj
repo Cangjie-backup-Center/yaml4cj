@@ -9,25 +9,25 @@
 package common
 
 /**
- * The interface is yaml_style_t inherited from ToString
+ * The interface is StyleT inherited from ToString
  * @author changeden
  * @since 0.30.4
  */
-public interface yaml_style_t <: ToString {
-    static func getValues(): Array<yaml_style_t>
+public interface StyleT <: ToString {
+    static func getValues(): Array<StyleT>
     func getCode(): Int64
 }
 
-public enum yaml_null_style_t <: yaml_style_t & Hashable {
+public enum NullStyleT <: StyleT & Hashable {
     yaml_NULL_STYLE
 
     /**
      * The Function is getValues
      *
-     * @return Type of Array<yaml_style_t>
+     * @return Type of Array<StyleT>
      * @since 0.30.4
      */
-    static public func getValues(): Array<yaml_style_t> {
+    static public func getValues(): Array<StyleT> {
         [yaml_NULL_STYLE]
     }
 
@@ -48,30 +48,30 @@ public enum yaml_null_style_t <: yaml_style_t & Hashable {
      * @since 0.30.4
      */
     public func hashCode(): Int64 {
-        genHashCode([getCode()], name: "yaml_null_style_t")
+        genHashCode([getCode()], name: "NullStyleT")
     }
 
     /**
      * The Function is ==
      *
-     * @param b of yaml_style_t
+     * @param b of StyleT
      *
      * @return Type of Bool
      * @since 0.30.4
      */
-    public operator func ==(b: yaml_style_t): Bool {
+    public operator func ==(b: StyleT): Bool {
         eq(getCode(), b.getCode())
     }
 
     /**
      * The Function is !=
      *
-     * @param b of yaml_style_t
+     * @param b of StyleT
      *
      * @return Type of Bool
      * @since 0.30.4
      */
-    public operator func !=(b: yaml_style_t): Bool {
+    public operator func !=(b: StyleT): Bool {
         ne(getCode(), b.getCode())
     }
 
@@ -86,7 +86,7 @@ public enum yaml_null_style_t <: yaml_style_t & Hashable {
     }
 }
 
-public enum yaml_scalar_style_t <: yaml_style_t & Hashable {
+public enum ScalarStyleT <: StyleT & Hashable {
     yaml_ANY_SCALAR_STYLE |
     yaml_PLAIN_SCALAR_STYLE |
     yaml_SINGLE_QUOTED_SCALAR_STYLE |
@@ -97,15 +97,15 @@ public enum yaml_scalar_style_t <: yaml_style_t & Hashable {
     /**
      * The Function is get
      *
-     * @param i of yaml_style_t
+     * @param i of StyleT
      *
-     * @return Type of yaml_scalar_style_t
+     * @return Type of ScalarStyleT
      * @since 0.30.4
      */
-    static public func get(i: yaml_style_t): yaml_scalar_style_t {
+    static public func get(i: StyleT): ScalarStyleT {
         for (v in getValues()) {
             if (v.getCode() == i.getCode()) {
-                return (v as yaml_scalar_style_t).getOrThrow()
+                return (v as ScalarStyleT).getOrThrow()
             }
         }
         yaml_ANY_SCALAR_STYLE
@@ -114,10 +114,10 @@ public enum yaml_scalar_style_t <: yaml_style_t & Hashable {
     /**
      * The Function is getValues
      *
-     * @return Type of Array<yaml_style_t>
+     * @return Type of Array<StyleT>
      * @since 0.30.4
      */
-    static public func getValues(): Array<yaml_style_t> {
+    static public func getValues(): Array<StyleT> {
         [
             yaml_ANY_SCALAR_STYLE,
             yaml_PLAIN_SCALAR_STYLE,
@@ -152,30 +152,30 @@ public enum yaml_scalar_style_t <: yaml_style_t & Hashable {
      * @since 0.30.4
      */
     public func hashCode(): Int64 {
-        genHashCode([getCode()], name: "yaml_scalar_style_t")
+        genHashCode([getCode()], name: "ScalarStyleT")
     }
 
     /**
      * The Function is ==
      *
-     * @param b of yaml_style_t
+     * @param b of StyleT
      *
      * @return Type of Bool
      * @since 0.30.4
      */
-    public operator func ==(b: yaml_style_t): Bool {
+    public operator func ==(b: StyleT): Bool {
         eq(getCode(), b.getCode())
     }
 
     /**
      * The Function is !=
      *
-     * @param b of yaml_style_t
+     * @param b of StyleT
      *
      * @return Type of Bool
      * @since 0.30.4
      */
-    public operator func !=(b: yaml_style_t): Bool {
+    public operator func !=(b: StyleT): Bool {
         ne(getCode(), b.getCode())
     }
 
@@ -197,7 +197,7 @@ public enum yaml_scalar_style_t <: yaml_style_t & Hashable {
     }
 }
 
-public enum yaml_sequence_style_t <: yaml_style_t & Hashable {
+public enum SequenceStyleT <: StyleT & Hashable {
     yaml_ANY_SEQUENCE_STYLE |
     yaml_BLOCK_SEQUENCE_STYLE |
     yaml_FLOW_SEQUENCE_STYLE
@@ -205,15 +205,15 @@ public enum yaml_sequence_style_t <: yaml_style_t & Hashable {
     /**
      * The Function is get
      *
-     * @param i of yaml_style_t
+     * @param i of StyleT
      *
-     * @return Type of yaml_sequence_style_t
+     * @return Type of SequenceStyleT
      * @since 0.30.4
      */
-    static public func get(i: yaml_style_t): yaml_sequence_style_t {
+    static public func get(i: StyleT): SequenceStyleT {
         for (v in getValues()) {
             if (v.getCode() == i.getCode()) {
-                return (v as yaml_sequence_style_t).getOrThrow()
+                return (v as SequenceStyleT).getOrThrow()
             }
         }
         yaml_ANY_SEQUENCE_STYLE
@@ -222,10 +222,10 @@ public enum yaml_sequence_style_t <: yaml_style_t & Hashable {
     /**
      * The Function is getValues
      *
-     * @return Type of Array<yaml_style_t>
+     * @return Type of Array<StyleT>
      * @since 0.30.4
      */
-    static public func getValues(): Array<yaml_style_t> {
+    static public func getValues(): Array<StyleT> {
         [
             yaml_ANY_SEQUENCE_STYLE,
             yaml_BLOCK_SEQUENCE_STYLE,
@@ -254,30 +254,30 @@ public enum yaml_sequence_style_t <: yaml_style_t & Hashable {
      * @since 0.30.4
      */
     public func hashCode(): Int64 {
-        genHashCode([getCode()], name: "yaml_sequence_style_t")
+        genHashCode([getCode()], name: "SequenceStyleT")
     }
 
     /**
      * The Function is ==
      *
-     * @param b of yaml_style_t
+     * @param b of StyleT
      *
      * @return Type of Bool
      * @since 0.30.4
      */
-    public operator func ==(b: yaml_style_t): Bool {
+    public operator func ==(b: StyleT): Bool {
         eq(getCode(), b.getCode())
     }
 
     /**
      * The Function is !=
      *
-     * @param b of yaml_style_t
+     * @param b of StyleT
      *
      * @return Type of Bool
      * @since 0.30.4
      */
-    public operator func !=(b: yaml_style_t): Bool {
+    public operator func !=(b: StyleT): Bool {
         ne(getCode(), b.getCode())
     }
 
@@ -296,7 +296,7 @@ public enum yaml_sequence_style_t <: yaml_style_t & Hashable {
     }
 }
 
-public enum yaml_mapping_style_t <: yaml_style_t & Hashable {
+public enum MappingStyleT <: StyleT & Hashable {
     yaml_ANY_MAPPING_STYLE |
     yaml_BLOCK_MAPPING_STYLE |
     yaml_FLOW_MAPPING_STYLE
@@ -304,15 +304,15 @@ public enum yaml_mapping_style_t <: yaml_style_t & Hashable {
     /**
      * The Function is get
      *
-     * @param i of yaml_style_t
+     * @param i of StyleT
      *
-     * @return Type of yaml_mapping_style_t
+     * @return Type of MappingStyleT
      * @since 0.30.4
      */
-    static public func get(i: yaml_style_t): yaml_mapping_style_t {
+    static public func get(i: StyleT): MappingStyleT {
         for (v in getValues()) {
             if (v.getCode() == i.getCode()) {
-                return (v as yaml_mapping_style_t).getOrThrow()
+                return (v as MappingStyleT).getOrThrow()
             }
         }
         yaml_ANY_MAPPING_STYLE
@@ -321,10 +321,10 @@ public enum yaml_mapping_style_t <: yaml_style_t & Hashable {
     /**
      * The Function is getValues
      *
-     * @return Type of Array<yaml_style_t>
+     * @return Type of Array<StyleT>
      * @since 0.30.4
      */
-    static public func getValues(): Array<yaml_style_t> {
+    static public func getValues(): Array<StyleT> {
         [
             yaml_ANY_MAPPING_STYLE,
             yaml_BLOCK_MAPPING_STYLE,
@@ -353,30 +353,30 @@ public enum yaml_mapping_style_t <: yaml_style_t & Hashable {
      * @since 0.30.4
      */
     public func hashCode(): Int64 {
-        genHashCode([getCode()], name: "yaml_mapping_style_t")
+        genHashCode([getCode()], name: "MappingStyleT")
     }
 
     /**
      * The Function is ==
      *
-     * @param b of yaml_style_t
+     * @param b of StyleT
      *
      * @return Type of Bool
      * @since 0.30.4
      */
-    public operator func ==(b: yaml_style_t): Bool {
+    public operator func ==(b: StyleT): Bool {
         eq(getCode(), b.getCode())
     }
 
     /**
      * The Function is !=
      *
-     * @param b of yaml_style_t
+     * @param b of StyleT
      *
      * @return Type of Bool
      * @since 0.30.4
      */
-    public operator func !=(b: yaml_style_t): Bool {
+    public operator func !=(b: StyleT): Bool {
         ne(getCode(), b.getCode())
     }
 

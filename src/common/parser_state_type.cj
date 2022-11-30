@@ -8,7 +8,7 @@
  */
 package common
 
-public enum yaml_parser_state_t <: Hashable & ToString {
+public enum ParserStateT <: Hashable & ToString {
     yaml_PARSE_STREAM_START_STATE |
     yaml_PARSE_IMPLICIT_DOCUMENT_START_STATE |
     yaml_PARSE_DOCUMENT_START_STATE |
@@ -37,10 +37,10 @@ public enum yaml_parser_state_t <: Hashable & ToString {
     /**
      * The Function is getValues
      *
-     * @return Type of Array<yaml_parser_state_t>
+     * @return Type of Array<ParserStateT>
      * @since 0.30.4
      */
-    static public func getValues(): Array<yaml_parser_state_t> {
+    static public func getValues(): Array<ParserStateT> {
         [
             yaml_PARSE_STREAM_START_STATE,
             yaml_PARSE_IMPLICIT_DOCUMENT_START_STATE,
@@ -111,30 +111,30 @@ public enum yaml_parser_state_t <: Hashable & ToString {
      * @since 0.30.4
      */
     public func hashCode(): Int64 {
-        genHashCode([getCode()], name: "yaml_parser_state_t")
+        genHashCode([getCode()], name: "ParserStateT")
     }
 
     /**
      * The Function is ==
      *
-     * @param b of yaml_parser_state_t
+     * @param b of ParserStateT
      *
      * @return Type of Bool
      * @since 0.30.4
      */
-    public operator func ==(b: yaml_parser_state_t): Bool {
+    public operator func ==(b: ParserStateT): Bool {
         eq(getCode(), b.getCode())
     }
 
     /**
      * The Function is !=
      *
-     * @param b of yaml_parser_state_t
+     * @param b of ParserStateT
      *
      * @return Type of Bool
      * @since 0.30.4
      */
-    public operator func !=(b: yaml_parser_state_t): Bool {
+    public operator func !=(b: ParserStateT): Bool {
         ne(getCode(), b.getCode())
     }
 

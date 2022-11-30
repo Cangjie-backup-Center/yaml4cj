@@ -4,26 +4,26 @@
 from yaml import common.*
 
 main() {
-    let res1 = yaml_emitter_state_t.yaml_EMIT_STREAM_START_STATE  
-    let res2 = yaml_emitter_state_t.yaml_EMIT_FIRST_DOCUMENT_START_STATE        
-    let res3 = yaml_emitter_state_t.yaml_EMIT_DOCUMENT_START_STATE              
-    let res4 = yaml_emitter_state_t.yaml_EMIT_DOCUMENT_CONTENT_STATE          
-    let res5 = yaml_emitter_state_t.yaml_EMIT_DOCUMENT_END_STATE                        
-    let res6 = yaml_emitter_state_t.yaml_EMIT_FLOW_SEQUENCE_FIRST_ITEM_STATE            
-    let res7 = yaml_emitter_state_t.yaml_EMIT_FLOW_SEQUENCE_ITEM_STATE                 
-    let res8 = yaml_emitter_state_t.yaml_EMIT_FLOW_MAPPING_FIRST_KEY_STATE              
-    let res9 = yaml_emitter_state_t.yaml_EMIT_FLOW_MAPPING_KEY_STATE                    
-    let res10 = yaml_emitter_state_t.yaml_EMIT_FLOW_MAPPING_SIMPLE_VALUE_STATE            
-    let res11 = yaml_emitter_state_t.yaml_EMIT_FLOW_MAPPING_VALUE_STATE                   
-    let res12 = yaml_emitter_state_t.yaml_EMIT_BLOCK_SEQUENCE_FIRST_ITEM_STATE            
-    let res13 = yaml_emitter_state_t.yaml_EMIT_BLOCK_SEQUENCE_ITEM_STATE                  
-    let res14 = yaml_emitter_state_t.yaml_EMIT_BLOCK_MAPPING_FIRST_KEY_STATE            
-    let res15 = yaml_emitter_state_t.yaml_EMIT_BLOCK_MAPPING_KEY_STATE              
-    let res16 = yaml_emitter_state_t.yaml_EMIT_BLOCK_MAPPING_SIMPLE_VALUE_STATE          
-    let res17 = yaml_emitter_state_t.yaml_EMIT_BLOCK_MAPPING_VALUE_STATE            
-    let res18 = yaml_emitter_state_t.yaml_EMIT_END_STATE          
+    let res1 = EmitterStateT.yaml_EMIT_STREAM_START_STATE  
+    let res2 = EmitterStateT.yaml_EMIT_FIRST_DOCUMENT_START_STATE        
+    let res3 = EmitterStateT.yaml_EMIT_DOCUMENT_START_STATE              
+    let res4 = EmitterStateT.yaml_EMIT_DOCUMENT_CONTENT_STATE          
+    let res5 = EmitterStateT.yaml_EMIT_DOCUMENT_END_STATE                        
+    let res6 = EmitterStateT.yaml_EMIT_FLOW_SEQUENCE_FIRST_ITEM_STATE            
+    let res7 = EmitterStateT.yaml_EMIT_FLOW_SEQUENCE_ITEM_STATE                 
+    let res8 = EmitterStateT.yaml_EMIT_FLOW_MAPPING_FIRST_KEY_STATE              
+    let res9 = EmitterStateT.yaml_EMIT_FLOW_MAPPING_KEY_STATE                    
+    let res10 = EmitterStateT.yaml_EMIT_FLOW_MAPPING_SIMPLE_VALUE_STATE            
+    let res11 = EmitterStateT.yaml_EMIT_FLOW_MAPPING_VALUE_STATE                   
+    let res12 = EmitterStateT.yaml_EMIT_BLOCK_SEQUENCE_FIRST_ITEM_STATE            
+    let res13 = EmitterStateT.yaml_EMIT_BLOCK_SEQUENCE_ITEM_STATE                  
+    let res14 = EmitterStateT.yaml_EMIT_BLOCK_MAPPING_FIRST_KEY_STATE            
+    let res15 = EmitterStateT.yaml_EMIT_BLOCK_MAPPING_KEY_STATE              
+    let res16 = EmitterStateT.yaml_EMIT_BLOCK_MAPPING_SIMPLE_VALUE_STATE          
+    let res17 = EmitterStateT.yaml_EMIT_BLOCK_MAPPING_VALUE_STATE            
+    let res18 = EmitterStateT.yaml_EMIT_END_STATE          
      
-    var e = yaml_emitter_state_t.yaml_EMIT_STREAM_START_STATE 
+    var e = EmitterStateT.yaml_EMIT_STREAM_START_STATE 
   
     if(
        ( (res1.toString() != "yaml_EMIT_STREAM_START_STATE") && (res1.hashCode() != 0)) ||

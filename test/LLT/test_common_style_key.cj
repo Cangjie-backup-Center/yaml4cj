@@ -5,28 +5,28 @@ from yaml import common.*
 from std import collection.*
 
 main() {
-    //yaml_null_style_t
-    let res = yaml_null_style_t.yaml_NULL_STYLE
-    let res2 = yaml_null_style_t.yaml_NULL_STYLE
-    yaml_null_style_t.getValues()
+    //NullStyleT
+    let res = NullStyleT.yaml_NULL_STYLE
+    let res2 = NullStyleT.yaml_NULL_STYLE
+    NullStyleT.getValues()
 
-    // yaml_scalar_style_t
-    let r0 = yaml_scalar_style_t.yaml_ANY_SCALAR_STYLE 
-    let r1 = yaml_scalar_style_t.yaml_PLAIN_SCALAR_STYLE  
-    let r2 = yaml_scalar_style_t.yaml_SINGLE_QUOTED_SCALAR_STYLE  
-    let r3 = yaml_scalar_style_t.yaml_DOUBLE_QUOTED_SCALAR_STYLE  
-    let r4 = yaml_scalar_style_t.yaml_LITERAL_SCALAR_STYLE  
-    let r5 = yaml_scalar_style_t.yaml_FOLDED_SCALAR_STYLE 
+    // ScalarStyleT
+    let r0 = ScalarStyleT.yaml_ANY_SCALAR_STYLE 
+    let r1 = ScalarStyleT.yaml_PLAIN_SCALAR_STYLE  
+    let r2 = ScalarStyleT.yaml_SINGLE_QUOTED_SCALAR_STYLE  
+    let r3 = ScalarStyleT.yaml_DOUBLE_QUOTED_SCALAR_STYLE  
+    let r4 = ScalarStyleT.yaml_LITERAL_SCALAR_STYLE  
+    let r5 = ScalarStyleT.yaml_FOLDED_SCALAR_STYLE 
 
-    // yaml_sequence_style_t
-    let s0 = yaml_sequence_style_t.yaml_ANY_SEQUENCE_STYLE 
-    let s1 = yaml_sequence_style_t.yaml_BLOCK_SEQUENCE_STYLE  
-    let s2 = yaml_sequence_style_t.yaml_FLOW_SEQUENCE_STYLE 
+    // SequenceStyleT
+    let s0 = SequenceStyleT.yaml_ANY_SEQUENCE_STYLE 
+    let s1 = SequenceStyleT.yaml_BLOCK_SEQUENCE_STYLE  
+    let s2 = SequenceStyleT.yaml_FLOW_SEQUENCE_STYLE 
 
-    //yaml_mapping_style_t 
-    let m0 = yaml_mapping_style_t.yaml_ANY_MAPPING_STYLE 
-    let m1 = yaml_mapping_style_t.yaml_BLOCK_MAPPING_STYLE  
-    let m2 = yaml_mapping_style_t.yaml_FLOW_MAPPING_STYLE 
+    //MappingStyleT 
+    let m0 = MappingStyleT.yaml_ANY_MAPPING_STYLE 
+    let m1 = MappingStyleT.yaml_BLOCK_MAPPING_STYLE  
+    let m2 = MappingStyleT.yaml_FLOW_MAPPING_STYLE 
 
     if(
         ((res.toString() != "yaml_NULL_STYLE") && (res.hashCode() != 7735154214561720343)) ||

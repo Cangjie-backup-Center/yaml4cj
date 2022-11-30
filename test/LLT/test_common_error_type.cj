@@ -5,16 +5,16 @@ from yaml import common.*
 from std import collection.*
 
 main() {
-    let res1 = yaml_error_type_t.yaml_NO_ERROR    
-    let res2 = yaml_error_type_t.yaml_MEMORY_ERROR          
-    let res3 = yaml_error_type_t.yaml_READER_ERROR                
-    let res4 = yaml_error_type_t.yaml_SCANNER_ERROR            
-    let res5 = yaml_error_type_t.yaml_PARSER_ERROR                          
-    let res6 = yaml_error_type_t.yaml_COMPOSER_ERROR              
-    let res7 = yaml_error_type_t.yaml_WRITER_ERROR                   
-    let res8 = yaml_error_type_t.yaml_EMITTER_ERROR    
+    let res1 = ErrorTypeT.yaml_NO_ERROR    
+    let res2 = ErrorTypeT.yaml_MEMORY_ERROR          
+    let res3 = ErrorTypeT.yaml_READER_ERROR                
+    let res4 = ErrorTypeT.yaml_SCANNER_ERROR            
+    let res5 = ErrorTypeT.yaml_PARSER_ERROR                          
+    let res6 = ErrorTypeT.yaml_COMPOSER_ERROR              
+    let res7 = ErrorTypeT.yaml_WRITER_ERROR                   
+    let res8 = ErrorTypeT.yaml_EMITTER_ERROR    
     
-    let arr = yaml_error_type_t.getValues()
+    let arr = ErrorTypeT.getValues()
     var resArr: ArrayList<Int64> = ArrayList<Int64>()
     for (i in arr) {
         resArr.append(i.getCode()) 

@@ -9,11 +9,11 @@
 package common
 
 /**
- * The class is yaml_version_directive_t
+ * The class is VersionDirectiveT
  * @author changeden
  * @since 0.30.4
  */
-public class yaml_version_directive_t {
+public class VersionDirectiveT {
     public var major: Int8 = 0
     public var minor: Int8 = 0
 }

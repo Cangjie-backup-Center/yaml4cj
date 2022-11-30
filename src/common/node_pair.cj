@@ -9,11 +9,11 @@
 package common
 
 /**
- * The class is yaml_node_pair_t
+ * The class is NodePairT
  * @author changeden
  * @since 0.30.4
  */
-public class yaml_node_pair_t {
+public class NodePairT {
     var key: Int64 = 0
     var value: Int64 = 0
 }

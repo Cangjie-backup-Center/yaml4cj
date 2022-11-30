@@ -4,12 +4,12 @@
 from yaml import common.*
 
 main() {
-    let yamlBreakT1 = yaml_break_t.yaml_ANY_BREAK 
-    let yamlBreakT2 = yaml_break_t.yaml_CR_BREAK  
-    let yamlBreakT3 = yaml_break_t.yaml_LN_BREAK  
-    let yamlBreakT4 = yaml_break_t.yaml_CRLN_BREAK 
+    let yamlBreakT1 = BreakT.yaml_ANY_BREAK 
+    let yamlBreakT2 = BreakT.yaml_CR_BREAK  
+    let yamlBreakT3 = BreakT.yaml_LN_BREAK  
+    let yamlBreakT4 = BreakT.yaml_CRLN_BREAK 
     
-    yaml_alias_data_t()
+    AliasDataT()
 
     if(
         yamlBreakT1.toString() != "yaml_ANY_BREAK" ||

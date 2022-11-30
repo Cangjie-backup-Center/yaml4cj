@@ -9,11 +9,11 @@
 package common
 
 /**
- * The class is yaml_tag_directive_t
+ * The class is TagDirectiveT
  * @author changeden
  * @since 0.30.4
  */
-public class yaml_tag_directive_t {
+public class TagDirectiveT {
     public var handle: Array<UInt8>
     public var prefix: Array<UInt8>
 

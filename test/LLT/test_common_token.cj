@@ -5,7 +5,7 @@ from yaml import common.*
 from std import collection.*
 
 main() {
-    let t = yaml_token_t()
+    let t = TokenT()
     var start_mark: String =  """
         { index=0, line=0, column=0 }
         """

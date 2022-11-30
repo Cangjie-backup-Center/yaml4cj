@@ -6,13 +6,14 @@
  * @file
  * this file is about yaml break.
  */
+
 package common
 
-public enum yaml_break_t<: Hashable & ToString {
-    yaml_ANY_BREAK |
-    yaml_CR_BREAK |
-    yaml_LN_BREAK |
-    yaml_CRLN_BREAK 
+public enum BreakT <: Hashable & ToString {
+    | yaml_ANY_BREAK
+    | yaml_CR_BREAK
+    | yaml_LN_BREAK
+    | yaml_CRLN_BREAK
 
     /**
      * The Function is hashCode
@@ -32,24 +33,24 @@ public enum yaml_break_t<: Hashable & ToString {
     /**
      * The Function is ==
      *
-     * @param b of yaml_break_t
+     * @param b of BreakT
      *
      * @return Type of Bool
      * @since 0.30.4
      */
-    public operator func ==(b: yaml_break_t): Bool {
+    public operator func ==(b: BreakT): Bool {
         eq(this, b)
     }
 
     /**
      * The Function is !=
      *
-     * @param b of yaml_break_t
+     * @param b of BreakT
      *
      * @return Type of Bool
      * @since 0.30.4
      */
-    public operator func !=(b: yaml_break_t): Bool {
+    public operator func !=(b: BreakT): Bool {
         ne(this, b)
     }
 

@@ -11,7 +11,7 @@ package yaml
 
 import common.*
 
-func yaml_insert_token(parser: ParserT, pos: Int64, token: TokenT) {
+func insertToken(parser: ParserT, pos: Int64, token: TokenT) {
     if (parser.tokens_head > 0 && parser.tokens.size == parser.tokens.capacity()) {
         if (parser.tokens_head != parser.tokens.size) {
             copy(parser.tokens, parser.tokens, srcStart: parser.tokens_head)
@@ -33,7 +33,7 @@ func yaml_insert_token(parser: ParserT, pos: Int64, token: TokenT) {
     parser.tokens[parser.tokens_head + pos] = token
 }
 
-func EventTypeT_SCALAR_EVENT_initialize(
+func scalarEventInitialize(
     anchor: Array<UInt8>,
     tag: Array<UInt8>,
     value: Array<UInt8>,
@@ -54,7 +54,7 @@ func EventTypeT_SCALAR_EVENT_initialize(
     (event, true)
 }
 
-func EventTypeT_MAPPING_START_EVENT_initialize(
+func mappingStartEventInitialize(
     anchor: Array<UInt8>,
     tag: Array<UInt8>,
     implicit: Bool,
@@ -71,7 +71,7 @@ func EventTypeT_MAPPING_START_EVENT_initialize(
     event
 }
 
-func EventTypeT_MAPPING_END_EVENT_initialize(): EventT {
+func mappingEndEventInitialize(): EventT {
     let event = EventT()
 
     event.typ = EventTypeT_MAPPING_END_EVENT
@@ -79,7 +79,7 @@ func EventTypeT_MAPPING_END_EVENT_initialize(): EventT {
     event
 }
 
-func EventTypeT_SEQUENCE_START_EVENT_initialize(
+func sequenceStartEventInitialize(
     anchor: Array<UInt8>,
     tag: Array<UInt8>,
     implicit: Bool,
@@ -96,7 +96,7 @@ func EventTypeT_SEQUENCE_START_EVENT_initialize(
     (event, true)
 }
 
-func EventTypeT_SEQUENCE_END_EVENT_initialize(): (EventT, Bool) {
+func sequenceEndEventInitialize(): (EventT, Bool) {
     let event = EventT()
 
     event.typ = EventTypeT_SEQUENCE_END_EVENT
@@ -104,6 +104,6 @@ func EventTypeT_SEQUENCE_END_EVENT_initialize(): (EventT, Bool) {
     (event, true)
 }
 
-func yaml_parser_delete(): ParserT {
+func parserDelete(): ParserT {
     ParserT()
 }

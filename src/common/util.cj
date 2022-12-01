@@ -153,7 +153,7 @@ public func copy<T>(
  * @since 0.30.4
  */
 public func failf(msg: String): Unit {
-    throw yaml_error("yaml: ${msg}")
+    throw YamlError("yaml: ${msg}")
 }
 
 /**

@@ -84,11 +84,11 @@ class Decoder {
         }
 
         match (n.kind) {
-            case document_node => return document(n)
-            case alias_node => return alias(n)
-            case scalar_node => return scalar(n)
-            case mapping_node => return mapping(n)
-            case sequence_node => return sequence(n)
+            case ParserNodeType_DOCUMENT_NODE => return document(n)
+            case ParserNodeType_ALIAS_NODE => return alias(n)
+            case ParserNodeType_SCALAR_NODE => return scalar(n)
+            case ParserNodeType_MAPPING_NODE => return mapping(n)
+            case ParserNodeType_SEQUENCE_NODE => return sequence(n)
             case _ => throw Exception("internal error: unknown node kind: ${n.kind}")
         }
     }
@@ -194,7 +194,7 @@ func allowedAliasRatio(decodeCount: Int64): Float64 {
 }
 
 func isMerge(n: Node): Bool {
-    return n.kind == scalar_node && n.value == "<<" && (n.implicit == true || n.tag == YAML_MERGE_TAG)
+    return n.kind == ParserNodeType_SCALAR_NODE && n.value == "<<" && (n.implicit == true || n.tag == YAML_MERGE_TAG)
 }
 
 func decodeKey(k: JsonValue): String {

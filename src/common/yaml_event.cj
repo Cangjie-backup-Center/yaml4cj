@@ -36,7 +36,7 @@ public class EventT {
      * @return Type of ScalarStyleT
      * @since 0.30.4
      */
-    public func scalar_style(): ScalarStyleT {
+    public func scalarStyle(): ScalarStyleT {
         ScalarStyleT.get(this.style)
     }
 
@@ -46,7 +46,7 @@ public class EventT {
      * @return Type of SequenceStyleT
      * @since 0.30.4
      */
-    public func sequence_style(): SequenceStyleT {
+    public func sequenceStyle(): SequenceStyleT {
         SequenceStyleT.get(this.style)
     }
 
@@ -56,7 +56,7 @@ public class EventT {
      * @return Type of MappingStyleT
      * @since 0.30.4
      */
-    public func mapping_style(): MappingStyleT {
+    public func mappingStyle(): MappingStyleT {
         MappingStyleT.get(this.style)
     }
 }

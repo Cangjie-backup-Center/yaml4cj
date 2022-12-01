@@ -16,8 +16,8 @@ main() {
         resArr.append(i.getCode())
     }
 
-    let ye1 = yaml_error(Exception("error"))
-    let ye2 = yaml_error("this is error")
+    let ye1 = YamlError(Exception("error"))
+    let ye2 = YamlError("this is error")
 
     if(
         res1.getCode() != 0 ||

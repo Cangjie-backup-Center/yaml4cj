@@ -15,7 +15,7 @@ let bom_UTF8: Array<UInt8> = [0xef, 0xbb, 0xbf]
 let bom_UTF16LE: Array<UInt8> = [0xff, 0xfe]
 let bom_UTF16BE: Array<UInt8> = [0xfe, 0xff]
 
-func yaml_parser_set_reader_error(parser: ParserT, problem: String, offset: Int64, value: Int64): Bool {
+func parserSetReaderError(parser: ParserT, problem: String, offset: Int64, value: Int64): Bool {
     parser.error = ErrorTypeT_READER_ERROR
     parser.problem = problem
     parser.problem_offset = offset
@@ -23,9 +23,9 @@ func yaml_parser_set_reader_error(parser: ParserT, problem: String, offset: Int6
     false
 }
 
-func yaml_parser_determine_encoding(parser: ParserT): Bool {
+func parserDetermineEncoding(parser: ParserT): Bool {
     while (!parser.eof && parser.raw_buffer.size - parser.raw_buffer_pos < 3) {
-        if (!yaml_parser_update_raw_buffer(parser)) {
+        if (!parserUpdateRawBuffer(parser)) {
             return false
         }
     }
@@ -51,7 +51,7 @@ func yaml_parser_determine_encoding(parser: ParserT): Bool {
     true
 }
 
-func yaml_parser_update_raw_buffer(parser: ParserT): Bool {
+func parserUpdateRawBuffer(parser: ParserT): Bool {
     if (parser.raw_buffer_pos == 0 && parser.raw_buffer.size == parser.raw_buffer.capacity()) {
         return true
     }
@@ -89,12 +89,12 @@ func yaml_parser_update_raw_buffer(parser: ParserT): Bool {
         temp_raw_buf.appendAll(parser.raw_buffer[0..(writeStart + size_read)])
         parser.raw_buffer = temp_raw_buf
     } catch (e: Exception) {
-        return yaml_parser_set_reader_error(parser, "input error: ${e}", parser.offset, -1)
+        return parserSetReaderError(parser, "input error: ${e}", parser.offset, -1)
     }
     true
 }
 
-func yaml_parser_update_buffer_inner(parser: ParserT, buffer_len_box: Box<Int64>): ?Bool {
+func parserUpdateBufferInner(parser: ParserT, buffer_len_box: Box<Int64>): ?Bool {
     while (parser.raw_buffer_pos != parser.raw_buffer.size) {
         var value: Char
         var width: Int64
@@ -112,7 +112,7 @@ func yaml_parser_update_buffer_inner(parser: ParserT, buffer_len_box: Box<Int64>
                 } else if ((octet & 0xF8) == 0xF0) {
                     4
                 } else {
-                    return yaml_parser_set_reader_error(
+                    return parserSetReaderError(
                         parser,
                         "invalid leading UTF-8 octet",
                         parser.offset,
@@ -122,7 +122,7 @@ func yaml_parser_update_buffer_inner(parser: ParserT, buffer_len_box: Box<Int64>
 
                 if (width > raw_unread) {
                     if (parser.eof) {
-                        return yaml_parser_set_reader_error(
+                        return parserSetReaderError(
                             parser,
                             "incomplete UTF-8 octet sequence",
                             parser.offset,
@@ -148,7 +148,7 @@ func yaml_parser_update_buffer_inner(parser: ParserT, buffer_len_box: Box<Int64>
                     octet = parser.raw_buffer[parser.raw_buffer_pos + k]
 
                     if ((octet & 0xC0) != 0x80) {
-                        return yaml_parser_set_reader_error(
+                        return parserSetReaderError(
                             parser,
                             "invalid trailing UTF-8 octet",
                             parser.offset + k,
@@ -163,7 +163,7 @@ func yaml_parser_update_buffer_inner(parser: ParserT, buffer_len_box: Box<Int64>
 
                 if (!(width == 1 || (width == 2 && valueUInt >= 0x80) || (width == 3 && valueUInt >= 0x800) || (width ==
                     4 && valueUInt >= 0x10000))) {
-                    return yaml_parser_set_reader_error(
+                    return parserSetReaderError(
                         parser,
                         "invalid length of a UTF-8 sequence",
                         parser.offset,
@@ -172,7 +172,7 @@ func yaml_parser_update_buffer_inner(parser: ParserT, buffer_len_box: Box<Int64>
                 }
 
                 if (valueUInt >= 0xD800 && valueUInt <= 0xDFFF || valueUInt > 0x10FFFF) {
-                    return yaml_parser_set_reader_error(
+                    return parserSetReaderError(
                         parser,
                         "invalid Unicode character",
                         parser.offset,
@@ -187,7 +187,7 @@ func yaml_parser_update_buffer_inner(parser: ParserT, buffer_len_box: Box<Int64>
                 }
                 if (raw_unread < 2) {
                     if (parser.eof) {
-                        return yaml_parser_set_reader_error(
+                        return parserSetReaderError(
                             parser,
                             "incomplete UTF-16 character",
                             parser.offset,
@@ -202,7 +202,7 @@ func yaml_parser_update_buffer_inner(parser: ParserT, buffer_len_box: Box<Int64>
 
                 let valueUInt = UInt32(value)
                 if ((valueUInt & 0xFC00) == 0xDC00) {
-                    return yaml_parser_set_reader_error(
+                    return parserSetReaderError(
                         parser,
                         "unexpected low surrogate area",
                         parser.offset,
@@ -215,7 +215,7 @@ func yaml_parser_update_buffer_inner(parser: ParserT, buffer_len_box: Box<Int64>
 
                     if (raw_unread < 4) {
                         if (parser.eof) {
-                            return yaml_parser_set_reader_error(
+                            return parserSetReaderError(
                                 parser,
                                 "incomplete UTF-16 surrogate pair",
                                 parser.offset,
@@ -229,7 +229,7 @@ func yaml_parser_update_buffer_inner(parser: ParserT, buffer_len_box: Box<Int64>
                             raw_buffer[parser.raw_buffer_pos + high + 2]) << 8))
                     let value2UInt = UInt32(value2)
                     if ((value2UInt & 0xFC00) != 0xDC00) {
-                        return yaml_parser_set_reader_error(
+                        return parserSetReaderError(
                             parser,
                             "expected low surrogate area",
                             parser.offset + 2,
@@ -249,7 +249,7 @@ func yaml_parser_update_buffer_inner(parser: ParserT, buffer_len_box: Box<Int64>
         if (!(valueUInt == 0x09 || valueUInt == 0x0A || valueUInt == 0x0D || (valueUInt >= 0x20 && valueUInt <= 0x7E) ||
             valueUInt == 0x85 || (valueUInt >= 0xA0 && valueUInt <= 0xD7FF) || (valueUInt >= 0xE000 && valueUInt <=
             0xFFFD) || (valueUInt >= 0x10000 && valueUInt <= 0x10FFFF))) {
-            return yaml_parser_set_reader_error(
+            return parserSetReaderError(
                 parser,
                 "control characters are not allowed",
                 parser.offset,
@@ -285,7 +285,7 @@ func yaml_parser_update_buffer_inner(parser: ParserT, buffer_len_box: Box<Int64>
     None
 }
 
-func yaml_parser_update_buffer(parser: ParserT, length: Int64): Bool {
+func parserUpdateBuffer(parser: ParserT, length: Int64): Bool {
     if (let None = parser.read_handler) {
         throw Exception("read handler must be set")
     }
@@ -294,7 +294,7 @@ func yaml_parser_update_buffer(parser: ParserT, length: Int64): Bool {
         return true
     }
 
-    if (parser.encoding == EncodingT_ANY_ENCODING && !yaml_parser_determine_encoding(parser)) {
+    if (parser.encoding == EncodingT_ANY_ENCODING && !parserDetermineEncoding(parser)) {
         return false
     }
 
@@ -319,14 +319,14 @@ func yaml_parser_update_buffer(parser: ParserT, length: Int64): Bool {
     var first = true
 
     while (parser.unread < length) {
-        if (!first || parser.raw_buffer_pos == parser.raw_buffer.size && !yaml_parser_update_raw_buffer(parser)) {
+        if (!first || parser.raw_buffer_pos == parser.raw_buffer.size && !parserUpdateRawBuffer(parser)) {
             parser.buffer = parser.buffer[0..buffer_len.value]
             return false
         }
 
         first = false
 
-        if (let Some(b) = yaml_parser_update_buffer_inner(parser, buffer_len)) {
+        if (let Some(b) = parserUpdateBufferInner(parser, buffer_len)) {
             return b
         }
 

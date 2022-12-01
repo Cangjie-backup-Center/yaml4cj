@@ -44,11 +44,11 @@ class Encoder {
     var doneInit: Bool = false
 
     init() {
-        yaml_emitter_initialize()
-        yaml_emitter_set_output_string()
+        emitterInitialize()
+        emitterSetOutputString()
     }
 
-    func yaml_emitter_initialize() {
+    func emitterInitialize() {
         this.emitter = EmitterT()
         this.emitter.buffer = ArrayList<UInt8>(output_buffer_size, {n => 0})
         this.emitter.raw_buffer = ArrayList<UInt8>(output_raw_buffer_size)
@@ -59,12 +59,12 @@ class Encoder {
         }
     }
 
-    func yaml_emitter_set_output_string() {
+    func emitterSetOutputString() {
         match (emitter.write_handler) {
             case None => ()
             case _ => throw Exception("must set the output target only once")
         }
-        emitter.write_handler = yaml_string_write_handler
+        emitter.write_handler = stringWriteHandler
         emitter.output_buffer = this.out
     }
 
@@ -72,23 +72,23 @@ class Encoder {
         if (this.doneInit) {
             return
         }
-        this.event = EventTypeT_STREAM_START_EVENT_initialize(EncodingT_UTF8_ENCODING)
+        this.event = streamStartEventinitialize(EncodingT_UTF8_ENCODING)
         emit()
         this.doneInit = true
     }
 
     func finish() {
         this.emitter.open_ended = false
-        this.event = EventTypeT_STREAM_END_EVENT_initialize()
+        this.event = streamEndEventinitialize()
         emit()
     }
 
     func destroy() {
-        this.emitter = yaml_emitter_delete()
+        this.emitter = emitterDelete()
     }
 
     func emit() {
-        must(yaml_emitter_emit(this.emitter, this.event, this))
+        must(emitterEmit(this.emitter, this.event, this))
     }
 
     func must(ok: Bool) {
@@ -104,10 +104,10 @@ class Encoder {
 
     func encode(tag: String, input: JsonValue) {
         initiator()
-        this.event = EventTypeT_DOCUMENT_START_EVENT_initialize(true)
+        this.event = documentStartEventinitialize(true)
         emit()
         encodeValue(tag, input)
-        this.event = EventTypeT_DOCUMENT_END_EVENT_initialize(true)
+        this.event = documentEndEventinitialize(true)
         emit()
     }
 
@@ -137,7 +137,7 @@ class Encoder {
 
     func emitScalar(value: String, anchor: String, tag: String, style: ScalarStyleT) {
         let implicit = tag == ""
-        let (eve, ok) = EventTypeT_SCALAR_EVENT_initialize(
+        let (eve, ok) = scalarEventInitialize(
             anchor.toUtf8Array(),
             tag.toUtf8Array(),
             value.toUtf8Array(),
@@ -168,10 +168,10 @@ class Encoder {
             this.flow = false
             style = MappingStyleT_FLOW_MAPPING_STYLE
         }
-        this.event = EventTypeT_MAPPING_START_EVENT_initialize([], tag.toUtf8Array(), implicit, style)
+        this.event = mappingStartEventInitialize([], tag.toUtf8Array(), implicit, style)
         emit()
         f()
-        this.event = EventTypeT_MAPPING_END_EVENT_initialize()
+        this.event = mappingEndEventInitialize()
         emit()
     }
 
@@ -182,14 +182,14 @@ class Encoder {
             this.flow = false
             style = SequenceStyleT_FLOW_SEQUENCE_STYLE
         }
-        let (eve0, ok0) = EventTypeT_SEQUENCE_START_EVENT_initialize([], tag.toUtf8Array(), implicit, style)
+        let (eve0, ok0) = sequenceStartEventInitialize([], tag.toUtf8Array(), implicit, style)
         this.event = eve0
         must(ok0)
         emit()
         for (i in 0..input.size()) {
             encodeValue("", input[i])
         }
-        let (eve1, ok1) = EventTypeT_SEQUENCE_END_EVENT_initialize()
+        let (eve1, ok1) = sequenceEndEventInitialize()
         this.event = eve1
         must(ok1)
         emit()
@@ -250,28 +250,28 @@ class Encoder {
     }
 }
 
-func yaml_string_write_handler(emitter: EmitterT, buffer: ArrayList<UInt8>) {
+func stringWriteHandler(emitter: EmitterT, buffer: ArrayList<UInt8>) {
     emitter.output_buffer.appendAll(buffer)
 }
 
-func yaml_emitter_delete(): EmitterT {
+func emitterDelete(): EmitterT {
     EmitterT()
 }
 
-func EventTypeT_STREAM_START_EVENT_initialize(encoding: EncodingT): EventT {
+func streamStartEventinitialize(encoding: EncodingT): EventT {
     let e = EventT()
     e.typ = EventTypeT_STREAM_START_EVENT
     e.encoding = encoding
     e
 }
 
-func EventTypeT_STREAM_END_EVENT_initialize(): EventT {
+func streamEndEventinitialize(): EventT {
     let e = EventT()
     e.typ = EventTypeT_STREAM_END_EVENT
     e
 }
 
-func EventTypeT_DOCUMENT_START_EVENT_initialize(implicit: Bool): EventT {
+func documentStartEventinitialize(implicit: Bool): EventT {
     let e = EventT()
     e.typ = EventTypeT_DOCUMENT_START_EVENT
     e.version_directive = None
@@ -280,32 +280,32 @@ func EventTypeT_DOCUMENT_START_EVENT_initialize(implicit: Bool): EventT {
     e
 }
 
-func EventTypeT_DOCUMENT_END_EVENT_initialize(implicit: Bool): EventT {
+func documentEndEventinitialize(implicit: Bool): EventT {
     let e = EventT()
     e.typ = EventTypeT_DOCUMENT_END_EVENT
     e.implicit = implicit
     e
 }
 
-func yaml_emitter_emit(emitter: EmitterT, event: EventT, encoder: Encoder): Bool {
+func emitterEmit(emitter: EmitterT, event: EventT, encoder: Encoder): Bool {
     emitter.events.append(event)
-    while (!yaml_emitter_need_more_events(emitter)) {
+    while (!emitterNeedMoreEvents(emitter)) {
         let e = emitter.events[emitter.events_head]
-        if (!yaml_emitter_analyze_event(emitter, e)) {
+        if (!emitterAnalyzeEvent(emitter, e)) {
             return false
         }
-        let (eve, ok) = yaml_emitter_state_machine(emitter, e)
+        let (eve, ok) = emitterStateMachine(emitter, e)
         encoder.event = eve
         if (!ok) {
             return false
         }
-        encoder.event = yaml_event_delete()
+        encoder.event = eventDelete()
         emitter.events_head++
     }
     true
 }
 
-func yaml_event_delete(): EventT {
+func eventDelete(): EventT {
     EventT()
 }
 

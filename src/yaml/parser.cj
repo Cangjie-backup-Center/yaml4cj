@@ -11,22 +11,22 @@ package yaml
 
 import common.*
 
-enum node_type <: ToString {
-    | zero_node
-    | document_node
-    | mapping_node
-    | sequence_node
-    | scalar_node
-    | alias_node
+enum ParserNodeType <: ToString {
+    | ParserNodeType_ZERO_NODE
+    | ParserNodeType_DOCUMENT_NODE
+    | ParserNodeType_MAPPING_NODE
+    | ParserNodeType_SEQUENCE_NODE
+    | ParserNodeType_SCALAR_NODE
+    | ParserNodeType_ALIAS_NODE
 
     func getCode(): Int64 {
         match (this) {
-            case zero_node => 0
-            case document_node => 1
-            case mapping_node => 2
-            case sequence_node => 4
-            case scalar_node => 8
-            case alias_node => 16
+            case ParserNodeType_ZERO_NODE => 0
+            case ParserNodeType_DOCUMENT_NODE => 1
+            case ParserNodeType_MAPPING_NODE => 2
+            case ParserNodeType_SEQUENCE_NODE => 4
+            case ParserNodeType_SCALAR_NODE => 8
+            case ParserNodeType_ALIAS_NODE => 16
         }
     }
 
@@ -38,36 +38,36 @@ enum node_type <: ToString {
      */
     public func toString(): String {
         match (this) {
-            case zero_node => "zero_node"
-            case document_node => "document_node"
-            case mapping_node => "mapping_node"
-            case sequence_node => "sequence_node"
-            case scalar_node => "scalar_node"
-            case alias_node => "alias_node"
+            case ParserNodeType_ZERO_NODE => "ParserNodeType_ZERO_NODE"
+            case ParserNodeType_DOCUMENT_NODE => "ParserNodeType_DOCUMENT_NODE"
+            case ParserNodeType_MAPPING_NODE => "ParserNodeType_MAPPING_NODE"
+            case ParserNodeType_SEQUENCE_NODE => "ParserNodeType_SEQUENCE_NODE"
+            case ParserNodeType_SCALAR_NODE => "ParserNodeType_SCALAR_NODE"
+            case ParserNodeType_ALIAS_NODE => "ParserNodeType_ALIAS_NODE"
         }
     }
 
     /**
      * The Function is ==
      *
-     * @param rhs of node_type
+     * @param rhs of ParserNodeType
      *
      * @return Type of Bool
      * @since 0.30.4
      */
-    public operator func ==(rhs: node_type): Bool {
+    public operator func ==(rhs: ParserNodeType): Bool {
         getCode() == rhs.getCode()
     }
 
     /**
      * The Function is !=
      *
-     * @param rhs of node_type
+     * @param rhs of ParserNodeType
      *
      * @return Type of Bool
      * @since 0.30.4
      */
-    public operator func !=(rhs: node_type): Bool {
+    public operator func !=(rhs: ParserNodeType): Bool {
         getCode() != rhs.getCode()
     }
 }
@@ -88,7 +88,7 @@ class Parser {
         } else {
             b
         }
-        yaml_parser_set_input_string(mb)
+        parserSetInputString(mb)
     }
 
     func initiator() {
@@ -101,7 +101,7 @@ class Parser {
 
     func expect(e: EventTypeT) {
         if (this.event.typ == EventTypeT_NO_EVENT) {
-            let (eve, ok) = yaml_parser_parse(this.parser)
+            let (eve, ok) = parserParse(this.parser)
             this.event = eve
             if (!ok) {
                 fail()
@@ -118,12 +118,12 @@ class Parser {
         this.event.typ = EventTypeT_NO_EVENT
     }
 
-    func yaml_parser_set_input_string(b: Array<UInt8>) {
+    func parserSetInputString(b: Array<UInt8>) {
         match (this.parser.read_handler) {
             case Some(p) => throw Exception("failed to initialize YAML emitter")
             case _ => ()
         }
-        this.parser.read_handler = yaml_string_read_handler
+        this.parser.read_handler = stringReadHandler
         this.parser.input = b
         this.parser.input_pos = 0
     }
@@ -167,7 +167,7 @@ class Parser {
         if (this.event.typ != EventTypeT_NO_EVENT) {
             return this.event.typ
         }
-        let (eve, ok) = yaml_parser_parse(this.parser)
+        let (eve, ok) = parserParse(this.parser)
         this.event = eve
         if (!ok) {
             fail()
@@ -175,7 +175,7 @@ class Parser {
         eve.typ
     }
 
-    func node(kind: node_type): Node {
+    func node(kind: ParserNodeType): Node {
         let n = Node()
         n.kind = kind
         n.line = this.event.start_mark.line
@@ -190,7 +190,7 @@ class Parser {
     }
 
     func scalar(): Node {
-        let n = node(scalar_node)
+        let n = node(ParserNodeType_SCALAR_NODE)
         n.value = String.fromUtf8(this.event.value)
         n.tag = String.fromUtf8(this.event.tag)
         n.implicit = this.event.implicit
@@ -200,7 +200,7 @@ class Parser {
     }
 
     func alias(): Node {
-        let n = node(alias_node)
+        let n = node(ParserNodeType_ALIAS_NODE)
         n.value = String.fromUtf8(this.event.anchor)
         n.alias = this.doc.getOrThrow().anchors.get(n.value)
         match (n.alias) {
@@ -212,7 +212,7 @@ class Parser {
     }
 
     func mapping(): Node {
-        let n = node(mapping_node)
+        let n = node(ParserNodeType_MAPPING_NODE)
         anchor(n, this.event.anchor)
         expect(EventTypeT_MAPPING_START_EVENT)
         while (peek() != EventTypeT_MAPPING_END_EVENT) {
@@ -224,7 +224,7 @@ class Parser {
     }
 
     func sequence(): Node {
-        let n = node(sequence_node)
+        let n = node(ParserNodeType_SEQUENCE_NODE)
         anchor(n, this.event.anchor)
         expect(EventTypeT_SEQUENCE_START_EVENT)
         while (peek() != EventTypeT_SEQUENCE_END_EVENT) {
@@ -235,7 +235,7 @@ class Parser {
     }
 
     func document(): Node {
-        let n = node(document_node)
+        let n = node(ParserNodeType_DOCUMENT_NODE)
         n.anchors = HashMap<String, Node>()
         this.doc = n
         expect(EventTypeT_DOCUMENT_START_EVENT)
@@ -246,13 +246,13 @@ class Parser {
 
     func destroy() {
         if (this.event.typ != EventTypeT_NO_EVENT) {
-            this.event = yaml_event_delete()
+            this.event = eventDelete()
         }
-        this.parser = yaml_parser_delete()
+        this.parser = parserDelete()
     }
 }
 
-func yaml_string_read_handler(parser: ParserT, buffer: Array<UInt8>): Int64 {
+func stringReadHandler(parser: ParserT, buffer: Array<UInt8>): Int64 {
     if (parser.input_pos == parser.input.size) {
         return 0
     }
@@ -262,7 +262,7 @@ func yaml_string_read_handler(parser: ParserT, buffer: Array<UInt8>): Int64 {
 }
 
 class Node <: ToString & Hashable & Equatable<Node> {
-    var kind: node_type = zero_node
+    var kind: ParserNodeType = ParserNodeType_ZERO_NODE
     var line: Int64 = 0
     var column: Int64 = 0
     var tag: String = ""
@@ -343,29 +343,29 @@ class Node <: ToString & Hashable & Equatable<Node> {
     }
 }
 
-func peek_token(parser: ParserT): ?TokenT {
-    if (parser.token_available || yaml_parser_fetch_more_tokens(parser)) {
+func peekToken(parser: ParserT): ?TokenT {
+    if (parser.token_available || parserFetchMoreTokens(parser)) {
         parser.tokens[parser.tokens_head]
     } else {
         None
     }
 }
 
-func skip_token(parser: ParserT) {
+func skipToken(parser: ParserT) {
     parser.token_available = false
     parser.tokens_parsed++
     parser.stream_end_produced = parser.tokens[parser.tokens_head].typ == TokenTypeT_STREAM_END_TOKEN
     parser.tokens_head++
 }
 
-func yaml_parser_set_parser_error(parser: ParserT, problem: String, problem_mark: MarkT): Bool {
+func parserSetParserError(parser: ParserT, problem: String, problem_mark: MarkT): Bool {
     parser.error = ErrorTypeT_PARSER_ERROR
     parser.problem = problem
     parser.problem_mark = problem_mark
     false
 }
 
-func yaml_parser_set_parser_error_context(
+func parserSetParserErrorContext(
     parser: ParserT,
     context: String,
     context_mark: MarkT,
@@ -380,59 +380,83 @@ func yaml_parser_set_parser_error_context(
     false
 }
 
-func yaml_parser_parse(parser: ParserT): (EventT, Bool) {
+func parserParse(parser: ParserT): (EventT, Bool) {
     let event = EventT()
     if (parser.stream_end_produced || parser.error != ErrorTypeT_NO_ERROR || parser.state == ParserStateT_PARSE_END_STATE) {
         return (EventT(), true)
     }
-    yaml_parser_state_machine(parser, event)
+    parserStateMachine(parser, event)
 }
 
-func yaml_parser_state_machine(parser: ParserT, event: EventT): (EventT, Bool) {
+func parserStateMachine(parser: ParserT, event: EventT): (EventT, Bool) {
     // println("parser.state=${parser.state} ${event.typ}")
     match (parser.state) {
-        case ParserStateT_PARSE_STREAM_START_STATE => yaml_parser_parse_stream_start(parser, event)
-        case ParserStateT_PARSE_IMPLICIT_DOCUMENT_START_STATE => yaml_parser_parse_document_start(parser, event, true)
-        case ParserStateT_PARSE_DOCUMENT_START_STATE => yaml_parser_parse_document_start(parser, event, false)
-        case ParserStateT_PARSE_DOCUMENT_CONTENT_STATE => yaml_parser_parse_document_content(parser, event)
-        case ParserStateT_PARSE_DOCUMENT_END_STATE => yaml_parser_parse_document_end(parser, event)
-        case ParserStateT_PARSE_BLOCK_NODE_STATE => yaml_parser_parse_node(parser, event, true, false)
-        case ParserStateT_PARSE_BLOCK_NODE_OR_INDENTLESS_SEQUENCE_STATE => yaml_parser_parse_node(parser, event, true,
-                true)
-        case ParserStateT_PARSE_FLOW_NODE_STATE => yaml_parser_parse_node(parser, event, false, false)
-        case ParserStateT_PARSE_BLOCK_SEQUENCE_FIRST_ENTRY_STATE => yaml_parser_parse_block_sequence_entry(parser,
-                event, true)
-        case ParserStateT_PARSE_BLOCK_SEQUENCE_ENTRY_STATE => yaml_parser_parse_block_sequence_entry(parser, event,
-                false)
-        case ParserStateT_PARSE_INDENTLESS_SEQUENCE_ENTRY_STATE => yaml_parser_parse_indentless_sequence_entry(parser,
+        case ParserStateT_PARSE_STREAM_START_STATE => parserParseStreamStart(parser, event)
+        case ParserStateT_PARSE_IMPLICIT_DOCUMENT_START_STATE => parserParseDocumentStart(parser, event, true)
+        case ParserStateT_PARSE_DOCUMENT_START_STATE => parserParseDocumentStart(parser, event, false)
+        case ParserStateT_PARSE_DOCUMENT_CONTENT_STATE => parserParseDocumentContent(parser, event)
+        case ParserStateT_PARSE_DOCUMENT_END_STATE => parserParseDocumentEnd(parser, event)
+        case ParserStateT_PARSE_BLOCK_NODE_STATE => parserParseNode(parser, event, true, false)
+        case ParserStateT_PARSE_BLOCK_NODE_OR_INDENTLESS_SEQUENCE_STATE =>
+            parserParseNode(
+                parser,
+                event,
+                true,
+                true
+            )
+        case ParserStateT_PARSE_FLOW_NODE_STATE => parserParseNode(parser, event, false, false)
+        case ParserStateT_PARSE_BLOCK_SEQUENCE_FIRST_ENTRY_STATE =>
+            parserParseBlockSequenceEntry(
+                parser,
+                event,
+                true
+            )
+        case ParserStateT_PARSE_BLOCK_SEQUENCE_ENTRY_STATE =>
+            parserParseBlockSequenceEntry(
+                parser,
+                event,
+                false
+            )
+        case ParserStateT_PARSE_INDENTLESS_SEQUENCE_ENTRY_STATE =>
+            parserParseIndentlessSequenceEntry(
+                parser,
+                event
+            )
+        case ParserStateT_PARSE_BLOCK_MAPPING_FIRST_KEY_STATE => parserParseBlockMappingKey(parser, event, true)
+        case ParserStateT_PARSE_BLOCK_MAPPING_KEY_STATE => parserParseBlockMappingKey(parser, event, false)
+        case ParserStateT_PARSE_BLOCK_MAPPING_VALUE_STATE => parserParseBlockMappingValue(parser, event)
+        case ParserStateT_PARSE_FLOW_SEQUENCE_FIRST_ENTRY_STATE =>
+            parserParseFlowSequenceEntry(
+                parser,
+                event,
+                true
+            )
+        case ParserStateT_PARSE_FLOW_SEQUENCE_ENTRY_STATE => parserParseFlowSequenceEntry(parser, event, false)
+        case ParserStateT_PARSE_FLOW_SEQUENCE_ENTRY_MAPPING_KEY_STATE => parserParseFlowSequenceEntryMappingKey(parser,
                 event)
-        case ParserStateT_PARSE_BLOCK_MAPPING_FIRST_KEY_STATE => yaml_parser_parse_block_mapping_key(parser, event, true)
-        case ParserStateT_PARSE_BLOCK_MAPPING_KEY_STATE => yaml_parser_parse_block_mapping_key(parser, event, false)
-        case ParserStateT_PARSE_BLOCK_MAPPING_VALUE_STATE => yaml_parser_parse_block_mapping_value(parser, event)
-        case ParserStateT_PARSE_FLOW_SEQUENCE_FIRST_ENTRY_STATE => yaml_parser_parse_flow_sequence_entry(parser, event,
-                true)
-        case ParserStateT_PARSE_FLOW_SEQUENCE_ENTRY_STATE => yaml_parser_parse_flow_sequence_entry(parser, event, false)
-        case ParserStateT_PARSE_FLOW_SEQUENCE_ENTRY_MAPPING_KEY_STATE =>
-            yaml_parser_parse_flow_sequence_entry_mapping_key(parser, event)
-        case ParserStateT_PARSE_FLOW_SEQUENCE_ENTRY_MAPPING_VALUE_STATE => yaml_parser_parse_flow_sequence_entry_mapping_value(
-                parser, event)
-        case ParserStateT_PARSE_FLOW_SEQUENCE_ENTRY_MAPPING_END_STATE =>
-            yaml_parser_parse_flow_sequence_entry_mapping_end(parser, event)
-        case ParserStateT_PARSE_FLOW_MAPPING_FIRST_KEY_STATE => yaml_parser_parse_flow_mapping_key(parser, event, true)
-        case ParserStateT_PARSE_FLOW_MAPPING_KEY_STATE => yaml_parser_parse_flow_mapping_key(parser, event, false)
-        case ParserStateT_PARSE_FLOW_MAPPING_VALUE_STATE => yaml_parser_parse_flow_mapping_value(parser, event, false)
-        case ParserStateT_PARSE_FLOW_MAPPING_EMPTY_VALUE_STATE => yaml_parser_parse_flow_mapping_value(parser, event,
-                true)
+        case ParserStateT_PARSE_FLOW_SEQUENCE_ENTRY_MAPPING_VALUE_STATE =>
+            parserParseFlowSequenceEntryMappingValue(parser, event)
+        case ParserStateT_PARSE_FLOW_SEQUENCE_ENTRY_MAPPING_END_STATE => parserParseFlowSequenceEntryMappingEnd(parser,
+                event)
+        case ParserStateT_PARSE_FLOW_MAPPING_FIRST_KEY_STATE => parserParseFlowMappingKey(parser, event, true)
+        case ParserStateT_PARSE_FLOW_MAPPING_KEY_STATE => parserParseFlowMappingKey(parser, event, false)
+        case ParserStateT_PARSE_FLOW_MAPPING_VALUE_STATE => parserParseFlowMappingValue(parser, event, false)
+        case ParserStateT_PARSE_FLOW_MAPPING_EMPTY_VALUE_STATE =>
+            parserParseFlowMappingValue(
+                parser,
+                event,
+                true
+            )
         case _ => throw Exception("invalid parser state")
     }
 }
 
-func yaml_parser_parse_stream_start(parser: ParserT, event: EventT): (EventT, Bool) {
-    match (peek_token(parser)) {
+func parserParseStreamStart(parser: ParserT, event: EventT): (EventT, Bool) {
+    match (peekToken(parser)) {
         case None => (event, false)
         case Some(token) =>
             if (token.typ != TokenTypeT_STREAM_START_TOKEN) {
-                return (event, yaml_parser_set_parser_error(
+                return (event, parserSetParserError(
                         parser,
                         "did not find expected <stream-start>",
                         token.start_mark
@@ -444,21 +468,21 @@ func yaml_parser_parse_stream_start(parser: ParserT, event: EventT): (EventT, Bo
             eve.start_mark = token.start_mark
             eve.end_mark = token.end_mark
             eve.encoding = token.encoding
-            skip_token(parser)
+            skipToken(parser)
             (eve, true)
     }
 }
 
-func yaml_parser_parse_document_start(parser: ParserT, oevent: EventT, implicit: Bool): (EventT, Bool) {
+func parserParseDocumentStart(parser: ParserT, oevent: EventT, implicit: Bool): (EventT, Bool) {
     var event = oevent
-    match (peek_token(parser)) {
+    match (peekToken(parser)) {
         case None => (event, false)
         case Some(tok) =>
             var token = tok
             if (!implicit) {
                 while (token.typ == TokenTypeT_DOCUMENT_END_TOKEN) {
-                    skip_token(parser)
-                    token = match (peek_token(parser)) {
+                    skipToken(parser)
+                    token = match (peekToken(parser)) {
                         case None => return (event, false)
                         case Some(t) => t
                     }
@@ -468,7 +492,7 @@ func yaml_parser_parse_document_start(parser: ParserT, oevent: EventT, implicit:
             if (implicit && token.typ != TokenTypeT_VERSION_DIRECTIVE_TOKEN && token.typ !=
                 TokenTypeT_TAG_DIRECTIVE_TOKEN && token.typ != TokenTypeT_DOCUMENT_START_TOKEN && token.typ !=
                 TokenTypeT_STREAM_END_TOKEN) {
-                let (_, _, ok) = yaml_parser_process_directives(parser)
+                let (_, _, ok) = parserProcessDirectives(parser)
                 if (!ok) {
                     return (event, false)
                 }
@@ -481,16 +505,16 @@ func yaml_parser_parse_document_start(parser: ParserT, oevent: EventT, implicit:
                 event.end_mark = token.end_mark
             } else if (token.typ != TokenTypeT_STREAM_END_TOKEN) {
                 let start_mark = token.start_mark
-                let (version_directive, tag_directives, ok) = yaml_parser_process_directives(parser)
+                let (version_directive, tag_directives, ok) = parserProcessDirectives(parser)
                 if (!ok) {
                     return (event, false)
                 }
-                token = match (peek_token(parser)) {
+                token = match (peekToken(parser)) {
                     case None => return (event, false)
                     case Some(t) => t
                 }
                 if (token.typ != TokenTypeT_DOCUMENT_START_TOKEN) {
-                    yaml_parser_set_parser_error(
+                    parserSetParserError(
                         parser,
                         "did not find expected <document start>",
                         token.start_mark
@@ -510,7 +534,7 @@ func yaml_parser_parse_document_start(parser: ParserT, oevent: EventT, implicit:
                 event.tag_directives = tag_directives
                 event.implicit = false
 
-                skip_token(parser)
+                skipToken(parser)
             } else {
                 parser.state = ParserStateT_PARSE_END_STATE
                 event = EventT()
@@ -518,7 +542,7 @@ func yaml_parser_parse_document_start(parser: ParserT, oevent: EventT, implicit:
                 event.start_mark = token.start_mark
                 event.end_mark = token.end_mark
 
-                skip_token(parser)
+                skipToken(parser)
             }
             (event, true)
     }
@@ -532,10 +556,10 @@ let default_tag_directives: Array<TagDirectiveT> = [
     )
 ]
 
-func yaml_parser_process_directives(parser: ParserT): (?VersionDirectiveT, ArrayList<TagDirectiveT>, Bool) {
+func parserProcessDirectives(parser: ParserT): (?VersionDirectiveT, ArrayList<TagDirectiveT>, Bool) {
     var version_directive: ?VersionDirectiveT = None
     let tag_directives = ArrayList<TagDirectiveT>()
-    match (peek_token(parser)) {
+    match (peekToken(parser)) {
         case None => (None, ArrayList<TagDirectiveT>(), false)
         case Some(tok) =>
             var token = tok
@@ -544,7 +568,7 @@ func yaml_parser_process_directives(parser: ParserT): (?VersionDirectiveT, Array
                     match (version_directive) {
                         case None => ()
                         case _ =>
-                            yaml_parser_set_parser_error(
+                            parserSetParserError(
                                 parser,
                                 "found duplicate %YAML directive",
                                 token.start_mark
@@ -552,7 +576,7 @@ func yaml_parser_process_directives(parser: ParserT): (?VersionDirectiveT, Array
                             return (None, ArrayList<TagDirectiveT>(), false)
                     }
                     if (token.major != 1 || token.minor != 1) {
-                        yaml_parser_set_parser_error(
+                        parserSetParserError(
                             parser,
                             "found incompatible YAML document",
                             token.start_mark
@@ -569,20 +593,20 @@ func yaml_parser_process_directives(parser: ParserT): (?VersionDirectiveT, Array
                     value.handle = token.value
                     value.prefix = token.prefix
 
-                    if (!yaml_parser_append_tag_directive(parser, value, false, token.start_mark)) {
+                    if (!parserAppendTagDirective(parser, value, false, token.start_mark)) {
                         return (None, ArrayList<TagDirectiveT>(), false)
                     }
                     tag_directives.append(value)
                 }
-                skip_token(parser)
-                token = match (peek_token(parser)) {
+                skipToken(parser)
+                token = match (peekToken(parser)) {
                     case None => return (None, ArrayList<TagDirectiveT>(), false)
                     case Some(t) => t
                 }
             }
 
             for (v in default_tag_directives) {
-                if (!yaml_parser_append_tag_directive(parser, v, true, token.start_mark)) {
+                if (!parserAppendTagDirective(parser, v, true, token.start_mark)) {
                     return (None, ArrayList<TagDirectiveT>(), false)
                 }
             }
@@ -590,7 +614,7 @@ func yaml_parser_process_directives(parser: ParserT): (?VersionDirectiveT, Array
     }
 }
 
-func yaml_parser_append_tag_directive(
+func parserAppendTagDirective(
     parser: ParserT,
     value: TagDirectiveT,
     allow_duplicates: Bool,
@@ -602,7 +626,7 @@ func yaml_parser_append_tag_directive(
             if (allow_duplicates) {
                 return true
             }
-            return yaml_parser_set_parser_error(parser, "found duplicate %TAG directive", mark)
+            return parserSetParserError(parser, "found duplicate %TAG directive", mark)
         }
     }
 
@@ -615,8 +639,8 @@ func yaml_parser_append_tag_directive(
     true
 }
 
-func yaml_parser_parse_document_content(parser: ParserT, event: EventT): (EventT, Bool) {
-    match (peek_token(parser)) {
+func parserParseDocumentContent(parser: ParserT, event: EventT): (EventT, Bool) {
+    match (peekToken(parser)) {
         case None => (event, false)
         case Some(tok) =>
             var token = tok
@@ -625,13 +649,13 @@ func yaml_parser_parse_document_content(parser: ParserT, event: EventT): (EventT
                 token.typ == TokenTypeT_STREAM_END_TOKEN) {
                 parser.state = parser.states[parser.states.size - 1]
                 parser.states = parser.states[0..(parser.states.size - 1)]
-                return yaml_parser_process_empty_scalar(token.start_mark)
+                return parserProcessEmptyScalar(token.start_mark)
             }
-            yaml_parser_parse_node(parser, event, true, false)
+            parserParseNode(parser, event, true, false)
     }
 }
 
-func yaml_parser_process_empty_scalar(mark: MarkT): (EventT, Bool) {
+func parserProcessEmptyScalar(mark: MarkT): (EventT, Bool) {
     let event = EventT()
     event.typ = EventTypeT_SCALAR_EVENT
     event.start_mark = mark
@@ -642,7 +666,7 @@ func yaml_parser_process_empty_scalar(mark: MarkT): (EventT, Bool) {
     (event, true)
 }
 
-func yaml_parser_parse_node_reslove_0(
+func parserParseNodeReslove0(
     parser: ParserT,
     event: EventT,
     tag: ArrayList<UInt8>,
@@ -666,7 +690,7 @@ func yaml_parser_parse_node_reslove_0(
             }
         }
         if (tag.size == 0) {
-            yaml_parser_set_parser_error_context(
+            parserSetParserErrorContext(
                 parser,
                 "while parsing a node",
                 start_mark,
@@ -679,9 +703,9 @@ func yaml_parser_parse_node_reslove_0(
     (None, false)
 }
 
-func yaml_parser_parse_node(parser: ParserT, o_event: EventT, block: Bool, indentless_sequence: Bool): (EventT, Bool) {
+func parserParseNode(parser: ParserT, o_event: EventT, block: Bool, indentless_sequence: Bool): (EventT, Bool) {
     var event = o_event
-    if (let Some(tok) = peek_token(parser)) {
+    if (let Some(tok) = peekToken(parser)) {
         var token = tok
         if (token.typ == TokenTypeT_ALIAS_TOKEN) {
             parser.state = parser.states[parser.states.size - 1]
@@ -693,7 +717,7 @@ func yaml_parser_parse_node(parser: ParserT, o_event: EventT, block: Bool, inden
             event.end_mark = token.end_mark
             event.anchor = token.value
 
-            skip_token(parser)
+            skipToken(parser)
             return (event, true)
         }
 
@@ -710,8 +734,8 @@ func yaml_parser_parse_node(parser: ParserT, o_event: EventT, block: Bool, inden
             anchor = token.value
             start_mark = token.start_mark
             end_mark = token.end_mark
-            skip_token(parser)
-            if (let Some(tok) = peek_token(parser)) {
+            skipToken(parser)
+            if (let Some(tok) = peekToken(parser)) {
                 token = tok
             } else {
                 return (event, false)
@@ -723,8 +747,8 @@ func yaml_parser_parse_node(parser: ParserT, o_event: EventT, block: Bool, inden
             tag_suffix = token.suffix
             tag_mark = token.start_mark
             end_mark = token.end_mark
-            skip_token(parser)
-            if (let Some(tok) = peek_token(parser)) {
+            skipToken(parser)
+            if (let Some(tok) = peekToken(parser)) {
                 token = tok
             } else {
                 return (event, false)
@@ -736,8 +760,8 @@ func yaml_parser_parse_node(parser: ParserT, o_event: EventT, block: Bool, inden
             start_mark = token.start_mark
             tag_mark = token.start_mark
             end_mark = token.end_mark
-            skip_token(parser)
-            if (let Some(tok) = peek_token(parser)) {
+            skipToken(parser)
+            if (let Some(tok) = peekToken(parser)) {
                 token = tok
             } else {
                 return (event, false)
@@ -745,8 +769,8 @@ func yaml_parser_parse_node(parser: ParserT, o_event: EventT, block: Bool, inden
             if (token.typ == TokenTypeT_ANCHOR_TOKEN) {
                 anchor = token.value
                 end_mark = token.end_mark
-                skip_token(parser)
-                if (let Some(tok) = peek_token(parser)) {
+                skipToken(parser)
+                if (let Some(tok) = peekToken(parser)) {
                     token = tok
                 } else {
                     return (event, false)
@@ -756,7 +780,7 @@ func yaml_parser_parse_node(parser: ParserT, o_event: EventT, block: Bool, inden
         let tag = ArrayList<UInt8>()
         if (tag_token) {
             let tag_suffix_box = Box<Array<UInt8>>(tag_suffix)
-            if (let (Some(e), ok) = yaml_parser_parse_node_reslove_0(
+            if (let (Some(e), ok) = parserParseNodeReslove0(
                 parser,
                 event,
                 tag,
@@ -811,7 +835,7 @@ func yaml_parser_parse_node(parser: ParserT, o_event: EventT, block: Bool, inden
             event.quoted_implicit = quoted_implicit
             event.style = token.style
 
-            skip_token(parser)
+            skipToken(parser)
             return (event, true)
         }
 
@@ -901,7 +925,7 @@ func yaml_parser_parse_node(parser: ParserT, o_event: EventT, block: Bool, inden
         if (block) {
             context = "while parsing a block node"
         }
-        yaml_parser_set_parser_error_context(
+        parserSetParserErrorContext(
             parser,
             context,
             start_mark,
@@ -912,9 +936,9 @@ func yaml_parser_parse_node(parser: ParserT, o_event: EventT, block: Bool, inden
     return (event, false)
 }
 
-func yaml_parser_parse_document_end(parser: ParserT, o_event: EventT): (EventT, Bool) {
+func parserParseDocumentEnd(parser: ParserT, o_event: EventT): (EventT, Bool) {
     var event = o_event
-    match (peek_token(parser)) {
+    match (peekToken(parser)) {
         case None => (event, false)
         case Some(tok) =>
             var token = tok
@@ -925,7 +949,7 @@ func yaml_parser_parse_document_end(parser: ParserT, o_event: EventT): (EventT, 
             var implicit = true
             if (token.typ == TokenTypeT_DOCUMENT_END_TOKEN) {
                 end_mark = token.end_mark
-                skip_token(parser)
+                skipToken(parser)
                 implicit = false
             }
             parser.tag_directives.clear()
@@ -942,31 +966,31 @@ func yaml_parser_parse_document_end(parser: ParserT, o_event: EventT): (EventT, 
     }
 }
 
-func yaml_parser_parse_block_sequence_entry(parser: ParserT, o_event: EventT, first: Bool): (EventT, Bool) {
+func parserParseBlockSequenceEntry(parser: ParserT, o_event: EventT, first: Bool): (EventT, Bool) {
     if (first) {
-        let token = peek_token(parser)
+        let token = peekToken(parser)
         parser.marks.append(token.getOrThrow().start_mark)
-        skip_token(parser)
+        skipToken(parser)
     }
 
     var event = o_event
-    match (peek_token(parser)) {
+    match (peekToken(parser)) {
         case None => return (event, false)
         case Some(tok) =>
             var token = tok
             if (token.typ == TokenTypeT_BLOCK_ENTRY_TOKEN) {
                 let mark = token.end_mark
-                skip_token(parser)
-                match (peek_token(parser)) {
+                skipToken(parser)
+                match (peekToken(parser)) {
                     case None => return (event, false)
                     case Some(tok0) => token = tok0
                 }
                 if (token.typ != TokenTypeT_BLOCK_ENTRY_TOKEN && token.typ != TokenTypeT_BLOCK_END_TOKEN) {
                     parser.states.append(ParserStateT_PARSE_BLOCK_SEQUENCE_ENTRY_STATE)
-                    return yaml_parser_parse_node(parser, event, true, false)
+                    return parserParseNode(parser, event, true, false)
                 } else {
                     parser.state = ParserStateT_PARSE_BLOCK_SEQUENCE_ENTRY_STATE
-                    return yaml_parser_process_empty_scalar(mark)
+                    return parserProcessEmptyScalar(mark)
                 }
             }
             if (token.typ == TokenTypeT_BLOCK_END_TOKEN) {
@@ -980,13 +1004,13 @@ func yaml_parser_parse_block_sequence_entry(parser: ParserT, o_event: EventT, fi
                 event.start_mark = token.start_mark
                 event.end_mark = token.end_mark
 
-                skip_token(parser)
+                skipToken(parser)
                 return (event, true)
             }
 
             let context_mark = parser.marks[parser.marks.size - 1]
             parser.marks = parser.marks[0..(parser.marks.size - 1)]
-            return (event, yaml_parser_set_parser_error_context(
+            return (event, parserSetParserErrorContext(
                     parser,
                     "while parsing a block collection",
                     context_mark,
@@ -996,27 +1020,27 @@ func yaml_parser_parse_block_sequence_entry(parser: ParserT, o_event: EventT, fi
     }
 }
 
-func yaml_parser_parse_indentless_sequence_entry(parser: ParserT, o_event: EventT): (EventT, Bool) {
+func parserParseIndentlessSequenceEntry(parser: ParserT, o_event: EventT): (EventT, Bool) {
     var event = o_event
-    match (peek_token(parser)) {
+    match (peekToken(parser)) {
         case None => (event, false)
         case Some(tok) =>
             var token = tok
 
             if (token.typ == TokenTypeT_BLOCK_ENTRY_TOKEN) {
                 let mark = token.end_mark
-                skip_token(parser)
-                match (peek_token(parser)) {
+                skipToken(parser)
+                match (peekToken(parser)) {
                     case None => return (event, false)
                     case Some(tok0) => token = tok0
                 }
                 if (token.typ != TokenTypeT_BLOCK_ENTRY_TOKEN && token.typ != TokenTypeT_KEY_TOKEN && token.typ !=
                     TokenTypeT_VALUE_TOKEN && token.typ != TokenTypeT_BLOCK_END_TOKEN) {
                     parser.states.append(ParserStateT_PARSE_INDENTLESS_SEQUENCE_ENTRY_STATE)
-                    return yaml_parser_parse_node(parser, event, true, false)
+                    return parserParseNode(parser, event, true, false)
                 }
                 parser.state = ParserStateT_PARSE_INDENTLESS_SEQUENCE_ENTRY_STATE
-                return yaml_parser_process_empty_scalar(mark)
+                return parserProcessEmptyScalar(mark)
             }
             parser.state = parser.states[parser.states.size - 1]
             parser.states = parser.states[0..(parser.states.size - 1)]
@@ -1031,31 +1055,31 @@ func yaml_parser_parse_indentless_sequence_entry(parser: ParserT, o_event: Event
     }
 }
 
-func yaml_parser_parse_block_mapping_key(parser: ParserT, o_event: EventT, first: Bool): (EventT, Bool) {
+func parserParseBlockMappingKey(parser: ParserT, o_event: EventT, first: Bool): (EventT, Bool) {
     if (first) {
-        let token = peek_token(parser)
+        let token = peekToken(parser)
         parser.marks.append(token.getOrThrow().start_mark)
-        skip_token(parser)
+        skipToken(parser)
     }
     var event = o_event
-    match (peek_token(parser)) {
+    match (peekToken(parser)) {
         case None => (event, false)
         case Some(tok) =>
             var token = tok
             if (token.typ == TokenTypeT_KEY_TOKEN) {
                 let mark = token.end_mark
-                skip_token(parser)
-                match (peek_token(parser)) {
+                skipToken(parser)
+                match (peekToken(parser)) {
                     case None => return (event, false)
                     case Some(tok0) => token = tok0
                 }
                 if (token.typ != TokenTypeT_KEY_TOKEN && token.typ != TokenTypeT_VALUE_TOKEN && token.typ !=
                     TokenTypeT_BLOCK_END_TOKEN) {
                     parser.states.append(ParserStateT_PARSE_BLOCK_MAPPING_VALUE_STATE)
-                    return yaml_parser_parse_node(parser, event, true, true)
+                    return parserParseNode(parser, event, true, true)
                 } else {
                     parser.state = ParserStateT_PARSE_BLOCK_MAPPING_VALUE_STATE
-                    return yaml_parser_process_empty_scalar(mark)
+                    return parserProcessEmptyScalar(mark)
                 }
             } else if (token.typ == TokenTypeT_BLOCK_END_TOKEN) {
                 parser.state = parser.states[parser.states.size - 1]
@@ -1067,12 +1091,12 @@ func yaml_parser_parse_block_mapping_key(parser: ParserT, o_event: EventT, first
                 event.start_mark = token.start_mark
                 event.end_mark = token.end_mark
 
-                skip_token(parser)
+                skipToken(parser)
                 return (event, true)
             }
             let context_mark = parser.marks[parser.marks.size - 1]
             parser.marks = parser.marks[0..(parser.marks.size - 1)]
-            (event, yaml_parser_set_parser_error_context(
+            (event, parserSetParserErrorContext(
                     parser,
                     "while parsing a block mapping",
                     context_mark,
@@ -1082,42 +1106,42 @@ func yaml_parser_parse_block_mapping_key(parser: ParserT, o_event: EventT, first
     }
 }
 
-func yaml_parser_parse_block_mapping_value(parser: ParserT, o_event: EventT): (EventT, Bool) {
+func parserParseBlockMappingValue(parser: ParserT, o_event: EventT): (EventT, Bool) {
     var event = o_event
-    match (peek_token(parser)) {
+    match (peekToken(parser)) {
         case None => (event, false)
         case Some(tok) =>
             var token = tok
 
             if (token.typ == TokenTypeT_VALUE_TOKEN) {
                 let mark = token.end_mark
-                skip_token(parser)
-                match (peek_token(parser)) {
+                skipToken(parser)
+                match (peekToken(parser)) {
                     case None => return (event, false)
                     case Some(tok0) => token = tok0
                 }
                 if (token.typ != TokenTypeT_KEY_TOKEN && token.typ != TokenTypeT_VALUE_TOKEN && token.typ !=
                     TokenTypeT_BLOCK_END_TOKEN) {
                     parser.states.append(ParserStateT_PARSE_BLOCK_MAPPING_KEY_STATE)
-                    return yaml_parser_parse_node(parser, event, true, true)
+                    return parserParseNode(parser, event, true, true)
                 }
                 parser.state = ParserStateT_PARSE_BLOCK_MAPPING_KEY_STATE
-                return yaml_parser_process_empty_scalar(mark)
+                return parserProcessEmptyScalar(mark)
             }
             parser.state = ParserStateT_PARSE_BLOCK_MAPPING_KEY_STATE
-            return yaml_parser_process_empty_scalar(token.start_mark)
+            return parserProcessEmptyScalar(token.start_mark)
     }
 }
 
-func yaml_parser_parse_flow_sequence_entry(parser: ParserT, o_event: EventT, first: Bool): (EventT, Bool) {
+func parserParseFlowSequenceEntry(parser: ParserT, o_event: EventT, first: Bool): (EventT, Bool) {
     if (first) {
-        let token = peek_token(parser)
+        let token = peekToken(parser)
         parser.marks.append(token.getOrThrow().start_mark)
-        skip_token(parser)
+        skipToken(parser)
     }
 
     var event = o_event
-    match (peek_token(parser)) {
+    match (peekToken(parser)) {
         case None => (event, false)
         case Some(tok) =>
             var token = tok
@@ -1125,15 +1149,15 @@ func yaml_parser_parse_flow_sequence_entry(parser: ParserT, o_event: EventT, fir
             if (token.typ != TokenTypeT_FLOW_SEQUENCE_END_TOKEN) {
                 if (!first) {
                     if (token.typ == TokenTypeT_FLOW_ENTRY_TOKEN) {
-                        skip_token(parser)
-                        match (peek_token(parser)) {
+                        skipToken(parser)
+                        match (peekToken(parser)) {
                             case None => return (event, false)
                             case Some(tok0) => token = tok0
                         }
                     } else {
                         let context_mark = parser.marks[parser.marks.size - 1]
                         parser.marks = parser.marks[0..(parser.marks.size - 1)]
-                        return (event, yaml_parser_set_parser_error_context(
+                        return (event, parserSetParserErrorContext(
                                 parser,
                                 "while parsing a flow sequence",
                                 context_mark,
@@ -1153,11 +1177,11 @@ func yaml_parser_parse_flow_sequence_entry(parser: ParserT, o_event: EventT, fir
                     event.implicit = true
                     event.style = MappingStyleT_FLOW_MAPPING_STYLE
 
-                    skip_token(parser)
+                    skipToken(parser)
                     return (event, true)
                 } else if (token.typ != TokenTypeT_FLOW_SEQUENCE_END_TOKEN) {
                     parser.states.append(ParserStateT_PARSE_FLOW_SEQUENCE_ENTRY_STATE)
-                    return yaml_parser_parse_node(parser, event, false, false)
+                    return parserParseNode(parser, event, false, false)
                 }
             }
 
@@ -1171,54 +1195,54 @@ func yaml_parser_parse_flow_sequence_entry(parser: ParserT, o_event: EventT, fir
             event.start_mark = token.start_mark
             event.end_mark = token.end_mark
 
-            skip_token(parser)
+            skipToken(parser)
             (event, true)
     }
 }
 
-func yaml_parser_parse_flow_sequence_entry_mapping_key(parser: ParserT, o_event: EventT): (EventT, Bool) {
+func parserParseFlowSequenceEntryMappingKey(parser: ParserT, o_event: EventT): (EventT, Bool) {
     var event = o_event
-    match (peek_token(parser)) {
+    match (peekToken(parser)) {
         case None => (event, false)
         case Some(tok) =>
             var token = tok
             if (token.typ != TokenTypeT_VALUE_TOKEN && token.typ != TokenTypeT_FLOW_ENTRY_TOKEN && token.typ !=
                 TokenTypeT_FLOW_SEQUENCE_END_TOKEN) {
                 parser.states.append(ParserStateT_PARSE_FLOW_SEQUENCE_ENTRY_MAPPING_VALUE_STATE)
-                return yaml_parser_parse_node(parser, event, false, false)
+                return parserParseNode(parser, event, false, false)
             }
             let mark = token.end_mark
-            skip_token(parser)
+            skipToken(parser)
             parser.state = ParserStateT_PARSE_FLOW_SEQUENCE_ENTRY_MAPPING_VALUE_STATE
-            return yaml_parser_process_empty_scalar(mark)
+            return parserProcessEmptyScalar(mark)
     }
 }
 
-func yaml_parser_parse_flow_sequence_entry_mapping_value(parser: ParserT, o_event: EventT): (EventT, Bool) {
+func parserParseFlowSequenceEntryMappingValue(parser: ParserT, o_event: EventT): (EventT, Bool) {
     var event = o_event
-    match (peek_token(parser)) {
+    match (peekToken(parser)) {
         case None => (event, false)
         case Some(tok) =>
             var token = tok
             if (token.typ == TokenTypeT_VALUE_TOKEN) {
-                skip_token(parser)
-                let t = match (peek_token(parser)) {
+                skipToken(parser)
+                let t = match (peekToken(parser)) {
                     case None => return (event, false)
                     case Some(tok0) => tok0
                 }
                 if (t.typ != TokenTypeT_FLOW_ENTRY_TOKEN && t.typ != TokenTypeT_FLOW_SEQUENCE_END_TOKEN) {
                     parser.states.append(ParserStateT_PARSE_FLOW_SEQUENCE_ENTRY_MAPPING_END_STATE)
-                    return yaml_parser_parse_node(parser, event, false, false)
+                    return parserParseNode(parser, event, false, false)
                 }
             }
             parser.state = ParserStateT_PARSE_FLOW_SEQUENCE_ENTRY_MAPPING_END_STATE
-            return yaml_parser_process_empty_scalar(token.start_mark)
+            return parserProcessEmptyScalar(token.start_mark)
     }
 }
 
-func yaml_parser_parse_flow_sequence_entry_mapping_end(parser: ParserT, o_event: EventT): (EventT, Bool) {
+func parserParseFlowSequenceEntryMappingEnd(parser: ParserT, o_event: EventT): (EventT, Bool) {
     var event = o_event
-    match (peek_token(parser)) {
+    match (peekToken(parser)) {
         case None => (event, false)
         case Some(tok) =>
             var token = tok
@@ -1231,15 +1255,15 @@ func yaml_parser_parse_flow_sequence_entry_mapping_end(parser: ParserT, o_event:
     }
 }
 
-func yaml_parser_parse_flow_mapping_key(parser: ParserT, o_event: EventT, first: Bool): (EventT, Bool) {
+func parserParseFlowMappingKey(parser: ParserT, o_event: EventT, first: Bool): (EventT, Bool) {
     if (first) {
-        let token = peek_token(parser)
+        let token = peekToken(parser)
         parser.marks.append(token.getOrThrow().start_mark)
-        skip_token(parser)
+        skipToken(parser)
     }
 
     var event = o_event
-    match (peek_token(parser)) {
+    match (peekToken(parser)) {
         case None => (event, false)
         case Some(tok) =>
             var token = tok
@@ -1247,15 +1271,15 @@ func yaml_parser_parse_flow_mapping_key(parser: ParserT, o_event: EventT, first:
             if (token.typ != TokenTypeT_FLOW_MAPPING_END_TOKEN) {
                 if (!first) {
                     if (token.typ == TokenTypeT_FLOW_ENTRY_TOKEN) {
-                        skip_token(parser)
-                        match (peek_token(parser)) {
+                        skipToken(parser)
+                        match (peekToken(parser)) {
                             case None => return (event, false)
                             case Some(tok0) => token = tok0
                         }
                     } else {
                         let context_mark = parser.marks[parser.marks.size - 1]
                         parser.marks = parser.marks[0..(parser.marks.size - 1)]
-                        return (event, yaml_parser_set_parser_error_context(
+                        return (event, parserSetParserErrorContext(
                                 parser,
                                 "while parsing a flow mapping",
                                 context_mark,
@@ -1266,22 +1290,22 @@ func yaml_parser_parse_flow_mapping_key(parser: ParserT, o_event: EventT, first:
                 }
 
                 if (token.typ == TokenTypeT_KEY_TOKEN) {
-                    skip_token(parser)
-                    match (peek_token(parser)) {
+                    skipToken(parser)
+                    match (peekToken(parser)) {
                         case None => return (event, false)
                         case Some(tok0) => token = tok0
                     }
                     if (token.typ != TokenTypeT_VALUE_TOKEN && token.typ != TokenTypeT_FLOW_ENTRY_TOKEN && token.typ !=
                         TokenTypeT_FLOW_MAPPING_END_TOKEN) {
                         parser.states.append(ParserStateT_PARSE_FLOW_MAPPING_VALUE_STATE)
-                        return yaml_parser_parse_node(parser, event, false, false)
+                        return parserParseNode(parser, event, false, false)
                     } else {
                         parser.state = ParserStateT_PARSE_FLOW_MAPPING_VALUE_STATE
-                        return yaml_parser_process_empty_scalar(token.start_mark)
+                        return parserProcessEmptyScalar(token.start_mark)
                     }
                 } else if (token.typ != TokenTypeT_FLOW_MAPPING_END_TOKEN) {
                     parser.states.append(ParserStateT_PARSE_FLOW_MAPPING_EMPTY_VALUE_STATE)
-                    return yaml_parser_parse_node(parser, event, false, false)
+                    return parserParseNode(parser, event, false, false)
                 }
             }
 
@@ -1294,33 +1318,33 @@ func yaml_parser_parse_flow_mapping_key(parser: ParserT, o_event: EventT, first:
             event.start_mark = token.start_mark
             event.end_mark = token.end_mark
 
-            skip_token(parser)
+            skipToken(parser)
             (event, true)
     }
 }
 
-func yaml_parser_parse_flow_mapping_value(parser: ParserT, o_event: EventT, empty: Bool): (EventT, Bool) {
+func parserParseFlowMappingValue(parser: ParserT, o_event: EventT, empty: Bool): (EventT, Bool) {
     var event = o_event
-    match (peek_token(parser)) {
+    match (peekToken(parser)) {
         case None => (event, false)
         case Some(tok) =>
             var token = tok
             if (empty) {
                 parser.state = ParserStateT_PARSE_FLOW_MAPPING_KEY_STATE
-                return yaml_parser_process_empty_scalar(token.start_mark)
+                return parserProcessEmptyScalar(token.start_mark)
             }
             if (token.typ == TokenTypeT_VALUE_TOKEN) {
-                skip_token(parser)
-                match (peek_token(parser)) {
+                skipToken(parser)
+                match (peekToken(parser)) {
                     case None => return (event, false)
                     case Some(tok0) => token = tok0
                 }
                 if (token.typ != TokenTypeT_FLOW_ENTRY_TOKEN && token.typ != TokenTypeT_FLOW_MAPPING_END_TOKEN) {
                     parser.states.append(ParserStateT_PARSE_FLOW_MAPPING_KEY_STATE)
-                    return yaml_parser_parse_node(parser, event, false, false)
+                    return parserParseNode(parser, event, false, false)
                 }
             }
             parser.state = ParserStateT_PARSE_FLOW_MAPPING_KEY_STATE
-            return yaml_parser_process_empty_scalar(token.start_mark)
+            return parserProcessEmptyScalar(token.start_mark)
     }
 }

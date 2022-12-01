@@ -92,11 +92,11 @@ public enum ErrorTypeT <: Hashable {
 }
 
 /**
- * The class is yaml_error inherited from Exception & ToString
+ * The class is YamlError inherited from Exception & ToString
  * @author changeden
  * @since 0.30.4
  */
-public class yaml_error <: Exception & ToString {
+public class YamlError <: Exception & ToString {
     var err: Exception
 
     /**

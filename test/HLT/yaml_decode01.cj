@@ -3,6 +3,8 @@ from yaml import yaml.*
 from std import os.posix.*
 from std import fs.*
 from encoding import json.*
+from std import unittest.*
+from std import unittest.testmacro.*
 
 @Test
 public class Yaml_Decode {

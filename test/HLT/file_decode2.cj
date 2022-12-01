@@ -16,6 +16,8 @@ from yaml import yaml.*
 from std import os.posix.*
 from std import fs.*
 from encoding import json.*
+from std import unittest.*
+from std import unittest.testmacro.*
 
 //public func decode(data: Array<UInt8>): JsonValue
 //public func decode(data: Array<UInt8>, strict: Bool): JsonValue

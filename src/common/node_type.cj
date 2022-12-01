@@ -6,13 +6,14 @@
  * @file
  * This file is about yaml node type.
  */
+
 package common
 
 public enum NodeTypeT <: Hashable {
-    yaml_NO_NODE |
-    yaml_SCALAR_NODE |
-    yaml_SEQUENCE_NODE |
-    yaml_MAPPING_NODE
+    | NodeTypeT_NO_NODE
+    | NodeTypeT_SCALAR_NODE
+    | NodeTypeT_SEQUENCE_NODE
+    | NodeTypeT_MAPPING_NODE
 
     /**
      * The Function is getValues
@@ -20,12 +21,12 @@ public enum NodeTypeT <: Hashable {
      * @return Type of Array<NodeTypeT>
      * @since 0.30.4
      */
-    static public func getValues(): Array<NodeTypeT> {
+    public static func getValues(): Array<NodeTypeT> {
         [
-            yaml_NO_NODE,
-            yaml_SCALAR_NODE,
-            yaml_SEQUENCE_NODE,
-            yaml_MAPPING_NODE
+            NodeTypeT_NO_NODE,
+            NodeTypeT_SCALAR_NODE,
+            NodeTypeT_SEQUENCE_NODE,
+            NodeTypeT_MAPPING_NODE
         ]
     }
 
@@ -37,10 +38,10 @@ public enum NodeTypeT <: Hashable {
      */
     public func getCode(): Int64 {
         match (this) {
-            case yaml_NO_NODE => 0
-            case yaml_SCALAR_NODE => 1
-            case yaml_SEQUENCE_NODE => 2
-            case yaml_MAPPING_NODE => 3
+            case NodeTypeT_NO_NODE => 0
+            case NodeTypeT_SCALAR_NODE => 1
+            case NodeTypeT_SEQUENCE_NODE => 2
+            case NodeTypeT_MAPPING_NODE => 3
         }
     }
 

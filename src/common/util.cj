@@ -6,6 +6,7 @@
  * @file
  * This file is about judgement function.
  */
+
 package common
 
 from std import collection.*

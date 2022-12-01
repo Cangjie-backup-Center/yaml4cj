@@ -5,19 +5,19 @@ from yaml import common.*
 from std import collection.*
 
 main() {
-    let res1 = ErrorTypeT.yaml_NO_ERROR    
-    let res2 = ErrorTypeT.yaml_MEMORY_ERROR          
-    let res3 = ErrorTypeT.yaml_READER_ERROR                
-    let res4 = ErrorTypeT.yaml_SCANNER_ERROR            
-    let res5 = ErrorTypeT.yaml_PARSER_ERROR                          
-    let res6 = ErrorTypeT.yaml_COMPOSER_ERROR              
-    let res7 = ErrorTypeT.yaml_WRITER_ERROR                   
-    let res8 = ErrorTypeT.yaml_EMITTER_ERROR    
-    
+    let res1 = ErrorTypeT.ErrorTypeT_NO_ERROR
+    let res2 = ErrorTypeT.ErrorTypeT_MEMORY_ERROR
+    let res3 = ErrorTypeT.ErrorTypeT_READER_ERROR
+    let res4 = ErrorTypeT.ErrorTypeT_SCANNER_ERROR
+    let res5 = ErrorTypeT.ErrorTypeT_PARSER_ERROR
+    let res6 = ErrorTypeT.ErrorTypeT_COMPOSER_ERROR
+    let res7 = ErrorTypeT.ErrorTypeT_WRITER_ERROR
+    let res8 = ErrorTypeT.ErrorTypeT_EMITTER_ERROR
+
     let arr = ErrorTypeT.getValues()
     var resArr: ArrayList<Int64> = ArrayList<Int64>()
     for (i in arr) {
-        resArr.append(i.getCode()) 
+        resArr.append(i.getCode())
     }
     let ye1 = yaml_error(Exception("error"))
     let ye2 = yaml_error("this is error")
@@ -40,6 +40,6 @@ main() {
     ) {
         return -1
     }
-    
+
     return 0
 }

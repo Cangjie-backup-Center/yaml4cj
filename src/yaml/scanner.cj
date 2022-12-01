@@ -57,7 +57,7 @@ func yaml_simple_key_is_valid(parser: ParserT, simple_key: SimpleKeyT): (Bool, B
 }
 
 func yaml_parser_set_scanner_error(parser: ParserT, context: String, context_mark: MarkT, problem: String): Bool {
-    parser.error = yaml_SCANNER_ERROR
+    parser.error = ErrorTypeT_SCANNER_ERROR
     parser.context = context
     parser.context_mark = context_mark
     parser.problem = problem
@@ -118,38 +118,38 @@ func yaml_parser_fetch_next_token_resolve_1(parser: ParserT): ?Bool {
         buf,
         pos + 3
     )) {
-        return yaml_parser_fetch_document_indicator(parser, yaml_DOCUMENT_START_TOKEN)
+        return yaml_parser_fetch_document_indicator(parser, TokenTypeT_DOCUMENT_START_TOKEN)
     }
 
     if (parser.mark.column == 0 && buf[pos] == 0x2E && buf[pos + 1] == 0x2E && buf[pos + 2] == 0x2E && is_blankz(
         buf,
         pos + 3
     )) {
-        return yaml_parser_fetch_document_indicator(parser, yaml_DOCUMENT_END_TOKEN)
+        return yaml_parser_fetch_document_indicator(parser, TokenTypeT_DOCUMENT_END_TOKEN)
     }
 
     if (buf[pos] == 0x5B) {
-        return yaml_parser_fetch_flow_collection_start(parser, yaml_FLOW_SEQUENCE_START_TOKEN)
+        return yaml_parser_fetch_flow_collection_start(parser, TokenTypeT_FLOW_SEQUENCE_START_TOKEN)
     }
     None
 }
 
 func yaml_parser_fetch_next_token_resolve_2(parser: ParserT): ?Bool {
     if (parser.buffer[parser.buffer_pos] == 0x7B) {
-        return yaml_parser_fetch_flow_collection_start(parser, yaml_FLOW_MAPPING_START_TOKEN)
+        return yaml_parser_fetch_flow_collection_start(parser, TokenTypeT_FLOW_MAPPING_START_TOKEN)
     }
 
     if (parser.buffer[parser.buffer_pos] == 0x5D) {
         return yaml_parser_fetch_flow_collection_end(
             parser,
-            yaml_FLOW_SEQUENCE_END_TOKEN
+            TokenTypeT_FLOW_SEQUENCE_END_TOKEN
         )
     }
 
     if (parser.buffer[parser.buffer_pos] == 0x7D) {
         return yaml_parser_fetch_flow_collection_end(
             parser,
-            yaml_FLOW_MAPPING_END_TOKEN
+            TokenTypeT_FLOW_MAPPING_END_TOKEN
         )
     }
 
@@ -179,11 +179,11 @@ func yaml_parser_fetch_next_token_resolve_2(parser: ParserT): ?Bool {
 
 func yaml_parser_fetch_next_token_resolve_3(parser: ParserT): ?Bool {
     if (parser.buffer[parser.buffer_pos] == 0x2A) {
-        return yaml_parser_fetch_anchor(parser, yaml_ALIAS_TOKEN)
+        return yaml_parser_fetch_anchor(parser, TokenTypeT_ALIAS_TOKEN)
     }
 
     if (parser.buffer[parser.buffer_pos] == 0x26) {
-        return yaml_parser_fetch_anchor(parser, yaml_ANCHOR_TOKEN)
+        return yaml_parser_fetch_anchor(parser, TokenTypeT_ANCHOR_TOKEN)
     }
 
     if (parser.buffer[parser.buffer_pos] == 0x21) {
@@ -254,7 +254,7 @@ func yaml_parser_fetch_stream_start(parser: ParserT): Bool {
     parser.stream_start_produced = true
 
     let token = TokenT()
-    token.typ = yaml_STREAM_START_TOKEN
+    token.typ = TokenTypeT_STREAM_START_TOKEN
     token.start_mark = parser.mark
     token.end_mark = parser.mark
     token.encoding = parser.encoding
@@ -419,7 +419,7 @@ func yaml_parser_unroll_indent(parser: ParserT, column: Int64): Bool {
     while (parser.indent > column) {
         let token = TokenT()
 
-        token.typ = yaml_BLOCK_END_TOKEN
+        token.typ = TokenTypeT_BLOCK_END_TOKEN
         token.start_mark = parser.mark
         token.end_mark = parser.mark
 
@@ -449,7 +449,7 @@ func yaml_parser_fetch_stream_end(parser: ParserT): Bool {
 
     let token = TokenT()
 
-    token.typ = yaml_STREAM_END_TOKEN
+    token.typ = TokenTypeT_STREAM_END_TOKEN
     token.start_mark = parser.mark
     token.end_mark = parser.mark
 
@@ -515,7 +515,7 @@ func yaml_parser_scan_directive(parser: ParserT): (TokenT, Bool) {
         if (!ok) {
             return (token, false)
         }
-        token.typ = VersionDirectiveTOKEN
+        token.typ = TokenTypeT_VERSION_DIRECTIVE_TOKEN
         token.start_mark = start_mark
         token.end_mark = parser.mark
         token.major = major
@@ -525,7 +525,7 @@ func yaml_parser_scan_directive(parser: ParserT): (TokenT, Bool) {
         if (!ok) {
             return (token, false)
         }
-        token.typ = TagDirectiveTOKEN
+        token.typ = TokenTypeT_TAG_DIRECTIVE_TOKEN
         token.start_mark = start_mark
         token.end_mark = parser.mark
         token.value = handle
@@ -673,8 +673,7 @@ func yaml_parser_scan_version_directive_number(parser: ParserT, start_mark: Mark
     (value, true)
 }
 
-func yaml_parser_scan_tag_directive_value(parser: ParserT, start_mark: MarkT): (Array<UInt8>, Array<UInt8>, 
-    Bool) {
+func yaml_parser_scan_tag_directive_value(parser: ParserT, start_mark: MarkT): (Array<UInt8>, Array<UInt8>, Bool) {
     if (parser.unread < 1 && !yaml_parser_update_buffer(parser, 1)) {
         return ([], [], false)
     }
@@ -1014,7 +1013,7 @@ func yaml_parser_fetch_flow_entry(parser: ParserT): Bool {
     let start_mark = parser.mark
     skip(parser)
     let token = TokenT()
-    token.typ = yaml_FLOW_ENTRY_TOKEN
+    token.typ = TokenTypeT_FLOW_ENTRY_TOKEN
     token.start_mark = start_mark
     token.end_mark = parser.mark
 
@@ -1032,7 +1031,7 @@ func yaml_parser_fetch_block_entry(parser: ParserT): Bool {
                 "block sequence entries are not allowed in this context"
             )
         }
-        if (!yaml_parser_roll_indent(parser, parser.mark.column, -1, yaml_BLOCK_SEQUENCE_START_TOKEN, parser.mark)) {
+        if (!yaml_parser_roll_indent(parser, parser.mark.column, -1, TokenTypeT_BLOCK_SEQUENCE_START_TOKEN, parser.mark)) {
             return false
         }
     }
@@ -1046,7 +1045,7 @@ func yaml_parser_fetch_block_entry(parser: ParserT): Bool {
     let start_mark = parser.mark
     skip(parser)
     let token = TokenT()
-    token.typ = yaml_BLOCK_ENTRY_TOKEN
+    token.typ = TokenTypeT_BLOCK_ENTRY_TOKEN
     token.start_mark = start_mark
     token.end_mark = parser.mark
 
@@ -1102,7 +1101,7 @@ func yaml_parser_fetch_key(parser: ParserT): Bool {
                 "mapping keys are not allowed in this context"
             )
         }
-        if (!yaml_parser_roll_indent(parser, parser.mark.column, -1, yaml_BLOCK_MAPPING_START_TOKEN, parser.mark)) {
+        if (!yaml_parser_roll_indent(parser, parser.mark.column, -1, TokenTypeT_BLOCK_MAPPING_START_TOKEN, parser.mark)) {
             return false
         }
     }
@@ -1116,7 +1115,7 @@ func yaml_parser_fetch_key(parser: ParserT): Bool {
     let start_mark = parser.mark
     skip(parser)
     let token = TokenT()
-    token.typ = yaml_KEY_TOKEN
+    token.typ = TokenTypeT_KEY_TOKEN
     token.start_mark = start_mark
     token.end_mark = parser.mark
 
@@ -1131,7 +1130,7 @@ func yaml_parser_fetch_value(parser: ParserT): Bool {
         return false
     } else if (valid) {
         let token = TokenT()
-        token.typ = yaml_KEY_TOKEN
+        token.typ = TokenTypeT_KEY_TOKEN
         token.start_mark = simple_key.mark
         token.end_mark = simple_key.mark
         yaml_insert_token(parser, simple_key.token_number - parser.tokens_parsed, token)
@@ -1140,7 +1139,7 @@ func yaml_parser_fetch_value(parser: ParserT): Bool {
             parser,
             simple_key.mark.column,
             simple_key.token_number,
-            yaml_BLOCK_MAPPING_START_TOKEN,
+            TokenTypeT_BLOCK_MAPPING_START_TOKEN,
             simple_key.mark
         )) {
             return false
@@ -1161,7 +1160,8 @@ func yaml_parser_fetch_value(parser: ParserT): Bool {
                 )
             }
 
-            if (!yaml_parser_roll_indent(parser, parser.mark.column, -1, yaml_BLOCK_MAPPING_START_TOKEN, parser.mark)) {
+            if (!yaml_parser_roll_indent(parser, parser.mark.column, -1, TokenTypeT_BLOCK_MAPPING_START_TOKEN,
+                parser.mark)) {
                 return false
             }
         }
@@ -1172,7 +1172,7 @@ func yaml_parser_fetch_value(parser: ParserT): Bool {
     let start_mark = parser.mark
     skip(parser)
     let token = TokenT()
-    token.typ = yaml_VALUE_TOKEN
+    token.typ = TokenTypeT_VALUE_TOKEN
     token.start_mark = start_mark
     token.end_mark = parser.mark
 
@@ -1203,7 +1203,7 @@ func yaml_parser_scan_anchor(parser: ParserT, typ: TokenTypeT): (TokenT, Bool) {
     if (s.size == 0 ||
         !(is_blankz(parser.buffer, parser.buffer_pos) || bc == '?' || bc == ':' || bc == ',' || bc == ']' || bc == '}' ||
         bc == '%' || bc == '@' || bc == '`')) {
-        let context = if (typ == yaml_ANCHOR_TOKEN) {
+        let context = if (typ == TokenTypeT_ANCHOR_TOKEN) {
             "while scanning an anchor"
         } else {
             "while scanning an alias"
@@ -1315,7 +1315,7 @@ func yaml_parser_scan_tag(parser: ParserT): (TokenT, Bool) {
     }
 
     let token = TokenT()
-    token.typ = yaml_TAG_TOKEN
+    token.typ = TokenTypeT_TAG_TOKEN
     token.start_mark = start_mark
     token.end_mark = parser.mark
     token.value = han
@@ -1599,13 +1599,13 @@ func yaml_parser_scan_block_scalar(parser: ParserT, literal: Bool): (TokenT, Boo
     end_mark = end_mark_box.value
 
     let token = TokenT()
-    token.typ = yaml_SCALAR_TOKEN
+    token.typ = TokenTypeT_SCALAR_TOKEN
     token.start_mark = start_mark
     token.end_mark = end_mark
     token.value = s.toArray()
-    token.style = yaml_LITERAL_SCALAR_STYLE
+    token.style = ScalarStyleT_LITERAL_SCALAR_STYLE
     if (!literal) {
-        token.style = yaml_FOLDED_SCALAR_STYLE
+        token.style = ScalarStyleT_FOLDED_SCALAR_STYLE
     }
     (token, true)
 }
@@ -2020,11 +2020,11 @@ func yaml_parser_scan_flow_scalar(parser: ParserT, single: Bool): (TokenT, Bool)
 
     skip(parser)
 
-    token.typ = yaml_SCALAR_TOKEN
+    token.typ = TokenTypeT_SCALAR_TOKEN
     token.start_mark = start_mark
     token.end_mark = parser.mark
     token.value = s.toArray()
-    token.style = yaml_SINGLE_QUOTED_SCALAR_STYLE
+    token.style = ScalarStyleT_SINGLE_QUOTED_SCALAR_STYLE
 
     (token, true)
 }
@@ -2224,11 +2224,11 @@ func parserScanPlainScalar(parser: ParserT): (TokenT, Bool) {
         }
     }
 
-    token.typ = yaml_SCALAR_TOKEN
+    token.typ = TokenTypeT_SCALAR_TOKEN
     token.start_mark = start_mark
     token.end_mark = end_mark.value
     token.value = s.toArray()
-    token.style = yaml_PLAIN_SCALAR_STYLE
+    token.style = ScalarStyleT_PLAIN_SCALAR_STYLE
 
     if (leading_blanks.value) {
         parser.simple_key_allowed = true

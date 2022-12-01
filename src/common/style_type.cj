@@ -6,6 +6,7 @@
  * @file
  * This file is about yaml null style.
  */
+
 package common
 
 /**
@@ -19,7 +20,7 @@ public interface StyleT <: ToString {
 }
 
 public enum NullStyleT <: StyleT & Hashable {
-    yaml_NULL_STYLE
+    NullStyleT_NULL_STYLE
 
     /**
      * The Function is getValues
@@ -27,8 +28,8 @@ public enum NullStyleT <: StyleT & Hashable {
      * @return Type of Array<StyleT>
      * @since 0.30.4
      */
-    static public func getValues(): Array<StyleT> {
-        [yaml_NULL_STYLE]
+    public static func getValues(): Array<StyleT> {
+        [NullStyleT_NULL_STYLE]
     }
 
     /**
@@ -82,17 +83,17 @@ public enum NullStyleT <: StyleT & Hashable {
      * @since 0.30.4
      */
     public func toString(): String {
-        "yaml_NULL_STYLE"
+        "NullStyleT_NULL_STYLE"
     }
 }
 
 public enum ScalarStyleT <: StyleT & Hashable {
-    yaml_ANY_SCALAR_STYLE |
-    yaml_PLAIN_SCALAR_STYLE |
-    yaml_SINGLE_QUOTED_SCALAR_STYLE |
-    yaml_DOUBLE_QUOTED_SCALAR_STYLE |
-    yaml_LITERAL_SCALAR_STYLE |
-    yaml_FOLDED_SCALAR_STYLE
+    | ScalarStyleT_ANY_SCALAR_STYLE
+    | ScalarStyleT_PLAIN_SCALAR_STYLE
+    | ScalarStyleT_SINGLE_QUOTED_SCALAR_STYLE
+    | ScalarStyleT_DOUBLE_QUOTED_SCALAR_STYLE
+    | ScalarStyleT_LITERAL_SCALAR_STYLE
+    | ScalarStyleT_FOLDED_SCALAR_STYLE
 
     /**
      * The Function is get
@@ -102,13 +103,13 @@ public enum ScalarStyleT <: StyleT & Hashable {
      * @return Type of ScalarStyleT
      * @since 0.30.4
      */
-    static public func get(i: StyleT): ScalarStyleT {
+    public static func get(i: StyleT): ScalarStyleT {
         for (v in getValues()) {
             if (v.getCode() == i.getCode()) {
                 return (v as ScalarStyleT).getOrThrow()
             }
         }
-        yaml_ANY_SCALAR_STYLE
+        ScalarStyleT_ANY_SCALAR_STYLE
     }
 
     /**
@@ -117,14 +118,14 @@ public enum ScalarStyleT <: StyleT & Hashable {
      * @return Type of Array<StyleT>
      * @since 0.30.4
      */
-    static public func getValues(): Array<StyleT> {
+    public static func getValues(): Array<StyleT> {
         [
-            yaml_ANY_SCALAR_STYLE,
-            yaml_PLAIN_SCALAR_STYLE,
-            yaml_SINGLE_QUOTED_SCALAR_STYLE,
-            yaml_DOUBLE_QUOTED_SCALAR_STYLE,
-            yaml_LITERAL_SCALAR_STYLE,
-            yaml_FOLDED_SCALAR_STYLE
+            ScalarStyleT_ANY_SCALAR_STYLE,
+            ScalarStyleT_PLAIN_SCALAR_STYLE,
+            ScalarStyleT_SINGLE_QUOTED_SCALAR_STYLE,
+            ScalarStyleT_DOUBLE_QUOTED_SCALAR_STYLE,
+            ScalarStyleT_LITERAL_SCALAR_STYLE,
+            ScalarStyleT_FOLDED_SCALAR_STYLE
         ]
     }
 
@@ -136,12 +137,12 @@ public enum ScalarStyleT <: StyleT & Hashable {
      */
     public func getCode(): Int64 {
         match (this) {
-            case yaml_ANY_SCALAR_STYLE => 0
-            case yaml_PLAIN_SCALAR_STYLE => 1
-            case yaml_SINGLE_QUOTED_SCALAR_STYLE => 2
-            case yaml_DOUBLE_QUOTED_SCALAR_STYLE => 3
-            case yaml_LITERAL_SCALAR_STYLE => 4
-            case yaml_FOLDED_SCALAR_STYLE => 5
+            case ScalarStyleT_ANY_SCALAR_STYLE => 0
+            case ScalarStyleT_PLAIN_SCALAR_STYLE => 1
+            case ScalarStyleT_SINGLE_QUOTED_SCALAR_STYLE => 2
+            case ScalarStyleT_DOUBLE_QUOTED_SCALAR_STYLE => 3
+            case ScalarStyleT_LITERAL_SCALAR_STYLE => 4
+            case ScalarStyleT_FOLDED_SCALAR_STYLE => 5
         }
     }
 
@@ -187,20 +188,20 @@ public enum ScalarStyleT <: StyleT & Hashable {
      */
     public func toString(): String {
         match (this) {
-            case yaml_ANY_SCALAR_STYLE => "yaml_ANY_SCALAR_STYLE"
-            case yaml_PLAIN_SCALAR_STYLE => "yaml_PLAIN_SCALAR_STYLE"
-            case yaml_SINGLE_QUOTED_SCALAR_STYLE => "yaml_SINGLE_QUOTED_SCALAR_STYLE"
-            case yaml_DOUBLE_QUOTED_SCALAR_STYLE => "yaml_DOUBLE_QUOTED_SCALAR_STYLE"
-            case yaml_LITERAL_SCALAR_STYLE => "yaml_LITERAL_SCALAR_STYLE"
-            case yaml_FOLDED_SCALAR_STYLE => "yaml_FOLDED_SCALAR_STYLE"
+            case ScalarStyleT_ANY_SCALAR_STYLE => "ScalarStyleT_ANY_SCALAR_STYLE"
+            case ScalarStyleT_PLAIN_SCALAR_STYLE => "ScalarStyleT_PLAIN_SCALAR_STYLE"
+            case ScalarStyleT_SINGLE_QUOTED_SCALAR_STYLE => "ScalarStyleT_SINGLE_QUOTED_SCALAR_STYLE"
+            case ScalarStyleT_DOUBLE_QUOTED_SCALAR_STYLE => "ScalarStyleT_DOUBLE_QUOTED_SCALAR_STYLE"
+            case ScalarStyleT_LITERAL_SCALAR_STYLE => "ScalarStyleT_LITERAL_SCALAR_STYLE"
+            case ScalarStyleT_FOLDED_SCALAR_STYLE => "ScalarStyleT_FOLDED_SCALAR_STYLE"
         }
     }
 }
 
 public enum SequenceStyleT <: StyleT & Hashable {
-    yaml_ANY_SEQUENCE_STYLE |
-    yaml_BLOCK_SEQUENCE_STYLE |
-    yaml_FLOW_SEQUENCE_STYLE
+    | SequenceStyleT_ANY_SEQUENCE_STYLE
+    | SequenceStyleT_BLOCK_SEQUENCE_STYLE
+    | SequenceStyleT_FLOW_SEQUENCE_STYLE
 
     /**
      * The Function is get
@@ -210,13 +211,13 @@ public enum SequenceStyleT <: StyleT & Hashable {
      * @return Type of SequenceStyleT
      * @since 0.30.4
      */
-    static public func get(i: StyleT): SequenceStyleT {
+    public static func get(i: StyleT): SequenceStyleT {
         for (v in getValues()) {
             if (v.getCode() == i.getCode()) {
                 return (v as SequenceStyleT).getOrThrow()
             }
         }
-        yaml_ANY_SEQUENCE_STYLE
+        SequenceStyleT_ANY_SEQUENCE_STYLE
     }
 
     /**
@@ -225,11 +226,11 @@ public enum SequenceStyleT <: StyleT & Hashable {
      * @return Type of Array<StyleT>
      * @since 0.30.4
      */
-    static public func getValues(): Array<StyleT> {
+    public static func getValues(): Array<StyleT> {
         [
-            yaml_ANY_SEQUENCE_STYLE,
-            yaml_BLOCK_SEQUENCE_STYLE,
-            yaml_FLOW_SEQUENCE_STYLE
+            SequenceStyleT_ANY_SEQUENCE_STYLE,
+            SequenceStyleT_BLOCK_SEQUENCE_STYLE,
+            SequenceStyleT_FLOW_SEQUENCE_STYLE
         ]
     }
 
@@ -241,9 +242,9 @@ public enum SequenceStyleT <: StyleT & Hashable {
      */
     public func getCode(): Int64 {
         match (this) {
-            case yaml_ANY_SEQUENCE_STYLE => 0
-            case yaml_BLOCK_SEQUENCE_STYLE => 1
-            case yaml_FLOW_SEQUENCE_STYLE => 2
+            case SequenceStyleT_ANY_SEQUENCE_STYLE => 0
+            case SequenceStyleT_BLOCK_SEQUENCE_STYLE => 1
+            case SequenceStyleT_FLOW_SEQUENCE_STYLE => 2
         }
     }
 
@@ -289,17 +290,17 @@ public enum SequenceStyleT <: StyleT & Hashable {
      */
     public func toString(): String {
         match (this) {
-            case yaml_ANY_SEQUENCE_STYLE => "yaml_ANY_SEQUENCE_STYLE"
-            case yaml_BLOCK_SEQUENCE_STYLE => "yaml_BLOCK_SEQUENCE_STYLE"
-            case yaml_FLOW_SEQUENCE_STYLE => "yaml_FLOW_SEQUENCE_STYLE"
+            case SequenceStyleT_ANY_SEQUENCE_STYLE => "SequenceStyleT_ANY_SEQUENCE_STYLE"
+            case SequenceStyleT_BLOCK_SEQUENCE_STYLE => "SequenceStyleT_BLOCK_SEQUENCE_STYLE"
+            case SequenceStyleT_FLOW_SEQUENCE_STYLE => "SequenceStyleT_FLOW_SEQUENCE_STYLE"
         }
     }
 }
 
 public enum MappingStyleT <: StyleT & Hashable {
-    yaml_ANY_MAPPING_STYLE |
-    yaml_BLOCK_MAPPING_STYLE |
-    yaml_FLOW_MAPPING_STYLE
+    | MappingStyleT_ANY_MAPPING_STYLE
+    | MappingStyleT_BLOCK_MAPPING_STYLE
+    | MappingStyleT_FLOW_MAPPING_STYLE
 
     /**
      * The Function is get
@@ -309,13 +310,13 @@ public enum MappingStyleT <: StyleT & Hashable {
      * @return Type of MappingStyleT
      * @since 0.30.4
      */
-    static public func get(i: StyleT): MappingStyleT {
+    public static func get(i: StyleT): MappingStyleT {
         for (v in getValues()) {
             if (v.getCode() == i.getCode()) {
                 return (v as MappingStyleT).getOrThrow()
             }
         }
-        yaml_ANY_MAPPING_STYLE
+        MappingStyleT_ANY_MAPPING_STYLE
     }
 
     /**
@@ -324,11 +325,11 @@ public enum MappingStyleT <: StyleT & Hashable {
      * @return Type of Array<StyleT>
      * @since 0.30.4
      */
-    static public func getValues(): Array<StyleT> {
+    public static func getValues(): Array<StyleT> {
         [
-            yaml_ANY_MAPPING_STYLE,
-            yaml_BLOCK_MAPPING_STYLE,
-            yaml_FLOW_MAPPING_STYLE
+            MappingStyleT_ANY_MAPPING_STYLE,
+            MappingStyleT_BLOCK_MAPPING_STYLE,
+            MappingStyleT_FLOW_MAPPING_STYLE
         ]
     }
 
@@ -340,9 +341,9 @@ public enum MappingStyleT <: StyleT & Hashable {
      */
     public func getCode(): Int64 {
         match (this) {
-            case yaml_ANY_MAPPING_STYLE => 0
-            case yaml_BLOCK_MAPPING_STYLE => 1
-            case yaml_FLOW_MAPPING_STYLE => 2
+            case MappingStyleT_ANY_MAPPING_STYLE => 0
+            case MappingStyleT_BLOCK_MAPPING_STYLE => 1
+            case MappingStyleT_FLOW_MAPPING_STYLE => 2
         }
     }
 
@@ -388,9 +389,9 @@ public enum MappingStyleT <: StyleT & Hashable {
      */
     public func toString(): String {
         match (this) {
-            case yaml_ANY_MAPPING_STYLE => "yaml_ANY_MAPPING_STYLE"
-            case yaml_BLOCK_MAPPING_STYLE => "yaml_BLOCK_MAPPING_STYLE"
-            case yaml_FLOW_MAPPING_STYLE => "yaml_FLOW_MAPPING_STYLE"
+            case MappingStyleT_ANY_MAPPING_STYLE => "MappingStyleT_ANY_MAPPING_STYLE"
+            case MappingStyleT_BLOCK_MAPPING_STYLE => "MappingStyleT_BLOCK_MAPPING_STYLE"
+            case MappingStyleT_FLOW_MAPPING_STYLE => "MappingStyleT_FLOW_MAPPING_STYLE"
         }
     }
 }

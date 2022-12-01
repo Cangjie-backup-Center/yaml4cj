@@ -6,6 +6,7 @@
  * @file
  * THis file is about judgement function.
  */
+
 package common
 
 from std import collection.*
@@ -169,7 +170,7 @@ public func as_hex(b: ArrayList<UInt8>, i: Int64): Int64 {
 }
 
 @overflowWrapping
-public func as_hex(bi:UInt8): Int64 {
+public func as_hex(bi: UInt8): Int64 {
     let bc = Char(UInt32(bi))
     if (bc >= 'A' && bc <= 'F') {
         Int64(UInt32(bi) - UInt32('A') + 10)

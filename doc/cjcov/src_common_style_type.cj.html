@@ -444,13 +444,13 @@ pre
 <td align="right" class="lineno"><pre>21</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount "><pre></pre></td>
-<td align="left" class="src "><pre>public enum yaml_null_style_t &lt;: yaml_style_t &amp; Hashable {</pre></td>
+<td align="left" class="src "><pre>public enum NullStyleT_NULL_STYLE_t &lt;: yaml_style_t &amp; Hashable {</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>22</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount "><pre></pre></td>
-<td align="left" class="src "><pre>    yaml_NULL_STYLE</pre></td>
+<td align="left" class="src "><pre>    NullStyleT_NULL_STYLE</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>23</pre></td>
@@ -504,7 +504,7 @@ pre
 <td align="right" class="lineno"><pre>31</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>        [yaml_NULL_STYLE]</pre></td>
+<td align="left" class="src coveredLine"><pre>        [NullStyleT_NULL_STYLE]</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>32</pre></td>
@@ -624,7 +624,7 @@ pre
 <td align="right" class="lineno"><pre>51</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>        genHashCode([getCode()], name: "yaml_null_style_t")</pre></td>
+<td align="left" class="src coveredLine"><pre>        genHashCode([getCode()], name: "NullStyleT_NULL_STYLE_t")</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>52</pre></td>
@@ -828,7 +828,7 @@ pre
 <td align="right" class="lineno"><pre>85</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount "><pre></pre></td>
-<td align="left" class="src "><pre>        "yaml_NULL_STYLE"</pre></td>
+<td align="left" class="src "><pre>        "NullStyleT_NULL_STYLE"</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>86</pre></td>
@@ -858,37 +858,37 @@ pre
 <td align="right" class="lineno"><pre>90</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount "><pre></pre></td>
-<td align="left" class="src "><pre>    yaml_ANY_SCALAR_STYLE |</pre></td>
+<td align="left" class="src "><pre>    ScalarStyleT_ANY_SCALAR_STYLE |</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>91</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount "><pre></pre></td>
-<td align="left" class="src "><pre>    yaml_PLAIN_SCALAR_STYLE |</pre></td>
+<td align="left" class="src "><pre>    ScalarStyleT_PLAIN_SCALAR_STYLE |</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>92</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount "><pre></pre></td>
-<td align="left" class="src "><pre>    yaml_SINGLE_QUOTED_SCALAR_STYLE |</pre></td>
+<td align="left" class="src "><pre>    ScalarStyleT_SINGLE_QUOTED_SCALAR_STYLE |</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>93</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount "><pre></pre></td>
-<td align="left" class="src "><pre>    yaml_DOUBLE_QUOTED_SCALAR_STYLE |</pre></td>
+<td align="left" class="src "><pre>    ScalarStyleT_DOUBLE_QUOTED_SCALAR_STYLE |</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>94</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount "><pre></pre></td>
-<td align="left" class="src "><pre>    yaml_LITERAL_SCALAR_STYLE |</pre></td>
+<td align="left" class="src "><pre>    ScalarStyleT_LITERAL_SCALAR_STYLE |</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>95</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount "><pre></pre></td>
-<td align="left" class="src "><pre>    yaml_FOLDED_SCALAR_STYLE</pre></td>
+<td align="left" class="src "><pre>    ScalarStyleT_FOLDED_SCALAR_STYLE</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>96</pre></td>
@@ -984,7 +984,7 @@ pre
 <td align="right" class="lineno"><pre>111</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount uncoveredLine"><pre>N</pre></td>
-<td align="left" class="src uncoveredLine"><pre>        yaml_ANY_SCALAR_STYLE</pre></td>
+<td align="left" class="src uncoveredLine"><pre>        ScalarStyleT_ANY_SCALAR_STYLE</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>112</pre></td>
@@ -1050,37 +1050,37 @@ pre
 <td align="right" class="lineno"><pre>122</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>            yaml_ANY_SCALAR_STYLE,</pre></td>
+<td align="left" class="src coveredLine"><pre>            ScalarStyleT_ANY_SCALAR_STYLE,</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>123</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>            yaml_PLAIN_SCALAR_STYLE,</pre></td>
+<td align="left" class="src coveredLine"><pre>            ScalarStyleT_PLAIN_SCALAR_STYLE,</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>124</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>            yaml_SINGLE_QUOTED_SCALAR_STYLE,</pre></td>
+<td align="left" class="src coveredLine"><pre>            ScalarStyleT_SINGLE_QUOTED_SCALAR_STYLE,</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>125</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>            yaml_DOUBLE_QUOTED_SCALAR_STYLE,</pre></td>
+<td align="left" class="src coveredLine"><pre>            ScalarStyleT_DOUBLE_QUOTED_SCALAR_STYLE,</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>126</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>            yaml_LITERAL_SCALAR_STYLE,</pre></td>
+<td align="left" class="src coveredLine"><pre>            ScalarStyleT_LITERAL_SCALAR_STYLE,</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>127</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>            yaml_FOLDED_SCALAR_STYLE</pre></td>
+<td align="left" class="src coveredLine"><pre>            ScalarStyleT_FOLDED_SCALAR_STYLE</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>128</pre></td>
@@ -1152,37 +1152,37 @@ pre
 <td align="right" class="lineno"><pre>139</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>            case yaml_ANY_SCALAR_STYLE =&gt; 0</pre></td>
+<td align="left" class="src coveredLine"><pre>            case ScalarStyleT_ANY_SCALAR_STYLE =&gt; 0</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>140</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>            case yaml_PLAIN_SCALAR_STYLE =&gt; 1</pre></td>
+<td align="left" class="src coveredLine"><pre>            case ScalarStyleT_PLAIN_SCALAR_STYLE =&gt; 1</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>141</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>            case yaml_SINGLE_QUOTED_SCALAR_STYLE =&gt; 2</pre></td>
+<td align="left" class="src coveredLine"><pre>            case ScalarStyleT_SINGLE_QUOTED_SCALAR_STYLE =&gt; 2</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>142</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>            case yaml_DOUBLE_QUOTED_SCALAR_STYLE =&gt; 3</pre></td>
+<td align="left" class="src coveredLine"><pre>            case ScalarStyleT_DOUBLE_QUOTED_SCALAR_STYLE =&gt; 3</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>143</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>            case yaml_LITERAL_SCALAR_STYLE =&gt; 4</pre></td>
+<td align="left" class="src coveredLine"><pre>            case ScalarStyleT_LITERAL_SCALAR_STYLE =&gt; 4</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>144</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>            case yaml_FOLDED_SCALAR_STYLE =&gt; 5</pre></td>
+<td align="left" class="src coveredLine"><pre>            case ScalarStyleT_FOLDED_SCALAR_STYLE =&gt; 5</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>145</pre></td>
@@ -1458,37 +1458,37 @@ pre
 <td align="right" class="lineno"><pre>190</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>            case yaml_ANY_SCALAR_STYLE =&gt; "yaml_ANY_SCALAR_STYLE"</pre></td>
+<td align="left" class="src coveredLine"><pre>            case ScalarStyleT_ANY_SCALAR_STYLE =&gt; "ScalarStyleT_ANY_SCALAR_STYLE"</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>191</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>            case yaml_PLAIN_SCALAR_STYLE =&gt; "yaml_PLAIN_SCALAR_STYLE"</pre></td>
+<td align="left" class="src coveredLine"><pre>            case ScalarStyleT_PLAIN_SCALAR_STYLE =&gt; "ScalarStyleT_PLAIN_SCALAR_STYLE"</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>192</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>            case yaml_SINGLE_QUOTED_SCALAR_STYLE =&gt; "yaml_SINGLE_QUOTED_SCALAR_STYLE"</pre></td>
+<td align="left" class="src coveredLine"><pre>            case ScalarStyleT_SINGLE_QUOTED_SCALAR_STYLE =&gt; "ScalarStyleT_SINGLE_QUOTED_SCALAR_STYLE"</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>193</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>            case yaml_DOUBLE_QUOTED_SCALAR_STYLE =&gt; "yaml_DOUBLE_QUOTED_SCALAR_STYLE"</pre></td>
+<td align="left" class="src coveredLine"><pre>            case ScalarStyleT_DOUBLE_QUOTED_SCALAR_STYLE =&gt; "ScalarStyleT_DOUBLE_QUOTED_SCALAR_STYLE"</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>194</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>            case yaml_LITERAL_SCALAR_STYLE =&gt; "yaml_LITERAL_SCALAR_STYLE"</pre></td>
+<td align="left" class="src coveredLine"><pre>            case ScalarStyleT_LITERAL_SCALAR_STYLE =&gt; "ScalarStyleT_LITERAL_SCALAR_STYLE"</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>195</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount "><pre></pre></td>
-<td align="left" class="src "><pre>            case yaml_FOLDED_SCALAR_STYLE =&gt; "yaml_FOLDED_SCALAR_STYLE"</pre></td>
+<td align="left" class="src "><pre>            case ScalarStyleT_FOLDED_SCALAR_STYLE =&gt; "ScalarStyleT_FOLDED_SCALAR_STYLE"</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>196</pre></td>
@@ -1524,19 +1524,19 @@ pre
 <td align="right" class="lineno"><pre>201</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount "><pre></pre></td>
-<td align="left" class="src "><pre>    yaml_ANY_SEQUENCE_STYLE |</pre></td>
+<td align="left" class="src "><pre>    SequenceStyleT_ANY_SEQUENCE_STYLE |</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>202</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount "><pre></pre></td>
-<td align="left" class="src "><pre>    yaml_BLOCK_SEQUENCE_STYLE |</pre></td>
+<td align="left" class="src "><pre>    SequenceStyleT_BLOCK_SEQUENCE_STYLE |</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>203</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount "><pre></pre></td>
-<td align="left" class="src "><pre>    yaml_FLOW_SEQUENCE_STYLE</pre></td>
+<td align="left" class="src "><pre>    SequenceStyleT_FLOW_SEQUENCE_STYLE</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>204</pre></td>
@@ -1632,7 +1632,7 @@ pre
 <td align="right" class="lineno"><pre>219</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount uncoveredLine"><pre>N</pre></td>
-<td align="left" class="src uncoveredLine"><pre>        yaml_ANY_SEQUENCE_STYLE</pre></td>
+<td align="left" class="src uncoveredLine"><pre>        SequenceStyleT_ANY_SEQUENCE_STYLE</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>220</pre></td>
@@ -1698,19 +1698,19 @@ pre
 <td align="right" class="lineno"><pre>230</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>            yaml_ANY_SEQUENCE_STYLE,</pre></td>
+<td align="left" class="src coveredLine"><pre>            SequenceStyleT_ANY_SEQUENCE_STYLE,</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>231</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>            yaml_BLOCK_SEQUENCE_STYLE,</pre></td>
+<td align="left" class="src coveredLine"><pre>            SequenceStyleT_BLOCK_SEQUENCE_STYLE,</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>232</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>            yaml_FLOW_SEQUENCE_STYLE</pre></td>
+<td align="left" class="src coveredLine"><pre>            SequenceStyleT_FLOW_SEQUENCE_STYLE</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>233</pre></td>
@@ -1782,19 +1782,19 @@ pre
 <td align="right" class="lineno"><pre>244</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>            case yaml_ANY_SEQUENCE_STYLE =&gt; 0</pre></td>
+<td align="left" class="src coveredLine"><pre>            case SequenceStyleT_ANY_SEQUENCE_STYLE =&gt; 0</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>245</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>            case yaml_BLOCK_SEQUENCE_STYLE =&gt; 1</pre></td>
+<td align="left" class="src coveredLine"><pre>            case SequenceStyleT_BLOCK_SEQUENCE_STYLE =&gt; 1</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>246</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>            case yaml_FLOW_SEQUENCE_STYLE =&gt; 2</pre></td>
+<td align="left" class="src coveredLine"><pre>            case SequenceStyleT_FLOW_SEQUENCE_STYLE =&gt; 2</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>247</pre></td>
@@ -2070,19 +2070,19 @@ pre
 <td align="right" class="lineno"><pre>292</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>            case yaml_ANY_SEQUENCE_STYLE =&gt; "yaml_ANY_SEQUENCE_STYLE"</pre></td>
+<td align="left" class="src coveredLine"><pre>            case SequenceStyleT_ANY_SEQUENCE_STYLE =&gt; "SequenceStyleT_ANY_SEQUENCE_STYLE"</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>293</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>            case yaml_BLOCK_SEQUENCE_STYLE =&gt; "yaml_BLOCK_SEQUENCE_STYLE"</pre></td>
+<td align="left" class="src coveredLine"><pre>            case SequenceStyleT_BLOCK_SEQUENCE_STYLE =&gt; "SequenceStyleT_BLOCK_SEQUENCE_STYLE"</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>294</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount "><pre></pre></td>
-<td align="left" class="src "><pre>            case yaml_FLOW_SEQUENCE_STYLE =&gt; "yaml_FLOW_SEQUENCE_STYLE"</pre></td>
+<td align="left" class="src "><pre>            case SequenceStyleT_FLOW_SEQUENCE_STYLE =&gt; "SequenceStyleT_FLOW_SEQUENCE_STYLE"</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>295</pre></td>
@@ -2118,19 +2118,19 @@ pre
 <td align="right" class="lineno"><pre>300</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount "><pre></pre></td>
-<td align="left" class="src "><pre>    yaml_ANY_MAPPING_STYLE |</pre></td>
+<td align="left" class="src "><pre>    MappingStyleT_ANY_MAPPING_STYLE |</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>301</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount "><pre></pre></td>
-<td align="left" class="src "><pre>    yaml_BLOCK_MAPPING_STYLE |</pre></td>
+<td align="left" class="src "><pre>    MappingStyleT_BLOCK_MAPPING_STYLE |</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>302</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount "><pre></pre></td>
-<td align="left" class="src "><pre>    yaml_FLOW_MAPPING_STYLE</pre></td>
+<td align="left" class="src "><pre>    MappingStyleT_FLOW_MAPPING_STYLE</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>303</pre></td>
@@ -2226,7 +2226,7 @@ pre
 <td align="right" class="lineno"><pre>318</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount uncoveredLine"><pre>N</pre></td>
-<td align="left" class="src uncoveredLine"><pre>        yaml_ANY_MAPPING_STYLE</pre></td>
+<td align="left" class="src uncoveredLine"><pre>        MappingStyleT_ANY_MAPPING_STYLE</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>319</pre></td>
@@ -2292,19 +2292,19 @@ pre
 <td align="right" class="lineno"><pre>329</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>            yaml_ANY_MAPPING_STYLE,</pre></td>
+<td align="left" class="src coveredLine"><pre>            MappingStyleT_ANY_MAPPING_STYLE,</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>330</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>            yaml_BLOCK_MAPPING_STYLE,</pre></td>
+<td align="left" class="src coveredLine"><pre>            MappingStyleT_BLOCK_MAPPING_STYLE,</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>331</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>            yaml_FLOW_MAPPING_STYLE</pre></td>
+<td align="left" class="src coveredLine"><pre>            MappingStyleT_FLOW_MAPPING_STYLE</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>332</pre></td>
@@ -2376,19 +2376,19 @@ pre
 <td align="right" class="lineno"><pre>343</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>            case yaml_ANY_MAPPING_STYLE =&gt; 0</pre></td>
+<td align="left" class="src coveredLine"><pre>            case MappingStyleT_ANY_MAPPING_STYLE =&gt; 0</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>344</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>            case yaml_BLOCK_MAPPING_STYLE =&gt; 1</pre></td>
+<td align="left" class="src coveredLine"><pre>            case MappingStyleT_BLOCK_MAPPING_STYLE =&gt; 1</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>345</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>            case yaml_FLOW_MAPPING_STYLE =&gt; 2</pre></td>
+<td align="left" class="src coveredLine"><pre>            case MappingStyleT_FLOW_MAPPING_STYLE =&gt; 2</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>346</pre></td>
@@ -2664,19 +2664,19 @@ pre
 <td align="right" class="lineno"><pre>391</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>            case yaml_ANY_MAPPING_STYLE =&gt; "yaml_ANY_MAPPING_STYLE"</pre></td>
+<td align="left" class="src coveredLine"><pre>            case MappingStyleT_ANY_MAPPING_STYLE =&gt; "MappingStyleT_ANY_MAPPING_STYLE"</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>392</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>            case yaml_BLOCK_MAPPING_STYLE =&gt; "yaml_BLOCK_MAPPING_STYLE"</pre></td>
+<td align="left" class="src coveredLine"><pre>            case MappingStyleT_BLOCK_MAPPING_STYLE =&gt; "MappingStyleT_BLOCK_MAPPING_STYLE"</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>393</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount "><pre></pre></td>
-<td align="left" class="src "><pre>            case yaml_FLOW_MAPPING_STYLE =&gt; "yaml_FLOW_MAPPING_STYLE"</pre></td>
+<td align="left" class="src "><pre>            case MappingStyleT_FLOW_MAPPING_STYLE =&gt; "MappingStyleT_FLOW_MAPPING_STYLE"</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>394</pre></td>

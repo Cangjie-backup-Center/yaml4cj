@@ -6,6 +6,7 @@
  * @file
  * This file is about yaml node pair.
  */
+
 package common
 
 /**

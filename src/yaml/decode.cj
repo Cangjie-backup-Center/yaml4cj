@@ -121,13 +121,13 @@ class Decoder {
         var tag = ""
         var resolved: JsonValue = JsonNull()
         if (n.tag == "" && !n.implicit) {
-            tag = yaml_STR_TAG
+            tag = YAML_STR_TAG
             resolved = JsonString(n.value)
         } else {
             let (t, r) = resolve(n.tag, n.value)
             tag = t
             resolved = r
-            if (tag == yaml_BINARY_TAG) {
+            if (tag == YAML_BINARY_TAG) {
                 let data = fromBase64String(resolved.asString().getValue().replace("\n", ""))
                 match (data) {
                     case Some(d) =>
@@ -194,7 +194,7 @@ func allowedAliasRatio(decodeCount: Int64): Float64 {
 }
 
 func isMerge(n: Node): Bool {
-    return n.kind == scalar_node && n.value == "<<" && (n.implicit == true || n.tag == yaml_MERGE_TAG)
+    return n.kind == scalar_node && n.value == "<<" && (n.implicit == true || n.tag == YAML_MERGE_TAG)
 }
 
 func decodeKey(k: JsonValue): String {

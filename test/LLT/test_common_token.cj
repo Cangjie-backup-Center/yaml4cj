@@ -14,14 +14,14 @@ main() {
         """
     var res: String = """
         {
-            typ=yaml_NO_TOKEN
+            typ=TokenTypeT_NO_TOKEN
             start_mark=${start_mark}
             end_mark=${end_mark}
-            encoding=yaml_ANY_ENCODING
+            encoding=EncodingT_ANY_ENCODING
             value=[]
             suffix=[]
             prefix=[]
-            style=yaml_ANY_SCALAR_STYLE
+            style=ScalarStyleT_ANY_SCALAR_STYLE
             major=0
             minor=0
         }

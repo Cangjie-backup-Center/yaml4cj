@@ -678,67 +678,67 @@ pre
 <td align="right" class="lineno"><pre>60</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>        resolve_map_list_item(JsonBool(true), yaml_BOOL_TAG, ["y", "Y", "yes", "Yes", "YES"]),</pre></td>
+<td align="left" class="src coveredLine"><pre>        resolve_map_list_item(JsonBool(true), YAML_BOOL_TAG, ["y", "Y", "yes", "Yes", "YES"]),</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>61</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>        resolve_map_list_item(JsonBool(true), yaml_BOOL_TAG, ["true", "True", "TRUE"]),</pre></td>
+<td align="left" class="src coveredLine"><pre>        resolve_map_list_item(JsonBool(true), YAML_BOOL_TAG, ["true", "True", "TRUE"]),</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>62</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>        resolve_map_list_item(JsonBool(true), yaml_BOOL_TAG, ["on", "On", "ON"]),</pre></td>
+<td align="left" class="src coveredLine"><pre>        resolve_map_list_item(JsonBool(true), YAML_BOOL_TAG, ["on", "On", "ON"]),</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>63</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>        resolve_map_list_item(JsonBool(false), yaml_BOOL_TAG, ["n", "N", "no", "No", "NO"]),</pre></td>
+<td align="left" class="src coveredLine"><pre>        resolve_map_list_item(JsonBool(false), YAML_BOOL_TAG, ["n", "N", "no", "No", "NO"]),</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>64</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>        resolve_map_list_item(JsonBool(false), yaml_BOOL_TAG, ["false", "False", "FALSE"]),</pre></td>
+<td align="left" class="src coveredLine"><pre>        resolve_map_list_item(JsonBool(false), YAML_BOOL_TAG, ["false", "False", "FALSE"]),</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>65</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>        resolve_map_list_item(JsonBool(false), yaml_BOOL_TAG, ["off", "Off", "OFF"]),</pre></td>
+<td align="left" class="src coveredLine"><pre>        resolve_map_list_item(JsonBool(false), YAML_BOOL_TAG, ["off", "Off", "OFF"]),</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>66</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>        resolve_map_list_item(JsonNull(), yaml_NULL_TAG, ["", "~", "null", "Null", "NULL"]),</pre></td>
+<td align="left" class="src coveredLine"><pre>        resolve_map_list_item(JsonNull(), YAML_NULL_TAG, ["", "~", "null", "Null", "NULL"]),</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>67</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>        resolve_map_list_item(JsonFloat(math.Inf64), yaml_FLOAT_TAG, [".inf", ".Inf", ".INF"]),</pre></td>
+<td align="left" class="src coveredLine"><pre>        resolve_map_list_item(JsonFloat(math.Inf64), YAML_FLOAT_TAG, [".inf", ".Inf", ".INF"]),</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>68</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>        resolve_map_list_item(JsonFloat(math.Inf64), yaml_FLOAT_TAG, ["+.inf", "+.Inf", "+.INF"]),</pre></td>
+<td align="left" class="src coveredLine"><pre>        resolve_map_list_item(JsonFloat(math.Inf64), YAML_FLOAT_TAG, ["+.inf", "+.Inf", "+.INF"]),</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>69</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>        resolve_map_list_item(JsonFloat(-math.Inf64), yaml_FLOAT_TAG, ["-.inf", "-.Inf", "-.INF"]),</pre></td>
+<td align="left" class="src coveredLine"><pre>        resolve_map_list_item(JsonFloat(-math.Inf64), YAML_FLOAT_TAG, ["-.inf", "-.Inf", "-.INF"]),</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>70</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>        resolve_map_list_item(JsonString("&lt;&lt;"), yaml_MERGE_TAG, ["&lt;&lt;"])</pre></td>
+<td align="left" class="src coveredLine"><pre>        resolve_map_list_item(JsonString("&lt;&lt;"), YAML_MERGE_TAG, ["&lt;&lt;"])</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>71</pre></td>
@@ -846,13 +846,13 @@ pre
 <td align="right" class="lineno"><pre>88</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>    if (tag == "" || tag == yaml_STR_TAG || tag == yaml_BOOL_TAG || tag == yaml_INT_TAG || tag == yaml_FLOAT_TAG ||</pre></td>
+<td align="left" class="src coveredLine"><pre>    if (tag == "" || tag == YAML_STR_TAG || tag == YAML_BOOL_TAG || tag == YAML_INT_TAG || tag == YAML_FLOAT_TAG ||</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>89</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>        tag == yaml_NULL_TAG || tag == yaml_TIMESTAMP_TAG) {</pre></td>
+<td align="left" class="src coveredLine"><pre>        tag == YAML_NULL_TAG || tag == YAML_TIMESTAMP_TAG) {</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>90</pre></td>
@@ -960,7 +960,7 @@ pre
 <td align="right" class="lineno"><pre>107</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>    if (hint != Char(0) &amp;&amp; tag != yaml_STR_TAG &amp;&amp; tag != yaml_BINARY_TAG) {</pre></td>
+<td align="left" class="src coveredLine"><pre>    if (hint != Char(0) &amp;&amp; tag != YAML_STR_TAG &amp;&amp; tag != YAML_BINARY_TAG) {</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>108</pre></td>
@@ -1014,7 +1014,7 @@ pre
 <td align="right" class="lineno"><pre>116</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>                    case Some(f) =&gt; return (yaml_FLOAT_TAG, JsonFloat(f))</pre></td>
+<td align="left" class="src coveredLine"><pre>                    case Some(f) =&gt; return (YAML_FLOAT_TAG, JsonFloat(f))</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>117</pre></td>
@@ -1038,7 +1038,7 @@ pre
 <td align="right" class="lineno"><pre>120</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>                if (tag == "" || tag == yaml_TIMESTAMP_TAG) {</pre></td>
+<td align="left" class="src coveredLine"><pre>                if (tag == "" || tag == YAML_TIMESTAMP_TAG) {</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>121</pre></td>
@@ -1056,7 +1056,7 @@ pre
 <td align="right" class="lineno"><pre>123</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>                        case Some(ti) =&gt; return (yaml_TIMESTAMP_TAG, JsonString(ti.toString(f)))</pre></td>
+<td align="left" class="src coveredLine"><pre>                        case Some(ti) =&gt; return (YAML_TIMESTAMP_TAG, JsonString(ti.toString(f)))</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>124</pre></td>
@@ -1092,7 +1092,7 @@ pre
 <td align="right" class="lineno"><pre>129</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>                    case Some(i) =&gt; return (yaml_INT_TAG, JsonInt(i))</pre></td>
+<td align="left" class="src coveredLine"><pre>                    case Some(i) =&gt; return (YAML_INT_TAG, JsonInt(i))</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>130</pre></td>
@@ -1116,7 +1116,7 @@ pre
 <td align="right" class="lineno"><pre>133</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>                    case Some(i) =&gt; return (yaml_INT_TAG, JsonInt(Int64(i)))</pre></td>
+<td align="left" class="src coveredLine"><pre>                    case Some(i) =&gt; return (YAML_INT_TAG, JsonInt(Int64(i)))</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>134</pre></td>
@@ -1152,7 +1152,7 @@ pre
 <td align="right" class="lineno"><pre>139</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>                            case Some(f) =&gt; return (yaml_FLOAT_TAG, JsonFloat(f))</pre></td>
+<td align="left" class="src coveredLine"><pre>                            case Some(f) =&gt; return (YAML_FLOAT_TAG, JsonFloat(f))</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>140</pre></td>
@@ -1194,7 +1194,7 @@ pre
 <td align="right" class="lineno"><pre>146</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount uncoveredLine"><pre>N</pre></td>
-<td align="left" class="src uncoveredLine"><pre>                        case Some(i) =&gt; return (yaml_INT_TAG, JsonInt(i))</pre></td>
+<td align="left" class="src uncoveredLine"><pre>                        case Some(i) =&gt; return (YAML_INT_TAG, JsonInt(i))</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>147</pre></td>
@@ -1224,7 +1224,7 @@ pre
 <td align="right" class="lineno"><pre>151</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount uncoveredLine"><pre>N</pre></td>
-<td align="left" class="src uncoveredLine"><pre>                        case Some(i) =&gt; return (yaml_INT_TAG, JsonInt(i))</pre></td>
+<td align="left" class="src uncoveredLine"><pre>                        case Some(i) =&gt; return (YAML_INT_TAG, JsonInt(i))</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>152</pre></td>
@@ -1272,7 +1272,7 @@ pre
 <td align="right" class="lineno"><pre>159</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>    (yaml_STR_TAG, JsonString(input))</pre></td>
+<td align="left" class="src coveredLine"><pre>    (YAML_STR_TAG, JsonString(input))</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>160</pre></td>

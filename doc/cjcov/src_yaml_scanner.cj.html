@@ -672,7 +672,7 @@ pre
 <td align="right" class="lineno"><pre>59</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount uncoveredLine"><pre>N</pre></td>
-<td align="left" class="src uncoveredLine"><pre>    parser.error = yaml_SCANNER_ERROR</pre></td>
+<td align="left" class="src uncoveredLine"><pre>    parser.error = ErrorTypeT_SCANNER_ERROR</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>60</pre></td>
@@ -1020,7 +1020,7 @@ pre
 <td align="right" class="lineno"><pre>117</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>        return yaml_parser_fetch_document_indicator(parser, yaml_DOCUMENT_START_TOKEN)</pre></td>
+<td align="left" class="src coveredLine"><pre>        return yaml_parser_fetch_document_indicator(parser, TokenTypeT_DOCUMENT_START_TOKEN)</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>118</pre></td>
@@ -1062,7 +1062,7 @@ pre
 <td align="right" class="lineno"><pre>124</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>        return yaml_parser_fetch_document_indicator(parser, yaml_DOCUMENT_END_TOKEN)</pre></td>
+<td align="left" class="src coveredLine"><pre>        return yaml_parser_fetch_document_indicator(parser, TokenTypeT_DOCUMENT_END_TOKEN)</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>125</pre></td>
@@ -1086,7 +1086,7 @@ pre
 <td align="right" class="lineno"><pre>128</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>        return yaml_parser_fetch_flow_collection_start(parser, yaml_FLOW_SEQUENCE_START_TOKEN)</pre></td>
+<td align="left" class="src coveredLine"><pre>        return yaml_parser_fetch_flow_collection_start(parser, TokenTypeT_FLOW_SEQUENCE_START_TOKEN)</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>129</pre></td>
@@ -1110,7 +1110,7 @@ pre
 <td align="right" class="lineno"><pre>132</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>        return yaml_parser_fetch_flow_collection_start(parser, yaml_FLOW_MAPPING_START_TOKEN)</pre></td>
+<td align="left" class="src coveredLine"><pre>        return yaml_parser_fetch_flow_collection_start(parser, TokenTypeT_FLOW_MAPPING_START_TOKEN)</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>133</pre></td>
@@ -1146,7 +1146,7 @@ pre
 <td align="right" class="lineno"><pre>138</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount "><pre></pre></td>
-<td align="left" class="src "><pre>            yaml_FLOW_SEQUENCE_END_TOKEN</pre></td>
+<td align="left" class="src "><pre>            TokenTypeT_FLOW_SEQUENCE_END_TOKEN</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>139</pre></td>
@@ -1188,7 +1188,7 @@ pre
 <td align="right" class="lineno"><pre>145</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount "><pre></pre></td>
-<td align="left" class="src "><pre>            yaml_FLOW_MAPPING_END_TOKEN</pre></td>
+<td align="left" class="src "><pre>            TokenTypeT_FLOW_MAPPING_END_TOKEN</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>146</pre></td>
@@ -1350,7 +1350,7 @@ pre
 <td align="right" class="lineno"><pre>172</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>        return yaml_parser_fetch_anchor(parser, yaml_ALIAS_TOKEN)</pre></td>
+<td align="left" class="src coveredLine"><pre>        return yaml_parser_fetch_anchor(parser, TokenTypeT_ALIAS_TOKEN)</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>173</pre></td>
@@ -1374,7 +1374,7 @@ pre
 <td align="right" class="lineno"><pre>176</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>        return yaml_parser_fetch_anchor(parser, yaml_ANCHOR_TOKEN)</pre></td>
+<td align="left" class="src coveredLine"><pre>        return yaml_parser_fetch_anchor(parser, TokenTypeT_ANCHOR_TOKEN)</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>177</pre></td>
@@ -1686,7 +1686,7 @@ pre
 <td align="right" class="lineno"><pre>228</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>    token.typ = yaml_STREAM_START_TOKEN</pre></td>
+<td align="left" class="src coveredLine"><pre>    token.typ = TokenTypeT_STREAM_START_TOKEN</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>229</pre></td>
@@ -2574,7 +2574,7 @@ pre
 <td align="right" class="lineno"><pre>376</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>        token.typ = yaml_BLOCK_END_TOKEN</pre></td>
+<td align="left" class="src coveredLine"><pre>        token.typ = TokenTypeT_BLOCK_END_TOKEN</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>377</pre></td>
@@ -2754,7 +2754,7 @@ pre
 <td align="right" class="lineno"><pre>406</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>    token.typ = yaml_STREAM_END_TOKEN</pre></td>
+<td align="left" class="src coveredLine"><pre>    token.typ = TokenTypeT_STREAM_END_TOKEN</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>407</pre></td>
@@ -6144,7 +6144,7 @@ pre
 <td align="right" class="lineno"><pre>971</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>    token.typ = yaml_FLOW_ENTRY_TOKEN</pre></td>
+<td align="left" class="src coveredLine"><pre>    token.typ = TokenTypeT_FLOW_ENTRY_TOKEN</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>972</pre></td>
@@ -6252,7 +6252,7 @@ pre
 <td align="right" class="lineno"><pre>989</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>        if (!yaml_parser_roll_indent(parser, parser.mark.column, -1, yaml_BLOCK_SEQUENCE_START_TOKEN, parser.mark)) {</pre></td>
+<td align="left" class="src coveredLine"><pre>        if (!yaml_parser_roll_indent(parser, parser.mark.column, -1, TokenTypeT_BLOCK_SEQUENCE_START_TOKEN, parser.mark)) {</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>990</pre></td>
@@ -6336,7 +6336,7 @@ pre
 <td align="right" class="lineno"><pre>1003</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>    token.typ = yaml_BLOCK_ENTRY_TOKEN</pre></td>
+<td align="left" class="src coveredLine"><pre>    token.typ = TokenTypeT_BLOCK_ENTRY_TOKEN</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>1004</pre></td>
@@ -6672,7 +6672,7 @@ pre
 <td align="right" class="lineno"><pre>1059</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>        if (!yaml_parser_roll_indent(parser, parser.mark.column, -1, yaml_BLOCK_MAPPING_START_TOKEN, parser.mark)) {</pre></td>
+<td align="left" class="src coveredLine"><pre>        if (!yaml_parser_roll_indent(parser, parser.mark.column, -1, TokenTypeT_BLOCK_MAPPING_START_TOKEN, parser.mark)) {</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>1060</pre></td>
@@ -6756,7 +6756,7 @@ pre
 <td align="right" class="lineno"><pre>1073</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>    token.typ = yaml_KEY_TOKEN</pre></td>
+<td align="left" class="src coveredLine"><pre>    token.typ = TokenTypeT_KEY_TOKEN</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>1074</pre></td>
@@ -6846,7 +6846,7 @@ pre
 <td align="right" class="lineno"><pre>1088</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>        token.typ = yaml_KEY_TOKEN</pre></td>
+<td align="left" class="src coveredLine"><pre>        token.typ = TokenTypeT_KEY_TOKEN</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>1089</pre></td>
@@ -6900,7 +6900,7 @@ pre
 <td align="right" class="lineno"><pre>1097</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount "><pre></pre></td>
-<td align="left" class="src "><pre>            yaml_BLOCK_MAPPING_START_TOKEN,</pre></td>
+<td align="left" class="src "><pre>            TokenTypeT_BLOCK_MAPPING_START_TOKEN,</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>1098</pre></td>
@@ -7026,7 +7026,7 @@ pre
 <td align="right" class="lineno"><pre>1118</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>            if (!yaml_parser_roll_indent(parser, parser.mark.column, -1, yaml_BLOCK_MAPPING_START_TOKEN, parser.mark)) {</pre></td>
+<td align="left" class="src coveredLine"><pre>            if (!yaml_parser_roll_indent(parser, parser.mark.column, -1, TokenTypeT_BLOCK_MAPPING_START_TOKEN, parser.mark)) {</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>1119</pre></td>
@@ -7092,7 +7092,7 @@ pre
 <td align="right" class="lineno"><pre>1129</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>    token.typ = yaml_VALUE_TOKEN</pre></td>
+<td align="left" class="src coveredLine"><pre>    token.typ = TokenTypeT_VALUE_TOKEN</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>1130</pre></td>
@@ -7278,7 +7278,7 @@ pre
 <td align="right" class="lineno"><pre>1160</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount uncoveredLine"><pre>N</pre></td>
-<td align="left" class="src uncoveredLine"><pre>        let context = if (typ == yaml_ANCHOR_TOKEN) {</pre></td>
+<td align="left" class="src uncoveredLine"><pre>        let context = if (typ == TokenTypeT_ANCHOR_TOKEN) {</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>1161</pre></td>
@@ -7950,7 +7950,7 @@ pre
 <td align="right" class="lineno"><pre>1272</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>    token.typ = yaml_TAG_TOKEN</pre></td>
+<td align="left" class="src coveredLine"><pre>    token.typ = TokenTypeT_TAG_TOKEN</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>1273</pre></td>
@@ -9162,7 +9162,7 @@ pre
 <td align="right" class="lineno"><pre>1474</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>    token.typ = yaml_SCALAR_TOKEN</pre></td>
+<td align="left" class="src coveredLine"><pre>    token.typ = TokenTypeT_SCALAR_TOKEN</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>1475</pre></td>
@@ -9186,7 +9186,7 @@ pre
 <td align="right" class="lineno"><pre>1478</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>    token.style = yaml_LITERAL_SCALAR_STYLE</pre></td>
+<td align="left" class="src coveredLine"><pre>    token.style = ScalarStyleT_LITERAL_SCALAR_STYLE</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>1479</pre></td>
@@ -9198,7 +9198,7 @@ pre
 <td align="right" class="lineno"><pre>1480</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>        token.style = yaml_FOLDED_SCALAR_STYLE</pre></td>
+<td align="left" class="src coveredLine"><pre>        token.style = ScalarStyleT_FOLDED_SCALAR_STYLE</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>1481</pre></td>
@@ -11094,7 +11094,7 @@ pre
 <td align="right" class="lineno"><pre>1796</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>    token.typ = yaml_SCALAR_TOKEN</pre></td>
+<td align="left" class="src coveredLine"><pre>    token.typ = TokenTypeT_SCALAR_TOKEN</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>1797</pre></td>
@@ -11118,7 +11118,7 @@ pre
 <td align="right" class="lineno"><pre>1800</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>    token.style = yaml_SINGLE_QUOTED_SCALAR_STYLE</pre></td>
+<td align="left" class="src coveredLine"><pre>    token.style = ScalarStyleT_SINGLE_QUOTED_SCALAR_STYLE</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>1801</pre></td>
@@ -11826,7 +11826,7 @@ pre
 <td align="right" class="lineno"><pre>1918</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>    token.typ = yaml_SCALAR_TOKEN</pre></td>
+<td align="left" class="src coveredLine"><pre>    token.typ = TokenTypeT_SCALAR_TOKEN</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>1919</pre></td>
@@ -11850,7 +11850,7 @@ pre
 <td align="right" class="lineno"><pre>1922</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>    token.style = yaml_PLAIN_SCALAR_STYLE</pre></td>
+<td align="left" class="src coveredLine"><pre>    token.style = ScalarStyleT_PLAIN_SCALAR_STYLE</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>1923</pre></td>

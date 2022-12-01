@@ -58,17 +58,17 @@ func initResolve() {
     resolveTable[0x2E] = 0x2E // . => .
 
     let resolveMapList = [
-        ResolveMapListItem(JsonBool(true), yaml_BOOL_TAG, ["y", "Y", "yes", "Yes", "YES"]),
-        ResolveMapListItem(JsonBool(true), yaml_BOOL_TAG, ["true", "True", "TRUE"]),
-        ResolveMapListItem(JsonBool(true), yaml_BOOL_TAG, ["on", "On", "ON"]),
-        ResolveMapListItem(JsonBool(false), yaml_BOOL_TAG, ["n", "N", "no", "No", "NO"]),
-        ResolveMapListItem(JsonBool(false), yaml_BOOL_TAG, ["false", "False", "FALSE"]),
-        ResolveMapListItem(JsonBool(false), yaml_BOOL_TAG, ["off", "Off", "OFF"]),
-        ResolveMapListItem(JsonNull(), yaml_NULL_TAG, ["", "~", "null", "Null", "NULL"]),
-        ResolveMapListItem(JsonFloat(Float64.Inf), yaml_FLOAT_TAG, [".inf", ".Inf", ".INF"]),
-        ResolveMapListItem(JsonFloat(Float64.Inf), yaml_FLOAT_TAG, ["+.inf", "+.Inf", "+.INF"]),
-        ResolveMapListItem(JsonFloat(-Float64.Inf), yaml_FLOAT_TAG, ["-.inf", "-.Inf", "-.INF"]),
-        ResolveMapListItem(JsonString("<<"), yaml_MERGE_TAG, ["<<"])
+        ResolveMapListItem(JsonBool(true), YAML_BOOL_TAG, ["y", "Y", "yes", "Yes", "YES"]),
+        ResolveMapListItem(JsonBool(true), YAML_BOOL_TAG, ["true", "True", "TRUE"]),
+        ResolveMapListItem(JsonBool(true), YAML_BOOL_TAG, ["on", "On", "ON"]),
+        ResolveMapListItem(JsonBool(false), YAML_BOOL_TAG, ["n", "N", "no", "No", "NO"]),
+        ResolveMapListItem(JsonBool(false), YAML_BOOL_TAG, ["false", "False", "FALSE"]),
+        ResolveMapListItem(JsonBool(false), YAML_BOOL_TAG, ["off", "Off", "OFF"]),
+        ResolveMapListItem(JsonNull(), YAML_NULL_TAG, ["", "~", "null", "Null", "NULL"]),
+        ResolveMapListItem(JsonFloat(Float64.Inf), YAML_FLOAT_TAG, [".inf", ".Inf", ".INF"]),
+        ResolveMapListItem(JsonFloat(Float64.Inf), YAML_FLOAT_TAG, ["+.inf", "+.Inf", "+.INF"]),
+        ResolveMapListItem(JsonFloat(-Float64.Inf), YAML_FLOAT_TAG, ["-.inf", "-.Inf", "-.INF"]),
+        ResolveMapListItem(JsonString("<<"), YAML_MERGE_TAG, ["<<"])
     ]
 
     for (item in resolveMapList) {
@@ -86,8 +86,8 @@ func shortTag(tag: String): String {
 }
 
 func resolvableTag(tag: String): Bool {
-    if (tag == "" || tag == yaml_STR_TAG || tag == yaml_BOOL_TAG || tag == yaml_INT_TAG || tag == yaml_FLOAT_TAG ||
-        tag == yaml_NULL_TAG || tag == yaml_TIMESTAMP_TAG) {
+    if (tag == "" || tag == YAML_STR_TAG || tag == YAML_BOOL_TAG || tag == YAML_INT_TAG || tag == YAML_FLOAT_TAG ||
+        tag == YAML_NULL_TAG || tag == YAML_TIMESTAMP_TAG) {
         true
     } else {
         false
@@ -105,7 +105,7 @@ func resolve(tag: String, input: String): (String, JsonValue) {
         'N'
     }
 
-    if (hint != Char(0) && tag != yaml_STR_TAG && tag != yaml_BINARY_TAG) {
+    if (hint != Char(0) && tag != YAML_STR_TAG && tag != YAML_BINARY_TAG) {
         if (let Some(item) = resolveMap.get(input)) {
             return (item.tag, item.value)
         }
@@ -113,42 +113,42 @@ func resolve(tag: String, input: String): (String, JsonValue) {
             case 'M' => ()
             case '.' =>
                 if (let Some(f) = Float64.tryParse(input)) {
-                    return (yaml_FLOAT_TAG, JsonFloat(f))
+                    return (YAML_FLOAT_TAG, JsonFloat(f))
                 }
             case 'D' | 'S' =>
-                if (tag == "" || tag == yaml_TIMESTAMP_TAG) {
+                if (tag == "" || tag == YAML_TIMESTAMP_TAG) {
                     let (t, f) = parseTimestamp(input)
                     match (t) {
-                        case Some(ti) => return (yaml_TIMESTAMP_TAG, JsonString(ti.toString(f)))
+                        case Some(ti) => return (YAML_TIMESTAMP_TAG, JsonString(ti.toString(f)))
                         case _ => ()
                     }
                 }
                 let plain = input.replace("_", "")
                 if (let Some(i) = Int64.tryParse(plain)) {
-                    return (yaml_INT_TAG, JsonInt(i))
+                    return (YAML_INT_TAG, JsonInt(i))
                 }
                 if (let Some(i) = UInt64.tryParse(plain)) {
-                    return (yaml_INT_TAG, JsonInt(Int64(i)))
+                    return (YAML_INT_TAG, JsonInt(Int64(i)))
                 }
                 if (let Some(r) = yamlStyleFloat.matches(input)) {
                     if (let Some(f) = Float64.tryParse(input)) {
-                        return (yaml_FLOAT_TAG, JsonFloat(f))
+                        return (YAML_FLOAT_TAG, JsonFloat(f))
                     }
                 }
                 if (input.startsWith("0b")) {
                     if (let Some(i) = Int64.tryParse(plain[2..plain.size])) {
-                        return (yaml_INT_TAG, JsonInt(i))
+                        return (YAML_INT_TAG, JsonInt(i))
                     }
                 } else if (input.startsWith("-0b")) {
                     if (let Some(i) = Int64.tryParse("-${plain[2..plain.size]}")) {
-                        return (yaml_INT_TAG, JsonInt(i))
+                        return (YAML_INT_TAG, JsonInt(i))
                     }
                 }
             case _ => throw Exception("resolveTable item not yet handled: ${hint} (with ${input})")
         }
     }
 
-    (yaml_STR_TAG, JsonString(input))
+    (YAML_STR_TAG, JsonString(input))
 }
 
 let allowedTimestampFormats = [

@@ -6,6 +6,7 @@
  * @file
  * This file is about yaml token.
  */
+
 package common
 
 /**
@@ -13,12 +14,12 @@ package common
  * @author changeden
  * @since 0.30.4
  */
-public class TokenT <: ToString{
-    public var typ: TokenTypeT = yaml_NO_TOKEN
+public class TokenT <: ToString {
+    public var typ: TokenTypeT = TokenTypeT_NO_TOKEN
     public var start_mark: MarkT = MarkT()
     public var end_mark: MarkT = MarkT()
 
-    public var encoding: EncodingT = yaml_ANY_ENCODING
+    public var encoding: EncodingT = EncodingT_ANY_ENCODING
 
     public var value: Array<UInt8> = Array<UInt8>()
 
@@ -26,7 +27,7 @@ public class TokenT <: ToString{
 
     public var prefix: Array<UInt8> = Array<UInt8>()
 
-    public var style: ScalarStyleT = yaml_ANY_SCALAR_STYLE
+    public var style: ScalarStyleT = ScalarStyleT_ANY_SCALAR_STYLE
 
     public var major: Int8 = 0
     public var minor: Int8 = 0
@@ -37,7 +38,7 @@ public class TokenT <: ToString{
      * @return Type of String
      * @since 0.30.4
      */
-    public func toString():String{
+    public func toString(): String {
         """
         {
             typ=${typ}

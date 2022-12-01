@@ -762,7 +762,7 @@ pre
 <td align="right" class="lineno"><pre>74</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>        this.event = yaml_stream_start_event_initialize(yaml_UTF8_ENCODING)</pre></td>
+<td align="left" class="src coveredLine"><pre>        this.event = EventTypeT_STREAM_START_EVENT_initialize(EncodingT_UTF8_ENCODING)</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>75</pre></td>
@@ -804,7 +804,7 @@ pre
 <td align="right" class="lineno"><pre>81</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>        this.event = yaml_stream_end_event_initialize()</pre></td>
+<td align="left" class="src coveredLine"><pre>        this.event = EventTypeT_STREAM_END_EVENT_initialize()</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>82</pre></td>
@@ -954,7 +954,7 @@ pre
 <td align="right" class="lineno"><pre>106</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>        this.event = yaml_document_start_event_initialize(true)</pre></td>
+<td align="left" class="src coveredLine"><pre>        this.event = EventTypeT_DOCUMENT_START_EVENT_initialize(true)</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>107</pre></td>
@@ -972,7 +972,7 @@ pre
 <td align="right" class="lineno"><pre>109</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>        this.event = yaml_document_end_event_initialize(true)</pre></td>
+<td align="left" class="src coveredLine"><pre>        this.event = EventTypeT_DOCUMENT_END_EVENT_initialize(true)</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>110</pre></td>
@@ -1122,7 +1122,7 @@ pre
 <td align="right" class="lineno"><pre>134</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>        emitScalar("null", "", "", yaml_PLAIN_SCALAR_STYLE)</pre></td>
+<td align="left" class="src coveredLine"><pre>        emitScalar("null", "", "", ScalarStyleT_PLAIN_SCALAR_STYLE)</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>135</pre></td>
@@ -1152,7 +1152,7 @@ pre
 <td align="right" class="lineno"><pre>139</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>        let (eve, ok) = yaml_scalar_event_initialize(</pre></td>
+<td align="left" class="src coveredLine"><pre>        let (eve, ok) = EventTypeT_SCALAR_EVENT_initialize(</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>140</pre></td>
@@ -1308,7 +1308,7 @@ pre
 <td align="right" class="lineno"><pre>165</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>        var style = yaml_BLOCK_MAPPING_STYLE</pre></td>
+<td align="left" class="src coveredLine"><pre>        var style = MappingStyleT_BLOCK_MAPPING_STYLE</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>166</pre></td>
@@ -1326,7 +1326,7 @@ pre
 <td align="right" class="lineno"><pre>168</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount uncoveredLine"><pre>N</pre></td>
-<td align="left" class="src uncoveredLine"><pre>            style = yaml_FLOW_MAPPING_STYLE</pre></td>
+<td align="left" class="src uncoveredLine"><pre>            style = MappingStyleT_FLOW_MAPPING_STYLE</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>169</pre></td>
@@ -1338,7 +1338,7 @@ pre
 <td align="right" class="lineno"><pre>170</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>        this.event = yaml_mapping_start_event_initialize([], tag.toUtf8Array(), implicit, style)</pre></td>
+<td align="left" class="src coveredLine"><pre>        this.event = EventTypeT_MAPPING_START_EVENT_initialize([], tag.toUtf8Array(), implicit, style)</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>171</pre></td>
@@ -1356,7 +1356,7 @@ pre
 <td align="right" class="lineno"><pre>173</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>        this.event = yaml_mapping_end_event_initialize()</pre></td>
+<td align="left" class="src coveredLine"><pre>        this.event = EventTypeT_MAPPING_END_EVENT_initialize()</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>174</pre></td>
@@ -1392,7 +1392,7 @@ pre
 <td align="right" class="lineno"><pre>179</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>        var style = yaml_BLOCK_SEQUENCE_STYLE</pre></td>
+<td align="left" class="src coveredLine"><pre>        var style = SequenceStyleT_BLOCK_SEQUENCE_STYLE</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>180</pre></td>
@@ -1410,7 +1410,7 @@ pre
 <td align="right" class="lineno"><pre>182</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount uncoveredLine"><pre>N</pre></td>
-<td align="left" class="src uncoveredLine"><pre>            style = yaml_FLOW_SEQUENCE_STYLE</pre></td>
+<td align="left" class="src uncoveredLine"><pre>            style = SequenceStyleT_FLOW_SEQUENCE_STYLE</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>183</pre></td>
@@ -1422,7 +1422,7 @@ pre
 <td align="right" class="lineno"><pre>184</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>        let (eve0, ok0) = yaml_sequence_start_event_initialize([], tag.toUtf8Array(), implicit, style)</pre></td>
+<td align="left" class="src coveredLine"><pre>        let (eve0, ok0) = EventTypeT_SEQUENCE_START_EVENT_initialize([], tag.toUtf8Array(), implicit, style)</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>185</pre></td>
@@ -1464,7 +1464,7 @@ pre
 <td align="right" class="lineno"><pre>191</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>        let (eve1, ok1) = yaml_sequence_end_event_initialize()</pre></td>
+<td align="left" class="src coveredLine"><pre>        let (eve1, ok1) = EventTypeT_SEQUENCE_END_EVENT_initialize()</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>192</pre></td>
@@ -1530,7 +1530,7 @@ pre
 <td align="right" class="lineno"><pre>202</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount uncoveredLine"><pre>N</pre></td>
-<td align="left" class="src uncoveredLine"><pre>            if (tag == yaml_BINARY_TAG) {</pre></td>
+<td align="left" class="src uncoveredLine"><pre>            if (tag == YAML_BINARY_TAG) {</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>203</pre></td>
@@ -1566,7 +1566,7 @@ pre
 <td align="right" class="lineno"><pre>208</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount uncoveredLine"><pre>N</pre></td>
-<td align="left" class="src uncoveredLine"><pre>            tag = yaml_BINARY_TAG</pre></td>
+<td align="left" class="src uncoveredLine"><pre>            tag = YAML_BINARY_TAG</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>209</pre></td>
@@ -1590,7 +1590,7 @@ pre
 <td align="right" class="lineno"><pre>212</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>            canUsePlain = rtag == yaml_STR_TAG &amp;&amp; !isBase60Float(s)</pre></td>
+<td align="left" class="src coveredLine"><pre>            canUsePlain = rtag == YAML_STR_TAG &amp;&amp; !isBase60Float(s)</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>213</pre></td>
@@ -1608,7 +1608,7 @@ pre
 <td align="right" class="lineno"><pre>215</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount "><pre></pre></td>
-<td align="left" class="src "><pre>            yaml_LITERAL_SCALAR_STYLE</pre></td>
+<td align="left" class="src "><pre>            ScalarStyleT_LITERAL_SCALAR_STYLE</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>216</pre></td>
@@ -1620,7 +1620,7 @@ pre
 <td align="right" class="lineno"><pre>217</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount "><pre></pre></td>
-<td align="left" class="src "><pre>            yaml_PLAIN_SCALAR_STYLE</pre></td>
+<td align="left" class="src "><pre>            ScalarStyleT_PLAIN_SCALAR_STYLE</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>218</pre></td>
@@ -1632,7 +1632,7 @@ pre
 <td align="right" class="lineno"><pre>219</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount "><pre></pre></td>
-<td align="left" class="src "><pre>            yaml_DOUBLE_QUOTED_SCALAR_STYLE</pre></td>
+<td align="left" class="src "><pre>            ScalarStyleT_DOUBLE_QUOTED_SCALAR_STYLE</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>220</pre></td>
@@ -1668,7 +1668,7 @@ pre
 <td align="right" class="lineno"><pre>225</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>        emitScalar("${input.getValue()}", "", tag, yaml_PLAIN_SCALAR_STYLE)</pre></td>
+<td align="left" class="src coveredLine"><pre>        emitScalar("${input.getValue()}", "", tag, ScalarStyleT_PLAIN_SCALAR_STYLE)</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>226</pre></td>
@@ -1752,7 +1752,7 @@ pre
 <td align="right" class="lineno"><pre>239</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>        emitScalar(s, "", tag, yaml_PLAIN_SCALAR_STYLE)</pre></td>
+<td align="left" class="src coveredLine"><pre>        emitScalar(s, "", tag, ScalarStyleT_PLAIN_SCALAR_STYLE)</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>240</pre></td>
@@ -1806,7 +1806,7 @@ pre
 <td align="right" class="lineno"><pre>248</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>        emitScalar(s, "", tag, yaml_PLAIN_SCALAR_STYLE)</pre></td>
+<td align="left" class="src coveredLine"><pre>        emitScalar(s, "", tag, ScalarStyleT_PLAIN_SCALAR_STYLE)</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>249</pre></td>
@@ -1878,7 +1878,7 @@ pre
 <td align="right" class="lineno"><pre>260</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>func yaml_stream_start_event_initialize(encoding: yaml_encoding_t): yaml_event_t {</pre></td>
+<td align="left" class="src coveredLine"><pre>func EventTypeT_STREAM_START_EVENT_initialize(encoding: yaml_encoding_t): yaml_event_t {</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>261</pre></td>
@@ -1890,7 +1890,7 @@ pre
 <td align="right" class="lineno"><pre>262</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>    e.typ = yaml_STREAM_START_EVENT</pre></td>
+<td align="left" class="src coveredLine"><pre>    e.typ = EventTypeT_STREAM_START_EVENT</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>263</pre></td>
@@ -1920,7 +1920,7 @@ pre
 <td align="right" class="lineno"><pre>267</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>func yaml_stream_end_event_initialize(): yaml_event_t {</pre></td>
+<td align="left" class="src coveredLine"><pre>func EventTypeT_STREAM_END_EVENT_initialize(): yaml_event_t {</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>268</pre></td>
@@ -1932,7 +1932,7 @@ pre
 <td align="right" class="lineno"><pre>269</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>    e.typ = yaml_STREAM_END_EVENT</pre></td>
+<td align="left" class="src coveredLine"><pre>    e.typ = EventTypeT_STREAM_END_EVENT</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>270</pre></td>
@@ -1956,7 +1956,7 @@ pre
 <td align="right" class="lineno"><pre>273</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>func yaml_document_start_event_initialize(implicit: Bool): yaml_event_t {</pre></td>
+<td align="left" class="src coveredLine"><pre>func EventTypeT_DOCUMENT_START_EVENT_initialize(implicit: Bool): yaml_event_t {</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>274</pre></td>
@@ -1968,7 +1968,7 @@ pre
 <td align="right" class="lineno"><pre>275</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>    e.typ = yaml_DOCUMENT_START_EVENT</pre></td>
+<td align="left" class="src coveredLine"><pre>    e.typ = EventTypeT_DOCUMENT_START_EVENT</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>276</pre></td>
@@ -2010,7 +2010,7 @@ pre
 <td align="right" class="lineno"><pre>282</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>func yaml_document_end_event_initialize(implicit: Bool): yaml_event_t {</pre></td>
+<td align="left" class="src coveredLine"><pre>func EventTypeT_DOCUMENT_END_EVENT_initialize(implicit: Bool): yaml_event_t {</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>283</pre></td>
@@ -2022,7 +2022,7 @@ pre
 <td align="right" class="lineno"><pre>284</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>    e.typ = yaml_DOCUMENT_END_EVENT</pre></td>
+<td align="left" class="src coveredLine"><pre>    e.typ = EventTypeT_DOCUMENT_END_EVENT</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>285</pre></td>

@@ -6,6 +6,7 @@
  * @file
  * This file is about reader.
  */
+
 package yaml
 
 import common.*
@@ -15,7 +16,7 @@ let bom_UTF16LE: Array<UInt8> = [0xff, 0xfe]
 let bom_UTF16BE: Array<UInt8> = [0xfe, 0xff]
 
 func yaml_parser_set_reader_error(parser: ParserT, problem: String, offset: Int64, value: Int64): Bool {
-    parser.error = yaml_READER_ERROR
+    parser.error = ErrorTypeT_READER_ERROR
     parser.problem = problem
     parser.problem_offset = offset
     parser.problem_value = value
@@ -33,19 +34,19 @@ func yaml_parser_determine_encoding(parser: ParserT): Bool {
     let pos = parser.raw_buffer_pos
     let avail = buf.size - pos
     if (avail >= 2 && buf[pos] == bom_UTF16LE[0] && buf[pos + 1] == bom_UTF16LE[1]) {
-        parser.encoding = yaml_UTF16LE_ENCODING
+        parser.encoding = EncodingT_UTF16LE_ENCODING
         parser.raw_buffer_pos += 2
         parser.offset += 2
     } else if (avail >= 2 && buf[pos] == bom_UTF16BE[0] && buf[pos + 1] == bom_UTF16BE[1]) {
-        parser.encoding = yaml_UTF16BE_ENCODING
+        parser.encoding = EncodingT_UTF16BE_ENCODING
         parser.raw_buffer_pos += 2
         parser.offset += 2
     } else if (avail >= 3 && buf[pos] == bom_UTF8[0] && buf[pos + 1] == bom_UTF8[1] && buf[pos + 2] == bom_UTF8[2]) {
-        parser.encoding = yaml_UTF8_ENCODING
+        parser.encoding = EncodingT_UTF8_ENCODING
         parser.raw_buffer_pos += 3
         parser.offset += 3
     } else {
-        parser.encoding = yaml_UTF8_ENCODING
+        parser.encoding = EncodingT_UTF8_ENCODING
     }
     true
 }
@@ -100,7 +101,7 @@ func yaml_parser_update_buffer_inner(parser: ParserT, buffer_len_box: Box<Int64>
         let raw_unread = parser.raw_buffer.size - parser.raw_buffer_pos
 
         match (parser.encoding) {
-            case yaml_UTF8_ENCODING =>
+            case EncodingT_UTF8_ENCODING =>
                 var octet = parser.raw_buffer[parser.raw_buffer_pos]
                 width = if ((octet & 0x80) == 0x00) {
                     1
@@ -178,8 +179,8 @@ func yaml_parser_update_buffer_inner(parser: ParserT, buffer_len_box: Box<Int64>
                         Int64(UInt32(value))
                     )
                 }
-            case yaml_UTF16LE_ENCODING | yaml_UTF16BE_ENCODING =>
-                let (low, high) = if (parser.encoding == yaml_UTF16LE_ENCODING) {
+            case EncodingT_UTF16LE_ENCODING | EncodingT_UTF16BE_ENCODING =>
+                let (low, high) = if (parser.encoding == EncodingT_UTF16LE_ENCODING) {
                     (0, 1)
                 } else {
                     (1, 0)
@@ -293,7 +294,7 @@ func yaml_parser_update_buffer(parser: ParserT, length: Int64): Bool {
         return true
     }
 
-    if (parser.encoding == yaml_ANY_ENCODING && !yaml_parser_determine_encoding(parser)) {
+    if (parser.encoding == EncodingT_ANY_ENCODING && !yaml_parser_determine_encoding(parser)) {
         return false
     }
 

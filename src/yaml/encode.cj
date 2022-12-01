@@ -6,6 +6,7 @@
  * @file
  * This file is about yaml encode.
  */
+
 package yaml
 
 from encoding import json.*
@@ -71,14 +72,14 @@ class Encoder {
         if (this.doneInit) {
             return
         }
-        this.event = yaml_stream_start_event_initialize(yaml_UTF8_ENCODING)
+        this.event = EventTypeT_STREAM_START_EVENT_initialize(EncodingT_UTF8_ENCODING)
         emit()
         this.doneInit = true
     }
 
     func finish() {
         this.emitter.open_ended = false
-        this.event = yaml_stream_end_event_initialize()
+        this.event = EventTypeT_STREAM_END_EVENT_initialize()
         emit()
     }
 
@@ -103,10 +104,10 @@ class Encoder {
 
     func encode(tag: String, input: JsonValue) {
         initiator()
-        this.event = yaml_document_start_event_initialize(true)
+        this.event = EventTypeT_DOCUMENT_START_EVENT_initialize(true)
         emit()
         encodeValue(tag, input)
-        this.event = yaml_document_end_event_initialize(true)
+        this.event = EventTypeT_DOCUMENT_END_EVENT_initialize(true)
         emit()
     }
 
@@ -131,12 +132,12 @@ class Encoder {
     }
 
     func nilv() {
-        emitScalar("null", "", "", yaml_PLAIN_SCALAR_STYLE)
+        emitScalar("null", "", "", ScalarStyleT_PLAIN_SCALAR_STYLE)
     }
 
     func emitScalar(value: String, anchor: String, tag: String, style: ScalarStyleT) {
         let implicit = tag == ""
-        let (eve, ok) = yaml_scalar_event_initialize(
+        let (eve, ok) = EventTypeT_SCALAR_EVENT_initialize(
             anchor.toUtf8Array(),
             tag.toUtf8Array(),
             value.toUtf8Array(),
@@ -162,33 +163,33 @@ class Encoder {
 
     func mappingv(tag: String, f: () -> Unit) {
         let implicit = tag == ""
-        var style = yaml_BLOCK_MAPPING_STYLE
+        var style = MappingStyleT_BLOCK_MAPPING_STYLE
         if (this.flow) {
             this.flow = false
-            style = yaml_FLOW_MAPPING_STYLE
+            style = MappingStyleT_FLOW_MAPPING_STYLE
         }
-        this.event = yaml_mapping_start_event_initialize([], tag.toUtf8Array(), implicit, style)
+        this.event = EventTypeT_MAPPING_START_EVENT_initialize([], tag.toUtf8Array(), implicit, style)
         emit()
         f()
-        this.event = yaml_mapping_end_event_initialize()
+        this.event = EventTypeT_MAPPING_END_EVENT_initialize()
         emit()
     }
 
     func slicev(tag: String, input: JsonArray) {
         let implicit = tag == ""
-        var style = yaml_BLOCK_SEQUENCE_STYLE
+        var style = SequenceStyleT_BLOCK_SEQUENCE_STYLE
         if (this.flow) {
             this.flow = false
-            style = yaml_FLOW_SEQUENCE_STYLE
+            style = SequenceStyleT_FLOW_SEQUENCE_STYLE
         }
-        let (eve0, ok0) = yaml_sequence_start_event_initialize([], tag.toUtf8Array(), implicit, style)
+        let (eve0, ok0) = EventTypeT_SEQUENCE_START_EVENT_initialize([], tag.toUtf8Array(), implicit, style)
         this.event = eve0
         must(ok0)
         emit()
         for (i in 0..input.size()) {
             encodeValue("", input[i])
         }
-        let (eve1, ok1) = yaml_sequence_end_event_initialize()
+        let (eve1, ok1) = EventTypeT_SEQUENCE_END_EVENT_initialize()
         this.event = eve1
         must(ok1)
         emit()
@@ -199,30 +200,30 @@ class Encoder {
         var canUsePlain = true
         var tag = ntag
         if (!utf8ValidString(s)) {
-            if (tag == yaml_BINARY_TAG) {
+            if (tag == YAML_BINARY_TAG) {
                 failf("explicitly tagged !!binary data must be base64-encoded")
             }
             if (tag != "") {
                 failf("cannot marshal invalid UTF-8 data as ${shortTag(tag)}")
             }
-            tag = yaml_BINARY_TAG
+            tag = YAML_BINARY_TAG
             s = encodeBase64(s)
         } else if (tag == "") {
             let (rtag, _) = resolve("", s)
-            canUsePlain = rtag == yaml_STR_TAG && !isBase60Float(s)
+            canUsePlain = rtag == YAML_STR_TAG && !isBase60Float(s)
         }
         let style = if (s.contains("\n")) {
-            yaml_LITERAL_SCALAR_STYLE
+            ScalarStyleT_LITERAL_SCALAR_STYLE
         } else if (canUsePlain) {
-            yaml_PLAIN_SCALAR_STYLE
+            ScalarStyleT_PLAIN_SCALAR_STYLE
         } else {
-            yaml_DOUBLE_QUOTED_SCALAR_STYLE
+            ScalarStyleT_DOUBLE_QUOTED_SCALAR_STYLE
         }
         emitScalar(s, "", tag, style)
     }
 
     func intv(tag: String, input: JsonInt) {
-        emitScalar("${input.getValue()}", "", tag, yaml_PLAIN_SCALAR_STYLE)
+        emitScalar("${input.getValue()}", "", tag, ScalarStyleT_PLAIN_SCALAR_STYLE)
     }
 
     func floatv(tag: String, input: JsonFloat) {
@@ -236,7 +237,7 @@ class Encoder {
         } else {
             "${v}"
         }
-        emitScalar(s, "", tag, yaml_PLAIN_SCALAR_STYLE)
+        emitScalar(s, "", tag, ScalarStyleT_PLAIN_SCALAR_STYLE)
     }
 
     func boolv(tag: String, input: JsonBool) {
@@ -245,7 +246,7 @@ class Encoder {
         } else {
             "false"
         }
-        emitScalar(s, "", tag, yaml_PLAIN_SCALAR_STYLE)
+        emitScalar(s, "", tag, ScalarStyleT_PLAIN_SCALAR_STYLE)
     }
 }
 
@@ -257,31 +258,31 @@ func yaml_emitter_delete(): EmitterT {
     EmitterT()
 }
 
-func yaml_stream_start_event_initialize(encoding: EncodingT): EventT {
+func EventTypeT_STREAM_START_EVENT_initialize(encoding: EncodingT): EventT {
     let e = EventT()
-    e.typ = yaml_STREAM_START_EVENT
+    e.typ = EventTypeT_STREAM_START_EVENT
     e.encoding = encoding
     e
 }
 
-func yaml_stream_end_event_initialize(): EventT {
+func EventTypeT_STREAM_END_EVENT_initialize(): EventT {
     let e = EventT()
-    e.typ = yaml_STREAM_END_EVENT
+    e.typ = EventTypeT_STREAM_END_EVENT
     e
 }
 
-func yaml_document_start_event_initialize(implicit: Bool): EventT {
+func EventTypeT_DOCUMENT_START_EVENT_initialize(implicit: Bool): EventT {
     let e = EventT()
-    e.typ = yaml_DOCUMENT_START_EVENT
+    e.typ = EventTypeT_DOCUMENT_START_EVENT
     e.version_directive = None
     e.tag_directives.clear()
     e.implicit = implicit
     e
 }
 
-func yaml_document_end_event_initialize(implicit: Bool): EventT {
+func EventTypeT_DOCUMENT_END_EVENT_initialize(implicit: Bool): EventT {
     let e = EventT()
-    e.typ = yaml_DOCUMENT_END_EVENT
+    e.typ = EventTypeT_DOCUMENT_END_EVENT
     e.implicit = implicit
     e
 }

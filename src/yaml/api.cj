@@ -6,6 +6,7 @@
  * @file
  * This file is about yaml api.
  */
+
 package yaml
 
 import common.*
@@ -32,17 +33,17 @@ func yaml_insert_token(parser: ParserT, pos: Int64, token: TokenT) {
     parser.tokens[parser.tokens_head + pos] = token
 }
 
-func yaml_scalar_event_initialize(
+func EventTypeT_SCALAR_EVENT_initialize(
     anchor: Array<UInt8>,
     tag: Array<UInt8>,
     value: Array<UInt8>,
     plain_implicit: Bool,
     quoted_implicit: Bool,
     style: ScalarStyleT
-): (EventT,Bool) {
+): (EventT, Bool) {
     let event = EventT()
 
-    event.typ = yaml_SCALAR_EVENT
+    event.typ = EventTypeT_SCALAR_EVENT
     event.anchor = anchor
     event.tag = tag
     event.value = value
@@ -53,7 +54,7 @@ func yaml_scalar_event_initialize(
     (event, true)
 }
 
-func yaml_mapping_start_event_initialize(
+func EventTypeT_MAPPING_START_EVENT_initialize(
     anchor: Array<UInt8>,
     tag: Array<UInt8>,
     implicit: Bool,
@@ -61,7 +62,7 @@ func yaml_mapping_start_event_initialize(
 ): EventT {
     let event = EventT()
 
-    event.typ = yaml_MAPPING_START_EVENT
+    event.typ = EventTypeT_MAPPING_START_EVENT
     event.anchor = anchor
     event.tag = tag
     event.implicit = implicit
@@ -70,23 +71,23 @@ func yaml_mapping_start_event_initialize(
     event
 }
 
-func yaml_mapping_end_event_initialize(): EventT {
+func EventTypeT_MAPPING_END_EVENT_initialize(): EventT {
     let event = EventT()
 
-    event.typ = yaml_MAPPING_END_EVENT
+    event.typ = EventTypeT_MAPPING_END_EVENT
 
     event
 }
 
-func yaml_sequence_start_event_initialize(
+func EventTypeT_SEQUENCE_START_EVENT_initialize(
     anchor: Array<UInt8>,
     tag: Array<UInt8>,
     implicit: Bool,
     style: SequenceStyleT
-): (EventT,Bool) {
+): (EventT, Bool) {
     let event = EventT()
 
-    event.typ = yaml_SEQUENCE_START_EVENT
+    event.typ = EventTypeT_SEQUENCE_START_EVENT
     event.anchor = anchor
     event.tag = tag
     event.implicit = implicit
@@ -95,10 +96,10 @@ func yaml_sequence_start_event_initialize(
     (event, true)
 }
 
-func yaml_sequence_end_event_initialize(): (EventT,Bool) {
+func EventTypeT_SEQUENCE_END_EVENT_initialize(): (EventT, Bool) {
     let event = EventT()
 
-    event.typ = yaml_SEQUENCE_END_EVENT
+    event.typ = EventTypeT_SEQUENCE_END_EVENT
 
     (event, true)
 }

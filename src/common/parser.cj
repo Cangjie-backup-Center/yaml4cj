@@ -6,6 +6,7 @@
  * @file
  * This file is about yaml parser.
  */
+
 package common
 
 from std import io.*
@@ -18,7 +19,7 @@ type ReadHandlerT = (ParserT, Array<UInt8>) -> Int64
  * @since 0.30.4
  */
 public class ParserT {
-    public var error: ErrorTypeT = yaml_NO_ERROR
+    public var error: ErrorTypeT = ErrorTypeT_NO_ERROR
 
     public var problem: String = ""
     public var problem_offset: Int64 = 0
@@ -43,7 +44,7 @@ public class ParserT {
     public var raw_buffer: ArrayList<UInt8> = ArrayList<UInt8>()
     public var raw_buffer_pos: Int64 = 0
 
-    public var encoding: EncodingT = yaml_ANY_ENCODING
+    public var encoding: EncodingT = EncodingT_ANY_ENCODING
     public var offset: Int64 = 0
     public var mark: MarkT = MarkT()
 
@@ -64,7 +65,7 @@ public class ParserT {
     public var simple_keys: ArrayList<SimpleKeyT> = ArrayList<SimpleKeyT>()
     public var simple_keys_by_tok: HashMap<Int64, Int64> = HashMap<Int64, Int64>()
 
-    public var state: ParserStateT = yaml_PARSE_STREAM_START_STATE
+    public var state: ParserStateT = ParserStateT_PARSE_STREAM_START_STATE
     public var states: ArrayList<ParserStateT> = ArrayList<ParserStateT>()
     public var marks: ArrayList<MarkT> = ArrayList<MarkT>()
     public var tag_directives: ArrayList<TagDirectiveT> = ArrayList<TagDirectiveT>()

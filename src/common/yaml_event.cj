@@ -6,6 +6,7 @@
  * @file
  * This file is about yaml event.
  */
+
 package common
 
 from std import collection.*
@@ -16,10 +17,10 @@ from std import collection.*
  * @since 0.30.4
  */
 public class EventT {
-    public var typ: EventTypeT = yaml_NO_EVENT
+    public var typ: EventTypeT = EventTypeT_NO_EVENT
     public var start_mark: MarkT = MarkT()
     public var end_mark: MarkT = MarkT()
-    public var encoding: EncodingT = yaml_ANY_ENCODING
+    public var encoding: EncodingT = EncodingT_ANY_ENCODING
     public var version_directive: ?VersionDirectiveT = None
     public var tag_directives: ArrayList<TagDirectiveT> = ArrayList<TagDirectiveT>()
     public var anchor: Array<UInt8> = Array<UInt8>()
@@ -27,7 +28,7 @@ public class EventT {
     public var value: Array<UInt8> = Array<UInt8>()
     public var implicit: Bool = false
     public var quoted_implicit: Bool = false
-    public var style: StyleT = yaml_NULL_STYLE
+    public var style: StyleT = NullStyleT_NULL_STYLE
 
     /**
      * The Function is scalar_style

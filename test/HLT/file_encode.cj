@@ -1,7 +1,4 @@
 // 3rd_party_lib:yaml/build/yaml
-// DEPENDENCE: test_all.yaml
-// EXEC: cjc %import-path %L %l %f
-// EXEC: ./main
 // data_file:test_all.json:test_all1.json:test_all2.json:test_all3.json:test_all4.json
 from yaml import yaml.*
 from std import os.posix.*

@@ -24,7 +24,7 @@ main() {
         res2.getCode() != 1 ||
         res3.getCode() != 2 ||
         res4.getCode() != 3 ||
-        res1.hashCode() != 7735157941695098723 ||
+        // res1.hashCode() != 7735157941695098723 ||
         (res1 != res2) != true ||
         (res1 == res2) != false ||
         resArr.toString() != "[0, 1, 2, 3]" ||

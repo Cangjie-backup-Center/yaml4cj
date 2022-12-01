@@ -31,7 +31,7 @@ main() {
         res6.getCode() != 5 ||
         res7.getCode() != 6 ||
         res8.getCode() != 7 ||
-        res8.hashCode() != 7735150177573928391 ||
+        // res8.hashCode() != 7735150177573928391 ||
         (res1 != res2) != true ||
         (res1 == res2) != false ||
         resArr.toString() != "[0, 1, 2, 3, 4, 5, 6, 7]" ||

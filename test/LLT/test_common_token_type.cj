@@ -6,38 +6,38 @@ from std import collection.*
 
 main() {
 
-    // yaml_token_type_t
-    let r0 = yaml_token_type_t.yaml_NO_TOKEN  
-    let r1 = yaml_token_type_t.yaml_STREAM_START_TOKEN   
-    let r2 = yaml_token_type_t.yaml_STREAM_END_TOKEN   
-    let r3 = yaml_token_type_t.yaml_VERSION_DIRECTIVE_TOKEN   
-    let r4 = yaml_token_type_t.yaml_TAG_DIRECTIVE_TOKEN   
-    let r5 = yaml_token_type_t.yaml_DOCUMENT_START_TOKEN  
-    let r6 = yaml_token_type_t.yaml_DOCUMENT_END_TOKEN   
-    let r7 = yaml_token_type_t.yaml_BLOCK_SEQUENCE_START_TOKEN   
-    let r8 = yaml_token_type_t.yaml_BLOCK_MAPPING_START_TOKEN   
-    let r9 = yaml_token_type_t.yaml_BLOCK_END_TOKEN   
-    let r10 = yaml_token_type_t.yaml_FLOW_SEQUENCE_START_TOKEN   
-    let r11 = yaml_token_type_t.yaml_FLOW_SEQUENCE_END_TOKEN   
-    let r12 = yaml_token_type_t.yaml_FLOW_MAPPING_START_TOKEN   
-    let r13 = yaml_token_type_t.yaml_FLOW_MAPPING_END_TOKEN   
-    let r14 = yaml_token_type_t.yaml_BLOCK_ENTRY_TOKEN   
-    let r15 = yaml_token_type_t.yaml_FLOW_ENTRY_TOKEN   
-    let r16 = yaml_token_type_t.yaml_KEY_TOKEN   
-    let r17 = yaml_token_type_t.yaml_VALUE_TOKEN   
-    let r18 = yaml_token_type_t.yaml_ALIAS_TOKEN   
-    let r19 = yaml_token_type_t.yaml_ANCHOR_TOKEN   
-    let r20 = yaml_token_type_t.yaml_TAG_TOKEN   
-    let r21 = yaml_token_type_t.yaml_SCALAR_TOKEN  
+    // TokenTypeT
+    let r0 = TokenTypeT.yaml_NO_TOKEN  
+    let r1 = TokenTypeT.yaml_STREAM_START_TOKEN   
+    let r2 = TokenTypeT.yaml_STREAM_END_TOKEN   
+    let r3 = TokenTypeT.VersionDirectiveTOKEN   
+    let r4 = TokenTypeT.TagDirectiveTOKEN   
+    let r5 = TokenTypeT.yaml_DOCUMENT_START_TOKEN  
+    let r6 = TokenTypeT.yaml_DOCUMENT_END_TOKEN   
+    let r7 = TokenTypeT.yaml_BLOCK_SEQUENCE_START_TOKEN   
+    let r8 = TokenTypeT.yaml_BLOCK_MAPPING_START_TOKEN   
+    let r9 = TokenTypeT.yaml_BLOCK_END_TOKEN   
+    let r10 = TokenTypeT.yaml_FLOW_SEQUENCE_START_TOKEN   
+    let r11 = TokenTypeT.yaml_FLOW_SEQUENCE_END_TOKEN   
+    let r12 = TokenTypeT.yaml_FLOW_MAPPING_START_TOKEN   
+    let r13 = TokenTypeT.yaml_FLOW_MAPPING_END_TOKEN   
+    let r14 = TokenTypeT.yaml_BLOCK_ENTRY_TOKEN   
+    let r15 = TokenTypeT.yaml_FLOW_ENTRY_TOKEN   
+    let r16 = TokenTypeT.yaml_KEY_TOKEN   
+    let r17 = TokenTypeT.yaml_VALUE_TOKEN   
+    let r18 = TokenTypeT.yaml_ALIAS_TOKEN   
+    let r19 = TokenTypeT.yaml_ANCHOR_TOKEN   
+    let r20 = TokenTypeT.yaml_TAG_TOKEN   
+    let r21 = TokenTypeT.yaml_SCALAR_TOKEN  
 
-    yaml_token_type_t.getValues()
+    TokenTypeT.getValues()
 
     if(
         ((r0.toString() != "yaml_NO_TOKEN") && (r0.hashCode() != 7735159979539179959)) ||
         ((r1.toString() != "yaml_STREAM_START_TOKEN") && (r1.hashCode() != 7735159979539180022)) ||
         ((r2.toString() != "yaml_STREAM_END_TOKEN") && (r2.hashCode() != 7735159979539182380)) ||
-        ((r3.toString() != "yaml_VERSION_DIRECTIVE_TOKEN") && (r3.hashCode() != 7735159979539182445)) ||
-        ((r4.toString() != "yaml_TAG_DIRECTIVE_TOKEN") && (r4.hashCode() != 7735159979539182766)) ||
+        ((r3.toString() != "VersionDirectiveTOKEN") && (r3.hashCode() != 7735159979539182445)) ||
+        ((r4.toString() != "TagDirectiveTOKEN") && (r4.hashCode() != 7735159979539182766)) ||
         ((r5.toString() != "yaml_DOCUMENT_START_TOKEN") && (r5.hashCode() != 7735159979539182831)) ||
         ((r6.toString() != "yaml_DOCUMENT_END_TOKEN") && (r6.hashCode() != 7735159979539182119)) ||
         ((r7.toString() != "yaml_BLOCK_SEQUENCE_START_TOKEN") && (r7.hashCode() != 7735159979539182182)) ||

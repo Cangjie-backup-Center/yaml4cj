@@ -8,7 +8,7 @@
  */
 package common
 
-public enum yaml_event_type_t <: Hashable & ToString {
+public enum EventTypeT <: Hashable & ToString {
     yaml_NO_EVENT |
     yaml_STREAM_START_EVENT |
     yaml_STREAM_END_EVENT |
@@ -46,24 +46,24 @@ public enum yaml_event_type_t <: Hashable & ToString {
     /**
      * The Function is ==
      *
-     * @param b of yaml_event_type_t
+     * @param b of EventTypeT
      *
      * @return Type of Bool
      * @since 0.30.4
      */
-    public operator func ==(b: yaml_event_type_t): Bool {
+    public operator func ==(b: EventTypeT): Bool {
         eq(this, b)
     }
 
     /**
      * The Function is !=
      *
-     * @param b of yaml_event_type_t
+     * @param b of EventTypeT
      *
      * @return Type of Bool
      * @since 0.30.4
      */
-    public operator func !=(b: yaml_event_type_t): Bool {
+    public operator func !=(b: EventTypeT): Bool {
         ne(this, b)
     }
 

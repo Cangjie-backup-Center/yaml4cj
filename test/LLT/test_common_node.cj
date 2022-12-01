@@ -4,10 +4,10 @@
 from yaml import common.*
 
 main() {
-    let res1 = yaml_node_t()
-    let res2 = yaml_node_scalar_t()
-    let res3 = yaml_node_sequence_t()
-    let res4 = yaml_node_mapping_t()
+    let res1 = NodeT()
+    let res2 = NodeScalarT()
+    let res3 = NodeSequenceT()
+    let res4 = NodeMappingT()
     
     return 0
 }

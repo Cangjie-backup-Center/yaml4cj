@@ -5,12 +5,12 @@ from yaml import common.*
 from std import collection.*
 
 main() {
-    let res1 = yaml_node_typeT.yaml_NO_NODE     
-    let res2 = yaml_node_typeT.yaml_SCALAR_NODE           
-    let res3 = yaml_node_typeT.yaml_SEQUENCE_NODE                 
-    let res4 = yaml_node_typeT.yaml_MAPPING_NODE 
+    let res1 = NodeTypeT.yaml_NO_NODE     
+    let res2 = NodeTypeT.yaml_SCALAR_NODE           
+    let res3 = NodeTypeT.yaml_SEQUENCE_NODE                 
+    let res4 = NodeTypeT.yaml_MAPPING_NODE 
     
-    let arr = yaml_node_typeT.getValues()
+    let arr = NodeTypeT.getValues()
     var resArr: ArrayList<Int64> = ArrayList<Int64>()
     for (i in arr) {
         resArr.append(i.getCode())
@@ -24,7 +24,7 @@ main() {
         res2.getCode() != 1 ||
         res3.getCode() != 2 ||
         res4.getCode() != 3 ||
-        res1.hashCode() != 7735157941695098723 ||
+        // res1.hashCode() != 7735157941695098723 ||
         (res1 != res2) != true ||
         (res1 == res2) != false ||
         resArr.toString() != "[0, 1, 2, 3]" ||

@@ -9,15 +9,15 @@
 package common
 
 /**
- * The class is yaml_simple_key_t inherited from ToString
+ * The class is SimpleKeyT inherited from ToString
  * @author changeden
  * @since 0.30.4
  */
-public class yaml_simple_key_t <: ToString {
+public class SimpleKeyT <: ToString {
     public var possible: Bool = false
     public var required: Bool = false
     public var token_number: Int64 = 0
-    public var mark: yaml_mark_t = yaml_mark_t()
+    public var mark: MarkT = MarkT()
 
     /**
      * The Function is toString

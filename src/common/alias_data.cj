@@ -9,12 +9,12 @@
 package common
 
 /**
- * The class is yaml_alias_data_t
+ * The class is AliasDataT
  * @author changeden
  * @since 0.30.4
  */
-public class yaml_alias_data_t {
+public class AliasDataT {
     var anchor: Array<UInt8> = Array<UInt8>()
     var index: Int64 = 0
-    var mark: yaml_mark_t = yaml_mark_t()
+    var mark: MarkT = MarkT()
 }

@@ -6,11 +6,12 @@
  * @file
  * This file is baout emitter.
  */
+
 package yaml
 
 import common.*
 
-func flush(emitter: yaml_emitter_t): Bool {
+func flush(emitter: EmitterT): Bool {
     if (emitter.buffer_pos + 5 >= emitter.buffer.size) {
         yaml_emitter_flush(emitter)
     } else {
@@ -18,7 +19,7 @@ func flush(emitter: yaml_emitter_t): Bool {
     }
 }
 
-func yaml_emitter_flush(emitter: yaml_emitter_t): Bool {
+func yaml_emitter_flush(emitter: EmitterT): Bool {
     match (emitter.write_handler) {
         case None => throw Exception("write handler not set")
         case _ => ()
@@ -37,13 +38,13 @@ func yaml_emitter_flush(emitter: yaml_emitter_t): Bool {
     true
 }
 
-func yaml_emitter_set_writer_error(emitter: yaml_emitter_t, problem: String): Bool {
+func yaml_emitter_set_writer_error(emitter: EmitterT, problem: String): Bool {
     emitter.error = yaml_WRITER_ERROR
     emitter.problem = problem
     false
 }
 
-func put(emitter: yaml_emitter_t, value: UInt8): Bool {
+func put(emitter: EmitterT, value: UInt8): Bool {
     if (emitter.buffer_pos + 5 >= emitter.buffer.size && !yaml_emitter_flush(emitter)) {
         return false
     }
@@ -53,11 +54,11 @@ func put(emitter: yaml_emitter_t, value: UInt8): Bool {
     true
 }
 
-func put(emitter: yaml_emitter_t, value: Char): Bool {
+func put(emitter: EmitterT, value: Char): Bool {
     put(emitter, UInt8(UInt32(value)))
 }
 
-func put_break(emitter: yaml_emitter_t): Bool {
+func put_break(emitter: EmitterT): Bool {
     if (emitter.buffer_pos + 5 >= emitter.buffer.size && !yaml_emitter_flush(emitter)) {
         return false
     }
@@ -79,13 +80,13 @@ func put_break(emitter: yaml_emitter_t): Bool {
     return true
 }
 
-func write(emitter: yaml_emitter_t, s: Array<UInt8>, i_box: Box<Int64>): Bool {
+func write(emitter: EmitterT, s: Array<UInt8>, i_box: Box<Int64>): Bool {
     let (i, ok) = write(emitter, s, i_box.value)
     i_box.value = i
     return ok
 }
 
-func write(emitter: yaml_emitter_t, s: Array<UInt8>, i: Int64): (Int64, Bool) {
+func write(emitter: EmitterT, s: Array<UInt8>, i: Int64): (Int64, Bool) {
     if (emitter.buffer_pos + 5 >= emitter.buffer.size && !yaml_emitter_flush(emitter)) {
         return (i, false)
     }
@@ -112,7 +113,7 @@ func write(emitter: yaml_emitter_t, s: Array<UInt8>, i: Int64): (Int64, Bool) {
     return (i + w, true)
 }
 
-func write_all(emitter: yaml_emitter_t, s: Array<UInt8>): Bool {
+func write_all(emitter: EmitterT, s: Array<UInt8>): Bool {
     var i = 0
     while (i < s.size) {
         let (c, ok) = write(emitter, s, i)
@@ -124,7 +125,7 @@ func write_all(emitter: yaml_emitter_t, s: Array<UInt8>): Bool {
     return true
 }
 
-func write_break(emitter: yaml_emitter_t, s: Array<UInt8>, i: Int64): (Int64, Bool) {
+func write_break(emitter: EmitterT, s: Array<UInt8>, i: Int64): (Int64, Bool) {
     var c = i
     if (s[c] == 0x0A) {
         if (!put_break(emitter)) {
@@ -143,33 +144,33 @@ func write_break(emitter: yaml_emitter_t, s: Array<UInt8>, i: Int64): (Int64, Bo
     (c, true)
 }
 
-type yaml_write_handler_t = (yaml_emitter_t, ArrayList<UInt8>) -> Unit
+type WriteHandlerT = (EmitterT, ArrayList<UInt8>) -> Unit
 
-class anchor_data_t {
+class AnchorDataT {
     var anchor: Array<UInt8> = []
     var alias: Bool = false
 }
 
-class tag_data_t {
+class TagDataT {
     var handle: Array<UInt8> = []
     var suffix: Array<UInt8> = []
 }
 
-class scalar_data_t {
+class ScalarDataT {
     var value: Array<UInt8> = []
     var multiline: Bool = false
     var flow_plain_allowed: Bool = false
     var block_plain_allowed: Bool = false
     var single_quoted_allowed: Bool = false
     var block_allowed: Bool = false
-    var style: yaml_scalar_style_t = yaml_ANY_SCALAR_STYLE
+    var style: ScalarStyleT = yaml_ANY_SCALAR_STYLE
 }
 
-class yaml_emitter_t {
-    var error: yaml_error_type_t = yaml_NO_ERROR
+class EmitterT {
+    var error: ErrorTypeT = yaml_NO_ERROR
     var problem: String = ""
 
-    var write_handler: ?yaml_write_handler_t = None
+    var write_handler: ?WriteHandlerT = None
     var output_buffer: ArrayList<UInt8> = ArrayList<UInt8>()
 
     var buffer: ArrayList<UInt8> = ArrayList<UInt8>()
@@ -178,24 +179,24 @@ class yaml_emitter_t {
     var raw_buffer: ArrayList<UInt8> = ArrayList<UInt8>()
     var raw_buffer_pos: Int64 = 0
 
-    var encoding: yaml_encoding_t = yaml_ANY_ENCODING
+    var encoding: EncodingT = yaml_ANY_ENCODING
 
     var canonical: Bool = false
     var best_indent: Int64 = 0
     var best_width: Int64 = 0
     var unicode: Bool = false
-    var line_break: yaml_break_t = yaml_ANY_BREAK
+    var line_break: BreakT = yaml_ANY_BREAK
 
-    var state: yaml_emitter_state_t = yaml_EMIT_STREAM_START_STATE
-    var states: ArrayList<yaml_emitter_state_t> = ArrayList<yaml_emitter_state_t>()
+    var state: EmitterStateT = yaml_EMIT_STREAM_START_STATE
+    var states: ArrayList<EmitterStateT> = ArrayList<EmitterStateT>()
 
-    var events: ArrayList<yaml_event_t> = ArrayList<yaml_event_t>()
+    var events: ArrayList<EventT> = ArrayList<EventT>()
     var events_head: Int64 = 0
 
     var indents: ArrayList<Int64> = ArrayList<Int64>()
     var indent: Int64 = 0
 
-    let tag_directives: ArrayList<yaml_tag_directive_t> = ArrayList<yaml_tag_directive_t>()
+    let tag_directives: ArrayList<TagDirectiveT> = ArrayList<TagDirectiveT>()
 
     var flow_level: Int64 = 0
 
@@ -210,20 +211,20 @@ class yaml_emitter_t {
     var indention: Bool = false
     var open_ended: Bool = false
 
-    var anchor_data: anchor_data_t = anchor_data_t()
-    var tag_data: tag_data_t = tag_data_t()
-    var scalar_data: scalar_data_t = scalar_data_t()
+    var anchor_data: AnchorDataT = AnchorDataT()
+    var tag_data: TagDataT = TagDataT()
+    var scalar_data: ScalarDataT = ScalarDataT()
 
-    var document: yaml_document_t = yaml_document_t()
+    var document: DocumentT = DocumentT()
 }
 
-func yaml_emitter_set_emitter_error(emitter: yaml_emitter_t, problem: String): Bool {
+func yaml_emitter_set_emitter_error(emitter: EmitterT, problem: String): Bool {
     emitter.error = yaml_EMITTER_ERROR
     emitter.problem = problem
     return false
 }
 
-func yaml_emitter_need_more_events(emitter: yaml_emitter_t): Bool {
+func yaml_emitter_need_more_events(emitter: EmitterT): Bool {
     if (emitter.events_head == emitter.events.size) {
         return true
     }
@@ -252,7 +253,7 @@ func yaml_emitter_need_more_events(emitter: yaml_emitter_t): Bool {
     true
 }
 
-func yaml_emitter_analyze_event_resolve_0(emitter: yaml_emitter_t, event: yaml_event_t): ?Bool {
+func yaml_emitter_analyze_event_resolve_0(emitter: EmitterT, event: EventT): ?Bool {
     if (event.anchor.size > 0) {
         if (!yaml_emitter_analyze_anchor(emitter, event.anchor, false)) {
             return false
@@ -269,7 +270,7 @@ func yaml_emitter_analyze_event_resolve_0(emitter: yaml_emitter_t, event: yaml_e
     None
 }
 
-func yaml_emitter_analyze_event_resolve_1(emitter: yaml_emitter_t, event: yaml_event_t): ?Bool {
+func yaml_emitter_analyze_event_resolve_1(emitter: EmitterT, event: EventT): ?Bool {
     if (event.anchor.size > 0) {
         if (!yaml_emitter_analyze_anchor(emitter, event.anchor, false)) {
             return false
@@ -283,7 +284,7 @@ func yaml_emitter_analyze_event_resolve_1(emitter: yaml_emitter_t, event: yaml_e
     None
 }
 
-func yaml_emitter_analyze_event_resolve_2(emitter: yaml_emitter_t, event: yaml_event_t): ?Bool {
+func yaml_emitter_analyze_event_resolve_2(emitter: EmitterT, event: EventT): ?Bool {
     if (event.anchor.size > 0) {
         if (!yaml_emitter_analyze_anchor(emitter, event.anchor, false)) {
             return false
@@ -297,7 +298,7 @@ func yaml_emitter_analyze_event_resolve_2(emitter: yaml_emitter_t, event: yaml_e
     None
 }
 
-func yaml_emitter_analyze_event(emitter: yaml_emitter_t, event: yaml_event_t): Bool {
+func yaml_emitter_analyze_event(emitter: EmitterT, event: EventT): Bool {
     emitter.anchor_data.anchor = []
     emitter.tag_data.handle = []
     emitter.tag_data.suffix = []
@@ -317,7 +318,7 @@ func yaml_emitter_analyze_event(emitter: yaml_emitter_t, event: yaml_event_t): B
     }
 }
 
-func yaml_emitter_analyze_anchor(emitter: yaml_emitter_t, anchor: Array<UInt8>, alias: Bool): Bool {
+func yaml_emitter_analyze_anchor(emitter: EmitterT, anchor: Array<UInt8>, alias: Bool): Bool {
     if (anchor.size == 0) {
         let problem = if (alias) {
             "alias value must not be empty"
@@ -343,7 +344,7 @@ func yaml_emitter_analyze_anchor(emitter: yaml_emitter_t, anchor: Array<UInt8>, 
     true
 }
 
-func yaml_emitter_analyze_tag(emitter: yaml_emitter_t, tag: Array<UInt8>): Bool {
+func yaml_emitter_analyze_tag(emitter: EmitterT, tag: Array<UInt8>): Bool {
     if (tag.size == 0) {
         return yaml_emitter_set_emitter_error(emitter, "tag value must not be empty")
     }
@@ -407,7 +408,7 @@ func yaml_emitter_analyze_scalar_resolve_0(
 }
 
 func yaml_emitter_analyze_scalar_resolve_1(
-    emitter: yaml_emitter_t,
+    emitter: EmitterT,
     value: Array<UInt8>,
     i: Int64,
     special_characters: Bool,
@@ -457,7 +458,7 @@ func yaml_emitter_analyze_scalar_resolve_1(
     }
 }
 
-func yaml_emitter_analyze_scalar(emitter: yaml_emitter_t, value: Array<UInt8>): Bool {
+func yaml_emitter_analyze_scalar(emitter: EmitterT, value: Array<UInt8>): Bool {
     var block_indicators = false
     var flow_indicators = false
     var line_breaks = false
@@ -591,7 +592,7 @@ func yaml_emitter_analyze_scalar(emitter: yaml_emitter_t, value: Array<UInt8>): 
     true
 }
 
-func yaml_emitter_state_machine(emitter: yaml_emitter_t, event: yaml_event_t): (yaml_event_t, Bool) {
+func yaml_emitter_state_machine(emitter: EmitterT, event: EventT): (EventT, Bool) {
     // println("emitter.state=${emitter.state} ${event.typ}")
     match (emitter.state) {
         case yaml_EMIT_STREAM_START_STATE => yaml_emitter_emit_stream_start(emitter, event)
@@ -615,7 +616,7 @@ func yaml_emitter_state_machine(emitter: yaml_emitter_t, event: yaml_event_t): (
     }
 }
 
-func yaml_emitter_emit_stream_start(emitter: yaml_emitter_t, event: yaml_event_t): (yaml_event_t, Bool) {
+func yaml_emitter_emit_stream_start(emitter: EmitterT, event: EventT): (EventT, Bool) {
     if (event.typ != yaml_STREAM_START_EVENT) {
         return (event, yaml_emitter_set_emitter_error(emitter, "expected STREAM-START"))
     }
@@ -653,7 +654,7 @@ func yaml_emitter_emit_stream_start(emitter: yaml_emitter_t, event: yaml_event_t
     (event, true)
 }
 
-func yaml_emitter_emit_document_start_resolve_0(emitter: yaml_emitter_t, event: yaml_event_t): (?yaml_event_t, Bool) {
+func yaml_emitter_emit_document_start_resolve_0(emitter: EmitterT, event: EventT): (?EventT, Bool) {
     for (tag_directive in event.tag_directives) {
         if (!yaml_emitter_analyze_tag_directive(emitter, tag_directive)) {
             return (event, false)
@@ -670,7 +671,7 @@ func yaml_emitter_emit_document_start_resolve_0(emitter: yaml_emitter_t, event: 
     (None, false)
 }
 
-func yaml_emitter_emit_document_start_resolve_1(emitter: yaml_emitter_t, event: yaml_event_t): (?yaml_event_t, Bool) {
+func yaml_emitter_emit_document_start_resolve_1(emitter: EmitterT, event: EventT): (?EventT, Bool) {
     for (tag_directive in event.tag_directives) {
         if (!yaml_emitter_write_indicator(emitter, [0x25, 0x54, 0x41, 0x47], true, false, false)) {
             return (event, false)
@@ -688,7 +689,7 @@ func yaml_emitter_emit_document_start_resolve_1(emitter: yaml_emitter_t, event: 
     (None, false)
 }
 
-func yaml_emitter_emit_document_start(emitter: yaml_emitter_t, event: yaml_event_t, first: Bool): (yaml_event_t, Bool) {
+func yaml_emitter_emit_document_start(emitter: EmitterT, event: EventT, first: Bool): (EventT, Bool) {
     if (event.typ == yaml_DOCUMENT_START_EVENT) {
         if (let Some(r) = event.version_directive) {
             if (!yaml_emitter_analyze_version_directive(emitter, r)) {
@@ -758,7 +759,7 @@ func yaml_emitter_emit_document_start(emitter: yaml_emitter_t, event: yaml_event
     return (event, yaml_emitter_set_emitter_error(emitter, "expected DOCUMENT-START or STREAM-END"))
 }
 
-func yaml_emitter_write_bom(emitter: yaml_emitter_t): Bool {
+func yaml_emitter_write_bom(emitter: EmitterT): Bool {
     if (!flush(emitter)) {
         return false
     }
@@ -770,14 +771,14 @@ func yaml_emitter_write_bom(emitter: yaml_emitter_t): Bool {
     true
 }
 
-func yaml_emitter_analyze_version_directive(emitter: yaml_emitter_t, version_directive: yaml_version_directive_t): Bool {
+func yaml_emitter_analyze_version_directive(emitter: EmitterT, version_directive: VersionDirectiveT): Bool {
     if (version_directive.major != 1 || version_directive.minor != 1) {
         return yaml_emitter_set_emitter_error(emitter, "incompatible %YAML directive")
     }
     return true
 }
 
-func yaml_emitter_analyze_tag_directive(emitter: yaml_emitter_t, tag_directive: yaml_tag_directive_t): Bool {
+func yaml_emitter_analyze_tag_directive(emitter: EmitterT, tag_directive: TagDirectiveT): Bool {
     let handle = tag_directive.handle
     let prefix = tag_directive.prefix
     if (handle.size == 0) {
@@ -802,7 +803,7 @@ func yaml_emitter_analyze_tag_directive(emitter: yaml_emitter_t, tag_directive: 
     return true
 }
 
-func yaml_emitter_append_tag_directive(emitter: yaml_emitter_t, value: yaml_tag_directive_t, allow_duplicates: Bool): Bool {
+func yaml_emitter_append_tag_directive(emitter: EmitterT, value: TagDirectiveT, allow_duplicates: Bool): Bool {
     let handle_str = String.fromUtf8(value.handle)
     for (v in emitter.tag_directives) {
         if (handle_str.equals(String.fromUtf8(v.handle))) {
@@ -812,7 +813,7 @@ func yaml_emitter_append_tag_directive(emitter: yaml_emitter_t, value: yaml_tag_
             return yaml_emitter_set_emitter_error(emitter, "duplicate %TAG directive")
         }
     }
-    let tag_copy = yaml_tag_directive_t()
+    let tag_copy = TagDirectiveT()
     tag_copy.handle = Array<UInt8>(value.handle.size, item: 0)
     tag_copy.prefix = Array<UInt8>(value.prefix.size, item: 0)
     copy(tag_copy.handle, value.handle)
@@ -821,7 +822,7 @@ func yaml_emitter_append_tag_directive(emitter: yaml_emitter_t, value: yaml_tag_
     true
 }
 
-func yaml_emitter_increase_indent(emitter: yaml_emitter_t, flow: Bool, indentless: Bool): Bool {
+func yaml_emitter_increase_indent(emitter: EmitterT, flow: Bool, indentless: Bool): Bool {
     emitter.indents.append(emitter.indent)
     if (emitter.indent < 0) {
         if (flow) {
@@ -836,7 +837,7 @@ func yaml_emitter_increase_indent(emitter: yaml_emitter_t, flow: Bool, indentles
 }
 
 func yaml_emitter_write_indicator(
-    emitter: yaml_emitter_t,
+    emitter: EmitterT,
     indicator: Array<UInt8>,
     need_whitespace: Bool,
     is_whitespace: Bool,
@@ -856,7 +857,7 @@ func yaml_emitter_write_indicator(
     true
 }
 
-func yaml_emitter_write_indent(emitter: yaml_emitter_t): Bool {
+func yaml_emitter_write_indent(emitter: EmitterT): Bool {
     let indent = if (emitter.indent < 0) {
         0
     } else {
@@ -877,7 +878,7 @@ func yaml_emitter_write_indent(emitter: yaml_emitter_t): Bool {
     true
 }
 
-func yaml_emitter_write_tag_handle(emitter: yaml_emitter_t, value: Array<UInt8>): Bool {
+func yaml_emitter_write_tag_handle(emitter: EmitterT, value: Array<UInt8>): Bool {
     if (!emitter.whitespace) {
         if (!put(emitter, 0x20)) {
             return false
@@ -891,7 +892,7 @@ func yaml_emitter_write_tag_handle(emitter: yaml_emitter_t, value: Array<UInt8>)
     true
 }
 
-func yaml_emitter_write_tag_content(emitter: yaml_emitter_t, value: Array<UInt8>, need_whitespace: Bool): Bool {
+func yaml_emitter_write_tag_content(emitter: EmitterT, value: Array<UInt8>, need_whitespace: Bool): Bool {
     if (need_whitespace && !emitter.whitespace) {
         if (!put(emitter, 0x20)) {
             return false
@@ -949,13 +950,13 @@ func yaml_emitter_write_tag_content(emitter: yaml_emitter_t, value: Array<UInt8>
 }
 
 func yaml_emitter_emit_node(
-    emitter: yaml_emitter_t,
-    event: yaml_event_t,
+    emitter: EmitterT,
+    event: EventT,
     root: Bool,
     sequence: Bool,
     mapping: Bool,
     simple_key: Bool
-): (yaml_event_t, Bool) {
+): (EventT, Bool) {
     emitter.root_context = root
     emitter.sequence_context = sequence
     emitter.mapping_context = mapping
@@ -974,7 +975,7 @@ func yaml_emitter_emit_node(
     }
 }
 
-func yaml_emitter_emit_alias(emitter: yaml_emitter_t, event: yaml_event_t): (yaml_event_t, Bool) {
+func yaml_emitter_emit_alias(emitter: EmitterT, event: EventT): (EventT, Bool) {
     if (!yaml_emitter_process_anchor(emitter)) {
         return (event, false)
     }
@@ -983,7 +984,7 @@ func yaml_emitter_emit_alias(emitter: yaml_emitter_t, event: yaml_event_t): (yam
     (event, true)
 }
 
-func yaml_emitter_process_anchor(emitter: yaml_emitter_t): Bool {
+func yaml_emitter_process_anchor(emitter: EmitterT): Bool {
     if (emitter.anchor_data.anchor.size == 0) {
         return true
     }
@@ -998,7 +999,7 @@ func yaml_emitter_process_anchor(emitter: yaml_emitter_t): Bool {
     yaml_emitter_write_anchor(emitter, emitter.anchor_data.anchor)
 }
 
-func yaml_emitter_write_anchor(emitter: yaml_emitter_t, value: Array<UInt8>): Bool {
+func yaml_emitter_write_anchor(emitter: EmitterT, value: Array<UInt8>): Bool {
     if (!write_all(emitter, value)) {
         return false
     }
@@ -1007,7 +1008,7 @@ func yaml_emitter_write_anchor(emitter: yaml_emitter_t, value: Array<UInt8>): Bo
     true
 }
 
-func yaml_emitter_emit_scalar(emitter: yaml_emitter_t, event: yaml_event_t): (yaml_event_t, Bool) {
+func yaml_emitter_emit_scalar(emitter: EmitterT, event: EventT): (EventT, Bool) {
     if (!yaml_emitter_select_scalar_style(emitter, event)) {
         return (event, false)
     }
@@ -1031,11 +1032,11 @@ func yaml_emitter_emit_scalar(emitter: yaml_emitter_t, event: yaml_event_t): (ya
 }
 
 func yaml_emitter_select_scalar_style_resolve_0(
-    emitter: yaml_emitter_t,
-    o_style: yaml_scalar_style_t,
-    event: yaml_event_t,
+    emitter: EmitterT,
+    o_style: ScalarStyleT,
+    event: EventT,
     no_tag: Bool
-): yaml_scalar_style_t {
+): ScalarStyleT {
     var style = o_style
     if (emitter.flow_level > 0 && !emitter.scalar_data.flow_plain_allowed || emitter.flow_level == 0 &&
         !emitter.scalar_data.block_plain_allowed) {
@@ -1050,7 +1051,7 @@ func yaml_emitter_select_scalar_style_resolve_0(
     style
 }
 
-func yaml_emitter_select_scalar_style_resolve_1(emitter: yaml_emitter_t, o_style: yaml_scalar_style_t): yaml_scalar_style_t {
+func yaml_emitter_select_scalar_style_resolve_1(emitter: EmitterT, o_style: ScalarStyleT): ScalarStyleT {
     var style = o_style
     if (style == yaml_SINGLE_QUOTED_SCALAR_STYLE) {
         if (!emitter.scalar_data.single_quoted_allowed) {
@@ -1065,7 +1066,7 @@ func yaml_emitter_select_scalar_style_resolve_1(emitter: yaml_emitter_t, o_style
     style
 }
 
-func yaml_emitter_select_scalar_style(emitter: yaml_emitter_t, event: yaml_event_t): Bool {
+func yaml_emitter_select_scalar_style(emitter: EmitterT, event: EventT): Bool {
     let no_tag = emitter.tag_data.handle.size == 0 && emitter.tag_data.suffix.size == 0
     if (no_tag && !event.implicit && !event.quoted_implicit) {
         return yaml_emitter_set_emitter_error(emitter, "neither tag nor implicit flags are specified")
@@ -1095,7 +1096,7 @@ func yaml_emitter_select_scalar_style(emitter: yaml_emitter_t, event: yaml_event
     return true
 }
 
-func yaml_emitter_process_tag(emitter: yaml_emitter_t): Bool {
+func yaml_emitter_process_tag(emitter: EmitterT): Bool {
     if (emitter.tag_data.handle.size == 0 && emitter.tag_data.suffix.size == 0) {
         return true
     }
@@ -1122,7 +1123,7 @@ func yaml_emitter_process_tag(emitter: yaml_emitter_t): Bool {
     return true
 }
 
-func yaml_emitter_process_scalar(emitter: yaml_emitter_t): Bool {
+func yaml_emitter_process_scalar(emitter: EmitterT): Bool {
     match (emitter.scalar_data.style) {
         case yaml_PLAIN_SCALAR_STYLE =>
             yaml_emitter_write_plain_scalar(
@@ -1153,7 +1154,7 @@ func yaml_emitter_process_scalar(emitter: yaml_emitter_t): Bool {
 }
 
 func yaml_emitter_write_plain_scalar_resolve_0(
-    emitter: yaml_emitter_t,
+    emitter: EmitterT,
     value: Array<UInt8>,
     allow_breaks: Bool,
     i_box: Box<Int64>,
@@ -1175,7 +1176,7 @@ func yaml_emitter_write_plain_scalar_resolve_0(
 }
 
 func yaml_emitter_write_plain_scalar_resolve_1(
-    emitter: yaml_emitter_t,
+    emitter: EmitterT,
     value: Array<UInt8>,
     i_box: Box<Int64>,
     breaks_box: Box<Bool>
@@ -1195,7 +1196,7 @@ func yaml_emitter_write_plain_scalar_resolve_1(
 }
 
 func yaml_emitter_write_plain_scalar_resolve_2(
-    emitter: yaml_emitter_t,
+    emitter: EmitterT,
     value: Array<UInt8>,
     i_box: Box<Int64>,
     spaces_box: Box<Bool>,
@@ -1217,7 +1218,7 @@ func yaml_emitter_write_plain_scalar_resolve_2(
 }
 
 func yaml_emitter_write_plain_scalar_loop(
-    emitter: yaml_emitter_t,
+    emitter: EmitterT,
     value: Array<UInt8>,
     allow_breaks: Bool,
     spaces_box: Box<Bool>,
@@ -1233,7 +1234,7 @@ func yaml_emitter_write_plain_scalar_loop(
     }
 }
 
-func yaml_emitter_write_plain_scalar(emitter: yaml_emitter_t, value: Array<UInt8>, allow_breaks: Bool): Bool {
+func yaml_emitter_write_plain_scalar(emitter: EmitterT, value: Array<UInt8>, allow_breaks: Bool): Bool {
     if (!emitter.whitespace && !put(emitter, 0x20)) {
         return false
     }
@@ -1255,7 +1256,7 @@ func yaml_emitter_write_plain_scalar(emitter: yaml_emitter_t, value: Array<UInt8
 }
 
 func yaml_emitter_write_single_quoted_scalar_reslove_0(
-    emitter: yaml_emitter_t,
+    emitter: EmitterT,
     value: Array<UInt8>,
     allow_breaks: Bool,
     i_box: Box<Int64>,
@@ -1278,7 +1279,7 @@ func yaml_emitter_write_single_quoted_scalar_reslove_0(
 }
 
 func yaml_emitter_write_single_quoted_scalar_reslove_1(
-    emitter: yaml_emitter_t,
+    emitter: EmitterT,
     value: Array<UInt8>,
     i_box: Box<Int64>,
     breaks_box: Box<Bool>
@@ -1298,7 +1299,7 @@ func yaml_emitter_write_single_quoted_scalar_reslove_1(
 }
 
 func yaml_emitter_write_single_quoted_scalar_reslove_2(
-    emitter: yaml_emitter_t,
+    emitter: EmitterT,
     value: Array<UInt8>,
     i_box: Box<Int64>,
     spaces_box: Box<Bool>,
@@ -1325,7 +1326,7 @@ func yaml_emitter_write_single_quoted_scalar_reslove_2(
 }
 
 func yaml_emitter_write_single_quoted_scalar_loop(
-    emitter: yaml_emitter_t,
+    emitter: EmitterT,
     value: Array<UInt8>,
     allow_breaks: Bool,
     spaces_box: Box<Bool>,
@@ -1341,7 +1342,7 @@ func yaml_emitter_write_single_quoted_scalar_loop(
     }
 }
 
-func yaml_emitter_write_single_quoted_scalar(emitter: yaml_emitter_t, value: Array<UInt8>, allow_breaks: Bool): Bool {
+func yaml_emitter_write_single_quoted_scalar(emitter: EmitterT, value: Array<UInt8>, allow_breaks: Bool): Bool {
     if (!yaml_emitter_write_indicator(emitter, [0x27], true, false, false)) {
         return false
     }
@@ -1360,7 +1361,7 @@ func yaml_emitter_write_single_quoted_scalar(emitter: yaml_emitter_t, value: Arr
     true
 }
 
-func yaml_emitter_write_double_quoted_scalar_resolve(emitter: yaml_emitter_t, v: UInt32): Bool {
+func yaml_emitter_write_double_quoted_scalar_resolve(emitter: EmitterT, v: UInt32): Bool {
     match (v) {
         case 0x00 => put(emitter, '0')
         case 0x07 => put(emitter, 'a')
@@ -1404,7 +1405,7 @@ func yaml_emitter_write_double_quoted_scalar_resolve(emitter: yaml_emitter_t, v:
 }
 
 func yaml_emitter_write_double_quoted_scalar_loop(
-    emitter: yaml_emitter_t,
+    emitter: EmitterT,
     value: Array<UInt8>,
     allow_breaks: Bool,
     i: Box<Int64>,
@@ -1467,7 +1468,7 @@ func yaml_emitter_write_double_quoted_scalar_loop(
     return None
 }
 
-func yaml_emitter_write_double_quoted_scalar(emitter: yaml_emitter_t, value: Array<UInt8>, allow_breaks: Bool): Bool {
+func yaml_emitter_write_double_quoted_scalar(emitter: EmitterT, value: Array<UInt8>, allow_breaks: Bool): Bool {
     if (!yaml_emitter_write_indicator(emitter, [0x22], true, false, false)) {
         return false
     }
@@ -1496,7 +1497,7 @@ func yaml_emitter_write_double_quoted_scalar(emitter: yaml_emitter_t, value: Arr
     true
 }
 
-func yaml_emitter_write_block_scalar_hints(emitter: yaml_emitter_t, value: Array<UInt8>): Bool {
+func yaml_emitter_write_block_scalar_hints(emitter: EmitterT, value: Array<UInt8>): Bool {
     if (is_space(value, 0) || is_break(value, 0)) {
         let indent_hint = [0x30 + UInt8(emitter.best_indent)]
         if (!yaml_emitter_write_indicator(emitter, indent_hint, false, false, false)) {
@@ -1539,7 +1540,7 @@ func yaml_emitter_write_block_scalar_hints(emitter: yaml_emitter_t, value: Array
     true
 }
 
-func yaml_emitter_write_literal_scalar(emitter: yaml_emitter_t, value: Array<UInt8>): Bool {
+func yaml_emitter_write_literal_scalar(emitter: EmitterT, value: Array<UInt8>): Bool {
     if (!yaml_emitter_write_indicator(emitter, [0x7C], true, false, false)) {
         return false
     }
@@ -1582,7 +1583,7 @@ func yaml_emitter_write_literal_scalar(emitter: yaml_emitter_t, value: Array<UIn
 }
 
 func yaml_emitter_write_folded_scalar_resolve_0(
-    emitter: yaml_emitter_t,
+    emitter: EmitterT,
     value: Array<UInt8>,
     i_box: Box<Int64>,
     breaks_box: Box<Bool>,
@@ -1609,7 +1610,7 @@ func yaml_emitter_write_folded_scalar_resolve_0(
 }
 
 func yaml_emitter_write_folded_scalar_resolve_1(
-    emitter: yaml_emitter_t,
+    emitter: EmitterT,
     value: Array<UInt8>,
     i_box: Box<Int64>,
     breaks_box: Box<Bool>,
@@ -1638,7 +1639,7 @@ func yaml_emitter_write_folded_scalar_resolve_1(
     breaks_box.value = false
 }
 
-func yaml_emitter_write_folded_scalar(emitter: yaml_emitter_t, value: Array<UInt8>): Bool {
+func yaml_emitter_write_folded_scalar(emitter: EmitterT, value: Array<UInt8>): Bool {
     if (!yaml_emitter_write_indicator(emitter, [0x3E], true, false, false)) {
         return false
     }
@@ -1665,7 +1666,7 @@ func yaml_emitter_write_folded_scalar(emitter: yaml_emitter_t, value: Array<UInt
     return true
 }
 
-func yaml_emitter_check_empty_sequence(emitter: yaml_emitter_t): Bool {
+func yaml_emitter_check_empty_sequence(emitter: EmitterT): Bool {
     if (emitter.events.size - emitter.events_head < 2) {
         return false
     }
@@ -1673,7 +1674,7 @@ func yaml_emitter_check_empty_sequence(emitter: yaml_emitter_t): Bool {
         emitter.events[emitter.events_head + 1].typ == yaml_SEQUENCE_END_EVENT
 }
 
-func yaml_emitter_emit_sequence_start(emitter: yaml_emitter_t, event: yaml_event_t): (yaml_event_t, Bool) {
+func yaml_emitter_emit_sequence_start(emitter: EmitterT, event: EventT): (EventT, Bool) {
     if (!yaml_emitter_process_anchor(emitter)) {
         return (event, false)
     }
@@ -1689,7 +1690,7 @@ func yaml_emitter_emit_sequence_start(emitter: yaml_emitter_t, event: yaml_event
     (event, true)
 }
 
-func yaml_emitter_check_empty_mapping(emitter: yaml_emitter_t): Bool {
+func yaml_emitter_check_empty_mapping(emitter: EmitterT): Bool {
     if (emitter.events.size - emitter.events_head < 2) {
         return false
     }
@@ -1697,7 +1698,7 @@ func yaml_emitter_check_empty_mapping(emitter: yaml_emitter_t): Bool {
         yaml_MAPPING_END_EVENT
 }
 
-func yaml_emitter_emit_mapping_start(emitter: yaml_emitter_t, event: yaml_event_t): (yaml_event_t, Bool) {
+func yaml_emitter_emit_mapping_start(emitter: EmitterT, event: EventT): (EventT, Bool) {
     if (!yaml_emitter_process_anchor(emitter)) {
         return (event, false)
     }
@@ -1713,12 +1714,12 @@ func yaml_emitter_emit_mapping_start(emitter: yaml_emitter_t, event: yaml_event_
     (event, true)
 }
 
-func yaml_emitter_emit_document_content(emitter: yaml_emitter_t, event: yaml_event_t): (yaml_event_t, Bool) {
+func yaml_emitter_emit_document_content(emitter: EmitterT, event: EventT): (EventT, Bool) {
     emitter.states.append(yaml_EMIT_DOCUMENT_END_STATE)
     return yaml_emitter_emit_node(emitter, event, true, false, false, false)
 }
 
-func yaml_emitter_emit_document_end(emitter: yaml_emitter_t, event: yaml_event_t): (yaml_event_t, Bool) {
+func yaml_emitter_emit_document_end(emitter: EmitterT, event: EventT): (EventT, Bool) {
     if (event.typ != yaml_DOCUMENT_END_EVENT) {
         return (event, yaml_emitter_set_emitter_error(emitter, "expected DOCUMENT-END"))
     }
@@ -1741,8 +1742,7 @@ func yaml_emitter_emit_document_end(emitter: yaml_emitter_t, event: yaml_event_t
     (event, true)
 }
 
-func yaml_emitter_emit_flow_sequence_item(emitter: yaml_emitter_t, event: yaml_event_t, first: Bool): (yaml_event_t, 
-    Bool) {
+func yaml_emitter_emit_flow_sequence_item(emitter: EmitterT, event: EventT, first: Bool): (EventT, Bool) {
     if (first) {
         if (!yaml_emitter_write_indicator(emitter, [0x5B], true, true, false)) {
             return (event, false)
@@ -1789,7 +1789,7 @@ func yaml_emitter_emit_flow_sequence_item(emitter: yaml_emitter_t, event: yaml_e
     return yaml_emitter_emit_node(emitter, event, false, true, false, false)
 }
 
-func yaml_emitter_check_simple_key(emitter: yaml_emitter_t): Bool {
+func yaml_emitter_check_simple_key(emitter: EmitterT): Bool {
     var length = 0
     match (emitter.events[emitter.events_head].typ) {
         case yaml_ALIAS_EVENT => length += emitter.anchor_data.anchor.size
@@ -1814,7 +1814,7 @@ func yaml_emitter_check_simple_key(emitter: yaml_emitter_t): Bool {
     return length <= 128
 }
 
-func yaml_emitter_emit_flow_mapping_key(emitter: yaml_emitter_t, event: yaml_event_t, first: Bool): (yaml_event_t, Bool) {
+func yaml_emitter_emit_flow_mapping_key(emitter: EmitterT, event: EventT, first: Bool): (EventT, Bool) {
     if (first) {
         if (!yaml_emitter_write_indicator(emitter, [0x7B], true, true, false)) {
             return (event, false)
@@ -1867,8 +1867,7 @@ func yaml_emitter_emit_flow_mapping_key(emitter: yaml_emitter_t, event: yaml_eve
     return yaml_emitter_emit_node(emitter, event, false, false, true, false)
 }
 
-func yaml_emitter_emit_flow_mapping_value(emitter: yaml_emitter_t, event: yaml_event_t, simple: Bool): (yaml_event_t, 
-    Bool) {
+func yaml_emitter_emit_flow_mapping_value(emitter: EmitterT, event: EventT, simple: Bool): (EventT, Bool) {
     if (simple) {
         if (!yaml_emitter_write_indicator(emitter, [0x3A], false, false, false)) {
             return (event, false)
@@ -1887,8 +1886,7 @@ func yaml_emitter_emit_flow_mapping_value(emitter: yaml_emitter_t, event: yaml_e
     return yaml_emitter_emit_node(emitter, event, false, false, true, false)
 }
 
-func yaml_emitter_emit_block_sequence_item(emitter: yaml_emitter_t, event: yaml_event_t, first: Bool): (yaml_event_t, 
-    Bool) {
+func yaml_emitter_emit_block_sequence_item(emitter: EmitterT, event: EventT, first: Bool): (EventT, Bool) {
     if (first) {
         if (!yaml_emitter_increase_indent(emitter, false, emitter.mapping_context && !emitter.indention)) {
             return (event, false)
@@ -1911,7 +1909,7 @@ func yaml_emitter_emit_block_sequence_item(emitter: yaml_emitter_t, event: yaml_
     return yaml_emitter_emit_node(emitter, event, false, true, false, false)
 }
 
-func yaml_emitter_emit_block_mapping_key(emitter: yaml_emitter_t, event: yaml_event_t, first: Bool): (yaml_event_t, Bool) {
+func yaml_emitter_emit_block_mapping_key(emitter: EmitterT, event: EventT, first: Bool): (EventT, Bool) {
     if (first) {
         if (!yaml_emitter_increase_indent(emitter, false, false)) {
             return (event, false)
@@ -1938,8 +1936,7 @@ func yaml_emitter_emit_block_mapping_key(emitter: yaml_emitter_t, event: yaml_ev
     return yaml_emitter_emit_node(emitter, event, false, false, true, false)
 }
 
-func yaml_emitter_emit_block_mapping_value(emitter: yaml_emitter_t, event: yaml_event_t, simple: Bool): (yaml_event_t, 
-    Bool) {
+func yaml_emitter_emit_block_mapping_value(emitter: EmitterT, event: EventT, simple: Bool): (EventT, Bool) {
     if (simple) {
         if (!yaml_emitter_write_indicator(emitter, [0x3A], false, false, false)) {
             return (event, false)

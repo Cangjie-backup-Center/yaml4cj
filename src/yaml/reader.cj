@@ -14,7 +14,7 @@ let bom_UTF8: Array<UInt8> = [0xef, 0xbb, 0xbf]
 let bom_UTF16LE: Array<UInt8> = [0xff, 0xfe]
 let bom_UTF16BE: Array<UInt8> = [0xfe, 0xff]
 
-func yaml_parser_set_reader_error(parser: yaml_parser_t, problem: String, offset: Int64, value: Int64): Bool {
+func yaml_parser_set_reader_error(parser: ParserT, problem: String, offset: Int64, value: Int64): Bool {
     parser.error = yaml_READER_ERROR
     parser.problem = problem
     parser.problem_offset = offset
@@ -22,7 +22,7 @@ func yaml_parser_set_reader_error(parser: yaml_parser_t, problem: String, offset
     false
 }
 
-func yaml_parser_determine_encoding(parser: yaml_parser_t): Bool {
+func yaml_parser_determine_encoding(parser: ParserT): Bool {
     while (!parser.eof && parser.raw_buffer.size - parser.raw_buffer_pos < 3) {
         if (!yaml_parser_update_raw_buffer(parser)) {
             return false
@@ -50,7 +50,7 @@ func yaml_parser_determine_encoding(parser: yaml_parser_t): Bool {
     true
 }
 
-func yaml_parser_update_raw_buffer(parser: yaml_parser_t): Bool {
+func yaml_parser_update_raw_buffer(parser: ParserT): Bool {
     if (parser.raw_buffer_pos == 0 && parser.raw_buffer.size == parser.raw_buffer.capacity()) {
         return true
     }
@@ -93,7 +93,7 @@ func yaml_parser_update_raw_buffer(parser: yaml_parser_t): Bool {
     true
 }
 
-func yaml_parser_update_buffer_inner(parser: yaml_parser_t, buffer_len_box: Box<Int64>): ?Bool {
+func yaml_parser_update_buffer_inner(parser: ParserT, buffer_len_box: Box<Int64>): ?Bool {
     while (parser.raw_buffer_pos != parser.raw_buffer.size) {
         var value: Char
         var width: Int64
@@ -284,7 +284,7 @@ func yaml_parser_update_buffer_inner(parser: yaml_parser_t, buffer_len_box: Box<
     None
 }
 
-func yaml_parser_update_buffer(parser: yaml_parser_t, length: Int64): Bool {
+func yaml_parser_update_buffer(parser: ParserT, length: Int64): Bool {
     if (let None = parser.read_handler) {
         throw Exception("read handler must be set")
     }

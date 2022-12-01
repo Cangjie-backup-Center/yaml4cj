@@ -4,17 +4,17 @@
 from yaml import common.*
 
 main() {
-    let res1 = yaml_event_type_t.yaml_NO_EVENT   
-    let res2 = yaml_event_type_t.yaml_STREAM_START_EVENT         
-    let res3 = yaml_event_type_t.yaml_STREAM_END_EVENT               
-    let res4 = yaml_event_type_t.yaml_DOCUMENT_START_EVENT           
-    let res5 = yaml_event_type_t.yaml_DOCUMENT_END_EVENT                         
-    let res6 = yaml_event_type_t.yaml_ALIAS_EVENT             
-    let res7 = yaml_event_type_t.yaml_SCALAR_EVENT                  
-    let res8 = yaml_event_type_t.yaml_SEQUENCE_START_EVENT               
-    let res9 = yaml_event_type_t.yaml_SEQUENCE_END_EVENT                     
-    let res10 = yaml_event_type_t.yaml_MAPPING_START_EVENT             
-    let res11 = yaml_event_type_t.yaml_MAPPING_END_EVENT      
+    let res1 = EventTypeT.yaml_NO_EVENT   
+    let res2 = EventTypeT.yaml_STREAM_START_EVENT         
+    let res3 = EventTypeT.yaml_STREAM_END_EVENT               
+    let res4 = EventTypeT.yaml_DOCUMENT_START_EVENT           
+    let res5 = EventTypeT.yaml_DOCUMENT_END_EVENT                         
+    let res6 = EventTypeT.yaml_ALIAS_EVENT             
+    let res7 = EventTypeT.yaml_SCALAR_EVENT                  
+    let res8 = EventTypeT.yaml_SEQUENCE_START_EVENT               
+    let res9 = EventTypeT.yaml_SEQUENCE_END_EVENT                     
+    let res10 = EventTypeT.yaml_MAPPING_START_EVENT             
+    let res11 = EventTypeT.yaml_MAPPING_END_EVENT      
     
     if(
         ((res1.toString() != "yaml_NO_EVENT") && (res1.hashCode() != 0)) || 

@@ -1,7 +1,4 @@
 // 3rd_party_lib:yaml/build/yaml
-// DEPENDENCE: test_all.yaml
-// EXEC: cjc %import-path %L %l %f
-// EXEC: ./main
 // data_file:9HCY.yaml:2AUY.yaml:2CMS.yaml:2EBW.yaml:2G84.yaml:2JQS.yaml:2LFX.yaml:2SXE.yaml:2XXW.yaml:3ALJ.yaml:3GZX.yaml:3HFZ.yaml:3MYT.yaml:3R3P.yaml:3RLN.yaml:3UYS.yaml:4ABK.yaml:4CQQ.yaml
 // data_file:4EJS.yaml:5WE3.yaml:4FJ6.yaml:4GC6.yaml:4H7K.yaml:4HVU.yaml:4JVG.yaml:4MUZ.yaml:4V8U.yaml:4UYU.yaml:4WA9.yaml:5BVJ.yaml:5C5M.yaml:5KJE.yaml:5MUD.yaml:5NYZ.yaml:5T43.yaml:5TRB.yaml
 // data_file:5TYM.yaml:5U3A.yaml:6BFJ.yaml:6CK3.yaml:6H3V.yaml:6JQW.yaml:6JTT.yaml:6JWB.yaml:6KGN.yaml:6LVF.yaml:6M2F.yaml:6PBE.yaml:6S55.yaml:6SLA.yaml:6VJK.yaml:6WLZ.yaml:6XDY.yaml
@@ -10,7 +7,6 @@
 from yaml import yaml.*
 from std import os.posix.*
 from std import fs.*
-from encoding import json.*
 from encoding import json.*
 from std import unittest.*
 from std import unittest.testmacro.*

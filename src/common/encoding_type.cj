@@ -8,7 +8,7 @@
  */
 package common
 
-public enum yaml_encoding_t <: Hashable & ToString {
+public enum EncodingT <: Hashable & ToString {
     yaml_ANY_ENCODING |
     yaml_UTF8_ENCODING |
     yaml_UTF16LE_ENCODING |
@@ -32,24 +32,24 @@ public enum yaml_encoding_t <: Hashable & ToString {
     /**
      * The Function is ==
      *
-     * @param b of yaml_encoding_t
+     * @param b of EncodingT
      *
      * @return Type of Bool
      * @since 0.30.4
      */
-    public operator func ==(b: yaml_encoding_t): Bool {
+    public operator func ==(b: EncodingT): Bool {
         eq(this, b)
     }
 
     /**
      * The Function is !=
      *
-     * @param b of yaml_encoding_t
+     * @param b of EncodingT
      *
      * @return Type of Bool
      * @since 0.30.4
      */
-    public operator func !=(b: yaml_encoding_t): Bool {
+    public operator func !=(b: EncodingT): Bool {
         ne(this, b)
     }
 

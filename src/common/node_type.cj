@@ -8,7 +8,7 @@
  */
 package common
 
-public enum yaml_node_typeT <: Hashable {
+public enum NodeTypeT <: Hashable {
     yaml_NO_NODE |
     yaml_SCALAR_NODE |
     yaml_SEQUENCE_NODE |
@@ -17,10 +17,10 @@ public enum yaml_node_typeT <: Hashable {
     /**
      * The Function is getValues
      *
-     * @return Type of Array<yaml_node_typeT>
+     * @return Type of Array<NodeTypeT>
      * @since 0.30.4
      */
-    static public func getValues(): Array<yaml_node_typeT> {
+    static public func getValues(): Array<NodeTypeT> {
         [
             yaml_NO_NODE,
             yaml_SCALAR_NODE,
@@ -51,30 +51,30 @@ public enum yaml_node_typeT <: Hashable {
      * @since 0.30.4
      */
     public func hashCode(): Int64 {
-        genHashCode([getCode()], name: "yaml_node_typeT")
+        genHashCode([getCode()], name: "NodeTypeT")
     }
 
     /**
      * The Function is ==
      *
-     * @param b of yaml_node_typeT
+     * @param b of NodeTypeT
      *
      * @return Type of Bool
      * @since 0.30.4
      */
-    public operator func ==(b: yaml_node_typeT): Bool {
+    public operator func ==(b: NodeTypeT): Bool {
         eq(getCode(), b.getCode())
     }
 
     /**
      * The Function is !=
      *
-     * @param b of yaml_node_typeT
+     * @param b of NodeTypeT
      *
      * @return Type of Bool
      * @since 0.30.4
      */
-    public operator func !=(b: yaml_node_typeT): Bool {
+    public operator func !=(b: NodeTypeT): Bool {
         ne(getCode(), b.getCode())
     }
 }

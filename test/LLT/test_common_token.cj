@@ -6,22 +6,22 @@ from std import collection.*
 
 main() {
     let t = TokenT()
-    var start_mark: String =  """
+    var startMark: String =  """
         { index=0, line=0, column=0 }
         """
-    var end_mark: String =  """
+    var endMark: String =  """
         { index=0, line=0, column=0 }
         """
     var res: String = """
         {
-            typ=yaml_NO_TOKEN
-            start_mark=${start_mark}
-            end_mark=${end_mark}
-            encoding=yaml_ANY_ENCODING
+            typ=TokenTypeT_NO_TOKEN
+            startMark=${startMark}
+            endMark=${endMark}
+            encoding=EncodingT_ANY_ENCODING
             value=[]
             suffix=[]
             prefix=[]
-            style=yaml_ANY_SCALAR_STYLE
+            style=ScalarStyleT_ANY_SCALAR_STYLE
             major=0
             minor=0
         }

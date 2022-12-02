@@ -6,17 +6,18 @@
  * @file
  * This file is about yaml error type.
  */
+
 package common
 
 public enum ErrorTypeT <: Hashable {
-    yaml_NO_ERROR |
-    yaml_MEMORY_ERROR |
-    yaml_READER_ERROR |
-    yaml_SCANNER_ERROR |
-    yaml_PARSER_ERROR |
-    yaml_COMPOSER_ERROR |
-    yaml_WRITER_ERROR |
-    yaml_EMITTER_ERROR
+    | ErrorTypeT_NO_ERROR
+    | ErrorTypeT_MEMORY_ERROR
+    | ErrorTypeT_READER_ERROR
+    | ErrorTypeT_SCANNER_ERROR
+    | ErrorTypeT_PARSER_ERROR
+    | ErrorTypeT_COMPOSER_ERROR
+    | ErrorTypeT_WRITER_ERROR
+    | ErrorTypeT_EMITTER_ERROR
 
     /**
      * The Function is getValues
@@ -24,16 +25,16 @@ public enum ErrorTypeT <: Hashable {
      * @return Type of Array<ErrorTypeT>
      * @since 0.30.4
      */
-    static public func getValues(): Array<ErrorTypeT> {
+    public static func getValues(): Array<ErrorTypeT> {
         [
-            yaml_NO_ERROR,
-            yaml_MEMORY_ERROR,
-            yaml_READER_ERROR,
-            yaml_SCANNER_ERROR,
-            yaml_PARSER_ERROR,
-            yaml_COMPOSER_ERROR,
-            yaml_WRITER_ERROR,
-            yaml_EMITTER_ERROR
+            ErrorTypeT_NO_ERROR,
+            ErrorTypeT_MEMORY_ERROR,
+            ErrorTypeT_READER_ERROR,
+            ErrorTypeT_SCANNER_ERROR,
+            ErrorTypeT_PARSER_ERROR,
+            ErrorTypeT_COMPOSER_ERROR,
+            ErrorTypeT_WRITER_ERROR,
+            ErrorTypeT_EMITTER_ERROR
         ]
     }
 
@@ -45,14 +46,14 @@ public enum ErrorTypeT <: Hashable {
      */
     public func getCode(): Int64 {
         match (this) {
-            case yaml_NO_ERROR => 0
-            case yaml_MEMORY_ERROR => 1
-            case yaml_READER_ERROR => 2
-            case yaml_SCANNER_ERROR => 3
-            case yaml_PARSER_ERROR => 4
-            case yaml_COMPOSER_ERROR => 5
-            case yaml_WRITER_ERROR => 6
-            case yaml_EMITTER_ERROR => 7
+            case ErrorTypeT_NO_ERROR => 0
+            case ErrorTypeT_MEMORY_ERROR => 1
+            case ErrorTypeT_READER_ERROR => 2
+            case ErrorTypeT_SCANNER_ERROR => 3
+            case ErrorTypeT_PARSER_ERROR => 4
+            case ErrorTypeT_COMPOSER_ERROR => 5
+            case ErrorTypeT_WRITER_ERROR => 6
+            case ErrorTypeT_EMITTER_ERROR => 7
         }
     }
 
@@ -92,11 +93,11 @@ public enum ErrorTypeT <: Hashable {
 }
 
 /**
- * The class is yaml_error inherited from Exception & ToString
+ * The class is YamlError inherited from Exception & ToString
  * @author changeden
  * @since 0.30.4
  */
-public class yaml_error <: Exception & ToString {
+public class YamlError <: Exception & ToString {
     var err: Exception
 
     /**

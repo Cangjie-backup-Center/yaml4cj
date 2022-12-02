@@ -6,6 +6,7 @@
  * @file
  * This file is about yaml event.
  */
+
 package common
 
 from std import collection.*
@@ -16,18 +17,18 @@ from std import collection.*
  * @since 0.30.4
  */
 public class EventT {
-    public var typ: EventTypeT = yaml_NO_EVENT
-    public var start_mark: MarkT = MarkT()
-    public var end_mark: MarkT = MarkT()
-    public var encoding: EncodingT = yaml_ANY_ENCODING
-    public var version_directive: ?VersionDirectiveT = None
-    public var tag_directives: ArrayList<TagDirectiveT> = ArrayList<TagDirectiveT>()
+    public var typ: EventTypeT = EventTypeT_NO_EVENT
+    public var startMark: MarkT = MarkT()
+    public var endMark: MarkT = MarkT()
+    public var encoding: EncodingT = EncodingT_ANY_ENCODING
+    public var versionDirective: ?VersionDirectiveT = None
+    public var tagDirectives: ArrayList<TagDirectiveT> = ArrayList<TagDirectiveT>()
     public var anchor: Array<UInt8> = Array<UInt8>()
     public var tag: Array<UInt8> = Array<UInt8>()
     public var value: Array<UInt8> = Array<UInt8>()
     public var implicit: Bool = false
-    public var quoted_implicit: Bool = false
-    public var style: StyleT = yaml_NULL_STYLE
+    public var quotedImplicit: Bool = false
+    public var style: StyleT = NullStyleT_NULL_STYLE
 
     /**
      * The Function is scalar_style
@@ -35,7 +36,7 @@ public class EventT {
      * @return Type of ScalarStyleT
      * @since 0.30.4
      */
-    public func scalar_style(): ScalarStyleT {
+    public func scalarStyle(): ScalarStyleT {
         ScalarStyleT.get(this.style)
     }
 
@@ -45,7 +46,7 @@ public class EventT {
      * @return Type of SequenceStyleT
      * @since 0.30.4
      */
-    public func sequence_style(): SequenceStyleT {
+    public func sequenceStyle(): SequenceStyleT {
         SequenceStyleT.get(this.style)
     }
 
@@ -55,7 +56,7 @@ public class EventT {
      * @return Type of MappingStyleT
      * @since 0.30.4
      */
-    public func mapping_style(): MappingStyleT {
+    public func mappingStyle(): MappingStyleT {
         MappingStyleT.get(this.style)
     }
 }

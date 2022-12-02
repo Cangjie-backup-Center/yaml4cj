@@ -84,11 +84,11 @@ class Decoder {
         }
 
         match (n.kind) {
-            case document_node => return document(n)
-            case alias_node => return alias(n)
-            case scalar_node => return scalar(n)
-            case mapping_node => return mapping(n)
-            case sequence_node => return sequence(n)
+            case ParserNodeType_DOCUMENT_NODE => return document(n)
+            case ParserNodeType_ALIAS_NODE => return alias(n)
+            case ParserNodeType_SCALAR_NODE => return scalar(n)
+            case ParserNodeType_MAPPING_NODE => return mapping(n)
+            case ParserNodeType_SEQUENCE_NODE => return sequence(n)
             case _ => throw Exception("internal error: unknown node kind: ${n.kind}")
         }
     }
@@ -121,13 +121,13 @@ class Decoder {
         var tag = ""
         var resolved: JsonValue = JsonNull()
         if (n.tag == "" && !n.implicit) {
-            tag = yaml_STR_TAG
+            tag = YAML_STR_TAG
             resolved = JsonString(n.value)
         } else {
             let (t, r) = resolve(n.tag, n.value)
             tag = t
             resolved = r
-            if (tag == yaml_BINARY_TAG) {
+            if (tag == YAML_BINARY_TAG) {
                 let data = fromBase64String(resolved.asString().getValue().replace("\n", ""))
                 match (data) {
                     case Some(d) =>
@@ -177,24 +177,24 @@ class Decoder {
     }
 }
 
-let alias_ratio_range_low = 400000
+let aliasRatioRangeLow = 400000
 
-let alias_ratio_range_high = 4000000
+let aliasRatioRangeHigh = 4000000
 
-let alias_ratio_range = Float64(alias_ratio_range_high - alias_ratio_range_low)
+let aliasRatioRange = Float64(aliasRatioRangeHigh - aliasRatioRangeLow)
 
 func allowedAliasRatio(decodeCount: Int64): Float64 {
-    if (decodeCount <= alias_ratio_range_low) {
+    if (decodeCount <= aliasRatioRangeLow) {
         0.99
-    } else if (decodeCount >= alias_ratio_range_high) {
+    } else if (decodeCount >= aliasRatioRangeHigh) {
         0.10
     } else {
-        0.99 - 0.89 * (Float64(decodeCount - alias_ratio_range_low) / alias_ratio_range)
+        0.99 - 0.89 * (Float64(decodeCount - aliasRatioRangeLow) / aliasRatioRange)
     }
 }
 
 func isMerge(n: Node): Bool {
-    return n.kind == scalar_node && n.value == "<<" && (n.implicit == true || n.tag == yaml_MERGE_TAG)
+    return n.kind == ParserNodeType_SCALAR_NODE && n.value == "<<" && (n.implicit == true || n.tag == YAML_MERGE_TAG)
 }
 
 func decodeKey(k: JsonValue): String {

@@ -10,10 +10,10 @@
 package common
 
 public enum BreakT <: Hashable & ToString {
-    | yaml_ANY_BREAK
-    | yaml_CR_BREAK
-    | yaml_LN_BREAK
-    | yaml_CRLN_BREAK
+    | BreakT_ANY_BREAK
+    | BreakT_CR_BREAK
+    | BreakT_LN_BREAK
+    | BreakT_CRLN_BREAK
 
     /**
      * The Function is hashCode
@@ -23,10 +23,10 @@ public enum BreakT <: Hashable & ToString {
      */
     public func hashCode(): Int64 {
         match (this) {
-            case yaml_ANY_BREAK => 0
-            case yaml_CR_BREAK => 1
-            case yaml_LN_BREAK => 2
-            case yaml_CRLN_BREAK => 3
+            case BreakT_ANY_BREAK => 0
+            case BreakT_CR_BREAK => 1
+            case BreakT_LN_BREAK => 2
+            case BreakT_CRLN_BREAK => 3
         }
     }
 
@@ -62,10 +62,10 @@ public enum BreakT <: Hashable & ToString {
      */
     public func toString(): String {
         match (this) {
-            case yaml_ANY_BREAK => "yaml_ANY_BREAK"
-            case yaml_CR_BREAK => "yaml_CR_BREAK"
-            case yaml_LN_BREAK => "yaml_LN_BREAK"
-            case yaml_CRLN_BREAK => "yaml_CRLN_BREAK"
+            case BreakT_ANY_BREAK => "BreakT_ANY_BREAK"
+            case BreakT_CR_BREAK => "BreakT_CR_BREAK"
+            case BreakT_LN_BREAK => "BreakT_LN_BREAK"
+            case BreakT_CRLN_BREAK => "BreakT_CRLN_BREAK"
         }
     }
 }

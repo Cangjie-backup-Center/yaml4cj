@@ -564,7 +564,7 @@ pre
 <td align="right" class="lineno"><pre>41</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount uncoveredLine"><pre>N</pre></td>
-<td align="left" class="src uncoveredLine"><pre>    emitter.error = yaml_WRITER_ERROR</pre></td>
+<td align="left" class="src uncoveredLine"><pre>    emitter.error = ErrorTypeT_WRITER_ERROR</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>42</pre></td>
@@ -708,7 +708,7 @@ pre
 <td align="right" class="lineno"><pre>65</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>        case yaml_CR_BREAK =&gt;</pre></td>
+<td align="left" class="src coveredLine"><pre>        case BreakT_CR_BREAK =&gt;</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>66</pre></td>
@@ -726,7 +726,7 @@ pre
 <td align="right" class="lineno"><pre>68</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>        case yaml_LN_BREAK =&gt;</pre></td>
+<td align="left" class="src coveredLine"><pre>        case BreakT_LN_BREAK =&gt;</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>69</pre></td>
@@ -744,7 +744,7 @@ pre
 <td align="right" class="lineno"><pre>71</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount uncoveredLine"><pre>N</pre></td>
-<td align="left" class="src uncoveredLine"><pre>        case yaml_CRLN_BREAK =&gt;</pre></td>
+<td align="left" class="src uncoveredLine"><pre>        case BreakT_CRLN_BREAK =&gt;</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>72</pre></td>
@@ -1272,7 +1272,7 @@ pre
 <td align="right" class="lineno"><pre>159</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>    var style: yaml_scalar_style_t = yaml_ANY_SCALAR_STYLE</pre></td>
+<td align="left" class="src coveredLine"><pre>    var style: yaml_scalar_style_t = ScalarStyleT_ANY_SCALAR_STYLE</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>160</pre></td>
@@ -1296,7 +1296,7 @@ pre
 <td align="right" class="lineno"><pre>163</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>    var error: yaml_error_type_t = yaml_NO_ERROR</pre></td>
+<td align="left" class="src coveredLine"><pre>    var error: yaml_error_type_t = ErrorTypeT_NO_ERROR</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>164</pre></td>
@@ -1368,7 +1368,7 @@ pre
 <td align="right" class="lineno"><pre>175</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>    var encoding: yaml_encoding_t = yaml_ANY_ENCODING</pre></td>
+<td align="left" class="src coveredLine"><pre>    var encoding: yaml_encoding_t = EncodingT_ANY_ENCODING</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>176</pre></td>
@@ -1404,7 +1404,7 @@ pre
 <td align="right" class="lineno"><pre>181</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>    var line_break: yaml_break_t = yaml_ANY_BREAK</pre></td>
+<td align="left" class="src coveredLine"><pre>    var line_break: yaml_break_t = BreakT_ANY_BREAK</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>182</pre></td>
@@ -1416,7 +1416,7 @@ pre
 <td align="right" class="lineno"><pre>183</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>    var state: yaml_emitter_state_t = yaml_EMIT_STREAM_START_STATE</pre></td>
+<td align="left" class="src coveredLine"><pre>    var state: yaml_emitter_state_t = EmitterStateT_EMIT_STREAM_START_STATE</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>184</pre></td>
@@ -1608,7 +1608,7 @@ pre
 <td align="right" class="lineno"><pre>215</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount uncoveredLine"><pre>N</pre></td>
-<td align="left" class="src uncoveredLine"><pre>    emitter.error = yaml_EMITTER_ERROR</pre></td>
+<td align="left" class="src uncoveredLine"><pre>    emitter.error = ErrorTypeT_EMITTER_ERROR</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>216</pre></td>
@@ -1668,19 +1668,19 @@ pre
 <td align="right" class="lineno"><pre>225</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>        case yaml_DOCUMENT_START_EVENT =&gt; 1</pre></td>
+<td align="left" class="src coveredLine"><pre>        case EventTypeT_DOCUMENT_START_EVENT =&gt; 1</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>226</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>        case yaml_SEQUENCE_START_EVENT =&gt; 2</pre></td>
+<td align="left" class="src coveredLine"><pre>        case EventTypeT_SEQUENCE_START_EVENT =&gt; 2</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>227</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>        case yaml_MAPPING_START_EVENT =&gt; 3</pre></td>
+<td align="left" class="src coveredLine"><pre>        case EventTypeT_MAPPING_START_EVENT =&gt; 3</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>228</pre></td>
@@ -1746,13 +1746,13 @@ pre
 <td align="right" class="lineno"><pre>238</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>            case yaml_STREAM_START_EVENT | yaml_DOCUMENT_START_EVENT | yaml_SEQUENCE_START_EVENT | yaml_MAPPING_START_EVENT =&gt;level++</pre></td>
+<td align="left" class="src coveredLine"><pre>            case EventTypeT_STREAM_START_EVENT | EventTypeT_DOCUMENT_START_EVENT | EventTypeT_SEQUENCE_START_EVENT | EventTypeT_MAPPING_START_EVENT =&gt;level++</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>239</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>            case yaml_STREAM_END_EVENT | yaml_DOCUMENT_END_EVENT | yaml_SEQUENCE_END_EVENT | yaml_MAPPING_END_EVENT =&gt; level--</pre></td>
+<td align="left" class="src coveredLine"><pre>            case EventTypeT_STREAM_END_EVENT | EventTypeT_DOCUMENT_END_EVENT | EventTypeT_SEQUENCE_END_EVENT | EventTypeT_MAPPING_END_EVENT =&gt; level--</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>240</pre></td>
@@ -1854,7 +1854,7 @@ pre
 <td align="right" class="lineno"><pre>256</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>        case yaml_ALIAS_EVENT =&gt;</pre></td>
+<td align="left" class="src coveredLine"><pre>        case EventTypeT_ALIAS_EVENT =&gt;</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>257</pre></td>
@@ -1878,7 +1878,7 @@ pre
 <td align="right" class="lineno"><pre>260</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>        case yaml_SCALAR_EVENT =&gt;</pre></td>
+<td align="left" class="src coveredLine"><pre>        case EventTypeT_SCALAR_EVENT =&gt;</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>261</pre></td>
@@ -1962,7 +1962,7 @@ pre
 <td align="right" class="lineno"><pre>274</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>        case yaml_SEQUENCE_START_EVENT =&gt;</pre></td>
+<td align="left" class="src coveredLine"><pre>        case EventTypeT_SEQUENCE_START_EVENT =&gt;</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>275</pre></td>
@@ -2028,7 +2028,7 @@ pre
 <td align="right" class="lineno"><pre>285</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>        case yaml_MAPPING_START_EVENT =&gt;</pre></td>
+<td align="left" class="src coveredLine"><pre>        case EventTypeT_MAPPING_START_EVENT =&gt;</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>286</pre></td>
@@ -3330,109 +3330,109 @@ pre
 <td align="right" class="lineno"><pre>502</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>        case yaml_EMIT_STREAM_START_STATE =&gt; yaml_emitter_emit_stream_start(emitter, event)</pre></td>
+<td align="left" class="src coveredLine"><pre>        case EmitterStateT_EMIT_STREAM_START_STATE =&gt; yaml_emitter_emit_stream_start(emitter, event)</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>503</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>        case yaml_EMIT_FIRST_DOCUMENT_START_STATE =&gt; yaml_emitter_emit_document_start(emitter, event, true)</pre></td>
+<td align="left" class="src coveredLine"><pre>        case EmitterStateT_EMIT_FIRST_DOCUMENT_START_STATE =&gt; yaml_emitter_emit_document_start(emitter, event, true)</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>504</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>        case yaml_EMIT_DOCUMENT_START_STATE =&gt; yaml_emitter_emit_document_start(emitter, event, false)</pre></td>
+<td align="left" class="src coveredLine"><pre>        case EmitterStateT_EMIT_DOCUMENT_START_STATE =&gt; yaml_emitter_emit_document_start(emitter, event, false)</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>505</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>        case yaml_EMIT_DOCUMENT_CONTENT_STATE =&gt; yaml_emitter_emit_document_content(emitter, event)</pre></td>
+<td align="left" class="src coveredLine"><pre>        case EmitterStateT_EMIT_DOCUMENT_CONTENT_STATE =&gt; yaml_emitter_emit_document_content(emitter, event)</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>506</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>        case yaml_EMIT_DOCUMENT_END_STATE =&gt; yaml_emitter_emit_document_end(emitter, event)</pre></td>
+<td align="left" class="src coveredLine"><pre>        case EmitterStateT_EMIT_DOCUMENT_END_STATE =&gt; yaml_emitter_emit_document_end(emitter, event)</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>507</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>        case yaml_EMIT_FLOW_SEQUENCE_FIRST_ITEM_STATE =&gt; yaml_emitter_emit_flow_sequence_item(emitter, event, true)</pre></td>
+<td align="left" class="src coveredLine"><pre>        case EmitterStateT_EMIT_FLOW_SEQUENCE_FIRST_ITEM_STATE =&gt; yaml_emitter_emit_flow_sequence_item(emitter, event, true)</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>508</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>        case yaml_EMIT_FLOW_SEQUENCE_ITEM_STATE =&gt; yaml_emitter_emit_flow_sequence_item(emitter, event, false)</pre></td>
+<td align="left" class="src coveredLine"><pre>        case EmitterStateT_EMIT_FLOW_SEQUENCE_ITEM_STATE =&gt; yaml_emitter_emit_flow_sequence_item(emitter, event, false)</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>509</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>        case yaml_EMIT_FLOW_MAPPING_FIRST_KEY_STATE =&gt; yaml_emitter_emit_flow_mapping_key(emitter, event, true)</pre></td>
+<td align="left" class="src coveredLine"><pre>        case EmitterStateT_EMIT_FLOW_MAPPING_FIRST_KEY_STATE =&gt; yaml_emitter_emit_flow_mapping_key(emitter, event, true)</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>510</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>        case yaml_EMIT_FLOW_MAPPING_KEY_STATE =&gt; yaml_emitter_emit_flow_mapping_key(emitter, event, false)</pre></td>
+<td align="left" class="src coveredLine"><pre>        case EmitterStateT_EMIT_FLOW_MAPPING_KEY_STATE =&gt; yaml_emitter_emit_flow_mapping_key(emitter, event, false)</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>511</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>        case yaml_EMIT_FLOW_MAPPING_SIMPLE_VALUE_STATE =&gt; yaml_emitter_emit_flow_mapping_value(emitter, event, true)</pre></td>
+<td align="left" class="src coveredLine"><pre>        case EmitterStateT_EMIT_FLOW_MAPPING_SIMPLE_VALUE_STATE =&gt; yaml_emitter_emit_flow_mapping_value(emitter, event, true)</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>512</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>        case yaml_EMIT_FLOW_MAPPING_VALUE_STATE =&gt; yaml_emitter_emit_flow_mapping_value(emitter, event, false)</pre></td>
+<td align="left" class="src coveredLine"><pre>        case EmitterStateT_EMIT_FLOW_MAPPING_VALUE_STATE =&gt; yaml_emitter_emit_flow_mapping_value(emitter, event, false)</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>513</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>        case yaml_EMIT_BLOCK_SEQUENCE_FIRST_ITEM_STATE =&gt; yaml_emitter_emit_block_sequence_item(emitter, event, true)</pre></td>
+<td align="left" class="src coveredLine"><pre>        case EmitterStateT_EMIT_BLOCK_SEQUENCE_FIRST_ITEM_STATE =&gt; yaml_emitter_emit_block_sequence_item(emitter, event, true)</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>514</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>        case yaml_EMIT_BLOCK_SEQUENCE_ITEM_STATE =&gt; yaml_emitter_emit_block_sequence_item(emitter, event, false)</pre></td>
+<td align="left" class="src coveredLine"><pre>        case EmitterStateT_EMIT_BLOCK_SEQUENCE_ITEM_STATE =&gt; yaml_emitter_emit_block_sequence_item(emitter, event, false)</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>515</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>        case yaml_EMIT_BLOCK_MAPPING_FIRST_KEY_STATE =&gt; yaml_emitter_emit_block_mapping_key(emitter, event, true)</pre></td>
+<td align="left" class="src coveredLine"><pre>        case EmitterStateT_EMIT_BLOCK_MAPPING_FIRST_KEY_STATE =&gt; yaml_emitter_emit_block_mapping_key(emitter, event, true)</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>516</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>        case yaml_EMIT_BLOCK_MAPPING_KEY_STATE =&gt; yaml_emitter_emit_block_mapping_key(emitter, event, false)</pre></td>
+<td align="left" class="src coveredLine"><pre>        case EmitterStateT_EMIT_BLOCK_MAPPING_KEY_STATE =&gt; yaml_emitter_emit_block_mapping_key(emitter, event, false)</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>517</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>        case yaml_EMIT_BLOCK_MAPPING_SIMPLE_VALUE_STATE =&gt; yaml_emitter_emit_block_mapping_value(emitter, event, true)</pre></td>
+<td align="left" class="src coveredLine"><pre>        case EmitterStateT_EMIT_BLOCK_MAPPING_SIMPLE_VALUE_STATE =&gt; yaml_emitter_emit_block_mapping_value(emitter, event, true)</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>518</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount uncoveredLine"><pre>N</pre></td>
-<td align="left" class="src uncoveredLine"><pre>        case yaml_EMIT_BLOCK_MAPPING_VALUE_STATE =&gt; yaml_emitter_emit_block_mapping_value(emitter, event, false)</pre></td>
+<td align="left" class="src uncoveredLine"><pre>        case EmitterStateT_EMIT_BLOCK_MAPPING_VALUE_STATE =&gt; yaml_emitter_emit_block_mapping_value(emitter, event, false)</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>519</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount uncoveredLine"><pre>N</pre></td>
-<td align="left" class="src uncoveredLine"><pre>        case yaml_EMIT_END_STATE =&gt; (event, yaml_emitter_set_emitter_error(emitter, "expected nothing after STREAM-END"))</pre></td>
+<td align="left" class="src uncoveredLine"><pre>        case EmitterStateT_EMIT_END_STATE =&gt; (event, yaml_emitter_set_emitter_error(emitter, "expected nothing after STREAM-END"))</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>520</pre></td>
@@ -3462,7 +3462,7 @@ pre
 <td align="right" class="lineno"><pre>524</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>    if (event.typ != yaml_STREAM_START_EVENT) {</pre></td>
+<td align="left" class="src coveredLine"><pre>    if (event.typ != EventTypeT_STREAM_START_EVENT) {</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>525</pre></td>
@@ -3480,7 +3480,7 @@ pre
 <td align="right" class="lineno"><pre>527</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>    if (emitter.encoding == yaml_ANY_ENCODING) {</pre></td>
+<td align="left" class="src coveredLine"><pre>    if (emitter.encoding == EncodingT_ANY_ENCODING) {</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>528</pre></td>
@@ -3492,13 +3492,13 @@ pre
 <td align="right" class="lineno"><pre>529</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>        if (emitter.encoding == yaml_ANY_ENCODING) {</pre></td>
+<td align="left" class="src coveredLine"><pre>        if (emitter.encoding == EncodingT_ANY_ENCODING) {</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>530</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount uncoveredLine"><pre>N</pre></td>
-<td align="left" class="src uncoveredLine"><pre>            emitter.encoding = yaml_UTF8_ENCODING</pre></td>
+<td align="left" class="src uncoveredLine"><pre>            emitter.encoding = EncodingT_UTF8_ENCODING</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>531</pre></td>
@@ -3570,13 +3570,13 @@ pre
 <td align="right" class="lineno"><pre>542</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>    if (emitter.line_break == yaml_ANY_BREAK) {</pre></td>
+<td align="left" class="src coveredLine"><pre>    if (emitter.line_break == BreakT_ANY_BREAK) {</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>543</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>        emitter.line_break = yaml_LN_BREAK</pre></td>
+<td align="left" class="src coveredLine"><pre>        emitter.line_break = BreakT_LN_BREAK</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>544</pre></td>
@@ -3630,7 +3630,7 @@ pre
 <td align="right" class="lineno"><pre>552</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>    if (emitter.encoding != yaml_UTF8_ENCODING) {</pre></td>
+<td align="left" class="src coveredLine"><pre>    if (emitter.encoding != EncodingT_UTF8_ENCODING) {</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>553</pre></td>
@@ -3660,7 +3660,7 @@ pre
 <td align="right" class="lineno"><pre>557</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>    emitter.state = yaml_EMIT_FIRST_DOCUMENT_START_STATE</pre></td>
+<td align="left" class="src coveredLine"><pre>    emitter.state = EmitterStateT_EMIT_FIRST_DOCUMENT_START_STATE</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>558</pre></td>
@@ -3690,7 +3690,7 @@ pre
 <td align="right" class="lineno"><pre>562</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>    if (event.typ == yaml_DOCUMENT_START_EVENT) {</pre></td>
+<td align="left" class="src coveredLine"><pre>    if (event.typ == EventTypeT_DOCUMENT_START_EVENT) {</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>563</pre></td>
@@ -4206,7 +4206,7 @@ pre
 <td align="right" class="lineno"><pre>648</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>        emitter.state = yaml_EMIT_DOCUMENT_CONTENT_STATE</pre></td>
+<td align="left" class="src coveredLine"><pre>        emitter.state = EmitterStateT_EMIT_DOCUMENT_CONTENT_STATE</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>649</pre></td>
@@ -4230,7 +4230,7 @@ pre
 <td align="right" class="lineno"><pre>652</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>    if (event.typ == yaml_STREAM_END_EVENT) {</pre></td>
+<td align="left" class="src coveredLine"><pre>    if (event.typ == EventTypeT_STREAM_END_EVENT) {</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>653</pre></td>
@@ -4302,7 +4302,7 @@ pre
 <td align="right" class="lineno"><pre>664</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>        emitter.state = yaml_EMIT_END_STATE</pre></td>
+<td align="left" class="src coveredLine"><pre>        emitter.state = EmitterStateT_EMIT_END_STATE</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>665</pre></td>
@@ -5568,25 +5568,25 @@ pre
 <td align="right" class="lineno"><pre>875</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>        case yaml_ALIAS_EVENT =&gt; yaml_emitter_emit_alias(emitter, event)</pre></td>
+<td align="left" class="src coveredLine"><pre>        case EventTypeT_ALIAS_EVENT =&gt; yaml_emitter_emit_alias(emitter, event)</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>876</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>        case yaml_SCALAR_EVENT =&gt; yaml_emitter_emit_scalar(emitter, event)</pre></td>
+<td align="left" class="src coveredLine"><pre>        case EventTypeT_SCALAR_EVENT =&gt; yaml_emitter_emit_scalar(emitter, event)</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>877</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>        case yaml_SEQUENCE_START_EVENT =&gt; yaml_emitter_emit_sequence_start(emitter, event)</pre></td>
+<td align="left" class="src coveredLine"><pre>        case EventTypeT_SEQUENCE_START_EVENT =&gt; yaml_emitter_emit_sequence_start(emitter, event)</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>878</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>        case yaml_MAPPING_START_EVENT =&gt; yaml_emitter_emit_mapping_start(emitter, event)</pre></td>
+<td align="left" class="src coveredLine"><pre>        case EventTypeT_MAPPING_START_EVENT =&gt; yaml_emitter_emit_mapping_start(emitter, event)</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>879</pre></td>
@@ -6018,13 +6018,13 @@ pre
 <td align="right" class="lineno"><pre>950</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>    if (style == yaml_ANY_SCALAR_STYLE) {</pre></td>
+<td align="left" class="src coveredLine"><pre>    if (style == ScalarStyleT_ANY_SCALAR_STYLE) {</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>951</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount uncoveredLine"><pre>N</pre></td>
-<td align="left" class="src uncoveredLine"><pre>        style = yaml_PLAIN_SCALAR_STYLE</pre></td>
+<td align="left" class="src uncoveredLine"><pre>        style = ScalarStyleT_PLAIN_SCALAR_STYLE</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>952</pre></td>
@@ -6042,7 +6042,7 @@ pre
 <td align="right" class="lineno"><pre>954</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount uncoveredLine"><pre>N</pre></td>
-<td align="left" class="src uncoveredLine"><pre>        style = yaml_DOUBLE_QUOTED_SCALAR_STYLE</pre></td>
+<td align="left" class="src uncoveredLine"><pre>        style = ScalarStyleT_DOUBLE_QUOTED_SCALAR_STYLE</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>955</pre></td>
@@ -6060,7 +6060,7 @@ pre
 <td align="right" class="lineno"><pre>957</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount uncoveredLine"><pre>N</pre></td>
-<td align="left" class="src uncoveredLine"><pre>        style = yaml_DOUBLE_QUOTED_SCALAR_STYLE</pre></td>
+<td align="left" class="src uncoveredLine"><pre>        style = ScalarStyleT_DOUBLE_QUOTED_SCALAR_STYLE</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>958</pre></td>
@@ -6078,7 +6078,7 @@ pre
 <td align="right" class="lineno"><pre>960</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>    if (style == yaml_PLAIN_SCALAR_STYLE) {</pre></td>
+<td align="left" class="src coveredLine"><pre>    if (style == ScalarStyleT_PLAIN_SCALAR_STYLE) {</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>961</pre></td>
@@ -6096,7 +6096,7 @@ pre
 <td align="right" class="lineno"><pre>963</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>            style = yaml_SINGLE_QUOTED_SCALAR_STYLE</pre></td>
+<td align="left" class="src coveredLine"><pre>            style = ScalarStyleT_SINGLE_QUOTED_SCALAR_STYLE</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>964</pre></td>
@@ -6114,7 +6114,7 @@ pre
 <td align="right" class="lineno"><pre>966</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount uncoveredLine"><pre>N</pre></td>
-<td align="left" class="src uncoveredLine"><pre>            style = yaml_SINGLE_QUOTED_SCALAR_STYLE</pre></td>
+<td align="left" class="src uncoveredLine"><pre>            style = ScalarStyleT_SINGLE_QUOTED_SCALAR_STYLE</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>967</pre></td>
@@ -6132,7 +6132,7 @@ pre
 <td align="right" class="lineno"><pre>969</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount uncoveredLine"><pre>N</pre></td>
-<td align="left" class="src uncoveredLine"><pre>            style = yaml_SINGLE_QUOTED_SCALAR_STYLE</pre></td>
+<td align="left" class="src uncoveredLine"><pre>            style = ScalarStyleT_SINGLE_QUOTED_SCALAR_STYLE</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>970</pre></td>
@@ -6150,7 +6150,7 @@ pre
 <td align="right" class="lineno"><pre>972</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>    if (style == yaml_SINGLE_QUOTED_SCALAR_STYLE) {</pre></td>
+<td align="left" class="src coveredLine"><pre>    if (style == ScalarStyleT_SINGLE_QUOTED_SCALAR_STYLE) {</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>973</pre></td>
@@ -6162,7 +6162,7 @@ pre
 <td align="right" class="lineno"><pre>974</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>            style = yaml_DOUBLE_QUOTED_SCALAR_STYLE</pre></td>
+<td align="left" class="src coveredLine"><pre>            style = ScalarStyleT_DOUBLE_QUOTED_SCALAR_STYLE</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>975</pre></td>
@@ -6180,7 +6180,7 @@ pre
 <td align="right" class="lineno"><pre>977</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>    if (style == yaml_LITERAL_SCALAR_STYLE || style == yaml_FOLDED_SCALAR_STYLE) {</pre></td>
+<td align="left" class="src coveredLine"><pre>    if (style == ScalarStyleT_LITERAL_SCALAR_STYLE || style == ScalarStyleT_FOLDED_SCALAR_STYLE) {</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>978</pre></td>
@@ -6192,7 +6192,7 @@ pre
 <td align="right" class="lineno"><pre>979</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>            style = yaml_DOUBLE_QUOTED_SCALAR_STYLE</pre></td>
+<td align="left" class="src coveredLine"><pre>            style = ScalarStyleT_DOUBLE_QUOTED_SCALAR_STYLE</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>980</pre></td>
@@ -6216,7 +6216,7 @@ pre
 <td align="right" class="lineno"><pre>983</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>    if (no_tag &amp;&amp; !event.quoted_implicit &amp;&amp; style != yaml_PLAIN_SCALAR_STYLE) {</pre></td>
+<td align="left" class="src coveredLine"><pre>    if (no_tag &amp;&amp; !event.quoted_implicit &amp;&amp; style != ScalarStyleT_PLAIN_SCALAR_STYLE) {</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>984</pre></td>
@@ -6432,7 +6432,7 @@ pre
 <td align="right" class="lineno"><pre>1019</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>        case yaml_PLAIN_SCALAR_STYLE =&gt;</pre></td>
+<td align="left" class="src coveredLine"><pre>        case ScalarStyleT_PLAIN_SCALAR_STYLE =&gt;</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>1020</pre></td>
@@ -6474,7 +6474,7 @@ pre
 <td align="right" class="lineno"><pre>1026</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>        case yaml_SINGLE_QUOTED_SCALAR_STYLE =&gt;</pre></td>
+<td align="left" class="src coveredLine"><pre>        case ScalarStyleT_SINGLE_QUOTED_SCALAR_STYLE =&gt;</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>1027</pre></td>
@@ -6516,7 +6516,7 @@ pre
 <td align="right" class="lineno"><pre>1033</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>        case yaml_DOUBLE_QUOTED_SCALAR_STYLE =&gt;</pre></td>
+<td align="left" class="src coveredLine"><pre>        case ScalarStyleT_DOUBLE_QUOTED_SCALAR_STYLE =&gt;</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>1034</pre></td>
@@ -6558,7 +6558,7 @@ pre
 <td align="right" class="lineno"><pre>1040</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>        case yaml_LITERAL_SCALAR_STYLE =&gt; yaml_emitter_write_literal_scalar(emitter, emitter.scalar_data.value)</pre></td>
+<td align="left" class="src coveredLine"><pre>        case ScalarStyleT_LITERAL_SCALAR_STYLE =&gt; yaml_emitter_write_literal_scalar(emitter, emitter.scalar_data.value)</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>1041</pre></td>
@@ -6570,7 +6570,7 @@ pre
 <td align="right" class="lineno"><pre>1042</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount uncoveredLine"><pre>N</pre></td>
-<td align="left" class="src uncoveredLine"><pre>        case yaml_FOLDED_SCALAR_STYLE =&gt; yaml_emitter_write_folded_scalar(emitter, emitter.scalar_data.value)</pre></td>
+<td align="left" class="src uncoveredLine"><pre>        case ScalarStyleT_FOLDED_SCALAR_STYLE =&gt; yaml_emitter_write_folded_scalar(emitter, emitter.scalar_data.value)</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>1043</pre></td>
@@ -9036,13 +9036,13 @@ pre
 <td align="right" class="lineno"><pre>1453</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>    emitter.events[emitter.events_head].typ == yaml_SEQUENCE_START_EVENT &amp;&amp;</pre></td>
+<td align="left" class="src coveredLine"><pre>    emitter.events[emitter.events_head].typ == EventTypeT_SEQUENCE_START_EVENT &amp;&amp;</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>1454</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>        emitter.events[emitter.events_head + 1].typ == yaml_SEQUENCE_END_EVENT</pre></td>
+<td align="left" class="src coveredLine"><pre>        emitter.events[emitter.events_head + 1].typ == EventTypeT_SEQUENCE_END_EVENT</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>1455</pre></td>
@@ -9102,7 +9102,7 @@ pre
 <td align="right" class="lineno"><pre>1464</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>    if (emitter.flow_level &gt; 0 || emitter.canonical || event.sequence_style() == yaml_FLOW_SEQUENCE_STYLE ||</pre></td>
+<td align="left" class="src coveredLine"><pre>    if (emitter.flow_level &gt; 0 || emitter.canonical || event.sequence_style() == SequenceStyleT_FLOW_SEQUENCE_STYLE ||</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>1465</pre></td>
@@ -9114,7 +9114,7 @@ pre
 <td align="right" class="lineno"><pre>1466</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>        emitter.state = yaml_EMIT_FLOW_SEQUENCE_FIRST_ITEM_STATE</pre></td>
+<td align="left" class="src coveredLine"><pre>        emitter.state = EmitterStateT_EMIT_FLOW_SEQUENCE_FIRST_ITEM_STATE</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>1467</pre></td>
@@ -9126,7 +9126,7 @@ pre
 <td align="right" class="lineno"><pre>1468</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>        emitter.state = yaml_EMIT_BLOCK_SEQUENCE_FIRST_ITEM_STATE</pre></td>
+<td align="left" class="src coveredLine"><pre>        emitter.state = EmitterStateT_EMIT_BLOCK_SEQUENCE_FIRST_ITEM_STATE</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>1469</pre></td>
@@ -9180,13 +9180,13 @@ pre
 <td align="right" class="lineno"><pre>1477</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>    emitter.events[emitter.events_head].typ == yaml_MAPPING_START_EVENT &amp;&amp; emitter.events[emitter.events_head + 1].typ ==</pre></td>
+<td align="left" class="src coveredLine"><pre>    emitter.events[emitter.events_head].typ == EventTypeT_MAPPING_START_EVENT &amp;&amp; emitter.events[emitter.events_head + 1].typ ==</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>1478</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount "><pre></pre></td>
-<td align="left" class="src "><pre>        yaml_MAPPING_END_EVENT</pre></td>
+<td align="left" class="src "><pre>        EventTypeT_MAPPING_END_EVENT</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>1479</pre></td>
@@ -9246,7 +9246,7 @@ pre
 <td align="right" class="lineno"><pre>1488</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>    if (emitter.flow_level &gt; 0 || emitter.canonical || event.mapping_style() == yaml_FLOW_MAPPING_STYLE ||</pre></td>
+<td align="left" class="src coveredLine"><pre>    if (emitter.flow_level &gt; 0 || emitter.canonical || event.mapping_style() == MappingStyleT_FLOW_MAPPING_STYLE ||</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>1489</pre></td>
@@ -9258,7 +9258,7 @@ pre
 <td align="right" class="lineno"><pre>1490</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount uncoveredLine"><pre>N</pre></td>
-<td align="left" class="src uncoveredLine"><pre>        emitter.state = yaml_EMIT_FLOW_MAPPING_FIRST_KEY_STATE</pre></td>
+<td align="left" class="src uncoveredLine"><pre>        emitter.state = EmitterStateT_EMIT_FLOW_MAPPING_FIRST_KEY_STATE</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>1491</pre></td>
@@ -9270,7 +9270,7 @@ pre
 <td align="right" class="lineno"><pre>1492</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>        emitter.state = yaml_EMIT_BLOCK_MAPPING_FIRST_KEY_STATE</pre></td>
+<td align="left" class="src coveredLine"><pre>        emitter.state = EmitterStateT_EMIT_BLOCK_MAPPING_FIRST_KEY_STATE</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>1493</pre></td>
@@ -9306,7 +9306,7 @@ pre
 <td align="right" class="lineno"><pre>1498</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>    emitter.states.append(yaml_EMIT_DOCUMENT_END_STATE)</pre></td>
+<td align="left" class="src coveredLine"><pre>    emitter.states.append(EmitterStateT_EMIT_DOCUMENT_END_STATE)</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>1499</pre></td>
@@ -9336,7 +9336,7 @@ pre
 <td align="right" class="lineno"><pre>1503</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>    if (event.typ != yaml_DOCUMENT_END_EVENT) {</pre></td>
+<td align="left" class="src coveredLine"><pre>    if (event.typ != EventTypeT_DOCUMENT_END_EVENT) {</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>1504</pre></td>
@@ -9438,7 +9438,7 @@ pre
 <td align="right" class="lineno"><pre>1520</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>    emitter.state = yaml_EMIT_DOCUMENT_START_STATE</pre></td>
+<td align="left" class="src coveredLine"><pre>    emitter.state = EmitterStateT_EMIT_DOCUMENT_START_STATE</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>1521</pre></td>
@@ -9534,7 +9534,7 @@ pre
 <td align="right" class="lineno"><pre>1536</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>    if (event.typ == yaml_SEQUENCE_END_EVENT) {</pre></td>
+<td align="left" class="src coveredLine"><pre>    if (event.typ == EventTypeT_SEQUENCE_END_EVENT) {</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>1537</pre></td>
@@ -9726,7 +9726,7 @@ pre
 <td align="right" class="lineno"><pre>1568</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount uncoveredLine"><pre>N</pre></td>
-<td align="left" class="src uncoveredLine"><pre>    emitter.states.append(yaml_EMIT_FLOW_SEQUENCE_ITEM_STATE)</pre></td>
+<td align="left" class="src uncoveredLine"><pre>    emitter.states.append(EmitterStateT_EMIT_FLOW_SEQUENCE_ITEM_STATE)</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>1569</pre></td>
@@ -9768,13 +9768,13 @@ pre
 <td align="right" class="lineno"><pre>1575</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>        case yaml_ALIAS_EVENT =&gt; length += emitter.anchor_data.anchor.size()</pre></td>
+<td align="left" class="src coveredLine"><pre>        case EventTypeT_ALIAS_EVENT =&gt; length += emitter.anchor_data.anchor.size()</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>1576</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>        case yaml_SCALAR_EVENT =&gt;</pre></td>
+<td align="left" class="src coveredLine"><pre>        case EventTypeT_SCALAR_EVENT =&gt;</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>1577</pre></td>
@@ -9810,7 +9810,7 @@ pre
 <td align="right" class="lineno"><pre>1582</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount uncoveredLine"><pre>N</pre></td>
-<td align="left" class="src uncoveredLine"><pre>        case yaml_SEQUENCE_START_EVENT =&gt;</pre></td>
+<td align="left" class="src uncoveredLine"><pre>        case EventTypeT_SEQUENCE_START_EVENT =&gt;</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>1583</pre></td>
@@ -9846,7 +9846,7 @@ pre
 <td align="right" class="lineno"><pre>1588</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount uncoveredLine"><pre>N</pre></td>
-<td align="left" class="src uncoveredLine"><pre>        case yaml_MAPPING_START_EVENT =&gt;</pre></td>
+<td align="left" class="src uncoveredLine"><pre>        case EventTypeT_MAPPING_START_EVENT =&gt;</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>1589</pre></td>
@@ -9978,7 +9978,7 @@ pre
 <td align="right" class="lineno"><pre>1610</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount uncoveredLine"><pre>N</pre></td>
-<td align="left" class="src uncoveredLine"><pre>    if (event.typ == yaml_MAPPING_END_EVENT) {</pre></td>
+<td align="left" class="src uncoveredLine"><pre>    if (event.typ == EventTypeT_MAPPING_END_EVENT) {</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>1611</pre></td>
@@ -10170,7 +10170,7 @@ pre
 <td align="right" class="lineno"><pre>1642</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount uncoveredLine"><pre>N</pre></td>
-<td align="left" class="src uncoveredLine"><pre>        emitter.states.append(yaml_EMIT_FLOW_MAPPING_SIMPLE_VALUE_STATE)</pre></td>
+<td align="left" class="src uncoveredLine"><pre>        emitter.states.append(EmitterStateT_EMIT_FLOW_MAPPING_SIMPLE_VALUE_STATE)</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>1643</pre></td>
@@ -10206,7 +10206,7 @@ pre
 <td align="right" class="lineno"><pre>1648</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount uncoveredLine"><pre>N</pre></td>
-<td align="left" class="src uncoveredLine"><pre>    emitter.states.append(yaml_EMIT_FLOW_MAPPING_VALUE_STATE)</pre></td>
+<td align="left" class="src uncoveredLine"><pre>    emitter.states.append(EmitterStateT_EMIT_FLOW_MAPPING_VALUE_STATE)</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>1649</pre></td>
@@ -10326,7 +10326,7 @@ pre
 <td align="right" class="lineno"><pre>1668</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount uncoveredLine"><pre>N</pre></td>
-<td align="left" class="src uncoveredLine"><pre>    emitter.states.append(yaml_EMIT_FLOW_MAPPING_KEY_STATE)</pre></td>
+<td align="left" class="src uncoveredLine"><pre>    emitter.states.append(EmitterStateT_EMIT_FLOW_MAPPING_KEY_STATE)</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>1669</pre></td>
@@ -10392,7 +10392,7 @@ pre
 <td align="right" class="lineno"><pre>1679</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>    if (event.typ == yaml_SEQUENCE_END_EVENT) {</pre></td>
+<td align="left" class="src coveredLine"><pre>    if (event.typ == EventTypeT_SEQUENCE_END_EVENT) {</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>1680</pre></td>
@@ -10470,7 +10470,7 @@ pre
 <td align="right" class="lineno"><pre>1692</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>    emitter.states.append(yaml_EMIT_BLOCK_SEQUENCE_ITEM_STATE)</pre></td>
+<td align="left" class="src coveredLine"><pre>    emitter.states.append(EmitterStateT_EMIT_BLOCK_SEQUENCE_ITEM_STATE)</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>1693</pre></td>
@@ -10530,7 +10530,7 @@ pre
 <td align="right" class="lineno"><pre>1702</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>    if (event.typ == yaml_MAPPING_END_EVENT) {</pre></td>
+<td align="left" class="src coveredLine"><pre>    if (event.typ == EventTypeT_MAPPING_END_EVENT) {</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>1703</pre></td>
@@ -10596,7 +10596,7 @@ pre
 <td align="right" class="lineno"><pre>1713</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>        emitter.states.append(yaml_EMIT_BLOCK_MAPPING_SIMPLE_VALUE_STATE)</pre></td>
+<td align="left" class="src coveredLine"><pre>        emitter.states.append(EmitterStateT_EMIT_BLOCK_MAPPING_SIMPLE_VALUE_STATE)</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>1714</pre></td>
@@ -10632,7 +10632,7 @@ pre
 <td align="right" class="lineno"><pre>1719</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount uncoveredLine"><pre>N</pre></td>
-<td align="left" class="src uncoveredLine"><pre>    emitter.states.append(yaml_EMIT_BLOCK_MAPPING_VALUE_STATE)</pre></td>
+<td align="left" class="src uncoveredLine"><pre>    emitter.states.append(EmitterStateT_EMIT_BLOCK_MAPPING_VALUE_STATE)</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>1720</pre></td>
@@ -10740,7 +10740,7 @@ pre
 <td align="right" class="lineno"><pre>1737</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>    emitter.states.append(yaml_EMIT_BLOCK_MAPPING_KEY_STATE)</pre></td>
+<td align="left" class="src coveredLine"><pre>    emitter.states.append(EmitterStateT_EMIT_BLOCK_MAPPING_KEY_STATE)</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>1738</pre></td>

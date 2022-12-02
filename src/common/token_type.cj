@@ -6,31 +6,32 @@
  * @file
  * This file is about yaml token type.
  */
+
 package common
 
 public enum TokenTypeT <: Hashable & ToString {
-    yaml_NO_TOKEN |
-    yaml_STREAM_START_TOKEN |
-    yaml_STREAM_END_TOKEN |
-    VersionDirectiveTOKEN |
-    TagDirectiveTOKEN |
-    yaml_DOCUMENT_START_TOKEN |
-    yaml_DOCUMENT_END_TOKEN |
-    yaml_BLOCK_SEQUENCE_START_TOKEN |
-    yaml_BLOCK_MAPPING_START_TOKEN |
-    yaml_BLOCK_END_TOKEN |
-    yaml_FLOW_SEQUENCE_START_TOKEN |
-    yaml_FLOW_SEQUENCE_END_TOKEN |
-    yaml_FLOW_MAPPING_START_TOKEN |
-    yaml_FLOW_MAPPING_END_TOKEN |
-    yaml_BLOCK_ENTRY_TOKEN |
-    yaml_FLOW_ENTRY_TOKEN |
-    yaml_KEY_TOKEN |
-    yaml_VALUE_TOKEN |
-    yaml_ALIAS_TOKEN |
-    yaml_ANCHOR_TOKEN |
-    yaml_TAG_TOKEN |
-    yaml_SCALAR_TOKEN
+    | TokenTypeT_NO_TOKEN
+    | TokenTypeT_STREAM_START_TOKEN
+    | TokenTypeT_STREAM_END_TOKEN
+    | TokenTypeT_VERSION_DIRECTIVE_TOKEN
+    | TokenTypeT_TAG_DIRECTIVE_TOKEN
+    | TokenTypeT_DOCUMENT_START_TOKEN
+    | TokenTypeT_DOCUMENT_END_TOKEN
+    | TokenTypeT_BLOCK_SEQUENCE_START_TOKEN
+    | TokenTypeT_BLOCK_MAPPING_START_TOKEN
+    | TokenTypeT_BLOCK_END_TOKEN
+    | TokenTypeT_FLOW_SEQUENCE_START_TOKEN
+    | TokenTypeT_FLOW_SEQUENCE_END_TOKEN
+    | TokenTypeT_FLOW_MAPPING_START_TOKEN
+    | TokenTypeT_FLOW_MAPPING_END_TOKEN
+    | TokenTypeT_BLOCK_ENTRY_TOKEN
+    | TokenTypeT_FLOW_ENTRY_TOKEN
+    | TokenTypeT_KEY_TOKEN
+    | TokenTypeT_VALUE_TOKEN
+    | TokenTypeT_ALIAS_TOKEN
+    | TokenTypeT_ANCHOR_TOKEN
+    | TokenTypeT_TAG_TOKEN
+    | TokenTypeT_SCALAR_TOKEN
 
     /**
      * The Function is getValues
@@ -38,30 +39,30 @@ public enum TokenTypeT <: Hashable & ToString {
      * @return Type of Array<TokenTypeT>
      * @since 0.30.4
      */
-    static public func getValues(): Array<TokenTypeT> {
+    public static func getValues(): Array<TokenTypeT> {
         [
-            yaml_NO_TOKEN,
-            yaml_STREAM_START_TOKEN,
-            yaml_STREAM_END_TOKEN,
-            VersionDirectiveTOKEN,
-            TagDirectiveTOKEN,
-            yaml_DOCUMENT_START_TOKEN,
-            yaml_DOCUMENT_END_TOKEN,
-            yaml_BLOCK_SEQUENCE_START_TOKEN,
-            yaml_BLOCK_MAPPING_START_TOKEN,
-            yaml_BLOCK_END_TOKEN,
-            yaml_FLOW_SEQUENCE_START_TOKEN,
-            yaml_FLOW_SEQUENCE_END_TOKEN,
-            yaml_FLOW_MAPPING_START_TOKEN,
-            yaml_FLOW_MAPPING_END_TOKEN,
-            yaml_BLOCK_ENTRY_TOKEN,
-            yaml_FLOW_ENTRY_TOKEN,
-            yaml_KEY_TOKEN,
-            yaml_VALUE_TOKEN,
-            yaml_ALIAS_TOKEN,
-            yaml_ANCHOR_TOKEN,
-            yaml_TAG_TOKEN,
-            yaml_SCALAR_TOKEN
+            TokenTypeT_NO_TOKEN,
+            TokenTypeT_STREAM_START_TOKEN,
+            TokenTypeT_STREAM_END_TOKEN,
+            TokenTypeT_VERSION_DIRECTIVE_TOKEN,
+            TokenTypeT_TAG_DIRECTIVE_TOKEN,
+            TokenTypeT_DOCUMENT_START_TOKEN,
+            TokenTypeT_DOCUMENT_END_TOKEN,
+            TokenTypeT_BLOCK_SEQUENCE_START_TOKEN,
+            TokenTypeT_BLOCK_MAPPING_START_TOKEN,
+            TokenTypeT_BLOCK_END_TOKEN,
+            TokenTypeT_FLOW_SEQUENCE_START_TOKEN,
+            TokenTypeT_FLOW_SEQUENCE_END_TOKEN,
+            TokenTypeT_FLOW_MAPPING_START_TOKEN,
+            TokenTypeT_FLOW_MAPPING_END_TOKEN,
+            TokenTypeT_BLOCK_ENTRY_TOKEN,
+            TokenTypeT_FLOW_ENTRY_TOKEN,
+            TokenTypeT_KEY_TOKEN,
+            TokenTypeT_VALUE_TOKEN,
+            TokenTypeT_ALIAS_TOKEN,
+            TokenTypeT_ANCHOR_TOKEN,
+            TokenTypeT_TAG_TOKEN,
+            TokenTypeT_SCALAR_TOKEN
         ]
     }
 
@@ -73,28 +74,28 @@ public enum TokenTypeT <: Hashable & ToString {
      */
     public func getCode(): Int64 {
         match (this) {
-            case yaml_NO_TOKEN => 0
-            case yaml_STREAM_START_TOKEN => 1
-            case yaml_STREAM_END_TOKEN => 2
-            case VersionDirectiveTOKEN => 3
-            case TagDirectiveTOKEN => 4
-            case yaml_DOCUMENT_START_TOKEN => 5
-            case yaml_DOCUMENT_END_TOKEN => 6
-            case yaml_BLOCK_SEQUENCE_START_TOKEN => 7
-            case yaml_BLOCK_MAPPING_START_TOKEN => 8
-            case yaml_BLOCK_END_TOKEN => 9
-            case yaml_FLOW_SEQUENCE_START_TOKEN => 10
-            case yaml_FLOW_SEQUENCE_END_TOKEN => 11
-            case yaml_FLOW_MAPPING_START_TOKEN => 12
-            case yaml_FLOW_MAPPING_END_TOKEN => 13
-            case yaml_BLOCK_ENTRY_TOKEN => 14
-            case yaml_FLOW_ENTRY_TOKEN => 15
-            case yaml_KEY_TOKEN => 16
-            case yaml_VALUE_TOKEN => 17
-            case yaml_ALIAS_TOKEN => 18
-            case yaml_ANCHOR_TOKEN => 19
-            case yaml_TAG_TOKEN => 20
-            case yaml_SCALAR_TOKEN => 21
+            case TokenTypeT_NO_TOKEN => 0
+            case TokenTypeT_STREAM_START_TOKEN => 1
+            case TokenTypeT_STREAM_END_TOKEN => 2
+            case TokenTypeT_VERSION_DIRECTIVE_TOKEN => 3
+            case TokenTypeT_TAG_DIRECTIVE_TOKEN => 4
+            case TokenTypeT_DOCUMENT_START_TOKEN => 5
+            case TokenTypeT_DOCUMENT_END_TOKEN => 6
+            case TokenTypeT_BLOCK_SEQUENCE_START_TOKEN => 7
+            case TokenTypeT_BLOCK_MAPPING_START_TOKEN => 8
+            case TokenTypeT_BLOCK_END_TOKEN => 9
+            case TokenTypeT_FLOW_SEQUENCE_START_TOKEN => 10
+            case TokenTypeT_FLOW_SEQUENCE_END_TOKEN => 11
+            case TokenTypeT_FLOW_MAPPING_START_TOKEN => 12
+            case TokenTypeT_FLOW_MAPPING_END_TOKEN => 13
+            case TokenTypeT_BLOCK_ENTRY_TOKEN => 14
+            case TokenTypeT_FLOW_ENTRY_TOKEN => 15
+            case TokenTypeT_KEY_TOKEN => 16
+            case TokenTypeT_VALUE_TOKEN => 17
+            case TokenTypeT_ALIAS_TOKEN => 18
+            case TokenTypeT_ANCHOR_TOKEN => 19
+            case TokenTypeT_TAG_TOKEN => 20
+            case TokenTypeT_SCALAR_TOKEN => 21
         }
     }
 
@@ -140,28 +141,28 @@ public enum TokenTypeT <: Hashable & ToString {
      */
     public func toString(): String {
         match (this) {
-            case yaml_NO_TOKEN => "yaml_NO_TOKEN"
-            case yaml_STREAM_START_TOKEN => "yaml_STREAM_START_TOKEN"
-            case yaml_STREAM_END_TOKEN => "yaml_STREAM_END_TOKEN"
-            case VersionDirectiveTOKEN => "VersionDirectiveTOKEN"
-            case TagDirectiveTOKEN => "TagDirectiveTOKEN"
-            case yaml_DOCUMENT_START_TOKEN => "yaml_DOCUMENT_START_TOKEN"
-            case yaml_DOCUMENT_END_TOKEN => "yaml_DOCUMENT_END_TOKEN"
-            case yaml_BLOCK_SEQUENCE_START_TOKEN => "yaml_BLOCK_SEQUENCE_START_TOKEN"
-            case yaml_BLOCK_MAPPING_START_TOKEN => "yaml_BLOCK_MAPPING_START_TOKEN"
-            case yaml_BLOCK_END_TOKEN => "yaml_BLOCK_END_TOKEN"
-            case yaml_FLOW_SEQUENCE_START_TOKEN => "yaml_FLOW_SEQUENCE_START_TOKEN"
-            case yaml_FLOW_SEQUENCE_END_TOKEN => "yaml_FLOW_SEQUENCE_END_TOKEN"
-            case yaml_FLOW_MAPPING_START_TOKEN => "yaml_FLOW_MAPPING_START_TOKEN"
-            case yaml_FLOW_MAPPING_END_TOKEN => "yaml_FLOW_MAPPING_END_TOKEN"
-            case yaml_BLOCK_ENTRY_TOKEN => "yaml_BLOCK_ENTRY_TOKEN"
-            case yaml_FLOW_ENTRY_TOKEN => "yaml_FLOW_ENTRY_TOKEN"
-            case yaml_KEY_TOKEN => "yaml_KEY_TOKEN"
-            case yaml_VALUE_TOKEN => "yaml_VALUE_TOKEN"
-            case yaml_ALIAS_TOKEN => "yaml_ALIAS_TOKEN"
-            case yaml_ANCHOR_TOKEN => "yaml_ANCHOR_TOKEN"
-            case yaml_TAG_TOKEN => "yaml_TAG_TOKEN"
-            case yaml_SCALAR_TOKEN => "yaml_SCALAR_TOKEN"
+            case TokenTypeT_NO_TOKEN => "TokenTypeT_NO_TOKEN"
+            case TokenTypeT_STREAM_START_TOKEN => "TokenTypeT_STREAM_START_TOKEN"
+            case TokenTypeT_STREAM_END_TOKEN => "TokenTypeT_STREAM_END_TOKEN"
+            case TokenTypeT_VERSION_DIRECTIVE_TOKEN => "TokenTypeT_VERSION_DIRECTIVE_TOKEN"
+            case TokenTypeT_TAG_DIRECTIVE_TOKEN => "TokenTypeT_TAG_DIRECTIVE_TOKEN"
+            case TokenTypeT_DOCUMENT_START_TOKEN => "TokenTypeT_DOCUMENT_START_TOKEN"
+            case TokenTypeT_DOCUMENT_END_TOKEN => "TokenTypeT_DOCUMENT_END_TOKEN"
+            case TokenTypeT_BLOCK_SEQUENCE_START_TOKEN => "TokenTypeT_BLOCK_SEQUENCE_START_TOKEN"
+            case TokenTypeT_BLOCK_MAPPING_START_TOKEN => "TokenTypeT_BLOCK_MAPPING_START_TOKEN"
+            case TokenTypeT_BLOCK_END_TOKEN => "TokenTypeT_BLOCK_END_TOKEN"
+            case TokenTypeT_FLOW_SEQUENCE_START_TOKEN => "TokenTypeT_FLOW_SEQUENCE_START_TOKEN"
+            case TokenTypeT_FLOW_SEQUENCE_END_TOKEN => "TokenTypeT_FLOW_SEQUENCE_END_TOKEN"
+            case TokenTypeT_FLOW_MAPPING_START_TOKEN => "TokenTypeT_FLOW_MAPPING_START_TOKEN"
+            case TokenTypeT_FLOW_MAPPING_END_TOKEN => "TokenTypeT_FLOW_MAPPING_END_TOKEN"
+            case TokenTypeT_BLOCK_ENTRY_TOKEN => "TokenTypeT_BLOCK_ENTRY_TOKEN"
+            case TokenTypeT_FLOW_ENTRY_TOKEN => "TokenTypeT_FLOW_ENTRY_TOKEN"
+            case TokenTypeT_KEY_TOKEN => "TokenTypeT_KEY_TOKEN"
+            case TokenTypeT_VALUE_TOKEN => "TokenTypeT_VALUE_TOKEN"
+            case TokenTypeT_ALIAS_TOKEN => "TokenTypeT_ALIAS_TOKEN"
+            case TokenTypeT_ANCHOR_TOKEN => "TokenTypeT_ANCHOR_TOKEN"
+            case TokenTypeT_TAG_TOKEN => "TokenTypeT_TAG_TOKEN"
+            case TokenTypeT_SCALAR_TOKEN => "TokenTypeT_SCALAR_TOKEN"
         }
     }
 }

@@ -9,7 +9,7 @@ main() {
     var s: String = """
         { index=0, line=0, column=0 }
         """
-    var str: String = "possible=false required=false token_number=0 mark=${s}"
+    var str: String = "possible=false required=false tokenNumber=0 mark=${s}"
     if(
        res.toString() != str
     ) {

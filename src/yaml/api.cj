@@ -6,19 +6,20 @@
  * @file
  * This file is about yaml api.
  */
+
 package yaml
 
 import common.*
 
-func yaml_insert_token(parser: ParserT, pos: Int64, token: TokenT) {
-    if (parser.tokens_head > 0 && parser.tokens.size == parser.tokens.capacity()) {
-        if (parser.tokens_head != parser.tokens.size) {
-            copy(parser.tokens, parser.tokens, srcStart: parser.tokens_head)
+func insertToken(parser: ParserT, pos: Int64, token: TokenT) {
+    if (parser.tokensHead > 0 && parser.tokens.size == parser.tokens.capacity()) {
+        if (parser.tokensHead != parser.tokens.size) {
+            copy(parser.tokens, parser.tokens, srcStart: parser.tokensHead)
         }
-        let b = parser.tokens[0..(parser.tokens.size - parser.tokens_head)]
+        let b = parser.tokens[0..(parser.tokens.size - parser.tokensHead)]
         parser.tokens = ArrayList<TokenT>(parser.tokens.capacity())
         parser.tokens.appendAll(b)
-        parser.tokens_head = 0
+        parser.tokensHead = 0
     }
     parser.tokens.append(token)
     if (pos < 0) {
@@ -26,34 +27,34 @@ func yaml_insert_token(parser: ParserT, pos: Int64, token: TokenT) {
     }
     copy(
         parser.tokens,
-        parser.tokens[(parser.tokens_head + pos)..parser.tokens.size],
-        dstStart: parser.tokens_head + pos + 1
+        parser.tokens[(parser.tokensHead + pos)..parser.tokens.size],
+        dstStart: parser.tokensHead + pos + 1
     )
-    parser.tokens[parser.tokens_head + pos] = token
+    parser.tokens[parser.tokensHead + pos] = token
 }
 
-func yaml_scalar_event_initialize(
+func scalarEventInitialize(
     anchor: Array<UInt8>,
     tag: Array<UInt8>,
     value: Array<UInt8>,
     plain_implicit: Bool,
-    quoted_implicit: Bool,
+    quotedImplicit: Bool,
     style: ScalarStyleT
-): (EventT,Bool) {
+): (EventT, Bool) {
     let event = EventT()
 
-    event.typ = yaml_SCALAR_EVENT
+    event.typ = EventTypeT_SCALAR_EVENT
     event.anchor = anchor
     event.tag = tag
     event.value = value
     event.implicit = plain_implicit
-    event.quoted_implicit = quoted_implicit
+    event.quotedImplicit = quotedImplicit
     event.style = style
 
     (event, true)
 }
 
-func yaml_mapping_start_event_initialize(
+func mappingStartEventInitialize(
     anchor: Array<UInt8>,
     tag: Array<UInt8>,
     implicit: Bool,
@@ -61,7 +62,7 @@ func yaml_mapping_start_event_initialize(
 ): EventT {
     let event = EventT()
 
-    event.typ = yaml_MAPPING_START_EVENT
+    event.typ = EventTypeT_MAPPING_START_EVENT
     event.anchor = anchor
     event.tag = tag
     event.implicit = implicit
@@ -70,23 +71,23 @@ func yaml_mapping_start_event_initialize(
     event
 }
 
-func yaml_mapping_end_event_initialize(): EventT {
+func mappingEndEventInitialize(): EventT {
     let event = EventT()
 
-    event.typ = yaml_MAPPING_END_EVENT
+    event.typ = EventTypeT_MAPPING_END_EVENT
 
     event
 }
 
-func yaml_sequence_start_event_initialize(
+func sequenceStartEventInitialize(
     anchor: Array<UInt8>,
     tag: Array<UInt8>,
     implicit: Bool,
     style: SequenceStyleT
-): (EventT,Bool) {
+): (EventT, Bool) {
     let event = EventT()
 
-    event.typ = yaml_SEQUENCE_START_EVENT
+    event.typ = EventTypeT_SEQUENCE_START_EVENT
     event.anchor = anchor
     event.tag = tag
     event.implicit = implicit
@@ -95,14 +96,14 @@ func yaml_sequence_start_event_initialize(
     (event, true)
 }
 
-func yaml_sequence_end_event_initialize(): (EventT,Bool) {
+func sequenceEndEventInitialize(): (EventT, Bool) {
     let event = EventT()
 
-    event.typ = yaml_SEQUENCE_END_EVENT
+    event.typ = EventTypeT_SEQUENCE_END_EVENT
 
     (event, true)
 }
 
-func yaml_parser_delete(): ParserT {
+func parserDelete(): ParserT {
     ParserT()
 }

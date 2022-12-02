@@ -6,13 +6,14 @@
  * @file
  * This file is about yaml encoding.
  */
+
 package common
 
 public enum EncodingT <: Hashable & ToString {
-    yaml_ANY_ENCODING |
-    yaml_UTF8_ENCODING |
-    yaml_UTF16LE_ENCODING |
-    yaml_UTF16BE_ENCODING
+    | EncodingT_ANY_ENCODING
+    | EncodingT_UTF8_ENCODING
+    | EncodingT_UTF16LE_ENCODING
+    | EncodingT_UTF16BE_ENCODING
 
     /**
      * The Function is hashCode
@@ -22,10 +23,10 @@ public enum EncodingT <: Hashable & ToString {
      */
     public func hashCode(): Int64 {
         match (this) {
-            case yaml_ANY_ENCODING => 0
-            case yaml_UTF8_ENCODING => 1
-            case yaml_UTF16LE_ENCODING => 2
-            case yaml_UTF16BE_ENCODING => 3
+            case EncodingT_ANY_ENCODING => 0
+            case EncodingT_UTF8_ENCODING => 1
+            case EncodingT_UTF16LE_ENCODING => 2
+            case EncodingT_UTF16BE_ENCODING => 3
         }
     }
 
@@ -61,10 +62,10 @@ public enum EncodingT <: Hashable & ToString {
      */
     public func toString(): String {
         match (this) {
-            case yaml_ANY_ENCODING => "yaml_ANY_ENCODING"
-            case yaml_UTF8_ENCODING => "yaml_UTF8_ENCODING"
-            case yaml_UTF16LE_ENCODING => "yaml_UTF16LE_ENCODING"
-            case yaml_UTF16BE_ENCODING => "yaml_UTF16BE_ENCODING"
+            case EncodingT_ANY_ENCODING => "EncodingT_ANY_ENCODING"
+            case EncodingT_UTF8_ENCODING => "EncodingT_UTF8_ENCODING"
+            case EncodingT_UTF16LE_ENCODING => "EncodingT_UTF16LE_ENCODING"
+            case EncodingT_UTF16BE_ENCODING => "EncodingT_UTF16BE_ENCODING"
         }
     }
 }

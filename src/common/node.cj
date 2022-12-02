@@ -6,6 +6,7 @@
  * @file
  * This file is about yaml node.
  */
+
 package common
 
 public type NodeItemT = Int64
@@ -16,13 +17,13 @@ public type NodeItemT = Int64
  * @since 0.30.4
  */
 public class NodeT {
-    var typ: NodeTypeT = yaml_NO_NODE
+    var typ: NodeTypeT = NodeTypeT_NO_NODE
     var tag: Array<UInt8> = Array<UInt8>()
     var scalar: NodeScalarT = NodeScalarT()
     var sequence: NodeSequenceT = NodeSequenceT()
     var mapping: NodeMappingT = NodeMappingT()
-    var start_mark: MarkT = MarkT()
-    var end_mark: MarkT = MarkT()
+    var startMark: MarkT = MarkT()
+    var endMark: MarkT = MarkT()
 }
 
 /**
@@ -33,7 +34,7 @@ public class NodeT {
 public class NodeScalarT {
     var value: Array<UInt8> = Array<UInt8>()
     var length: Int64 = 0
-    var style: ScalarStyleT = yaml_ANY_SCALAR_STYLE
+    var style: ScalarStyleT = ScalarStyleT_ANY_SCALAR_STYLE
 }
 
 /**
@@ -43,7 +44,7 @@ public class NodeScalarT {
  */
 public class NodeSequenceT {
     var items_data: Array<NodeItemT> = Array<NodeItemT>()
-    var style: SequenceStyleT = yaml_ANY_SEQUENCE_STYLE
+    var style: SequenceStyleT = SequenceStyleT_ANY_SEQUENCE_STYLE
 }
 
 /**
@@ -52,9 +53,9 @@ public class NodeSequenceT {
  * @since 0.30.4
  */
 public class NodeMappingT {
-    var pairs_data: Array<NodePairT> = Array<NodePairT>()
-    var pairs_start: NodePairT = NodePairT()
-    var pairs_end: NodePairT = NodePairT()
-    var pairs_top: NodePairT = NodePairT()
-    var style: MappingStyleT = yaml_ANY_MAPPING_STYLE
+    var pairsData: Array<NodePairT> = Array<NodePairT>()
+    var pairsStart: NodePairT = NodePairT()
+    var pairsEnd: NodePairT = NodePairT()
+    var pairsTop: NodePairT = NodePairT()
+    var style: MappingStyleT = MappingStyleT_ANY_MAPPING_STYLE
 }

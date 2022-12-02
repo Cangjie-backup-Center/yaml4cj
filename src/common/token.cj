@@ -16,8 +16,8 @@ package common
  */
 public class TokenT <: ToString {
     public var typ: TokenTypeT = TokenTypeT_NO_TOKEN
-    public var start_mark: MarkT = MarkT()
-    public var end_mark: MarkT = MarkT()
+    public var startMark: MarkT = MarkT()
+    public var endMark: MarkT = MarkT()
 
     public var encoding: EncodingT = EncodingT_ANY_ENCODING
 
@@ -42,8 +42,8 @@ public class TokenT <: ToString {
         """
         {
             typ=${typ}
-            start_mark=${start_mark}
-            end_mark=${end_mark}
+            startMark=${startMark}
+            endMark=${endMark}
             encoding=${encoding}
             value=${value}
             suffix=${suffix}

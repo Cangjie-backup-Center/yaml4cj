@@ -177,19 +177,19 @@ class Decoder {
     }
 }
 
-let alias_ratio_range_low = 400000
+let aliasRatioRangeLow = 400000
 
-let alias_ratio_range_high = 4000000
+let aliasRatioRangeHigh = 4000000
 
-let alias_ratio_range = Float64(alias_ratio_range_high - alias_ratio_range_low)
+let aliasRatioRange = Float64(aliasRatioRangeHigh - aliasRatioRangeLow)
 
 func allowedAliasRatio(decodeCount: Int64): Float64 {
-    if (decodeCount <= alias_ratio_range_low) {
+    if (decodeCount <= aliasRatioRangeLow) {
         0.99
-    } else if (decodeCount >= alias_ratio_range_high) {
+    } else if (decodeCount >= aliasRatioRangeHigh) {
         0.10
     } else {
-        0.99 - 0.89 * (Float64(decodeCount - alias_ratio_range_low) / alias_ratio_range)
+        0.99 - 0.89 * (Float64(decodeCount - aliasRatioRangeLow) / aliasRatioRange)
     }
 }
 

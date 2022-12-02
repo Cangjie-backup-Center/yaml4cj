@@ -6,17 +6,17 @@ from std import collection.*
 
 main() {
     let t = TokenT()
-    var start_mark: String =  """
+    var startMark: String =  """
         { index=0, line=0, column=0 }
         """
-    var end_mark: String =  """
+    var endMark: String =  """
         { index=0, line=0, column=0 }
         """
     var res: String = """
         {
             typ=TokenTypeT_NO_TOKEN
-            start_mark=${start_mark}
-            end_mark=${end_mark}
+            startMark=${startMark}
+            endMark=${endMark}
             encoding=EncodingT_ANY_ENCODING
             value=[]
             suffix=[]

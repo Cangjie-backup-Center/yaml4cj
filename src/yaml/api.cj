@@ -12,14 +12,14 @@ package yaml
 import common.*
 
 func insertToken(parser: ParserT, pos: Int64, token: TokenT) {
-    if (parser.tokens_head > 0 && parser.tokens.size == parser.tokens.capacity()) {
-        if (parser.tokens_head != parser.tokens.size) {
-            copy(parser.tokens, parser.tokens, srcStart: parser.tokens_head)
+    if (parser.tokensHead > 0 && parser.tokens.size == parser.tokens.capacity()) {
+        if (parser.tokensHead != parser.tokens.size) {
+            copy(parser.tokens, parser.tokens, srcStart: parser.tokensHead)
         }
-        let b = parser.tokens[0..(parser.tokens.size - parser.tokens_head)]
+        let b = parser.tokens[0..(parser.tokens.size - parser.tokensHead)]
         parser.tokens = ArrayList<TokenT>(parser.tokens.capacity())
         parser.tokens.appendAll(b)
-        parser.tokens_head = 0
+        parser.tokensHead = 0
     }
     parser.tokens.append(token)
     if (pos < 0) {
@@ -27,10 +27,10 @@ func insertToken(parser: ParserT, pos: Int64, token: TokenT) {
     }
     copy(
         parser.tokens,
-        parser.tokens[(parser.tokens_head + pos)..parser.tokens.size],
-        dstStart: parser.tokens_head + pos + 1
+        parser.tokens[(parser.tokensHead + pos)..parser.tokens.size],
+        dstStart: parser.tokensHead + pos + 1
     )
-    parser.tokens[parser.tokens_head + pos] = token
+    parser.tokens[parser.tokensHead + pos] = token
 }
 
 func scalarEventInitialize(
@@ -38,7 +38,7 @@ func scalarEventInitialize(
     tag: Array<UInt8>,
     value: Array<UInt8>,
     plain_implicit: Bool,
-    quoted_implicit: Bool,
+    quotedImplicit: Bool,
     style: ScalarStyleT
 ): (EventT, Bool) {
     let event = EventT()
@@ -48,7 +48,7 @@ func scalarEventInitialize(
     event.tag = tag
     event.value = value
     event.implicit = plain_implicit
-    event.quoted_implicit = quoted_implicit
+    event.quotedImplicit = quotedImplicit
     event.style = style
 
     (event, true)

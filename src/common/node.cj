@@ -22,8 +22,8 @@ public class NodeT {
     var scalar: NodeScalarT = NodeScalarT()
     var sequence: NodeSequenceT = NodeSequenceT()
     var mapping: NodeMappingT = NodeMappingT()
-    var start_mark: MarkT = MarkT()
-    var end_mark: MarkT = MarkT()
+    var startMark: MarkT = MarkT()
+    var endMark: MarkT = MarkT()
 }
 
 /**
@@ -53,9 +53,9 @@ public class NodeSequenceT {
  * @since 0.30.4
  */
 public class NodeMappingT {
-    var pairs_data: Array<NodePairT> = Array<NodePairT>()
-    var pairs_start: NodePairT = NodePairT()
-    var pairs_end: NodePairT = NodePairT()
-    var pairs_top: NodePairT = NodePairT()
+    var pairsData: Array<NodePairT> = Array<NodePairT>()
+    var pairsStart: NodePairT = NodePairT()
+    var pairsEnd: NodePairT = NodePairT()
+    var pairsTop: NodePairT = NodePairT()
     var style: MappingStyleT = MappingStyleT_ANY_MAPPING_STYLE
 }

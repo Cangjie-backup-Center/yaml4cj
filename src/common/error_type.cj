@@ -6,17 +6,18 @@
  * @file
  * This file is about yaml error type.
  */
+
 package common
 
 public enum ErrorTypeT <: Hashable {
-    ErrorTypeT_NO_ERROR |
-    ErrorTypeT_MEMORY_ERROR |
-    ErrorTypeT_READER_ERROR |
-    ErrorTypeT_SCANNER_ERROR |
-    ErrorTypeT_PARSER_ERROR |
-    ErrorTypeT_COMPOSER_ERROR |
-    ErrorTypeT_WRITER_ERROR |
-    ErrorTypeT_EMITTER_ERROR
+    | ErrorTypeT_NO_ERROR
+    | ErrorTypeT_MEMORY_ERROR
+    | ErrorTypeT_READER_ERROR
+    | ErrorTypeT_SCANNER_ERROR
+    | ErrorTypeT_PARSER_ERROR
+    | ErrorTypeT_COMPOSER_ERROR
+    | ErrorTypeT_WRITER_ERROR
+    | ErrorTypeT_EMITTER_ERROR
 
     /**
      * The Function is getValues
@@ -24,7 +25,7 @@ public enum ErrorTypeT <: Hashable {
      * @return Type of Array<ErrorTypeT>
      * @since 0.30.4
      */
-    static public func getValues(): Array<ErrorTypeT> {
+    public static func getValues(): Array<ErrorTypeT> {
         [
             ErrorTypeT_NO_ERROR,
             ErrorTypeT_MEMORY_ERROR,

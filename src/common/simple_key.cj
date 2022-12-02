@@ -17,7 +17,7 @@ package common
 public class SimpleKeyT <: ToString {
     public var possible: Bool = false
     public var required: Bool = false
-    public var token_number: Int64 = 0
+    public var tokenNumber: Int64 = 0
     public var mark: MarkT = MarkT()
 
     /**
@@ -27,6 +27,6 @@ public class SimpleKeyT <: ToString {
      * @since 0.30.4
      */
     public func toString(): String {
-        "possible=${possible} required=${required} token_number=${token_number} mark=${mark}"
+        "possible=${possible} required=${required} tokenNumber=${tokenNumber} mark=${mark}"
     }
 }

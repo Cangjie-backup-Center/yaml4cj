@@ -16,12 +16,12 @@ package common
  */
 public class DocumentT {
     var nodes: Array<NodeT> = Array<NodeT>()
-    var version_directive: VersionDirectiveT = VersionDirectiveT()
-    var tag_directives_data: Array<TagDirectiveT> = Array<TagDirectiveT>()
-    var tag_directives_start: Int64 = 0
-    var tag_directives_end: Int64 = 0
-    var start_implicit: Int64 = 0
-    var end_implicit: Int64 = 0
-    var start_mark: MarkT = MarkT()
-    var end_mark: MarkT = MarkT()
+    var versionDirective: VersionDirectiveT = VersionDirectiveT()
+    var tagDirectivesData: Array<TagDirectiveT> = Array<TagDirectiveT>()
+    var tagDirectivesStart: Int64 = 0
+    var tagDirectivesEnd: Int64 = 0
+    var startImplicit: Int64 = 0
+    var endImplicit: Int64 = 0
+    var startMark: MarkT = MarkT()
+    var endMark: MarkT = MarkT()
 }

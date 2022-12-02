@@ -50,22 +50,21 @@ class Encoder {
 
     func emitterInitialize() {
         this.emitter = EmitterT()
-        this.emitter.buffer = ArrayList<UInt8>(output_buffer_size, {n => 0})
-        this.emitter.raw_buffer = ArrayList<UInt8>(output_raw_buffer_size)
-        this.emitter.states = ArrayList<EmitterStateT>(initial_stack_size)
-        this.emitter.events = ArrayList<EventT>(initial_queue_size)
+        this.emitter.buffer = ArrayList<UInt8>(outputBufferSize, {n => 0})
+        this.emitter.rawBuffer = ArrayList<UInt8>(outputRawBufferSize)
+        this.emitter.states = ArrayList<EmitterStateT>(initialStackSize)
+        this.emitter.events = ArrayList<EventT>(initialQueueSize)
         if (disableLineWrapping) {
-            this.emitter.best_width = -1
+            this.emitter.bestWidth = -1
         }
     }
 
     func emitterSetOutputString() {
-        match (emitter.write_handler) {
-            case None => ()
-            case _ => throw Exception("must set the output target only once")
+        if (let Some(e) = emitter.writeHandler) {
+            throw Exception("must set the output target only once")
         }
-        emitter.write_handler = stringWriteHandler
-        emitter.output_buffer = this.out
+        emitter.writeHandler = stringWriteHandler
+        emitter.outputBuffer = this.out
     }
 
     func initiator() {
@@ -78,7 +77,7 @@ class Encoder {
     }
 
     func finish() {
-        this.emitter.open_ended = false
+        this.emitter.openEnded = false
         this.event = streamEndEventinitialize()
         emit()
     }
@@ -251,7 +250,7 @@ class Encoder {
 }
 
 func stringWriteHandler(emitter: EmitterT, buffer: ArrayList<UInt8>) {
-    emitter.output_buffer.appendAll(buffer)
+    emitter.outputBuffer.appendAll(buffer)
 }
 
 func emitterDelete(): EmitterT {
@@ -274,8 +273,8 @@ func streamEndEventinitialize(): EventT {
 func documentStartEventinitialize(implicit: Bool): EventT {
     let e = EventT()
     e.typ = EventTypeT_DOCUMENT_START_EVENT
-    e.version_directive = None
-    e.tag_directives.clear()
+    e.versionDirective = None
+    e.tagDirectives.clear()
     e.implicit = implicit
     e
 }
@@ -290,7 +289,7 @@ func documentEndEventinitialize(implicit: Bool): EventT {
 func emitterEmit(emitter: EmitterT, event: EventT, encoder: Encoder): Bool {
     emitter.events.append(event)
     while (!emitterNeedMoreEvents(emitter)) {
-        let e = emitter.events[emitter.events_head]
+        let e = emitter.events[emitter.eventsHead]
         if (!emitterAnalyzeEvent(emitter, e)) {
             return false
         }
@@ -300,7 +299,7 @@ func emitterEmit(emitter: EmitterT, event: EventT, encoder: Encoder): Bool {
             return false
         }
         encoder.event = eventDelete()
-        emitter.events_head++
+        emitter.eventsHead++
     }
     true
 }

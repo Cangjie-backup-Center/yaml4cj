@@ -11,17 +11,17 @@ package common
 
 from std import collection.*
 
-public let input_raw_buffer_size = 512
+public let inputRawBufferSize = 512
 
-public let input_buffer_size = input_raw_buffer_size * 3
+public let inputBufferSize = inputRawBufferSize * 3
 
-public let output_buffer_size = 128
+public let outputBufferSize = 128
 
-public let output_raw_buffer_size = (output_buffer_size * 2 + 2)
+public let outputRawBufferSize = (outputBufferSize * 2 + 2)
 
-public let initial_stack_size = 16
-public let initial_queue_size = 16
-public let initial_string_size = 16
+public let initialStackSize = 16
+public let initialQueueSize = 16
+public let initialStringSize = 16
 
 /**
  * The Function is isAlpha

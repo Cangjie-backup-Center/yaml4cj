@@ -6,13 +6,14 @@
  * @file
  * This file is about yaml encoding.
  */
+
 package common
 
 public enum EncodingT <: Hashable & ToString {
-    EncodingT_ANY_ENCODING |
-    EncodingT_UTF8_ENCODING |
-    EncodingT_UTF16LE_ENCODING |
-    EncodingT_UTF16BE_ENCODING
+    | EncodingT_ANY_ENCODING
+    | EncodingT_UTF8_ENCODING
+    | EncodingT_UTF16LE_ENCODING
+    | EncodingT_UTF16BE_ENCODING
 
     /**
      * The Function is hashCode

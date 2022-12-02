@@ -18,16 +18,16 @@ from std import collection.*
  */
 public class EventT {
     public var typ: EventTypeT = EventTypeT_NO_EVENT
-    public var start_mark: MarkT = MarkT()
-    public var end_mark: MarkT = MarkT()
+    public var startMark: MarkT = MarkT()
+    public var endMark: MarkT = MarkT()
     public var encoding: EncodingT = EncodingT_ANY_ENCODING
-    public var version_directive: ?VersionDirectiveT = None
-    public var tag_directives: ArrayList<TagDirectiveT> = ArrayList<TagDirectiveT>()
+    public var versionDirective: ?VersionDirectiveT = None
+    public var tagDirectives: ArrayList<TagDirectiveT> = ArrayList<TagDirectiveT>()
     public var anchor: Array<UInt8> = Array<UInt8>()
     public var tag: Array<UInt8> = Array<UInt8>()
     public var value: Array<UInt8> = Array<UInt8>()
     public var implicit: Bool = false
-    public var quoted_implicit: Bool = false
+    public var quotedImplicit: Bool = false
     public var style: StyleT = NullStyleT_NULL_STYLE
 
     /**

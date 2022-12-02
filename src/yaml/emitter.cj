@@ -12,7 +12,7 @@ package yaml
 import common.*
 
 func flush(emitter: EmitterT): Bool {
-    if (emitter.buffer_pos + 5 >= emitter.buffer.size) {
+    if (emitter.bufferPos + 5 >= emitter.buffer.size) {
         emitterFlush(emitter)
     } else {
         true
@@ -20,21 +20,21 @@ func flush(emitter: EmitterT): Bool {
 }
 
 func emitterFlush(emitter: EmitterT): Bool {
-    match (emitter.write_handler) {
+    match (emitter.writeHandler) {
         case None => throw Exception("write handler not set")
         case _ => ()
     }
 
-    if (emitter.buffer_pos == 0) {
+    if (emitter.bufferPos == 0) {
         return true
     }
 
     try {
-        emitter.write_handler.getOrThrow()(emitter, emitter.buffer[0..emitter.buffer_pos])
+        emitter.writeHandler.getOrThrow()(emitter, emitter.buffer[0..emitter.bufferPos])
     } catch (e: Exception) {
         return emitterSetWriterError(emitter, "write error: ${e}")
     }
-    emitter.buffer_pos = 0
+    emitter.bufferPos = 0
     true
 }
 
@@ -45,11 +45,11 @@ func emitterSetWriterError(emitter: EmitterT, problem: String): Bool {
 }
 
 func put(emitter: EmitterT, value: UInt8): Bool {
-    if (emitter.buffer_pos + 5 >= emitter.buffer.size && !emitterFlush(emitter)) {
+    if (emitter.bufferPos + 5 >= emitter.buffer.size && !emitterFlush(emitter)) {
         return false
     }
-    emitter.buffer[emitter.buffer_pos] = value
-    emitter.buffer_pos++
+    emitter.buffer[emitter.bufferPos] = value
+    emitter.bufferPos++
     emitter.column++
     true
 }
@@ -59,20 +59,20 @@ func put(emitter: EmitterT, value: Char): Bool {
 }
 
 func putBreak(emitter: EmitterT): Bool {
-    if (emitter.buffer_pos + 5 >= emitter.buffer.size && !emitterFlush(emitter)) {
+    if (emitter.bufferPos + 5 >= emitter.buffer.size && !emitterFlush(emitter)) {
         return false
     }
-    match (emitter.line_break) {
+    match (emitter.lineBreak) {
         case BreakT_CR_BREAK =>
-            emitter.buffer[emitter.buffer_pos] = 0x0D
-            emitter.buffer_pos += 1
+            emitter.buffer[emitter.bufferPos] = 0x0D
+            emitter.bufferPos += 1
         case BreakT_LN_BREAK =>
-            emitter.buffer[emitter.buffer_pos] = 0x0A
-            emitter.buffer_pos += 1
+            emitter.buffer[emitter.bufferPos] = 0x0A
+            emitter.bufferPos += 1
         case BreakT_CRLN_BREAK =>
-            emitter.buffer[emitter.buffer_pos + 0] = 0x0D
-            emitter.buffer[emitter.buffer_pos + 1] = 0x0A
-            emitter.buffer_pos += 2
+            emitter.buffer[emitter.bufferPos + 0] = 0x0D
+            emitter.buffer[emitter.bufferPos + 1] = 0x0A
+            emitter.bufferPos += 2
         case _ => throw Exception("unknown line break setting")
     }
     emitter.column = 0
@@ -80,17 +80,17 @@ func putBreak(emitter: EmitterT): Bool {
     return true
 }
 
-func write(emitter: EmitterT, s: Array<UInt8>, i_box: Box<Int64>): Bool {
-    let (i, ok) = write(emitter, s, i_box.value)
-    i_box.value = i
+func write(emitter: EmitterT, s: Array<UInt8>, iBox: Box<Int64>): Bool {
+    let (i, ok) = write(emitter, s, iBox.value)
+    iBox.value = i
     return ok
 }
 
 func write(emitter: EmitterT, s: Array<UInt8>, i: Int64): (Int64, Bool) {
-    if (emitter.buffer_pos + 5 >= emitter.buffer.size && !emitterFlush(emitter)) {
+    if (emitter.bufferPos + 5 >= emitter.buffer.size && !emitterFlush(emitter)) {
         return (i, false)
     }
-    let p = emitter.buffer_pos
+    let p = emitter.bufferPos
     let w = width(s[i])
     match (w) {
         case 4 =>
@@ -109,7 +109,7 @@ func write(emitter: EmitterT, s: Array<UInt8>, i: Int64): (Int64, Bool) {
         case _ => throw Exception("unknown character width")
     }
     emitter.column++
-    emitter.buffer_pos += w
+    emitter.bufferPos += w
     return (i + w, true)
 }
 
@@ -159,10 +159,10 @@ class TagDataT {
 class ScalarDataT {
     var value: Array<UInt8> = []
     var multiline: Bool = false
-    var flow_plain_allowed: Bool = false
-    var block_plain_allowed: Bool = false
-    var single_quoted_allowed: Bool = false
-    var block_allowed: Bool = false
+    var flowPlainAllowed: Bool = false
+    var blockPlainAllowed: Bool = false
+    var singleQuotedAllowed: Bool = false
+    var blockAllowed: Bool = false
     var style: ScalarStyleT = ScalarStyleT_ANY_SCALAR_STYLE
 }
 
@@ -170,50 +170,50 @@ class EmitterT {
     var error: ErrorTypeT = ErrorTypeT_NO_ERROR
     var problem: String = ""
 
-    var write_handler: ?WriteHandlerT = None
-    var output_buffer: ArrayList<UInt8> = ArrayList<UInt8>()
+    var writeHandler: ?WriteHandlerT = None
+    var outputBuffer: ArrayList<UInt8> = ArrayList<UInt8>()
 
     var buffer: ArrayList<UInt8> = ArrayList<UInt8>()
-    var buffer_pos: Int64 = 0
+    var bufferPos: Int64 = 0
 
-    var raw_buffer: ArrayList<UInt8> = ArrayList<UInt8>()
-    var raw_buffer_pos: Int64 = 0
+    var rawBuffer: ArrayList<UInt8> = ArrayList<UInt8>()
+    var rawBufferPos: Int64 = 0
 
     var encoding: EncodingT = EncodingT_ANY_ENCODING
 
     var canonical: Bool = false
-    var best_indent: Int64 = 0
-    var best_width: Int64 = 0
+    var bestIndent: Int64 = 0
+    var bestWidth: Int64 = 0
     var unicode: Bool = false
-    var line_break: BreakT = BreakT_ANY_BREAK
+    var lineBreak: BreakT = BreakT_ANY_BREAK
 
     var state: EmitterStateT = EmitterStateT_EMIT_STREAM_START_STATE
     var states: ArrayList<EmitterStateT> = ArrayList<EmitterStateT>()
 
     var events: ArrayList<EventT> = ArrayList<EventT>()
-    var events_head: Int64 = 0
+    var eventsHead: Int64 = 0
 
     var indents: ArrayList<Int64> = ArrayList<Int64>()
     var indent: Int64 = 0
 
-    let tag_directives: ArrayList<TagDirectiveT> = ArrayList<TagDirectiveT>()
+    let tagDirectives: ArrayList<TagDirectiveT> = ArrayList<TagDirectiveT>()
 
-    var flow_level: Int64 = 0
+    var flowLevel: Int64 = 0
 
-    var root_context: Bool = false
-    var sequence_context: Bool = false
-    var mapping_context: Bool = false
-    var simple_key_context: Bool = false
+    var rootContext: Bool = false
+    var sequenceContext: Bool = false
+    var mappingContext: Bool = false
+    var simpleKeyContext: Bool = false
 
     var line: Int64 = 0
     var column: Int64 = 0
     var whitespace: Bool = false
     var indention: Bool = false
-    var open_ended: Bool = false
+    var openEnded: Bool = false
 
-    var anchor_data: AnchorDataT = AnchorDataT()
-    var tag_data: TagDataT = TagDataT()
-    var scalar_data: ScalarDataT = ScalarDataT()
+    var anchorData: AnchorDataT = AnchorDataT()
+    var tagData: TagDataT = TagDataT()
+    var scalarData: ScalarDataT = ScalarDataT()
 
     var document: DocumentT = DocumentT()
 }
@@ -225,22 +225,22 @@ func emitterSetEmitterError(emitter: EmitterT, problem: String): Bool {
 }
 
 func emitterNeedMoreEvents(emitter: EmitterT): Bool {
-    if (emitter.events_head == emitter.events.size) {
+    if (emitter.eventsHead == emitter.events.size) {
         return true
     }
-    let accumulate = match (emitter.events[emitter.events_head].typ) {
+    let accumulate = match (emitter.events[emitter.eventsHead].typ) {
         case EventTypeT_DOCUMENT_START_EVENT => 1
         case EventTypeT_SEQUENCE_START_EVENT => 2
         case EventTypeT_MAPPING_START_EVENT => 3
         case _ => return false
     }
 
-    if (emitter.events.size - emitter.events_head > accumulate) {
+    if (emitter.events.size - emitter.eventsHead > accumulate) {
         return false
     }
 
     var level = 0
-    for (i in emitter.events_head..emitter.events.size) {
+    for (i in emitter.eventsHead..emitter.events.size) {
         match (emitter.events[i].typ) {
             case EventTypeT_STREAM_START_EVENT | EventTypeT_DOCUMENT_START_EVENT | EventTypeT_SEQUENCE_START_EVENT | EventTypeT_MAPPING_START_EVENT =>level++
             case EventTypeT_STREAM_END_EVENT | EventTypeT_DOCUMENT_END_EVENT | EventTypeT_SEQUENCE_END_EVENT | EventTypeT_MAPPING_END_EVENT =>level--
@@ -259,7 +259,7 @@ func emitterAnalyzeEventResolve0(emitter: EmitterT, event: EventT): ?Bool {
             return false
         }
     }
-    if (event.tag.size > 0 && (emitter.canonical || (!event.implicit && !event.quoted_implicit))) {
+    if (event.tag.size > 0 && (emitter.canonical || (!event.implicit && !event.quotedImplicit))) {
         if (!emitterAnalyzeTag(emitter, event.tag)) {
             return false
         }
@@ -299,10 +299,10 @@ func emitterAnalyzeEventResolve2(emitter: EmitterT, event: EventT): ?Bool {
 }
 
 func emitterAnalyzeEvent(emitter: EmitterT, event: EventT): Bool {
-    emitter.anchor_data.anchor = []
-    emitter.tag_data.handle = []
-    emitter.tag_data.suffix = []
-    emitter.scalar_data.value = []
+    emitter.anchorData.anchor = []
+    emitter.tagData.handle = []
+    emitter.tagData.suffix = []
+    emitter.scalarData.value = []
 
     let r = match (event.typ) {
         case EventTypeT_ALIAS_EVENT => emitterAnalyzeAnchor(emitter, event.anchor, true)
@@ -339,8 +339,8 @@ func emitterAnalyzeAnchor(emitter: EmitterT, anchor: Array<UInt8>, alias: Bool):
         }
         i += width(anchor[i])
     }
-    emitter.anchor_data.anchor = anchor
-    emitter.anchor_data.alias = alias
+    emitter.anchorData.anchor = anchor
+    emitter.anchorData.alias = alias
     true
 }
 
@@ -348,59 +348,59 @@ func emitterAnalyzeTag(emitter: EmitterT, tag: Array<UInt8>): Bool {
     if (tag.size == 0) {
         return emitterSetEmitterError(emitter, "tag value must not be empty")
     }
-    for (i in 0..emitter.tag_directives.size) {
-        let tag_directive = emitter.tag_directives[i]
-        if (startsWith(tag, tag_directive.prefix)) {
-            emitter.tag_data.handle = tag_directive.handle
-            if (tag.size > tag_directive.prefix.size) {
-                emitter.tag_data.suffix = tag[tag_directive.prefix.size..tag.size]
+    for (i in 0..emitter.tagDirectives.size) {
+        let tagDirective = emitter.tagDirectives[i]
+        if (startsWith(tag, tagDirective.prefix)) {
+            emitter.tagData.handle = tagDirective.handle
+            if (tag.size > tagDirective.prefix.size) {
+                emitter.tagData.suffix = tag[tagDirective.prefix.size..tag.size]
             } else {
-                emitter.tag_data.suffix = []
+                emitter.tagData.suffix = []
             }
             return true
         }
     }
-    emitter.tag_data.suffix = tag
+    emitter.tagData.suffix = tag
     true
 }
 
 func emitterAnalyzeScalarResolve0(
     value: Array<UInt8>,
     i: Int64,
-    followed_by_whitespace: Bool,
-    preceded_by_whitespace: Bool,
-    flow_indicators_box: Box<Bool>,
-    block_indicators_box: Box<Bool>
+    followedByWhitespace: Bool,
+    precededByWhitespace: Bool,
+    flowIndicatorsBox: Box<Bool>,
+    blockIndicatorsBox: Box<Bool>
 ) {
     if (i == 0) {
         match (Char(UInt32(value[i]))) {
             case '#' | ',' | '[' | ']' | '{' | '}' | '&' | '*' | '!' | '|' | '>' | '\'' | '"' | '%' | '@' | '`' =>
-                flow_indicators_box.value = true
-                block_indicators_box.value = true
+                flowIndicatorsBox.value = true
+                blockIndicatorsBox.value = true
             case '?' | ':' =>
-                flow_indicators_box.value = true
-                if (followed_by_whitespace) {
-                    block_indicators_box.value = true
+                flowIndicatorsBox.value = true
+                if (followedByWhitespace) {
+                    blockIndicatorsBox.value = true
                 }
             case '-' =>
-                if (followed_by_whitespace) {
-                    flow_indicators_box.value = true
-                    block_indicators_box.value = true
+                if (followedByWhitespace) {
+                    flowIndicatorsBox.value = true
+                    blockIndicatorsBox.value = true
                 }
             case _ => ()
         }
     } else {
         match (Char(UInt32(value[i]))) {
-            case ',' | '?' | '[' | ']' | '{' | '}' => flow_indicators_box.value = true
+            case ',' | '?' | '[' | ']' | '{' | '}' => flowIndicatorsBox.value = true
             case ':' =>
-                flow_indicators_box.value = true
-                if (followed_by_whitespace) {
-                    block_indicators_box.value = true
+                flowIndicatorsBox.value = true
+                if (followedByWhitespace) {
+                    blockIndicatorsBox.value = true
                 }
             case '#' =>
-                if (preceded_by_whitespace) {
-                    flow_indicators_box.value = true
-                    block_indicators_box.value = true
+                if (precededByWhitespace) {
+                    flowIndicatorsBox.value = true
+                    blockIndicatorsBox.value = true
                 }
             case _ => ()
         }
@@ -411,183 +411,183 @@ func emitterAnalyzeScalarResolve1(
     emitter: EmitterT,
     value: Array<UInt8>,
     i: Int64,
-    special_characters: Bool,
-    special_characters_box: Box<Bool>,
-    leading_space_box: Box<Bool>,
-    trailing_space_box: Box<Bool>,
-    previous_break_box: Box<Bool>,
-    break_space_box: Box<Bool>,
-    previous_space_box: Box<Bool>,
-    line_breaks_box: Box<Bool>,
-    leading_break_box: Box<Bool>,
-    trailing_break_box: Box<Bool>,
-    space_break_box: Box<Bool>
+    specialCharacters: Bool,
+    specialCharactersBox: Box<Bool>,
+    leadingSpaceBox: Box<Bool>,
+    trailingSpaceBox: Box<Bool>,
+    previousBreakBox: Box<Bool>,
+    breakSpaceBox: Box<Bool>,
+    previousSpaceBox: Box<Bool>,
+    lineBreaksBox: Box<Bool>,
+    leadingBreakBox: Box<Bool>,
+    trailingBreakBox: Box<Bool>,
+    spaceBreakBox: Box<Bool>
 ) {
     if (!isPrintable(value, i) || !isAscii(value, i) && !emitter.unicode) {
-        special_characters_box.value = true
+        specialCharactersBox.value = true
     }
 
     if (isSpace(value, i)) {
         if (i == 0) {
-            leading_space_box.value = true
+            leadingSpaceBox.value = true
         }
         if (i + width(value[i]) == value.size) {
-            trailing_space_box.value = true
+            trailingSpaceBox.value = true
         }
-        if (previous_break_box.value) {
-            break_space_box.value = true
+        if (previousBreakBox.value) {
+            breakSpaceBox.value = true
         }
-        previous_space_box.value = true
-        previous_break_box.value = false
+        previousSpaceBox.value = true
+        previousBreakBox.value = false
     } else if (isBreak(value, i)) {
-        line_breaks_box.value = true
+        lineBreaksBox.value = true
         if (i == 0) {
-            leading_break_box.value = true
+            leadingBreakBox.value = true
         }
         if (i + width(value[i]) == value.size) {
-            trailing_break_box.value = true
+            trailingBreakBox.value = true
         }
-        if (previous_space_box.value) {
-            space_break_box.value = true
+        if (previousSpaceBox.value) {
+            spaceBreakBox.value = true
         }
-        previous_space_box.value = false
-        previous_break_box.value = true
+        previousSpaceBox.value = false
+        previousBreakBox.value = true
     } else {
-        previous_space_box.value = false
-        previous_break_box.value = false
+        previousSpaceBox.value = false
+        previousBreakBox.value = false
     }
 }
 
 func emitterAnalyzeScalar(emitter: EmitterT, value: Array<UInt8>): Bool {
-    var block_indicators = false
-    var flow_indicators = false
-    var line_breaks = false
-    var special_characters = false
+    var blockIndicators = false
+    var flowIndicators = false
+    var lineBreaks = false
+    var specialCharacters = false
 
-    var leading_space = false
-    var leading_break = false
-    var trailing_space = false
-    var trailing_break = false
-    var break_space = false
-    var space_break = false
+    var leadingSpace = false
+    var leadingBreak = false
+    var trailingSpace = false
+    var trailingBreak = false
+    var breakSpace = false
+    var spaceBreak = false
 
-    var preceded_by_whitespace = false
-    var followed_by_whitespace = false
-    var previous_space = false
-    var previous_break = false
+    var precededByWhitespace = false
+    var followedByWhitespace = false
+    var previousSpace = false
+    var previousBreak = false
 
-    emitter.scalar_data.value = value
+    emitter.scalarData.value = value
 
     if (value.size == 0) {
-        emitter.scalar_data.multiline = false
-        emitter.scalar_data.flow_plain_allowed = false
-        emitter.scalar_data.block_plain_allowed = true
-        emitter.scalar_data.single_quoted_allowed = true
-        emitter.scalar_data.block_allowed = false
+        emitter.scalarData.multiline = false
+        emitter.scalarData.flowPlainAllowed = false
+        emitter.scalarData.blockPlainAllowed = true
+        emitter.scalarData.singleQuotedAllowed = true
+        emitter.scalarData.blockAllowed = false
         return true
     }
 
     if (value.size >= 3 && ((value[0] == 0x2D && value[1] == 0x2D && value[2] == 0x2D) || (value[0] == 0x2E &&
         value[1] == 0x2E && value[2] == 0x2E))) {
-        block_indicators = true
-        flow_indicators = true
+        blockIndicators = true
+        flowIndicators = true
     }
 
-    preceded_by_whitespace = true
+    precededByWhitespace = true
     var i = 0
     var w = 0
-    let flow_indicators_box = Box<Bool>(flow_indicators)
-    let block_indicators_box = Box<Bool>(block_indicators)
-    let special_characters_box = Box<Bool>(special_characters)
-    let leading_space_box = Box<Bool>(leading_space)
-    let trailing_space_box = Box<Bool>(trailing_space)
-    let previous_break_box = Box<Bool>(previous_break)
-    let previous_space_box = Box<Bool>(previous_space)
-    let break_space_box = Box<Bool>(break_space)
-    let line_breaks_box = Box<Bool>(line_breaks)
-    let leading_break_box = Box<Bool>(leading_break)
-    let trailing_break_box = Box<Bool>(trailing_break)
-    let space_break_box = Box<Bool>(space_break)
+    let flowIndicatorsBox = Box<Bool>(flowIndicators)
+    let blockIndicatorsBox = Box<Bool>(blockIndicators)
+    let specialCharactersBox = Box<Bool>(specialCharacters)
+    let leadingSpaceBox = Box<Bool>(leadingSpace)
+    let trailingSpaceBox = Box<Bool>(trailingSpace)
+    let previousBreakBox = Box<Bool>(previousBreak)
+    let previousSpaceBox = Box<Bool>(previousSpace)
+    let breakSpaceBox = Box<Bool>(breakSpace)
+    let lineBreaksBox = Box<Bool>(lineBreaks)
+    let leadingBreakBox = Box<Bool>(leadingBreak)
+    let trailingBreakBox = Box<Bool>(trailingBreak)
+    let spaceBreakBox = Box<Bool>(spaceBreak)
     while (i < value.size) {
         w = width(value[i])
-        followed_by_whitespace = i + w >= value.size || isBlank(value, i + w)
+        followedByWhitespace = i + w >= value.size || isBlank(value, i + w)
 
         emitterAnalyzeScalarResolve0(
             value,
             i,
-            followed_by_whitespace,
-            preceded_by_whitespace,
-            flow_indicators_box,
-            block_indicators_box
+            followedByWhitespace,
+            precededByWhitespace,
+            flowIndicatorsBox,
+            blockIndicatorsBox
         )
-        flow_indicators = flow_indicators_box.value
-        block_indicators = block_indicators_box.value
+        flowIndicators = flowIndicatorsBox.value
+        blockIndicators = blockIndicatorsBox.value
 
         emitterAnalyzeScalarResolve1(
             emitter,
             value,
             i,
-            special_characters,
-            special_characters_box,
-            leading_space_box,
-            trailing_space_box,
-            previous_break_box,
-            break_space_box,
-            previous_space_box,
-            line_breaks_box,
-            leading_break_box,
-            trailing_break_box,
-            space_break_box
+            specialCharacters,
+            specialCharactersBox,
+            leadingSpaceBox,
+            trailingSpaceBox,
+            previousBreakBox,
+            breakSpaceBox,
+            previousSpaceBox,
+            lineBreaksBox,
+            leadingBreakBox,
+            trailingBreakBox,
+            spaceBreakBox
         )
-        special_characters = special_characters_box.value
-        leading_space = leading_space_box.value
-        trailing_space = trailing_space_box.value
-        previous_break = previous_break_box.value
-        break_space = break_space_box.value
-        previous_space = previous_space_box.value
-        line_breaks = line_breaks_box.value
-        leading_break = leading_break_box.value
-        trailing_break = trailing_break_box.value
-        space_break = space_break_box.value
+        specialCharacters = specialCharactersBox.value
+        leadingSpace = leadingSpaceBox.value
+        trailingSpace = trailingSpaceBox.value
+        previousBreak = previousBreakBox.value
+        breakSpace = breakSpaceBox.value
+        previousSpace = previousSpaceBox.value
+        lineBreaks = lineBreaksBox.value
+        leadingBreak = leadingBreakBox.value
+        trailingBreak = trailingBreakBox.value
+        spaceBreak = spaceBreakBox.value
 
-        preceded_by_whitespace = isBlankz(value, i)
+        precededByWhitespace = isBlankz(value, i)
 
         i += w
     }
 
-    emitter.scalar_data.multiline = line_breaks
-    emitter.scalar_data.flow_plain_allowed = true
-    emitter.scalar_data.block_plain_allowed = true
-    emitter.scalar_data.single_quoted_allowed = true
-    emitter.scalar_data.block_allowed = true
+    emitter.scalarData.multiline = lineBreaks
+    emitter.scalarData.flowPlainAllowed = true
+    emitter.scalarData.blockPlainAllowed = true
+    emitter.scalarData.singleQuotedAllowed = true
+    emitter.scalarData.blockAllowed = true
 
-    if (leading_space || leading_break || trailing_space || trailing_break) {
-        emitter.scalar_data.flow_plain_allowed = false
-        emitter.scalar_data.block_plain_allowed = false
+    if (leadingSpace || leadingBreak || trailingSpace || trailingBreak) {
+        emitter.scalarData.flowPlainAllowed = false
+        emitter.scalarData.blockPlainAllowed = false
     }
-    if (trailing_space) {
-        emitter.scalar_data.block_allowed = false
+    if (trailingSpace) {
+        emitter.scalarData.blockAllowed = false
     }
-    if (break_space) {
-        emitter.scalar_data.flow_plain_allowed = false
-        emitter.scalar_data.block_plain_allowed = false
-        emitter.scalar_data.single_quoted_allowed = false
+    if (breakSpace) {
+        emitter.scalarData.flowPlainAllowed = false
+        emitter.scalarData.blockPlainAllowed = false
+        emitter.scalarData.singleQuotedAllowed = false
     }
-    if (space_break || special_characters) {
-        emitter.scalar_data.flow_plain_allowed = false
-        emitter.scalar_data.block_plain_allowed = false
-        emitter.scalar_data.single_quoted_allowed = false
-        emitter.scalar_data.block_allowed = false
+    if (spaceBreak || specialCharacters) {
+        emitter.scalarData.flowPlainAllowed = false
+        emitter.scalarData.blockPlainAllowed = false
+        emitter.scalarData.singleQuotedAllowed = false
+        emitter.scalarData.blockAllowed = false
     }
-    if (line_breaks) {
-        emitter.scalar_data.flow_plain_allowed = false
-        emitter.scalar_data.block_plain_allowed = false
+    if (lineBreaks) {
+        emitter.scalarData.flowPlainAllowed = false
+        emitter.scalarData.blockPlainAllowed = false
     }
-    if (flow_indicators) {
-        emitter.scalar_data.flow_plain_allowed = false
+    if (flowIndicators) {
+        emitter.scalarData.flowPlainAllowed = false
     }
-    if (block_indicators) {
-        emitter.scalar_data.block_plain_allowed = false
+    if (blockIndicators) {
+        emitter.scalarData.blockPlainAllowed = false
     }
     true
 }
@@ -626,17 +626,17 @@ func emitterEmitStreamStart(emitter: EmitterT, event: EventT): (EventT, Bool) {
             emitter.encoding = EncodingT_UTF8_ENCODING
         }
     }
-    if (emitter.best_indent < 2 || emitter.best_indent > 9) {
-        emitter.best_indent = 2
+    if (emitter.bestIndent < 2 || emitter.bestIndent > 9) {
+        emitter.bestIndent = 2
     }
-    if (emitter.best_width >= 0 && emitter.best_width <= emitter.best_indent * 2) {
-        emitter.best_width = 80
+    if (emitter.bestWidth >= 0 && emitter.bestWidth <= emitter.bestIndent * 2) {
+        emitter.bestWidth = 80
     }
-    if (emitter.best_width < 0) {
-        emitter.best_width = 1 << 31 - 1
+    if (emitter.bestWidth < 0) {
+        emitter.bestWidth = 1 << 31 - 1
     }
-    if (emitter.line_break == BreakT_ANY_BREAK) {
-        emitter.line_break = BreakT_LN_BREAK
+    if (emitter.lineBreak == BreakT_ANY_BREAK) {
+        emitter.lineBreak = BreakT_LN_BREAK
     }
 
     emitter.indent = -1
@@ -655,16 +655,16 @@ func emitterEmitStreamStart(emitter: EmitterT, event: EventT): (EventT, Bool) {
 }
 
 func emitterEmitDocumentStartResolve0(emitter: EmitterT, event: EventT): (?EventT, Bool) {
-    for (tag_directive in event.tag_directives) {
-        if (!emitterAnalyzeTagDirective(emitter, tag_directive)) {
+    for (tagDirective in event.tagDirectives) {
+        if (!emitterAnalyzeTagDirective(emitter, tagDirective)) {
             return (event, false)
         }
-        if (!emitterAppendTagDirective(emitter, tag_directive, false)) {
+        if (!emitterAppendTagDirective(emitter, tagDirective, false)) {
             return (event, false)
         }
     }
-    for (tag_directive in default_tag_directives) {
-        if (!emitterAppendTagDirective(emitter, tag_directive, true)) {
+    for (tagDirective in defaultTagDirectives) {
+        if (!emitterAppendTagDirective(emitter, tagDirective, true)) {
             return (event, false)
         }
     }
@@ -672,14 +672,14 @@ func emitterEmitDocumentStartResolve0(emitter: EmitterT, event: EventT): (?Event
 }
 
 func emitterEmitDocumentStartResolve1(emitter: EmitterT, event: EventT): (?EventT, Bool) {
-    for (tag_directive in event.tag_directives) {
+    for (tagDirective in event.tagDirectives) {
         if (!emitterWriteIndicator(emitter, [0x25, 0x54, 0x41, 0x47], true, false, false)) {
             return (event, false)
         }
-        if (!emitterWriteTagHandle(emitter, tag_directive.handle)) {
+        if (!emitterWriteTagHandle(emitter, tagDirective.handle)) {
             return (event, false)
         }
-        if (!emitterWriteTagContent(emitter, tag_directive.prefix, true)) {
+        if (!emitterWriteTagContent(emitter, tagDirective.prefix, true)) {
             return (event, false)
         }
         if (!emitterWriteIndent(emitter)) {
@@ -691,7 +691,7 @@ func emitterEmitDocumentStartResolve1(emitter: EmitterT, event: EventT): (?Event
 
 func emitterEmitDocumentStart(emitter: EmitterT, event: EventT, first: Bool): (EventT, Bool) {
     if (event.typ == EventTypeT_DOCUMENT_START_EVENT) {
-        if (let Some(r) = event.version_directive) {
+        if (let Some(r) = event.versionDirective) {
             if (!emitterAnalyzeVersionDirective(emitter, r)) {
                 return (event, false)
             }
@@ -705,10 +705,10 @@ func emitterEmitDocumentStart(emitter: EmitterT, event: EventT, first: Bool): (E
             implicit = false
         }
 
-        if ((emitter.open_ended && (match (event.version_directive) {
+        if ((emitter.openEnded && (match (event.versionDirective) {
             case None => false
             case _ => true
-        } || event.tag_directives.size > 0)) && (!emitterWriteIndicator(
+        } || event.tagDirectives.size > 0)) && (!emitterWriteIndicator(
             emitter,
             [0x2E, 0x2E, 0x2E],
             true,
@@ -718,7 +718,7 @@ func emitterEmitDocumentStart(emitter: EmitterT, event: EventT, first: Bool): (E
             return (event, false)
         }
 
-        if (let Some(r) = event.version_directive) {
+        if (let Some(r) = event.versionDirective) {
             implicit = false
             if ((!emitterWriteIndicator(emitter, [0x25, 0x59, 0x41, 0x4D, 0x4C], true, false, false)) || (!emitterWriteIndicator(
                 emitter, [0x31, 0x2E, 0x31], true, false, false)) || (!emitterWriteIndent(emitter))) {
@@ -726,7 +726,7 @@ func emitterEmitDocumentStart(emitter: EmitterT, event: EventT, first: Bool): (E
             }
         }
 
-        if (event.tag_directives.size > 0) {
+        if (event.tagDirectives.size > 0) {
             implicit = false
             if (let (Some(e), ok) = emitterEmitDocumentStartResolve1(emitter, event)) {
                 return (e, ok)
@@ -748,7 +748,7 @@ func emitterEmitDocumentStart(emitter: EmitterT, event: EventT, first: Bool): (E
     }
 
     if (event.typ == EventTypeT_STREAM_END_EVENT) {
-        if ((emitter.open_ended && (!emitterWriteIndicator(emitter, [0x2E, 0x2E, 0x2E], true, false, false) ||
+        if ((emitter.openEnded && (!emitterWriteIndicator(emitter, [0x2E, 0x2E, 0x2E], true, false, false) ||
             !emitterWriteIndent(emitter))) || !emitterFlush(emitter)) {
             return (event, false)
         }
@@ -763,24 +763,24 @@ func emitterWriteBom(emitter: EmitterT): Bool {
     if (!flush(emitter)) {
         return false
     }
-    let pos = emitter.buffer_pos
+    let pos = emitter.bufferPos
     emitter.buffer[pos + 0] = 0xEF
     emitter.buffer[pos + 1] = 0xBB
     emitter.buffer[pos + 2] = 0xBF
-    emitter.buffer_pos += 3
+    emitter.bufferPos += 3
     true
 }
 
-func emitterAnalyzeVersionDirective(emitter: EmitterT, version_directive: VersionDirectiveT): Bool {
-    if (version_directive.major != 1 || version_directive.minor != 1) {
+func emitterAnalyzeVersionDirective(emitter: EmitterT, versionDirective: VersionDirectiveT): Bool {
+    if (versionDirective.major != 1 || versionDirective.minor != 1) {
         return emitterSetEmitterError(emitter, "incompatible %YAML directive")
     }
     return true
 }
 
-func emitterAnalyzeTagDirective(emitter: EmitterT, tag_directive: TagDirectiveT): Bool {
-    let handle = tag_directive.handle
-    let prefix = tag_directive.prefix
+func emitterAnalyzeTagDirective(emitter: EmitterT, tagDirective: TagDirectiveT): Bool {
+    let handle = tagDirective.handle
+    let prefix = tagDirective.prefix
     if (handle.size == 0) {
         return emitterSetEmitterError(emitter, "tag handle must not be empty")
     }
@@ -803,22 +803,22 @@ func emitterAnalyzeTagDirective(emitter: EmitterT, tag_directive: TagDirectiveT)
     return true
 }
 
-func emitterAppendTagDirective(emitter: EmitterT, value: TagDirectiveT, allow_duplicates: Bool): Bool {
+func emitterAppendTagDirective(emitter: EmitterT, value: TagDirectiveT, allowDuplicates: Bool): Bool {
     let handle_str = String.fromUtf8(value.handle)
-    for (v in emitter.tag_directives) {
+    for (v in emitter.tagDirectives) {
         if (handle_str.equals(String.fromUtf8(v.handle))) {
-            if (allow_duplicates) {
+            if (allowDuplicates) {
                 return true
             }
             return emitterSetEmitterError(emitter, "duplicate %TAG directive")
         }
     }
-    let tag_copy = TagDirectiveT()
-    tag_copy.handle = Array<UInt8>(value.handle.size, item: 0)
-    tag_copy.prefix = Array<UInt8>(value.prefix.size, item: 0)
-    copy(tag_copy.handle, value.handle)
-    copy(tag_copy.prefix, value.prefix)
-    emitter.tag_directives.append(tag_copy)
+    let tagCopy = TagDirectiveT()
+    tagCopy.handle = Array<UInt8>(value.handle.size, item: 0)
+    tagCopy.prefix = Array<UInt8>(value.prefix.size, item: 0)
+    copy(tagCopy.handle, value.handle)
+    copy(tagCopy.prefix, value.prefix)
+    emitter.tagDirectives.append(tagCopy)
     true
 }
 
@@ -826,12 +826,12 @@ func emitterIncreaseIndent(emitter: EmitterT, flow: Bool, indentless: Bool): Boo
     emitter.indents.append(emitter.indent)
     if (emitter.indent < 0) {
         if (flow) {
-            emitter.indent = emitter.best_indent
+            emitter.indent = emitter.bestIndent
         } else {
             emitter.indent = 0
         }
     } else if (!indentless) {
-        emitter.indent += emitter.best_indent
+        emitter.indent += emitter.bestIndent
     }
     true
 }
@@ -839,11 +839,11 @@ func emitterIncreaseIndent(emitter: EmitterT, flow: Bool, indentless: Bool): Boo
 func emitterWriteIndicator(
     emitter: EmitterT,
     indicator: Array<UInt8>,
-    need_whitespace: Bool,
-    is_whitespace: Bool,
-    is_indention: Bool
+    needWhitespace: Bool,
+    isWhitespace: Bool,
+    isIndention: Bool
 ): Bool {
-    if (need_whitespace && !emitter.whitespace) {
+    if (needWhitespace && !emitter.whitespace) {
         if (!put(emitter, 0x20)) {
             return false
         }
@@ -851,9 +851,9 @@ func emitterWriteIndicator(
     if (!writeAll(emitter, indicator)) {
         return false
     }
-    emitter.whitespace = is_whitespace
-    emitter.indention = (emitter.indention && is_indention)
-    emitter.open_ended = false
+    emitter.whitespace = isWhitespace
+    emitter.indention = (emitter.indention && isIndention)
+    emitter.openEnded = false
     true
 }
 
@@ -892,8 +892,8 @@ func emitterWriteTagHandle(emitter: EmitterT, value: Array<UInt8>): Bool {
     true
 }
 
-func emitterWriteTagContent(emitter: EmitterT, value: Array<UInt8>, need_whitespace: Bool): Bool {
-    if (need_whitespace && !emitter.whitespace) {
+func emitterWriteTagContent(emitter: EmitterT, value: Array<UInt8>, needWhitespace: Bool): Bool {
+    if (needWhitespace && !emitter.whitespace) {
         if (!put(emitter, 0x20)) {
             return false
         }
@@ -901,12 +901,12 @@ func emitterWriteTagContent(emitter: EmitterT, value: Array<UInt8>, need_whitesp
 
     var i = 0
     while (i < value.size) {
-        let must_write = match (Char(UInt32(value[i]))) {
+        let mustWrite = match (Char(UInt32(value[i]))) {
             case ';' | '/' | '?' | ':' | '@' | '&' | '=' | '+' | '$' | ',' | '_' | '.' | '~' | '*' | '\'' | '(' | ')' | '[' | ']' =>true
             case _ => isAlpha(value, i)
         }
 
-        if (must_write) {
+        if (mustWrite) {
             let (c, ok) = write(emitter, value, i)
             i = c
             if (!ok) {
@@ -955,12 +955,12 @@ func emitterEmitNode(
     root: Bool,
     sequence: Bool,
     mapping: Bool,
-    simple_key: Bool
+    simpleKey: Bool
 ): (EventT, Bool) {
-    emitter.root_context = root
-    emitter.sequence_context = sequence
-    emitter.mapping_context = mapping
-    emitter.simple_key_context = simple_key
+    emitter.rootContext = root
+    emitter.sequenceContext = sequence
+    emitter.mappingContext = mapping
+    emitter.simpleKeyContext = simpleKey
 
     match (event.typ) {
         case EventTypeT_ALIAS_EVENT => emitterEmitAlias(emitter, event)
@@ -985,10 +985,10 @@ func emitterEmitAlias(emitter: EmitterT, event: EventT): (EventT, Bool) {
 }
 
 func emitterProcessAnchor(emitter: EmitterT): Bool {
-    if (emitter.anchor_data.anchor.size == 0) {
+    if (emitter.anchorData.anchor.size == 0) {
         return true
     }
-    let c: Array<UInt8> = if (emitter.anchor_data.alias) {
+    let c: Array<UInt8> = if (emitter.anchorData.alias) {
         [0x2A]
     } else {
         [0x26]
@@ -996,7 +996,7 @@ func emitterProcessAnchor(emitter: EmitterT): Bool {
     if (!emitterWriteIndicator(emitter, c, true, false, false)) {
         return false
     }
-    emitterWriteAnchor(emitter, emitter.anchor_data.anchor)
+    emitterWriteAnchor(emitter, emitter.anchorData.anchor)
 }
 
 func emitterWriteAnchor(emitter: EmitterT, value: Array<UInt8>): Bool {
@@ -1033,33 +1033,33 @@ func emitterEmitScalar(emitter: EmitterT, event: EventT): (EventT, Bool) {
 
 func emitterSelectScalarStyleResolve0(
     emitter: EmitterT,
-    o_style: ScalarStyleT,
+    oStyle: ScalarStyleT,
     event: EventT,
-    no_tag: Bool
+    noTag: Bool
 ): ScalarStyleT {
-    var style = o_style
-    if (emitter.flow_level > 0 && !emitter.scalar_data.flow_plain_allowed || emitter.flow_level == 0 &&
-        !emitter.scalar_data.block_plain_allowed) {
+    var style = oStyle
+    if (emitter.flowLevel > 0 && !emitter.scalarData.flowPlainAllowed || emitter.flowLevel == 0 &&
+        !emitter.scalarData.blockPlainAllowed) {
         style = ScalarStyleT_SINGLE_QUOTED_SCALAR_STYLE
     }
-    if (emitter.scalar_data.value.size == 0 && (emitter.flow_level > 0 || emitter.simple_key_context)) {
+    if (emitter.scalarData.value.size == 0 && (emitter.flowLevel > 0 || emitter.simpleKeyContext)) {
         style = ScalarStyleT_SINGLE_QUOTED_SCALAR_STYLE
     }
-    if (no_tag && !event.implicit) {
+    if (noTag && !event.implicit) {
         style = ScalarStyleT_SINGLE_QUOTED_SCALAR_STYLE
     }
     style
 }
 
-func emitterSelectScalarStyleResolve1(emitter: EmitterT, o_style: ScalarStyleT): ScalarStyleT {
-    var style = o_style
+func emitterSelectScalarStyleResolve1(emitter: EmitterT, oStyle: ScalarStyleT): ScalarStyleT {
+    var style = oStyle
     if (style == ScalarStyleT_SINGLE_QUOTED_SCALAR_STYLE) {
-        if (!emitter.scalar_data.single_quoted_allowed) {
+        if (!emitter.scalarData.singleQuotedAllowed) {
             style = ScalarStyleT_DOUBLE_QUOTED_SCALAR_STYLE
         }
     }
     if (style == ScalarStyleT_LITERAL_SCALAR_STYLE || style == ScalarStyleT_FOLDED_SCALAR_STYLE) {
-        if (!emitter.scalar_data.block_allowed || emitter.flow_level > 0 || emitter.simple_key_context) {
+        if (!emitter.scalarData.blockAllowed || emitter.flowLevel > 0 || emitter.simpleKeyContext) {
             style = ScalarStyleT_DOUBLE_QUOTED_SCALAR_STYLE
         }
     }
@@ -1067,8 +1067,8 @@ func emitterSelectScalarStyleResolve1(emitter: EmitterT, o_style: ScalarStyleT):
 }
 
 func emitterSelectScalarStyle(emitter: EmitterT, event: EventT): Bool {
-    let no_tag = emitter.tag_data.handle.size == 0 && emitter.tag_data.suffix.size == 0
-    if (no_tag && !event.implicit && !event.quoted_implicit) {
+    let noTag = emitter.tagData.handle.size == 0 && emitter.tagData.suffix.size == 0
+    if (noTag && !event.implicit && !event.quotedImplicit) {
         return emitterSetEmitterError(emitter, "neither tag nor implicit flags are specified")
     }
 
@@ -1079,33 +1079,33 @@ func emitterSelectScalarStyle(emitter: EmitterT, event: EventT): Bool {
     if (emitter.canonical) {
         style = ScalarStyleT_DOUBLE_QUOTED_SCALAR_STYLE
     }
-    if (emitter.simple_key_context && emitter.scalar_data.multiline) {
+    if (emitter.simpleKeyContext && emitter.scalarData.multiline) {
         style = ScalarStyleT_DOUBLE_QUOTED_SCALAR_STYLE
     }
 
     if (style == ScalarStyleT_PLAIN_SCALAR_STYLE) {
-        style = emitterSelectScalarStyleResolve0(emitter, style, event, no_tag)
+        style = emitterSelectScalarStyleResolve0(emitter, style, event, noTag)
     }
 
     style = emitterSelectScalarStyleResolve1(emitter, style)
 
-    if (no_tag && !event.quoted_implicit && style != ScalarStyleT_PLAIN_SCALAR_STYLE) {
-        emitter.tag_data.handle = [0x21]
+    if (noTag && !event.quotedImplicit && style != ScalarStyleT_PLAIN_SCALAR_STYLE) {
+        emitter.tagData.handle = [0x21]
     }
-    emitter.scalar_data.style = style
+    emitter.scalarData.style = style
     return true
 }
 
 func emitterProcessTag(emitter: EmitterT): Bool {
-    if (emitter.tag_data.handle.size == 0 && emitter.tag_data.suffix.size == 0) {
+    if (emitter.tagData.handle.size == 0 && emitter.tagData.suffix.size == 0) {
         return true
     }
-    if (emitter.tag_data.handle.size > 0) {
-        if (!emitterWriteTagHandle(emitter, emitter.tag_data.handle)) {
+    if (emitter.tagData.handle.size > 0) {
+        if (!emitterWriteTagHandle(emitter, emitter.tagData.handle)) {
             return false
         }
-        if (emitter.tag_data.suffix.size > 0) {
-            if (!emitterWriteTagContent(emitter, emitter.tag_data.suffix, false)) {
+        if (emitter.tagData.suffix.size > 0) {
+            if (!emitterWriteTagContent(emitter, emitter.tagData.suffix, false)) {
                 return false
             }
         }
@@ -1113,7 +1113,7 @@ func emitterProcessTag(emitter: EmitterT): Bool {
         if (!emitterWriteIndicator(emitter, [0x21, 0x3C], true, false, false)) {
             return false
         }
-        if (!emitterWriteTagContent(emitter, emitter.tag_data.suffix, false)) {
+        if (!emitterWriteTagContent(emitter, emitter.tagData.suffix, false)) {
             return false
         }
         if (!emitterWriteIndicator(emitter, [0x3E], false, false, false)) {
@@ -1124,31 +1124,31 @@ func emitterProcessTag(emitter: EmitterT): Bool {
 }
 
 func emitterProcessScalar(emitter: EmitterT): Bool {
-    match (emitter.scalar_data.style) {
+    match (emitter.scalarData.style) {
         case ScalarStyleT_PLAIN_SCALAR_STYLE =>
             emitterWritePlainScalar(
                 emitter,
-                emitter.scalar_data.value,
-                !emitter.simple_key_context
+                emitter.scalarData.value,
+                !emitter.simpleKeyContext
             )
 
         case ScalarStyleT_SINGLE_QUOTED_SCALAR_STYLE =>
             emitterWriteSingleQuotedScalar(
                 emitter,
-                emitter.scalar_data.value,
-                !emitter.simple_key_context
+                emitter.scalarData.value,
+                !emitter.simpleKeyContext
             )
 
         case ScalarStyleT_DOUBLE_QUOTED_SCALAR_STYLE =>
             emitterWriteDoubleQuotedScalar(
                 emitter,
-                emitter.scalar_data.value,
-                !emitter.simple_key_context
+                emitter.scalarData.value,
+                !emitter.simpleKeyContext
             )
 
-        case ScalarStyleT_LITERAL_SCALAR_STYLE => emitterWriteLiteralScalar(emitter, emitter.scalar_data.value)
+        case ScalarStyleT_LITERAL_SCALAR_STYLE => emitterWriteLiteralScalar(emitter, emitter.scalarData.value)
 
-        case ScalarStyleT_FOLDED_SCALAR_STYLE => emitterWriteFoldedScalar(emitter, emitter.scalar_data.value)
+        case ScalarStyleT_FOLDED_SCALAR_STYLE => emitterWriteFoldedScalar(emitter, emitter.scalarData.value)
         case _ => throw Exception("unknown scalar style")
     }
 }
@@ -1156,100 +1156,100 @@ func emitterProcessScalar(emitter: EmitterT): Bool {
 func emitterWritePlainScalarResolve0(
     emitter: EmitterT,
     value: Array<UInt8>,
-    allow_breaks: Bool,
-    i_box: Box<Int64>,
-    spaces_box: Box<Bool>
+    allowBreaks: Bool,
+    iBox: Box<Int64>,
+    spacesBox: Box<Bool>
 ) {
-    if (allow_breaks && !spaces_box.value && emitter.column > emitter.best_width && !isSpace(value, i_box.value + 1)) {
+    if (allowBreaks && !spacesBox.value && emitter.column > emitter.bestWidth && !isSpace(value, iBox.value + 1)) {
         if (!emitterWriteIndent(emitter)) {
             return false
         }
-        i_box.value += width(value[i_box.value])
+        iBox.value += width(value[iBox.value])
     } else {
-        let (c, ok) = write(emitter, value, i_box.value)
-        i_box.value = c
+        let (c, ok) = write(emitter, value, iBox.value)
+        iBox.value = c
         if (!ok) {
             return false
         }
     }
-    spaces_box.value = true
+    spacesBox.value = true
 }
 
 func emitterWritePlainScalarResolve1(
     emitter: EmitterT,
     value: Array<UInt8>,
-    i_box: Box<Int64>,
-    breaks_box: Box<Bool>
+    iBox: Box<Int64>,
+    breaksBox: Box<Bool>
 ) {
-    if (!breaks_box.value && value[i_box.value] == 0x0A) {
+    if (!breaksBox.value && value[iBox.value] == 0x0A) {
         if (!putBreak(emitter)) {
             return false
         }
     }
-    let (c, ok) = writeBreak(emitter, value, i_box.value)
-    i_box.value = c
+    let (c, ok) = writeBreak(emitter, value, iBox.value)
+    iBox.value = c
     if (!ok) {
         return false
     }
     emitter.indention = true
-    breaks_box.value = true
+    breaksBox.value = true
 }
 
 func emitterWritePlainScalarResolve2(
     emitter: EmitterT,
     value: Array<UInt8>,
-    i_box: Box<Int64>,
-    spaces_box: Box<Bool>,
-    breaks_box: Box<Bool>
+    iBox: Box<Int64>,
+    spacesBox: Box<Bool>,
+    breaksBox: Box<Bool>
 ) {
-    if (breaks_box.value) {
+    if (breaksBox.value) {
         if (!emitterWriteIndent(emitter)) {
             return false
         }
     }
-    let (c, ok) = write(emitter, value, i_box.value)
-    i_box.value = c
+    let (c, ok) = write(emitter, value, iBox.value)
+    iBox.value = c
     if (!ok) {
         return false
     }
     emitter.indention = false
-    spaces_box.value = false
-    breaks_box.value = false
+    spacesBox.value = false
+    breaksBox.value = false
 }
 
 func emitterWritePlainScalarLoop(
     emitter: EmitterT,
     value: Array<UInt8>,
-    allow_breaks: Bool,
-    spaces_box: Box<Bool>,
-    breaks_box: Box<Bool>,
-    i_box: Box<Int64>
+    allowBreaks: Bool,
+    spacesBox: Box<Bool>,
+    breaksBox: Box<Bool>,
+    iBox: Box<Int64>
 ) {
-    if (isSpace(value, i_box.value)) {
-        emitterWritePlainScalarResolve0(emitter, value, allow_breaks, i_box, spaces_box)
-    } else if (isBreak(value, i_box.value)) {
-        emitterWritePlainScalarResolve1(emitter, value, i_box, breaks_box)
+    if (isSpace(value, iBox.value)) {
+        emitterWritePlainScalarResolve0(emitter, value, allowBreaks, iBox, spacesBox)
+    } else if (isBreak(value, iBox.value)) {
+        emitterWritePlainScalarResolve1(emitter, value, iBox, breaksBox)
     } else {
-        emitterWritePlainScalarResolve2(emitter, value, i_box, spaces_box, breaks_box)
+        emitterWritePlainScalarResolve2(emitter, value, iBox, spacesBox, breaksBox)
     }
 }
 
-func emitterWritePlainScalar(emitter: EmitterT, value: Array<UInt8>, allow_breaks: Bool): Bool {
+func emitterWritePlainScalar(emitter: EmitterT, value: Array<UInt8>, allowBreaks: Bool): Bool {
     if (!emitter.whitespace && !put(emitter, 0x20)) {
         return false
     }
 
-    var spaces_box = Box<Bool>(false)
-    var breaks_box = Box<Bool>(false)
-    var i_box = Box<Int64>(0)
-    while (i_box.value < value.size) {
-        emitterWritePlainScalarLoop(emitter, value, allow_breaks, spaces_box, breaks_box, i_box)
+    var spacesBox = Box<Bool>(false)
+    var breaksBox = Box<Bool>(false)
+    var iBox = Box<Int64>(0)
+    while (iBox.value < value.size) {
+        emitterWritePlainScalarLoop(emitter, value, allowBreaks, spacesBox, breaksBox, iBox)
     }
 
     emitter.whitespace = false
     emitter.indention = false
-    if (emitter.root_context) {
-        emitter.open_ended = true
+    if (emitter.rootContext) {
+        emitter.openEnded = true
     }
 
     true
@@ -1258,100 +1258,100 @@ func emitterWritePlainScalar(emitter: EmitterT, value: Array<UInt8>, allow_break
 func emitterWriteSingleQuotedScalarReslove0(
     emitter: EmitterT,
     value: Array<UInt8>,
-    allow_breaks: Bool,
-    i_box: Box<Int64>,
-    spaces_box: Box<Bool>
+    allowBreaks: Bool,
+    iBox: Box<Int64>,
+    spacesBox: Box<Bool>
 ) {
-    if (allow_breaks && !spaces_box.value && emitter.column > emitter.best_width && i_box.value > 0 && i_box.value <
-        value.size - 1 && !isSpace(value, i_box.value + 1)) {
+    if (allowBreaks && !spacesBox.value && emitter.column > emitter.bestWidth && iBox.value > 0 && iBox.value <
+        value.size - 1 && !isSpace(value, iBox.value + 1)) {
         if (!emitterWriteIndent(emitter)) {
             return false
         }
-        i_box.value += width(value[i_box.value])
+        iBox.value += width(value[iBox.value])
     } else {
-        let (c, ok) = write(emitter, value, i_box.value)
-        i_box.value = c
+        let (c, ok) = write(emitter, value, iBox.value)
+        iBox.value = c
         if (!ok) {
             return false
         }
     }
-    spaces_box.value = true
+    spacesBox.value = true
 }
 
 func emitterWriteSingleQuotedScalarReslove1(
     emitter: EmitterT,
     value: Array<UInt8>,
-    i_box: Box<Int64>,
-    breaks_box: Box<Bool>
+    iBox: Box<Int64>,
+    breaksBox: Box<Bool>
 ) {
-    if (!breaks_box.value && value[i_box.value] == 0x0A) {
+    if (!breaksBox.value && value[iBox.value] == 0x0A) {
         if (!putBreak(emitter)) {
             return false
         }
     }
-    let (c, ok) = writeBreak(emitter, value, i_box.value)
-    i_box.value = c
+    let (c, ok) = writeBreak(emitter, value, iBox.value)
+    iBox.value = c
     if (!ok) {
         return false
     }
     emitter.indention = true
-    breaks_box.value = true
+    breaksBox.value = true
 }
 
 func emitterWriteSingleQuotedScalarReslove2(
     emitter: EmitterT,
     value: Array<UInt8>,
-    i_box: Box<Int64>,
-    spaces_box: Box<Bool>,
-    breaks_box: Box<Bool>
+    iBox: Box<Int64>,
+    spacesBox: Box<Bool>,
+    breaksBox: Box<Bool>
 ) {
-    if (breaks_box.value) {
+    if (breaksBox.value) {
         if (!emitterWriteIndent(emitter)) {
             return false
         }
     }
-    if (value[i_box.value] == 0x27) {
+    if (value[iBox.value] == 0x27) {
         if (!put(emitter, 0x27)) {
             return false
         }
     }
-    let (c, ok) = write(emitter, value, i_box.value)
-    i_box.value = c
+    let (c, ok) = write(emitter, value, iBox.value)
+    iBox.value = c
     if (!ok) {
         return false
     }
     emitter.indention = false
-    spaces_box.value = false
-    breaks_box.value = false
+    spacesBox.value = false
+    breaksBox.value = false
 }
 
 func emitterWriteSingleQuotedScalarLoop(
     emitter: EmitterT,
     value: Array<UInt8>,
-    allow_breaks: Bool,
-    spaces_box: Box<Bool>,
-    breaks_box: Box<Bool>,
-    i_box: Box<Int64>
+    allowBreaks: Bool,
+    spacesBox: Box<Bool>,
+    breaksBox: Box<Bool>,
+    iBox: Box<Int64>
 ) {
-    if (isSpace(value, i_box.value)) {
-        emitterWriteSingleQuotedScalarReslove0(emitter, value, allow_breaks, i_box, spaces_box)
-    } else if (isBreak(value, i_box.value)) {
-        emitterWriteSingleQuotedScalarReslove1(emitter, value, i_box, breaks_box)
+    if (isSpace(value, iBox.value)) {
+        emitterWriteSingleQuotedScalarReslove0(emitter, value, allowBreaks, iBox, spacesBox)
+    } else if (isBreak(value, iBox.value)) {
+        emitterWriteSingleQuotedScalarReslove1(emitter, value, iBox, breaksBox)
     } else {
-        emitterWriteSingleQuotedScalarReslove2(emitter, value, i_box, spaces_box, breaks_box)
+        emitterWriteSingleQuotedScalarReslove2(emitter, value, iBox, spacesBox, breaksBox)
     }
 }
 
-func emitterWriteSingleQuotedScalar(emitter: EmitterT, value: Array<UInt8>, allow_breaks: Bool): Bool {
+func emitterWriteSingleQuotedScalar(emitter: EmitterT, value: Array<UInt8>, allowBreaks: Bool): Bool {
     if (!emitterWriteIndicator(emitter, [0x27], true, false, false)) {
         return false
     }
 
-    var spaces_box = Box<Bool>(false)
-    var breaks_box = Box<Bool>(false)
-    let i_box = Box<Int64>(0)
-    while (i_box.value < value.size) {
-        emitterWriteSingleQuotedScalarLoop(emitter, value, allow_breaks, spaces_box, breaks_box, i_box)
+    var spacesBox = Box<Bool>(false)
+    var breaksBox = Box<Bool>(false)
+    let iBox = Box<Int64>(0)
+    while (iBox.value < value.size) {
+        emitterWriteSingleQuotedScalarLoop(emitter, value, allowBreaks, spacesBox, breaksBox, iBox)
     }
     if (!emitterWriteIndicator(emitter, [0x27], false, false, false)) {
         return false
@@ -1407,7 +1407,7 @@ func emitterWriteDoubleQuotedScalarResolve(emitter: EmitterT, v: UInt32): Bool {
 func emitterWriteDoubleQuotedScalarLoop(
     emitter: EmitterT,
     value: Array<UInt8>,
-    allow_breaks: Bool,
+    allowBreaks: Bool,
     i: Box<Int64>,
     spaces: Box<Bool>
 ): ?(Bool, Bool) {
@@ -1449,8 +1449,7 @@ func emitterWriteDoubleQuotedScalarLoop(
         }
         spaces.value = false
     } else if (isSpace(value, i.value)) {
-        if (allow_breaks && !spaces.value && emitter.column > emitter.best_width && i.value > 0 && i.value <
-            value.size - 1) {
+        if (allowBreaks && !spaces.value && emitter.column > emitter.bestWidth && i.value > 0 && i.value < value.size - 1) {
             if (!emitterWriteIndent(emitter) || (isSpace(value, i.value + 1) && !put(emitter, '\\'))) {
                 return (false, false)
             }
@@ -1468,7 +1467,7 @@ func emitterWriteDoubleQuotedScalarLoop(
     return None
 }
 
-func emitterWriteDoubleQuotedScalar(emitter: EmitterT, value: Array<UInt8>, allow_breaks: Bool): Bool {
+func emitterWriteDoubleQuotedScalar(emitter: EmitterT, value: Array<UInt8>, allowBreaks: Bool): Bool {
     if (!emitterWriteIndicator(emitter, [0x22], true, false, false)) {
         return false
     }
@@ -1479,7 +1478,7 @@ func emitterWriteDoubleQuotedScalar(emitter: EmitterT, value: Array<UInt8>, allo
         if (let Some((ok, isBreak)) = emitterWriteDoubleQuotedScalarLoop(
             emitter,
             value,
-            allow_breaks,
+            allowBreaks,
             i,
             spaces
         )) {
@@ -1499,15 +1498,15 @@ func emitterWriteDoubleQuotedScalar(emitter: EmitterT, value: Array<UInt8>, allo
 
 func emitterWriteBlockScalarHints(emitter: EmitterT, value: Array<UInt8>): Bool {
     if (isSpace(value, 0) || isBreak(value, 0)) {
-        let indent_hint = [0x30 + UInt8(emitter.best_indent)]
-        if (!emitterWriteIndicator(emitter, indent_hint, false, false, false)) {
+        let indentHint = [0x30 + UInt8(emitter.bestIndent)]
+        if (!emitterWriteIndicator(emitter, indentHint, false, false, false)) {
             return false
         }
     }
 
-    emitter.open_ended = false
+    emitter.openEnded = false
 
-    let chomp_hint: Array<UInt8> = if (value.size == 0) {
+    let chompHint: Array<UInt8> = if (value.size == 0) {
         [0x2D]
     } else {
         var i = value.size - 1
@@ -1517,7 +1516,7 @@ func emitterWriteBlockScalarHints(emitter: EmitterT, value: Array<UInt8>): Bool 
         if (!isBreak(value, i)) {
             [0x2D]
         } else if (i == 0) {
-            emitter.open_ended = true
+            emitter.openEnded = true
             [0x2B]
         } else {
             i--
@@ -1525,15 +1524,15 @@ func emitterWriteBlockScalarHints(emitter: EmitterT, value: Array<UInt8>): Bool 
                 i--
             }
             if (isBreak(value, i)) {
-                emitter.open_ended = true
+                emitter.openEnded = true
                 [0x2B]
             } else {
                 [0x00]
             }
         }
     }
-    if (chomp_hint[0] != 0) {
-        if (!emitterWriteIndicator(emitter, chomp_hint, false, false, false)) {
+    if (chompHint[0] != 0) {
+        if (!emitterWriteIndicator(emitter, chompHint, false, false, false)) {
             return false
         }
     }
@@ -1585,11 +1584,11 @@ func emitterWriteLiteralScalar(emitter: EmitterT, value: Array<UInt8>): Bool {
 func emitterWriteFoldedScalarResolve0(
     emitter: EmitterT,
     value: Array<UInt8>,
-    i_box: Box<Int64>,
-    breaks_box: Box<Bool>,
-    leading_spaces_box: Box<Bool>
+    iBox: Box<Int64>,
+    breaksBox: Box<Bool>,
+    leadingSpacesBox: Box<Bool>
 ) {
-    if (!breaks_box.value && !leading_spaces_box.value && value[i_box.value] == 0x0A) {
+    if (!breaksBox.value && !leadingSpacesBox.value && value[iBox.value] == 0x0A) {
         var k = 0
         while (isBreak(value, k)) {
             k += width(value[k])
@@ -1600,43 +1599,43 @@ func emitterWriteFoldedScalarResolve0(
             }
         }
     }
-    let (c, ok) = writeBreak(emitter, value, i_box.value)
-    i_box.value = c
+    let (c, ok) = writeBreak(emitter, value, iBox.value)
+    iBox.value = c
     if (!ok) {
         return false
     }
     emitter.indention = true
-    breaks_box.value = true
+    breaksBox.value = true
 }
 
 func emitterWriteFoldedScalarResolve1(
     emitter: EmitterT,
     value: Array<UInt8>,
-    i_box: Box<Int64>,
-    breaks_box: Box<Bool>,
-    leading_spaces_box: Box<Bool>
+    iBox: Box<Int64>,
+    breaksBox: Box<Bool>,
+    leadingSpacesBox: Box<Bool>
 ) {
-    if (breaks_box.value) {
+    if (breaksBox.value) {
         if (!emitterWriteIndent(emitter)) {
             return false
         }
-        leading_spaces_box.value = isBlank(value, i_box.value)
+        leadingSpacesBox.value = isBlank(value, iBox.value)
     }
-    if (!breaks_box.value && isSpace(value, i_box.value) && !isSpace(value, i_box.value + 1) && emitter.column > emitter.
-    best_width) {
+    if (!breaksBox.value && isSpace(value, iBox.value) && !isSpace(value, iBox.value + 1) && emitter.column > emitter.
+    bestWidth) {
         if (!emitterWriteIndent(emitter)) {
             return false
         }
-        i_box.value += width(value[i_box.value])
+        iBox.value += width(value[iBox.value])
     } else {
-        let (c, ok) = write(emitter, value, i_box.value)
-        i_box.value = c
+        let (c, ok) = write(emitter, value, iBox.value)
+        iBox.value = c
         if (!ok) {
             return false
         }
     }
     emitter.indention = false
-    breaks_box.value = false
+    breaksBox.value = false
 }
 
 func emitterWriteFoldedScalar(emitter: EmitterT, value: Array<UInt8>): Bool {
@@ -1653,25 +1652,25 @@ func emitterWriteFoldedScalar(emitter: EmitterT, value: Array<UInt8>): Bool {
     emitter.indention = true
     emitter.whitespace = true
 
-    var breaks_box = Box<Bool>(true)
-    var leading_spaces_box = Box<Bool>(true)
-    var i_box = Box<Int64>(0)
-    while (i_box.value < value.size) {
-        if (isBreak(value, i_box.value)) {
-            emitterWriteFoldedScalarResolve0(emitter, value, i_box, breaks_box, leading_spaces_box)
+    var breaksBox = Box<Bool>(true)
+    var leadingSpacesBox = Box<Bool>(true)
+    var iBox = Box<Int64>(0)
+    while (iBox.value < value.size) {
+        if (isBreak(value, iBox.value)) {
+            emitterWriteFoldedScalarResolve0(emitter, value, iBox, breaksBox, leadingSpacesBox)
         } else {
-            emitterWriteFoldedScalarResolve1(emitter, value, i_box, breaks_box, leading_spaces_box)
+            emitterWriteFoldedScalarResolve1(emitter, value, iBox, breaksBox, leadingSpacesBox)
         }
     }
     return true
 }
 
 func emitterCheckEmptySequence(emitter: EmitterT): Bool {
-    if (emitter.events.size - emitter.events_head < 2) {
+    if (emitter.events.size - emitter.eventsHead < 2) {
         return false
     }
-    emitter.events[emitter.events_head].typ == EventTypeT_SEQUENCE_START_EVENT &&
-        emitter.events[emitter.events_head + 1].typ == EventTypeT_SEQUENCE_END_EVENT
+    emitter.events[emitter.eventsHead].typ == EventTypeT_SEQUENCE_START_EVENT &&
+        emitter.events[emitter.eventsHead + 1].typ == EventTypeT_SEQUENCE_END_EVENT
 }
 
 func emitterEmitSequenceStart(emitter: EmitterT, event: EventT): (EventT, Bool) {
@@ -1681,7 +1680,7 @@ func emitterEmitSequenceStart(emitter: EmitterT, event: EventT): (EventT, Bool) 
     if (!emitterProcessTag(emitter)) {
         return (event, false)
     }
-    if (emitter.flow_level > 0 || emitter.canonical || event.sequenceStyle() == SequenceStyleT_FLOW_SEQUENCE_STYLE ||
+    if (emitter.flowLevel > 0 || emitter.canonical || event.sequenceStyle() == SequenceStyleT_FLOW_SEQUENCE_STYLE ||
         emitterCheckEmptySequence(emitter)) {
         emitter.state = EmitterStateT_EMIT_FLOW_SEQUENCE_FIRST_ITEM_STATE
     } else {
@@ -1691,11 +1690,11 @@ func emitterEmitSequenceStart(emitter: EmitterT, event: EventT): (EventT, Bool) 
 }
 
 func emitterCheckEmptyMapping(emitter: EmitterT): Bool {
-    if (emitter.events.size - emitter.events_head < 2) {
+    if (emitter.events.size - emitter.eventsHead < 2) {
         return false
     }
-    emitter.events[emitter.events_head].typ == EventTypeT_MAPPING_START_EVENT &&
-        emitter.events[emitter.events_head + 1].typ == EventTypeT_MAPPING_END_EVENT
+    emitter.events[emitter.eventsHead].typ == EventTypeT_MAPPING_START_EVENT &&
+        emitter.events[emitter.eventsHead + 1].typ == EventTypeT_MAPPING_END_EVENT
 }
 
 func emitterEmitMappingStart(emitter: EmitterT, event: EventT): (EventT, Bool) {
@@ -1705,7 +1704,7 @@ func emitterEmitMappingStart(emitter: EmitterT, event: EventT): (EventT, Bool) {
     if (!emitterProcessTag(emitter)) {
         return (event, false)
     }
-    if (emitter.flow_level > 0 || emitter.canonical || event.mappingStyle() == MappingStyleT_FLOW_MAPPING_STYLE ||
+    if (emitter.flowLevel > 0 || emitter.canonical || event.mappingStyle() == MappingStyleT_FLOW_MAPPING_STYLE ||
         emitterCheckEmptyMapping(emitter)) {
         emitter.state = EmitterStateT_EMIT_FLOW_MAPPING_FIRST_KEY_STATE
     } else {
@@ -1738,7 +1737,7 @@ func emitterEmitDocumentEnd(emitter: EmitterT, event: EventT): (EventT, Bool) {
         return (event, false)
     }
     emitter.state = EmitterStateT_EMIT_DOCUMENT_START_STATE
-    emitter.tag_directives.clear()
+    emitter.tagDirectives.clear()
     (event, true)
 }
 
@@ -1750,11 +1749,11 @@ func emitterEmitFlowSequenceItem(emitter: EmitterT, event: EventT, first: Bool):
         if (!emitterIncreaseIndent(emitter, true, false)) {
             return (event, false)
         }
-        emitter.flow_level++
+        emitter.flowLevel++
     }
 
     if (event.typ == EventTypeT_SEQUENCE_END_EVENT) {
-        emitter.flow_level--
+        emitter.flowLevel--
         emitter.indent = emitter.indents[emitter.indents.size - 1]
         emitter.indents = emitter.indents[0..(emitter.indents.size - 1)]
         if (emitter.canonical && !first) {
@@ -1780,7 +1779,7 @@ func emitterEmitFlowSequenceItem(emitter: EmitterT, event: EventT, first: Bool):
         }
     }
 
-    if (emitter.canonical || emitter.column > emitter.best_width) {
+    if (emitter.canonical || emitter.column > emitter.bestWidth) {
         if (!emitterWriteIndent(emitter)) {
             return (event, false)
         }
@@ -1791,24 +1790,24 @@ func emitterEmitFlowSequenceItem(emitter: EmitterT, event: EventT, first: Bool):
 
 func emitterCheckSimpleKey(emitter: EmitterT): Bool {
     var length = 0
-    match (emitter.events[emitter.events_head].typ) {
-        case EventTypeT_ALIAS_EVENT => length += emitter.anchor_data.anchor.size
+    match (emitter.events[emitter.eventsHead].typ) {
+        case EventTypeT_ALIAS_EVENT => length += emitter.anchorData.anchor.size
         case EventTypeT_SCALAR_EVENT =>
-            if (emitter.scalar_data.multiline) {
+            if (emitter.scalarData.multiline) {
                 return false
             }
-            length += emitter.anchor_data.anchor.size + emitter.tag_data.handle.size + emitter.tag_data.suffix.size +
-                emitter.scalar_data.value.size
+            length += emitter.anchorData.anchor.size + emitter.tagData.handle.size + emitter.tagData.suffix.size +
+                emitter.scalarData.value.size
         case EventTypeT_SEQUENCE_START_EVENT =>
             if (!emitterCheckEmptySequence(emitter)) {
                 return false
             }
-            length += emitter.anchor_data.anchor.size + emitter.tag_data.handle.size + emitter.tag_data.suffix.size
+            length += emitter.anchorData.anchor.size + emitter.tagData.handle.size + emitter.tagData.suffix.size
         case EventTypeT_MAPPING_START_EVENT =>
             if (!emitterCheckEmptyMapping(emitter)) {
                 return false
             }
-            length += emitter.anchor_data.anchor.size + emitter.tag_data.handle.size + emitter.tag_data.suffix.size
+            length += emitter.anchorData.anchor.size + emitter.tagData.handle.size + emitter.tagData.suffix.size
         case _ => return false
     }
     return length <= 128
@@ -1822,11 +1821,11 @@ func emitterEmitFlowMappingKey(emitter: EmitterT, event: EventT, first: Bool): (
         if (!emitterIncreaseIndent(emitter, true, false)) {
             return (event, false)
         }
-        emitter.flow_level++
+        emitter.flowLevel++
     }
 
     if (event.typ == EventTypeT_MAPPING_END_EVENT) {
-        emitter.flow_level--
+        emitter.flowLevel--
         emitter.indent = emitter.indents[emitter.indents.size - 1]
         emitter.indents = emitter.indents[0..(emitter.indents.size - 1)]
         if (emitter.canonical && !first) {
@@ -1850,7 +1849,7 @@ func emitterEmitFlowMappingKey(emitter: EmitterT, event: EventT, first: Bool): (
             return (event, false)
         }
     }
-    if (emitter.canonical || emitter.column > emitter.best_width) {
+    if (emitter.canonical || emitter.column > emitter.bestWidth) {
         if (!emitterWriteIndent(emitter)) {
             return (event, false)
         }
@@ -1873,7 +1872,7 @@ func emitterEmitFlowMappingValue(emitter: EmitterT, event: EventT, simple: Bool)
             return (event, false)
         }
     } else {
-        if (emitter.canonical || emitter.column > emitter.best_width) {
+        if (emitter.canonical || emitter.column > emitter.bestWidth) {
             if (!emitterWriteIndent(emitter)) {
                 return (event, false)
             }
@@ -1888,7 +1887,7 @@ func emitterEmitFlowMappingValue(emitter: EmitterT, event: EventT, simple: Bool)
 
 func emitterEmitBlockSequenceItem(emitter: EmitterT, event: EventT, first: Bool): (EventT, Bool) {
     if (first) {
-        if (!emitterIncreaseIndent(emitter, false, emitter.mapping_context && !emitter.indention)) {
+        if (!emitterIncreaseIndent(emitter, false, emitter.mappingContext && !emitter.indention)) {
             return (event, false)
         }
     }

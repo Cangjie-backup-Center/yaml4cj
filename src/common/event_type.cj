@@ -6,20 +6,21 @@
  * @file
  * This file is about yaml event type.
  */
+
 package common
 
 public enum EventTypeT <: Hashable & ToString {
-    EventTypeT_NO_EVENT |
-    EventTypeT_STREAM_START_EVENT |
-    EventTypeT_STREAM_END_EVENT |
-    EventTypeT_DOCUMENT_START_EVENT |
-    EventTypeT_DOCUMENT_END_EVENT |
-    EventTypeT_ALIAS_EVENT |
-    EventTypeT_SCALAR_EVENT |
-    EventTypeT_SEQUENCE_START_EVENT |
-    EventTypeT_SEQUENCE_END_EVENT |
-    EventTypeT_MAPPING_START_EVENT |
-    EventTypeT_MAPPING_END_EVENT
+    | EventTypeT_NO_EVENT
+    | EventTypeT_STREAM_START_EVENT
+    | EventTypeT_STREAM_END_EVENT
+    | EventTypeT_DOCUMENT_START_EVENT
+    | EventTypeT_DOCUMENT_END_EVENT
+    | EventTypeT_ALIAS_EVENT
+    | EventTypeT_SCALAR_EVENT
+    | EventTypeT_SEQUENCE_START_EVENT
+    | EventTypeT_SEQUENCE_END_EVENT
+    | EventTypeT_MAPPING_START_EVENT
+    | EventTypeT_MAPPING_END_EVENT
 
     /**
      * The Function is hashCode

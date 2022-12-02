@@ -4,3 +4,5 @@
 /module-resolve.json
 /build
 /bin
+/ci_test/
+/ci_lib/

@@ -9,8 +9,6 @@
 
 package common
 
-from std import io.*
-
 type ReadHandlerT = (ParserT, Array<UInt8>) -> Int64
 
 /**

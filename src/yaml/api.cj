@@ -9,8 +9,6 @@
 
 package yaml
 
-import common.*
-
 func insertToken(parser: ParserT, pos: Int64, token: TokenT) {
     if (parser.tokensHead > 0 && parser.tokens.size == parser.tokens.capacity()) {
         if (parser.tokensHead != parser.tokens.size) {

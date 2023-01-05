@@ -9,8 +9,6 @@
 
 package common
 
-from std import collection.*
-
 /**
  * The Function is eq
  *

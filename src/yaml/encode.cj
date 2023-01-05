@@ -9,9 +9,6 @@
 
 package yaml
 
-from encoding import json.*
-import common.*
-
 /**
  * The Function is encode
  *

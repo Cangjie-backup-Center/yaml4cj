@@ -9,12 +9,6 @@
 
 package yaml
 
-from std import math.*
-from std import convert.*
-from std import regex.*
-from std import time.*
-import common.*
-
 let longTagPrefix = "tag:yaml.org,2002:"
 
 var resolveInited = false

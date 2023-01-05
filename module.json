@@ -5,9 +5,15 @@
   "description": "YAML解析工具",
   "version": "0.0.1",
   "requires": {},
-  "package_requires": {},
+  "package_requires": {
+    "path_option": [],
+    "package_option": {}
+  },
   "foreign_requires": {},
   "output_type": "dynamic",
   "command_option": "",
-  "cross_compile_configuration": {}
+  "condition_option": {},
+  "link_option": "",
+  "cross_compile_configuration": {},
+  "package_configuration": {}
 }

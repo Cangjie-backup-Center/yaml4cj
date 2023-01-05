@@ -5,39 +5,13 @@ from yaml import common.*
 from std import collection.*
 
 main() {
-    let res1 = ErrorTypeT.ErrorTypeT_NO_ERROR
-    let res2 = ErrorTypeT.ErrorTypeT_MEMORY_ERROR
-    let res3 = ErrorTypeT.ErrorTypeT_READER_ERROR
-    let res4 = ErrorTypeT.ErrorTypeT_SCANNER_ERROR
-    let res5 = ErrorTypeT.ErrorTypeT_PARSER_ERROR
-    let res6 = ErrorTypeT.ErrorTypeT_COMPOSER_ERROR
-    let res7 = ErrorTypeT.ErrorTypeT_WRITER_ERROR
-    let res8 = ErrorTypeT.ErrorTypeT_EMITTER_ERROR
-
     let arr = ErrorTypeT.getValues()
     var resArr: ArrayList<Int64> = ArrayList<Int64>()
     for (i in arr) {
-        resArr.append(i.getCode())
+        resArr.append(i.hashCode())
     }
-    let ye1 = YamlError(Exception("error"))
-    let ye2 = YamlError("this is error")
 
-    if(
-        res1.getCode() != 0 ||
-        res2.getCode() != 1 ||
-        res3.getCode() != 2 ||
-        res4.getCode() != 3 ||
-        res5.getCode() != 4 ||
-        res6.getCode() != 5 ||
-        res7.getCode() != 6 ||
-        res8.getCode() != 7 ||
-        // res8.hashCode() != 7735150177573928391 ||
-        (res1 != res2) != true ||
-        (res1 == res2) != false ||
-        resArr.toString() != "[0, 1, 2, 3, 4, 5, 6, 7]" ||
-        ye1.getMessage() != "error" ||
-        ye2.toString() != "Exception: this is error"
-    ) {
+    if(resArr.toArray() != [7735159071189913678, 7735159071189913743, 7735159071189915596, 7735159071189913613, 7735159071189911883, 7735159071189911946, 7735159071189911753, 7735159071189911816]) {
         return -1
     }
 

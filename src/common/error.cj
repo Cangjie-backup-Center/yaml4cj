@@ -38,12 +38,3 @@ public class TypeError <: Exception {
         "yaml: unmarshal errors:\n ${String.join(errors,delimiter:"\r\n")}"
     }
 }
-
-extend Array<T> where T <: String {
-    /**
-     * The Function is join
-     *
-     * @since 0.30.4
-     */
-    public func join() {}
-}

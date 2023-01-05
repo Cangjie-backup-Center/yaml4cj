@@ -9,8 +9,6 @@
 
 package yaml
 
-import common.*
-
 func flush(emitter: EmitterT): Bool {
     if (emitter.bufferPos + 5 >= emitter.buffer.size) {
         emitterFlush(emitter)
@@ -612,7 +610,8 @@ func emitterStateMachine(emitter: EmitterT, event: EventT): (EventT, Bool) {
         case EmitterStateT_EMIT_BLOCK_MAPPING_KEY_STATE => emitterEmitBlockMappingKey(emitter, event, false)
         case EmitterStateT_EMIT_BLOCK_MAPPING_SIMPLE_VALUE_STATE => emitterEmitBlockMappingValue(emitter, event, true)
         case EmitterStateT_EMIT_BLOCK_MAPPING_VALUE_STATE => emitterEmitBlockMappingValue(emitter, event, false)
-        case EmitterStateT_EMIT_END_STATE => (event, emitterSetEmitterError(emitter, "expected nothing after STREAM-END"))
+        case EmitterStateT_EMIT_END_STATE => (event, emitterSetEmitterError(emitter, "expected nothing after STREAM-END"
+                ))
     }
 }
 

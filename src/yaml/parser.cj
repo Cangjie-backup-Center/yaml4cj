@@ -9,8 +9,6 @@
 
 package yaml
 
-import common.*
-
 enum ParserNodeType <: ToString {
     | ParserNodeType_ZERO_NODE
     | ParserNodeType_DOCUMENT_NODE
@@ -437,8 +435,8 @@ func parserStateMachine(parser: ParserT, event: EventT): (EventT, Bool) {
                 parser,
                 event
             )
-        case ParserStateT_PARSE_FLOW_SEQUENCE_ENTRY_MAPPING_VALUE_STATE => parserParseFlowSequenceEntryMappingValue(
-                parser, event)
+        case ParserStateT_PARSE_FLOW_SEQUENCE_ENTRY_MAPPING_VALUE_STATE =>
+            parserParseFlowSequenceEntryMappingValue(parser, event)
         case ParserStateT_PARSE_FLOW_SEQUENCE_ENTRY_MAPPING_END_STATE =>
             parserParseFlowSequenceEntryMappingEnd(
                 parser,

@@ -9,8 +9,6 @@
 
 package common
 
-from std import collection.*
-
 public let inputRawBufferSize = 512
 
 public let inputBufferSize = inputRawBufferSize * 3

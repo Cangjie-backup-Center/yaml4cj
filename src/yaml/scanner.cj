@@ -9,8 +9,6 @@
 
 package yaml
 
-import common.*
-
 func parserFetchMoreTokens(parser: ParserT): Bool {
     while (true) {
         if (parser.tokensHead != parser.tokens.size) {

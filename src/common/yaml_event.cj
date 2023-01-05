@@ -9,8 +9,6 @@
 
 package common
 
-from std import collection.*
-
 /**
  * The class is EventT
  * @author changeden

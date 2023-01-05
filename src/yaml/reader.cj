@@ -9,8 +9,6 @@
 
 package yaml
 
-import common.*
-
 let BOM_UTF8: Array<UInt8> = [0xef, 0xbb, 0xbf]
 let BOM_UTF16LE: Array<UInt8> = [0xff, 0xfe]
 let BOM_UTF16BE: Array<UInt8> = [0xfe, 0xff]
@@ -96,7 +94,7 @@ func parserUpdateRawBuffer(parser: ParserT): Bool {
 
 func parserUpdateBufferInner(parser: ParserT, bufferLenBox: Box<Int64>): ?Bool {
     while (parser.rawBufferPos != parser.rawBuffer.size) {
-        var value: Char
+        var value: UInt32
         var width: Int64
         let rawUnread = parser.rawBuffer.size - parser.rawBufferPos
 
@@ -133,15 +131,15 @@ func parserUpdateBufferInner(parser: ParserT, bufferLenBox: Box<Int64>): ?Bool {
                 }
 
                 value = if ((octet & 0x80) == 0x00) {
-                    Char(octet & 0x7F)
+                    UInt32(octet & 0x7F)
                 } else if ((octet & 0xE0) == 0xC0) {
-                    Char(octet & 0x1F)
+                    UInt32(octet & 0x1F)
                 } else if ((octet & 0xF0) == 0xE0) {
-                    Char(octet & 0x0F)
+                    UInt32(octet & 0x0F)
                 } else if ((octet & 0xF8) == 0xF0) {
-                    Char(octet & 0x07)
+                    UInt32(octet & 0x07)
                 } else {
-                    Char(0)
+                    0
                 }
 
                 for (k in 1..width) {
@@ -156,13 +154,11 @@ func parserUpdateBufferInner(parser: ParserT, bufferLenBox: Box<Int64>): ?Bool {
                         )
                     }
 
-                    value = Char((UInt32(value) << 6) + UInt32(octet & 0x3F))
+                    value = (UInt32(value) << 6) + UInt32(octet & 0x3F)
                 }
 
-                let valueUInt = UInt32(value)
-
-                if (!(width == 1 || (width == 2 && valueUInt >= 0x80) || (width == 3 && valueUInt >= 0x800) || (width ==
-                    4 && valueUInt >= 0x10000))) {
+                if (!(width == 1 || (width == 2 && value >= 0x80) || (width == 3 && value >= 0x800) || (width == 4 &&
+                    value >= 0x10000))) {
                     return parserSetReaderError(
                         parser,
                         "invalid length of a UTF-8 sequence",
@@ -171,7 +167,7 @@ func parserUpdateBufferInner(parser: ParserT, bufferLenBox: Box<Int64>): ?Bool {
                     )
                 }
 
-                if (valueUInt >= 0xD800 && valueUInt <= 0xDFFF || valueUInt > 0x10FFFF) {
+                if (value >= 0xD800 && value <= 0xDFFF || value > 0x10FFFF) {
                     return parserSetReaderError(
                         parser,
                         "invalid Unicode character",
@@ -197,20 +193,19 @@ func parserUpdateBufferInner(parser: ParserT, bufferLenBox: Box<Int64>): ?Bool {
                     return None
                 }
 
-                value = Char(UInt32(parser.rawBuffer[parser.rawBufferPos + low]) + (UInt32(parser.rawBuffer[parser.
-                            rawBufferPos + high]) << 8))
+                value = UInt32(parser.rawBuffer[parser.rawBufferPos + low]) + (UInt32(parser.rawBuffer[parser.
+                        rawBufferPos + high]) << 8)
 
-                let valueUInt = UInt32(value)
-                if ((valueUInt & 0xFC00) == 0xDC00) {
+                if ((value & 0xFC00) == 0xDC00) {
                     return parserSetReaderError(
                         parser,
                         "unexpected low surrogate area",
                         parser.offset,
-                        Int64(UInt32(value))
+                        Int64(value)
                     )
                 }
 
-                if ((valueUInt & 0xFC00) == 0xD800) {
+                if ((value & 0xFC00) == 0xD800) {
                     width = 4
 
                     if (rawUnread < 4) {
@@ -225,19 +220,18 @@ func parserUpdateBufferInner(parser: ParserT, bufferLenBox: Box<Int64>): ?Bool {
                         return None
                     }
 
-                    let value2 = Char(UInt32(parser.rawBuffer[parser.rawBufferPos + low + 2]) + (UInt32(parser.rawBuffer[parser.
-                                rawBufferPos + high + 2]) << 8))
-                    let value2UInt = UInt32(value2)
-                    if ((value2UInt & 0xFC00) != 0xDC00) {
+                    let value2 = UInt32(parser.rawBuffer[parser.rawBufferPos + low + 2]) + (UInt32(parser.rawBuffer[parser.
+                            rawBufferPos + high + 2]) << 8)
+                    if ((value2 & 0xFC00) != 0xDC00) {
                         return parserSetReaderError(
                             parser,
                             "expected low surrogate area",
                             parser.offset + 2,
-                            Int64(UInt32(value2))
+                            Int64(value2)
                         )
                     }
 
-                    value = Char(0x10000 + ((valueUInt & 0x3FF) << 10) + (value2UInt & 0x3FF))
+                    value = 0x10000 + ((value & 0x3FF) << 10) + (value2 & 0x3FF)
                 } else {
                     width = 2
                 }
@@ -245,38 +239,36 @@ func parserUpdateBufferInner(parser: ParserT, bufferLenBox: Box<Int64>): ?Bool {
             case _ => throw Exception("impossible")
         }
 
-        let valueUInt = UInt32(value)
-        if (!(valueUInt == 0x09 || valueUInt == 0x0A || valueUInt == 0x0D || (valueUInt >= 0x20 && valueUInt <= 0x7E) ||
-            valueUInt == 0x85 || (valueUInt >= 0xA0 && valueUInt <= 0xD7FF) || (valueUInt >= 0xE000 && valueUInt <=
-            0xFFFD) || (valueUInt >= 0x10000 && valueUInt <= 0x10FFFF))) {
+        if (!(value == 0x09 || value == 0x0A || value == 0x0D || (value >= 0x20 && value <= 0x7E) || value == 0x85 || (value>=
+            0xA0 && value <= 0xD7FF) || (value >= 0xE000 && value <= 0xFFFD) || (value >= 0x10000 && value <= 0x10FFFF))) {
             return parserSetReaderError(
                 parser,
                 "control characters are not allowed",
                 parser.offset,
-                Int64(valueUInt)
+                Int64(value)
             )
         }
         parser.rawBufferPos += width
         parser.offset += width
 
         let bufferLen = bufferLenBox.value
-        bufferLenBox.value += if (valueUInt <= 0x7F) {
-            parser.buffer[bufferLen + 0] = UInt8(valueUInt)
+        bufferLenBox.value += if (value <= 0x7F) {
+            parser.buffer[bufferLen + 0] = UInt8(value)
             1
-        } else if (valueUInt <= 0x7FF) {
-            parser.buffer[bufferLen + 0] = UInt8(0xC0 + (valueUInt >> 6))
-            parser.buffer[bufferLen + 1] = UInt8(0x80 + (valueUInt & 0x3F))
+        } else if (value <= 0x7FF) {
+            parser.buffer[bufferLen + 0] = UInt8(0xC0 + (value >> 6))
+            parser.buffer[bufferLen + 1] = UInt8(0x80 + (value & 0x3F))
             2
-        } else if (valueUInt <= 0xFFFF) {
-            parser.buffer[bufferLen + 0] = UInt8(0xE0 + (valueUInt >> 12))
-            parser.buffer[bufferLen + 1] = UInt8(0x80 + ((valueUInt >> 6) & 0x3F))
-            parser.buffer[bufferLen + 2] = UInt8(0x80 + (valueUInt & 0x3F))
+        } else if (value <= 0xFFFF) {
+            parser.buffer[bufferLen + 0] = UInt8(0xE0 + (value >> 12))
+            parser.buffer[bufferLen + 1] = UInt8(0x80 + ((value >> 6) & 0x3F))
+            parser.buffer[bufferLen + 2] = UInt8(0x80 + (value & 0x3F))
             3
         } else {
-            parser.buffer[bufferLen + 0] = UInt8(0xF0 + (valueUInt >> 18))
-            parser.buffer[bufferLen + 1] = UInt8(0x80 + ((valueUInt >> 12) & 0x3F))
-            parser.buffer[bufferLen + 2] = UInt8(0x80 + ((valueUInt >> 6) & 0x3F))
-            parser.buffer[bufferLen + 3] = UInt8(0x80 + (valueUInt & 0x3F))
+            parser.buffer[bufferLen + 0] = UInt8(0xF0 + (value >> 18))
+            parser.buffer[bufferLen + 1] = UInt8(0x80 + ((value >> 12) & 0x3F))
+            parser.buffer[bufferLen + 2] = UInt8(0x80 + ((value >> 6) & 0x3F))
+            parser.buffer[bufferLen + 3] = UInt8(0x80 + (value & 0x3F))
             4
         }
         parser.bufferTemp = parser.buffer

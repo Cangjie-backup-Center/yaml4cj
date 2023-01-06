@@ -674,7 +674,7 @@ func emitterEmitDocumentStartResolve0(emitter: EmitterT, event: EventT): (?Event
     (None, false)
 }
 
-
+/*
 func emitterEmitDocumentStartResolve1(emitter: EmitterT, event: EventT): (?EventT, Bool) {
     for (tagDirective in event.tagDirectives) {
         if (!emitterWriteIndicator(emitter, [0x25, 0x54, 0x41, 0x47], true, false, false)) {
@@ -692,6 +692,7 @@ func emitterEmitDocumentStartResolve1(emitter: EmitterT, event: EventT): (?Event
     }
     (None, false)
 }
+*/
 
 func emitterEmitDocumentStart(emitter: EmitterT, event: EventT, first: Bool): (EventT, Bool) {
     if (event.typ == EventTypeT_DOCUMENT_START_EVENT) {
@@ -722,20 +723,20 @@ func emitterEmitDocumentStart(emitter: EmitterT, event: EventT, first: Bool): (E
             return (event, false)
         }
 
-        if (let Some(r) = event.versionDirective) {
-            implicit = false
-            if ((!emitterWriteIndicator(emitter, [0x25, 0x59, 0x41, 0x4D, 0x4C], true, false, false)) || (!emitterWriteIndicator(
-                emitter, [0x31, 0x2E, 0x31], true, false, false)) || (!emitterWriteIndent(emitter))) {
-                return (event, false)
-            }
-        }
+        // if (let Some(r) = event.versionDirective) {
+        //     implicit = false
+        //     if ((!emitterWriteIndicator(emitter, [0x25, 0x59, 0x41, 0x4D, 0x4C], true, false, false)) || (!emitterWriteIndicator(
+        //         emitter, [0x31, 0x2E, 0x31], true, false, false)) || (!emitterWriteIndent(emitter))) {
+        //         return (event, false)
+        //     }
+        // }
 
-        if (event.tagDirectives.size > 0) {
-            implicit = false
-            if (let (Some(e), ok) = emitterEmitDocumentStartResolve1(emitter, event)) {
-                return (e, ok)
-            }
-        }
+        // if (event.tagDirectives.size > 0) {
+        //     implicit = false
+        //     if (let (Some(e), ok) = emitterEmitDocumentStartResolve1(emitter, event)) {
+        //         return (e, ok)
+        //     }
+        // }
 
         if (!implicit && (!emitterWriteIndent(emitter) || (!emitterWriteIndicator(
             emitter,

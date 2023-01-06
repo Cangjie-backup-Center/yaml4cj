@@ -252,16 +252,16 @@ func emitterNeedMoreEvents(emitter: EmitterT): Bool {
 }
 
 func emitterAnalyzeEventResolve0(emitter: EmitterT, event: EventT): ?Bool {
-    if (event.anchor.size > 0) {
-        if (!emitterAnalyzeAnchor(emitter, event.anchor, false)) {
-            return false
-        }
-    }
-    if (event.tag.size > 0 && (emitter.canonical || (!event.implicit && !event.quotedImplicit))) {
-        if (!emitterAnalyzeTag(emitter, event.tag)) {
-            return false
-        }
-    }
+    // if (event.anchor.size > 0) {
+    //     if (!emitterAnalyzeAnchor(emitter, event.anchor, false)) {
+    //         return false
+    //     }
+    // }
+    // if (event.tag.size > 0 && (emitter.canonical || (!event.implicit && !event.quotedImplicit))) {
+    //     if (!emitterAnalyzeTag(emitter, event.tag)) {
+    //         return false
+    //     }
+    // }
     if (!emitterAnalyzeScalar(emitter, event.value)) {
         return false
     }
@@ -269,30 +269,30 @@ func emitterAnalyzeEventResolve0(emitter: EmitterT, event: EventT): ?Bool {
 }
 
 func emitterAnalyzeEventResolve1(emitter: EmitterT, event: EventT): ?Bool {
-    if (event.anchor.size > 0) {
-        if (!emitterAnalyzeAnchor(emitter, event.anchor, false)) {
-            return false
-        }
-    }
-    if (event.tag.size > 0 && (emitter.canonical || !event.implicit)) {
-        if (!emitterAnalyzeTag(emitter, event.tag)) {
-            return false
-        }
-    }
+    // if (event.anchor.size > 0) {
+    //     if (!emitterAnalyzeAnchor(emitter, event.anchor, false)) {
+    //         return false
+    //     }
+    // }
+    // if (event.tag.size > 0 && (emitter.canonical || !event.implicit)) {
+    //     if (!emitterAnalyzeTag(emitter, event.tag)) {
+    //         return false
+    //     }
+    // }
     None
 }
 
 func emitterAnalyzeEventResolve2(emitter: EmitterT, event: EventT): ?Bool {
-    if (event.anchor.size > 0) {
-        if (!emitterAnalyzeAnchor(emitter, event.anchor, false)) {
-            return false
-        }
-    }
-    if (event.anchor.size > 0 && (emitter.canonical || !event.implicit)) {
-        if (!emitterAnalyzeTag(emitter, event.tag)) {
-            return false
-        }
-    }
+    // if (event.anchor.size > 0) {
+    //     if (!emitterAnalyzeAnchor(emitter, event.anchor, false)) {
+    //         return false
+    //     }
+    // }
+    // if (event.anchor.size > 0 && (emitter.canonical || !event.implicit)) {
+    //     if (!emitterAnalyzeTag(emitter, event.tag)) {
+    //         return false
+    //     }
+    // }
     None
 }
 
@@ -303,7 +303,7 @@ func emitterAnalyzeEvent(emitter: EmitterT, event: EventT): Bool {
     emitter.scalarData.value = []
 
     let r = match (event.typ) {
-        case EventTypeT_ALIAS_EVENT => emitterAnalyzeAnchor(emitter, event.anchor, true)
+        // case EventTypeT_ALIAS_EVENT => emitterAnalyzeAnchor(emitter, event.anchor, true)
         case EventTypeT_SCALAR_EVENT => emitterAnalyzeEventResolve0(emitter, event)
         case EventTypeT_SEQUENCE_START_EVENT => emitterAnalyzeEventResolve1(emitter, event)
         case EventTypeT_MAPPING_START_EVENT => emitterAnalyzeEventResolve2(emitter, event)
@@ -316,6 +316,7 @@ func emitterAnalyzeEvent(emitter: EmitterT, event: EventT): Bool {
     }
 }
 
+/*
 func emitterAnalyzeAnchor(emitter: EmitterT, anchor: Array<UInt8>, alias: Bool): Bool {
     if (anchor.size == 0) {
         let problem = if (alias) {
@@ -341,7 +342,8 @@ func emitterAnalyzeAnchor(emitter: EmitterT, anchor: Array<UInt8>, alias: Bool):
     emitter.anchorData.alias = alias
     true
 }
-
+*/
+/*
 func emitterAnalyzeTag(emitter: EmitterT, tag: Array<UInt8>): Bool {
     if (tag.size == 0) {
         return emitterSetEmitterError(emitter, "tag value must not be empty")
@@ -361,6 +363,7 @@ func emitterAnalyzeTag(emitter: EmitterT, tag: Array<UInt8>): Bool {
     emitter.tagData.suffix = tag
     true
 }
+*/
 
 func emitterAnalyzeScalarResolve0(
     value: Array<UInt8>,

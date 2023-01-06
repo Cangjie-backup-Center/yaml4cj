@@ -647,24 +647,25 @@ func emitterEmitStreamStart(emitter: EmitterT, event: EventT): (EventT, Bool) {
     emitter.whitespace = true
     emitter.indention = true
 
-    if (emitter.encoding != EncodingT_UTF8_ENCODING) {
-        if (!emitterWriteBom(emitter)) {
-            return (event, false)
-        }
-    }
+    // if (emitter.encoding != EncodingT_UTF8_ENCODING) {
+    //     if (!emitterWriteBom(emitter)) {
+    //         return (event, false)
+    //     }
+    // }
     emitter.state = EmitterStateT_EMIT_FIRST_DOCUMENT_START_STATE
     (event, true)
 }
 
+
 func emitterEmitDocumentStartResolve0(emitter: EmitterT, event: EventT): (?EventT, Bool) {
-    for (tagDirective in event.tagDirectives) {
-        if (!emitterAnalyzeTagDirective(emitter, tagDirective)) {
-            return (event, false)
-        }
-        if (!emitterAppendTagDirective(emitter, tagDirective, false)) {
-            return (event, false)
-        }
-    }
+    // for (tagDirective in event.tagDirectives) {
+    //     if (!emitterAnalyzeTagDirective(emitter, tagDirective)) {
+    //         return (event, false)
+    //     }
+    //     if (!emitterAppendTagDirective(emitter, tagDirective, false)) {
+    //         return (event, false)
+    //     }
+    // }
     for (tagDirective in defaultTagDirectives) {
         if (!emitterAppendTagDirective(emitter, tagDirective, true)) {
             return (event, false)
@@ -672,6 +673,7 @@ func emitterEmitDocumentStartResolve0(emitter: EmitterT, event: EventT): (?Event
     }
     (None, false)
 }
+
 
 func emitterEmitDocumentStartResolve1(emitter: EmitterT, event: EventT): (?EventT, Bool) {
     for (tagDirective in event.tagDirectives) {
@@ -693,11 +695,11 @@ func emitterEmitDocumentStartResolve1(emitter: EmitterT, event: EventT): (?Event
 
 func emitterEmitDocumentStart(emitter: EmitterT, event: EventT, first: Bool): (EventT, Bool) {
     if (event.typ == EventTypeT_DOCUMENT_START_EVENT) {
-        if (let Some(r) = event.versionDirective) {
-            if (!emitterAnalyzeVersionDirective(emitter, r)) {
-                return (event, false)
-            }
-        }
+        // if (let Some(r) = event.versionDirective) {
+        //     if (!emitterAnalyzeVersionDirective(emitter, r)) {
+        //         return (event, false)
+        //     }
+        // }
         if (let (Some(e), ok) = emitterEmitDocumentStartResolve0(emitter, event)) {
             return (e, ok)
         }
@@ -761,6 +763,7 @@ func emitterEmitDocumentStart(emitter: EmitterT, event: EventT, first: Bool): (E
     return (event, emitterSetEmitterError(emitter, "expected DOCUMENT-START or STREAM-END"))
 }
 
+/*
 func emitterWriteBom(emitter: EmitterT): Bool {
     if (!flush(emitter)) {
         return false
@@ -772,14 +775,16 @@ func emitterWriteBom(emitter: EmitterT): Bool {
     emitter.bufferPos += 3
     true
 }
-
+*/
+/*
 func emitterAnalyzeVersionDirective(emitter: EmitterT, versionDirective: VersionDirectiveT): Bool {
     if (versionDirective.major != 1 || versionDirective.minor != 1) {
         return emitterSetEmitterError(emitter, "incompatible %YAML directive")
     }
     return true
 }
-
+*/
+/*
 func emitterAnalyzeTagDirective(emitter: EmitterT, tagDirective: TagDirectiveT): Bool {
     let handle = tagDirective.handle
     let prefix = tagDirective.prefix
@@ -804,6 +809,7 @@ func emitterAnalyzeTagDirective(emitter: EmitterT, tagDirective: TagDirectiveT):
     }
     return true
 }
+*/
 
 func emitterAppendTagDirective(emitter: EmitterT, value: TagDirectiveT, allowDuplicates: Bool): Bool {
     let handle_str = String.fromUtf8(value.handle)

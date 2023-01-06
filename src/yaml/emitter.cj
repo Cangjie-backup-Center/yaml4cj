@@ -887,6 +887,7 @@ func emitterWriteIndent(emitter: EmitterT): Bool {
     true
 }
 
+/*
 func emitterWriteTagHandle(emitter: EmitterT, value: Array<UInt8>): Bool {
     if (!emitter.whitespace) {
         if (!put(emitter, 0x20)) {
@@ -900,7 +901,8 @@ func emitterWriteTagHandle(emitter: EmitterT, value: Array<UInt8>): Bool {
     emitter.indention = false
     true
 }
-
+*/
+/*
 func emitterWriteTagContent(emitter: EmitterT, value: Array<UInt8>, needWhitespace: Bool): Bool {
     if (needWhitespace && !emitter.whitespace) {
         if (!put(emitter, 0x20)) {
@@ -957,6 +959,7 @@ func emitterWriteTagContent(emitter: EmitterT, value: Array<UInt8>, needWhitespa
     emitter.indention = false
     true
 }
+*/
 
 func emitterEmitNode(
     emitter: EmitterT,
@@ -985,14 +988,15 @@ func emitterEmitNode(
 }
 
 func emitterEmitAlias(emitter: EmitterT, event: EventT): (EventT, Bool) {
-    if (!emitterProcessAnchor(emitter)) {
-        return (event, false)
-    }
+    // if (!emitterProcessAnchor(emitter)) {
+    //     return (event, false)
+    // }
     emitter.state = emitter.states[emitter.states.size - 1]
     emitter.states = emitter.states[0..(emitter.states.size - 1)]
     (event, true)
 }
 
+/*
 func emitterProcessAnchor(emitter: EmitterT): Bool {
     if (emitter.anchorData.anchor.size == 0) {
         return true
@@ -1007,7 +1011,8 @@ func emitterProcessAnchor(emitter: EmitterT): Bool {
     }
     emitterWriteAnchor(emitter, emitter.anchorData.anchor)
 }
-
+*/
+/*
 func emitterWriteAnchor(emitter: EmitterT, value: Array<UInt8>): Bool {
     if (!writeAll(emitter, value)) {
         return false
@@ -1016,17 +1021,18 @@ func emitterWriteAnchor(emitter: EmitterT, value: Array<UInt8>): Bool {
     emitter.indention = false
     true
 }
+*/
 
 func emitterEmitScalar(emitter: EmitterT, event: EventT): (EventT, Bool) {
     if (!emitterSelectScalarStyle(emitter, event)) {
         return (event, false)
     }
-    if (!emitterProcessAnchor(emitter)) {
-        return (event, false)
-    }
-    if (!emitterProcessTag(emitter)) {
-        return (event, false)
-    }
+    // if (!emitterProcessAnchor(emitter)) {
+    //     return (event, false)
+    // }
+    // if (!emitterProcessTag(emitter)) {
+    //     return (event, false)
+    // }
     if (!emitterIncreaseIndent(emitter, true, false)) {
         return (event, false)
     }
@@ -1105,6 +1111,7 @@ func emitterSelectScalarStyle(emitter: EmitterT, event: EventT): Bool {
     return true
 }
 
+/*
 func emitterProcessTag(emitter: EmitterT): Bool {
     if (emitter.tagData.handle.size == 0 && emitter.tagData.suffix.size == 0) {
         return true
@@ -1131,6 +1138,7 @@ func emitterProcessTag(emitter: EmitterT): Bool {
     }
     return true
 }
+*/
 
 func emitterProcessScalar(emitter: EmitterT): Bool {
     match (emitter.scalarData.style) {
@@ -1683,12 +1691,12 @@ func emitterCheckEmptySequence(emitter: EmitterT): Bool {
 }
 
 func emitterEmitSequenceStart(emitter: EmitterT, event: EventT): (EventT, Bool) {
-    if (!emitterProcessAnchor(emitter)) {
-        return (event, false)
-    }
-    if (!emitterProcessTag(emitter)) {
-        return (event, false)
-    }
+    // if (!emitterProcessAnchor(emitter)) {
+    //     return (event, false)
+    // }
+    // if (!emitterProcessTag(emitter)) {
+    //     return (event, false)
+    // }
     if (emitter.flowLevel > 0 || emitter.canonical || event.sequenceStyle() == SequenceStyleT_FLOW_SEQUENCE_STYLE ||
         emitterCheckEmptySequence(emitter)) {
         emitter.state = EmitterStateT_EMIT_FLOW_SEQUENCE_FIRST_ITEM_STATE
@@ -1707,12 +1715,12 @@ func emitterCheckEmptyMapping(emitter: EmitterT): Bool {
 }
 
 func emitterEmitMappingStart(emitter: EmitterT, event: EventT): (EventT, Bool) {
-    if (!emitterProcessAnchor(emitter)) {
-        return (event, false)
-    }
-    if (!emitterProcessTag(emitter)) {
-        return (event, false)
-    }
+    // if (!emitterProcessAnchor(emitter)) {
+    //     return (event, false)
+    // }
+    // if (!emitterProcessTag(emitter)) {
+    //     return (event, false)
+    // }
     if (emitter.flowLevel > 0 || emitter.canonical || event.mappingStyle() == MappingStyleT_FLOW_MAPPING_STYLE ||
         emitterCheckEmptyMapping(emitter)) {
         emitter.state = EmitterStateT_EMIT_FLOW_MAPPING_FIRST_KEY_STATE

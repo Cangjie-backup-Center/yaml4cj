@@ -73,10 +73,10 @@ class Decoder {
             this.aliasCount++
         }
 
-        if (this.aliasCount > 100 && this.decodeCount > 1000 && (Float64(this.aliasCount) / Float64(this.decodeCount)) >
-            allowedAliasRatio(this.decodeCount)) {
-            failf("document contains excessive aliasing")
-        }
+        // if (this.aliasCount > 100 && this.decodeCount > 1000 && (Float64(this.aliasCount) / Float64(this.decodeCount)) >
+        //     allowedAliasRatio(this.decodeCount)) {
+        //     failf("document contains excessive aliasing")
+        // }
 
         match (n.kind) {
             case ParserNodeType_DOCUMENT_NODE => return document(n)
@@ -178,6 +178,7 @@ let aliasRatioRangeHigh = 4000000
 
 let aliasRatioRange = Float64(aliasRatioRangeHigh - aliasRatioRangeLow)
 
+/*
 func allowedAliasRatio(decodeCount: Int64): Float64 {
     if (decodeCount <= aliasRatioRangeLow) {
         0.99
@@ -187,6 +188,7 @@ func allowedAliasRatio(decodeCount: Int64): Float64 {
         0.99 - 0.89 * (Float64(decodeCount - aliasRatioRangeLow) / aliasRatioRange)
     }
 }
+*/
 
 func isMerge(n: Node): Bool {
     return n.kind == ParserNodeType_SCALAR_NODE && n.value == "<<" && (n.implicit == true || n.tag == YAML_MERGE_TAG)

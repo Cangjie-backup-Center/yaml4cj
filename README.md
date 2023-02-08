@@ -5,8 +5,8 @@
 <p align="center">
 <img alt="" src="https://img.shields.io/badge/release-v0.0.1-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/build-pass-brightgreen" style="display: inline-block;" />
-<img alt="" src="https://img.shields.io/badge/cjc-v0.35.6-brightgreen" style="display: inline-block;" />
-<img alt="" src="https://img.shields.io/badge/cjcov-74%25-brightgreen" style="display: inline-block;" />
+<img alt="" src="https://img.shields.io/badge/cjc-v0.36.4-brightgreen" style="display: inline-block;" />
+<img alt="" src="https://img.shields.io/badge/cjcov-86.9%25-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/project-open-brightgreen" style="display: inline-block;" />
 </p>
 
@@ -88,15 +88,15 @@ yaml 包使 cangjie 程序能够轻松地编码和解码 YAML 值，可以快速
     └── UT
 ```
 
-- `doc` 是库的设计文档、提案、库的使用文档、LLT 用例覆盖报告(部分 api 无法找到对应的可能情况，无法覆盖)
+- `doc` 是库的设计文档、提案、库的使用文档、LLT 用例覆盖报告(1.由于仓颉的编码自动转成 UTF8 ，所以有很多与编码格式相关的都覆盖不到；2.做冗余校验无法实际覆盖到)
 - `src` 是库源码目录
 - `test` 是存放测试用例，包括 HLT 用例、LLT 用例和 UT 用例
 
-### 主要函数说明
+### 接口说明
 
 详情见[API](./doc/api.md)
 
-## <img alt="" src="./doc/assets/readme-icon-compile.png" style="display: inline-block;" width=3%/> 编译运行
+## <img alt="" src="./doc/assets/readme-icon-compile.png" style="display: inline-block;" width=3%/> 使用说明
 
 ### 编译
 
@@ -111,9 +111,9 @@ python3 ci_test/main.py build
 python3 ci_test/main.py test
 ```
 
-### 示例
+### 功能示例
 
-yaml 解码示例
+#### yaml 解码示例
 
 ```cangjie
 // DEPENDENCE: test_all.yaml
@@ -144,7 +144,7 @@ main() {
 ---解码后---{"username":"xiaoming","password":123456,"info":"配置","NAME_PSW":{"name":"xiaoming","password":123456},"list":["Ruby","Perl","Python"],"lists":[10,20,[100,200],10,20,{"name":"tom","password":123456}],"name":"TOM","info1":[10,20,30],"info2":"HELLO word","info3":"HELLO\nwoord","name1":"tom","name2":"tom","DATA":"conf.yaml","key":"a b c"}
 ```
 
-yaml 编码示例
+#### yaml 编码示例
 
 ```cangjie
 // DEPENDENCE: test_all.json
@@ -180,6 +180,6 @@ main() {
 ---success---
 ```
 
-## <img alt="" src="./doc/assets/readme-icon-contribute.png" style="display: inline-block;" width=3%/> 参与贡献
+## <img alt="" src="./doc/assets/readme-icon-contribute.png" style="display: inline-block;" width=3%/>参与贡献
 
-[@changeden](https://gitee.com/changeden)
+欢迎给我们提交 PR，欢迎给我们提交 issue，欢迎参与任何形式的贡献。

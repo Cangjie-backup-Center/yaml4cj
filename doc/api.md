@@ -15,7 +15,6 @@ yaml 包使 cangjie 程序能够轻松地编码和解码 YAML 值，可以快速
  * 以默认方式进行解码
  *
  * 参数 data - 传入用于进行YAML解码的字节数组
- *
  * 返回值 JsonValue - 返回一个解码后的 JsonValue，若解码失败或无有效YAML 值，则返回 JsonNull。
  */
 public func decode(data: Array<UInt8>): JsonValue
@@ -25,7 +24,6 @@ public func decode(data: Array<UInt8>): JsonValue
  *
  * 参数 data - 传入用于进行YAML解码的字节数组
  * 参数 strict - 传入是否以严格模式进行解码，true 则为严格模式，false 则为默认模式
- *
  * 返回值 JsonValue -  返回一个解码后的 JsonValue，若解码失败或无有效 YAML 值，则返回 JsonNull。
  */
 public func decode(data: Array<UInt8>, strict: Bool): JsonValue
@@ -40,7 +38,6 @@ public func decode(data: Array<UInt8>, strict: Bool): JsonValue
  * 对 JsonValue 进行 YAML 编码
  *
  * 参数 input - 传入用于进行 YAML 编码的 JsonValue
- *
  * 返回值 Array<UInt8> - 返回一个编码后的字节数组，若编码失败或无有效 Json 键值，则返回空数组。
  */
 public func encode(input: JsonValue): Array<UInt8>
@@ -51,9 +48,6 @@ public func encode(input: JsonValue): Array<UInt8>
 yaml 解码示例
 
 ```cangjie
-// DEPENDENCE: test_all.yaml
-// EXEC: cjc %import-path %L %l %f
-// EXEC: ./main
 from yaml import yaml.*
 from std import os.posix.*
 from std import io.*
@@ -82,9 +76,6 @@ main() {
 yaml 编码示例
 
 ```cangjie
-// DEPENDENCE: test_all.json
-// EXEC: cjc %import-path %L %l %f
-// EXEC: ./main
 from yaml import yaml.*
 from std import os.posix.*
 from std import io.*

@@ -39,7 +39,7 @@ public func decode(data: Array<UInt8>): JsonValue
 public func decode(data: Array<UInt8>, strict: Bool): JsonValue
 ```
 
-#### 1.1.1.1 示例
+##### 1.1.1.1 示例
 
 ```cangjie
 from yaml import yaml.*

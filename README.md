@@ -32,7 +32,7 @@ yaml 包使 cangjie 程序能够轻松地编码和解码 YAML 值，可以快速
 
 ## <img alt="" src="./doc/assets/readme-icon-framework.png" style="display: inline-block;" width=3%/> 架构
 
-### 架构图：
+### 架构图
 
 <p align="center">
 <img src="./doc/assets/framework.png" width="60%" >
@@ -42,18 +42,18 @@ yaml 包使 cangjie 程序能够轻松地编码和解码 YAML 值，可以快速
 
 - 快速解析并生成 YAML 数据。
 
-### 源码目录：
+### 源码目录
 
 ```shell
 .
 ├── README.md
-├── doc    
-│   └── assets 
-│   └── cjcov 
+├── doc 
 ├── src
 │   ├── common
 │       ├── alias_data.cj
+│       ├── break_type.cj
 │       ├── document.cj
+│       ├── emitter_state_type.cj
 │       ├── encoding_type.cj
 │       ├── error.cj
 │       ├── error_type.cj
@@ -77,6 +77,8 @@ yaml 包使 cangjie 程序能够轻松地编码和解码 YAML 值，可以快速
 │   └── yaml
 │       ├── api.cj
 │       ├── decode.cj
+│       ├── emitter.cj
+│       ├── encode.cj
 │       ├── extends.cj
 │       ├── parser.cj
 │       ├── reader.cj
@@ -88,32 +90,124 @@ yaml 包使 cangjie 程序能够轻松地编码和解码 YAML 值，可以快速
     └── UT
 ```
 
-- `doc` 是库的设计文档、提案、库的使用文档、LLT 用例覆盖报告(1.由于仓颉的编码自动转成 UTF8 ，所以有很多与编码格式相关的都覆盖不到；2.做冗余校验无法实际覆盖到)
+- `doc` 存放库的设计文档、使用文档、LLT 用例覆盖报告(1.由于仓颉的编码自动转成 UTF8 ，所以有很多与编码格式相关的都覆盖不到；2.做冗余校验无法实际覆盖到)
 - `src` 是库源码目录
-- `test` 是存放测试用例，包括 HLT 用例、LLT 用例和 UT 用例
+- `test` 存放 HLT 测试用例、LLT 自测用例和 UT 单元测试用例
 
 ### 接口说明
 
-详情见[API](./doc/api.md)
+主要核心类和全局函数说明,详情见 [API](./doc/feature_api.md)
 
 ## <img alt="" src="./doc/assets/readme-icon-compile.png" style="display: inline-block;" width=3%/> 使用说明
 
 ### 编译
 
-引入 testJekins 包,保持原目录结构
 
-地址：https://gitee.com/HW-PLLab/testJekins 将 src 下 ci_test 放入 yaml 根目录下
+-  引入 testJekins 包
 
-```
-git clone https://gitee.com/HW-PLLab/testJekins
-apt-get install python3
-python3 ci_test/main.py build
-python3 ci_test/main.py test
-```
+    ```
+    git clone https://gitee.com/HW-PLLab/testJekins
+    ```
+
+    将 src 下 ci_test 放入 yaml 根目录下,执行：
+
+    ```
+    cpm clean
+    cpm update
+    python3 ci_test/main.py build    ---> 编译
+    python3 ci_test/main.py test     ---> 执行 test/LLT 用例
+    ```
+    test/LLT 用例书写参考：https://gitee.com/HW-PLLab/cangjie-library-pages/wikis 的门禁测试脚本使用方式
 
 ### 功能示例
 
 #### yaml 解码示例
+
+test_all.yaml 文件内容为
+
+```
+#注释
+#1-字典  键: 值
+username: xiaoming  #冒号后面是空格
+password: 123456
+info: 配置  #中文---不建议使用，有可能会乱码
+#字典嵌套
+NAME_PSW:
+  name: xiaoming
+  password: 123456
+#2-列表格式
+list:
+  - Ruby
+  - Perl
+  - Python 
+#表嵌套
+lists:
+- 10
+- 20
+-
+ - 100
+ - 200
+#3-列表中套字典
+- 10
+- 20
+-
+ name: tom
+ password: 123456
+
+#4-字典套列表
+name: TOM
+info1:
+   - 10
+   - 20
+   - 30
+
+#5-引号,果是有英文字母或者中文的，不加引号也是字符串
+info2: "HELLO word"  #引号可以不加 
+
+#什么加引号:如果有特俗字符\n 不加引号就原字符样式输出    如果显示特殊字符效果:就加双引号
+info3: "HELLO\nwoord"
+
+#6-引用 一个数据可以使用很多地方，使用变量
+#& 变量名   定义变量
+#*变量名   引用变量
+name1: &a tom
+name2: *a
+
+#8-yamL文件可以有YAML
+DATA: conf.yaml
+
+# YAML格式
+key: |+
+  a
+  b
+  c
+# 实际效果
+"key": "a\nb\nc\n"
+
+# YAML格式
+key: |-
+  a
+  b
+  c
+# 实际效果
+"key": "a\nb\nc"
+
+# YAML格式
+key: >+
+  a
+  b
+  c
+# 实际效果
+"key": "a b c\n"
+
+# YAML格式
+key: >-
+  a
+  b
+  c
+# 实际效果
+"key": "a b c"
+```
 
 ```cangjie
 // DEPENDENCE: test_all.yaml
@@ -145,6 +239,12 @@ main() {
 ```
 
 #### yaml 编码示例
+
+test_all.json 文件内容为
+
+```
+{"username":"xiaoming","password":123456,"info":"配置","NAME_PSW":{"name":"xiaoming","password":123456},"list":["Ruby","Perl","Python"],"lists":[10,20,[100,200],10,20,{"name":"tom","password":123456}],"name":"TOM","info1":[10,20,30],"info2":"HELLO word","info3":"HELLO\nwoord","name1":"tom","name2":"tom","DATA":"conf.yaml","key111":true}
+```
 
 ```cangjie
 // DEPENDENCE: test_all.json

@@ -1,9 +1,9 @@
 {
-  "cjc_version": "0.35.6",
+  "cjc_version": "0.36.4",
   "organization": "changeden",
   "name": "yaml",
   "description": "YAML解析工具",
-  "version": "0.0.1",
+  "version": "0.0.3",
   "requires": {},
   "package_requires": {
     "path_option": [],

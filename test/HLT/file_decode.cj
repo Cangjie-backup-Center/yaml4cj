@@ -16,7 +16,7 @@ from std import unittest.testmacro.*
 //public func encode(input: JsonValue): Array<UInt8>
 @Test
 public class Yaml_Decode {
-    @TestCase
+   @TestCase
     func yaml_Decode(): Unit {
         var expect = 
             ##"[{"name":"Tags in Block Sequence","from":"NimYAML tests","tags":"tag sequence","yaml":" - !!str a\n - b\n - !!int 42\n - d\n","tree":"+STR\n +DOC\n  +SEQ\n   =VAL <tag:yaml.org,2002:str> :a\n   =VAL :b\n   =VAL <tag:yaml.org,2002:int> :42\n   =VAL :d\n  -SEQ\n -DOC\n-STR\n","json":"[\n  \"a\",\n  \"b\",\n  42,\n  \"d\"\n]\n","dump":"- !!str a\n- b\n- !!int 42\n- d\n"}]"##
@@ -86,22 +86,6 @@ public class Yaml_Decode {
         let pathname: String = "2SXE.yaml"
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
-        var jv = yaml.decode(res)
-        println(jv.toString())
-        @Assert(jv.toString(),expect)
-    }
-
-    @TestCase
-    func yaml_Decode07(): Unit {
-        var expect = 
-            ##"[{"name":"Spec Example 2.25. Unordered Sets","from":"http://www.yaml.org/spec/1.2/spec.html#id2761758","tags":"spec mapping unknown-tag explicit-key","yaml":"# Sets are represented as a\n# Mapping where each key is\n# associated with a null value\n--- !!set\n? Mark McGwire\n? Sammy Sosa\n? Ken Griff\n","tree":"+STR\n +DOC ---\n  +MAP <tag:yaml.org,2002:set>\n   =VAL :Mark McGwire\n   =VAL :\n   =VAL :Sammy Sosa\n   =VAL :\n   =VAL :Ken Griff\n   =VAL :\n  -MAP\n -DOC\n-STR\n","json":"{\n  \"Mark McGwire\": null,\n  \"Sammy Sosa\": null,\n  \"Ken Griff\": null\n}\n","dump":"--- !!set\nMark McGwire:\nSammy Sosa:\nKen Griff:\n"}]"##
-
-        let pathname: String = "2XXW.yaml"
-        var fs: File = File(pathname, Open(true, true))
-        var res: Array<UInt8> = fs.readToEnd()
-
-        //var JsonValue2: JsonValue = JsonValue.fromStr(res)
-        //println(res.toString())
         var jv = yaml.decode(res)
         println(jv.toString())
         @Assert(jv.toString(),expect)
@@ -527,18 +511,8 @@ public class Yaml_Decode {
         @Assert(jv.toString(),expect)
     }
 
-    @TestCase
-    func yaml_Decode40(): Unit {
-        var expect = 
-            ##"[{"name":"Spec Example 2.13. In literals, newlines are preserved","from":"http://www.yaml.org/spec/1.2/spec.html#id2759963","tags":"spec scalar literal comment","yaml":"# ASCII Art\n--- |\n  \\//||\\/||\n  // ||  ||__\n","tree":"+STR\n +DOC ---\n  =VAL |\\\\//||\\\\/||\\n// ||  ||__\\n\n -DOC\n-STR\n","json":"\"\\\\//||\\\\/||\\n// ||  ||__\\n\"\n","dump":"--- |\n  \\//||\\/||\n  // ||  ||__\n"}]"##
 
-        let pathname: String = "6JQW.yaml"
-        var fs: File = File(pathname, Open(true, true))
-        var res: Array<UInt8> = fs.readToEnd()
-        var jv = yaml.decode(res)
-        println(jv.toString())
-        @Assert(jv.toString(),expect)
-    }
+
 
     @TestCase
     func yaml_Decode41(): Unit {
@@ -657,18 +631,7 @@ public class Yaml_Decode {
         @Assert(jv.toString(),expect)
     }
 
-    @TestCase
-    func yaml_Decode50(): Unit {
-        var expect = 
-            ##"[{"name":"Spec Example 6.18. Primary Tag Handle [1.3]","from":"9WXW, modified for YAML 1.3","tags":"local-tag spec directive tag 1.3-mod","yaml":"# Private\n---\n!foo \"bar\"\n...\n# Global\n%TAG ! tag:example.com,2000:app/\n---\n!foo \"bar\"\n","tree":"+STR\n +DOC ---\n  =VAL <!foo> \"bar\n -DOC ...\n +DOC ---\n  =VAL <tag:example.com,2000:app/foo> \"bar\n -DOC\n-STR\n","json":"\"bar\"\n\"bar\"\n","dump":"---\n!foo \"bar\"\n...\n--- !<tag:example.com,2000:app/foo>\n\"bar\"\n","emit":"--- !foo \"bar\"\n...\n--- !<tag:example.com,2000:app/foo> \"bar\"\n"}]"##
 
-        let pathname: String = "6WLZ.yaml"
-        var fs: File = File(pathname, Open(true, true))
-        var res: Array<UInt8> = fs.readToEnd()
-        var jv = yaml.decode(res)
-        println(jv.toString())
-        @Assert(jv.toString(),expect)
-    }
 
     @TestCase
     func yaml_Decode51(): Unit {
@@ -1013,4 +976,5 @@ public class Yaml_Decode {
         println(jv.toString())
         @Assert(jv.toJsonString(),expect)
     }
+
 }

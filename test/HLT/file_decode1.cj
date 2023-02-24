@@ -13,34 +13,9 @@ from std import unittest.testmacro.*
 //public func encode(input: JsonValue): Array<UInt8>
 @Test
 public class Yaml_Decode {
-/*    @TestCase
-    func yaml_Decode01(): Unit {
-        var expect = 
-            ##"[
-    {
-        "name": "Spec Example 5.12. Tabs and Spaces",
-        "from": "http://www.yaml.org/spec/1.2/spec.html#id2775350",
-        "tags": "spec whitespace upto-1.2",
-        "yaml": "# Tabs and spaces\nquoted: \"Quoted ———»\"\nblock:—»|\n  void main() {\n  —»printf(\"Hello, world!\\n\");\n  }\n",
-        "tree": "+STR\n +DOC\n  +MAP\n   =VAL :quoted\n   =VAL \"Quoted \\t\n   =VAL :block\n   =VAL |void main() {\\n\\tprintf(\"Hello, world!\\\\n\");\\n}\\n\n  -MAP\n -DOC\n-STR\n",
-        "json": "{\n  \"quoted\": \"Quoted \\t\",\n  \"block\": \"void main() {\\n\\tprintf(\\\"Hello, world!\\\\n\\\");\\n}\\n\"\n}\n",
-        "dump": "quoted: \"Quoted \\t\"\nblock: |\n  void main() {\n  —»printf(\"Hello, world!\\n\");\n  }\n"
-    }
-]"##
-        var a = expect.replace(" ", "")
-        println(a)
-        let pathname: String = "file_1.yaml"
-        println(pathname)
-        var fs: File = File(pathname, Open(true, true))
-        var res: Array<UInt8> = fs.readToEnd()
-        var jv = yaml.decode(res)
-        println(jv.toString())
-        @Assert(jv.toJsonString().replace(" ",""),a)
-    }
-*/
 
     @TestCase
-    func yaml_Decode02(): Unit { //有缺陷
+    func yaml_Decode02(): Unit { 
         var expect = 
             ##"[
     {
@@ -884,82 +859,5 @@ public class Yaml_Decode {
         println(jv.toString())
         @Assert(jv.toJsonString().replace(" ",""),a)
     }
-
-/*
-
-    @Skip                                //此用例问题已向标准库提单，为了防止合不进去代码，先注释后期解决后对用例进行修改
-    @TestCase
-    func yaml_Decode58(): Unit {                      //有问题
-        var expect = 
-            ##"[{"name":"Spec Example 2.25. Unordered Sets","from":"http://www.yaml.org/spec/1.2/spec.html#id2761758","tags":"spec mapping unknown-tag explicit-key","yaml":"# Sets are represented as a\n# Mapping where each key is\n# associated with a null value\n--- !!set\n? Mark McGwire\n? Sammy Sosa\n? Ken Griff\n","tree":"+STR\n +DOC ---\n  +MAP <tag:yaml.org,2002:set>\n   =VAL :Mark McGwire\n   =VAL :\n   =VAL :Sammy Sosa\n   =VAL :\n   =VAL :Ken Griff\n   =VAL :\n  -MAP\n -DOC\n-STR\n","json":"{\n  \"Mark McGwire\": null,\n  \"Sammy Sosa\": null,\n  \"Ken Griff\": null\n}\n","dump":"--- !!set\nMark McGwire:\nSammy Sosa:\nKen Griff:\n"}]"##
-
-        let pathname: String = "2XXW.yaml"
-        var fs: File = File(pathname, Open(true, true))
-        var res: Array<UInt8> = fs.readToEnd()
-        var jv = yaml.decode(res)
-        println(jv.toString())
-        @Assert(jv.toString(),expect)
-    }
-
-
-      
-    @Skip
-    @TestCase
-    func yaml_Decode59(): Unit {                                   //有问题
-        var expect = 
-            ##"[{"name":"Spec Example 2.13. In literals, newlines are preserved","from":"http://www.yaml.org/spec/1.2/spec.html#id2759963","tags":"spec scalar literal comment","yaml":"# ASCII Art\n--- |\n  \\//||\\/||\n  // ||  ||__\n","tree":"+STR\n +DOC ---\n  =VAL |\\\\//||\\\\/||\\n// ||  ||__\\n\n -DOC\n-STR\n","json":"\"\\\\//||\\\\/||\\n// ||  ||__\\n\"\n","dump":"--- |\n  \\//||\\/||\n  // ||  ||__\n"}]"##
-
-        let pathname: String = "6JQW.yaml"
-        var fs: File = File(pathname, Open(true, true))
-        var res: Array<UInt8> = fs.readToEnd()
-        var jv = yaml.decode(res)
-        println(jv.toString())
-        @Assert(jv.toString(),expect)
-    }
-   
-
-   
-    @Skip
-    @TestCase
-    func yaml_Decode60(): Unit {                                //有问题
-        var expect = 
-            ##"[{"name":"Spec Example 6.18. Primary Tag Handle [1.3]","from":"9WXW, modified for YAML 1.3","tags":"local-tag spec directive tag 1.3-mod","yaml":"# Private\n---\n!foo \"bar\"\n...\n# Global\n%TAG ! tag:example.com,2000:app/\n---\n!foo \"bar\"\n","tree":"+STR\n +DOC ---\n  =VAL <!foo> \"bar\n -DOC ...\n +DOC ---\n  =VAL <tag:example.com,2000:app/foo> \"bar\n -DOC\n-STR\n","json":"\"bar\"\n\"bar\"\n","dump":"---\n!foo \"bar\"\n...\n--- !<tag:example.com,2000:app/foo>\n\"bar\"\n","emit":"--- !foo \"bar\"\n...\n--- !<tag:example.com,2000:app/foo> \"bar\"\n"}]"##
-
-        let pathname: String = "6WLZ.yaml"
-        var fs: File = File(pathname, Open(true, true))
-        var res: Array<UInt8> = fs.readToEnd()
-        var jv = yaml.decode(res)
-        println(jv.toString())
-        @Assert(jv.toString(),expect)
-    }
-
-
-    @Skip
-    @TestCase
-    func yaml_Decode61(): Unit { //有问题
-        var expect = 
-            ##"[
-    {
-        "name": "More indented lines at the beginning of folded block scalars",
-        "from": "@perlpunk",
-        "tags": "folded indent",
-        "yaml": "---\na: >2\n   more indented\n  regular\nb: >2\n\n\n   more indented\n  regular\n",
-        "tree": "+STR\n +DOC ---\n  +MAP\n   =VAL :a\n   =VAL > more indented\\nregular\\n\n   =VAL :b\n   =VAL >\\n\\n more indented\\nregular\\n\n  -MAP\n -DOC\n-STR\n",
-        "json": "{\n  \"a\": \" more indented\\nregular\\n\",\n  \"b\": \"\\n\\n more indented\\nregular\\n\"\n}\n",
-        "emit": "---\na: >2\n   more indented\n  regular\nb: >2\n\n\n   more indented\n  regular\n"
-    }
-]"##
-        var a = expect.replace(" ", "")
-        println(a)
-        let pathname: String = "file_51.yaml"
-        println(pathname)
-        var fs: File = File(pathname, Open(true, true))
-        var res: Array<UInt8> = fs.readToEnd()
-        var jv = yaml.decode(res)
-        println(jv.toJsonString())
-        @Assert(jv.toJsonString().replace(" ",""),a)
-    }
-
-*/
 
 }

@@ -265,7 +265,8 @@ func emitterAnalyzeEventResolve0(emitter: EmitterT, event: EventT): ?Bool {
     None
 }
 
-func emitterAnalyzeEventResolve1(emitter: EmitterT, event: EventT): ?Bool {
+// func emitterAnalyzeEventResolve1(emitter: EmitterT, event: EventT): ?Bool {
+func emitterAnalyzeEventResolve1(): ?Bool {
     None
     // if (event.anchor.size > 0) {
     //     if (!emitterAnalyzeAnchor(emitter, event.anchor, false)) {
@@ -278,7 +279,8 @@ func emitterAnalyzeEventResolve1(emitter: EmitterT, event: EventT): ?Bool {
     // }
 }
 
-func emitterAnalyzeEventResolve2(emitter: EmitterT, event: EventT): ?Bool {
+// func emitterAnalyzeEventResolve2(emitter: EmitterT, event: EventT): ?Bool {
+func emitterAnalyzeEventResolve2(): ?Bool {
     None
     // if (event.anchor.size > 0) {
     //     if (!emitterAnalyzeAnchor(emitter, event.anchor, false)) {
@@ -300,8 +302,10 @@ func emitterAnalyzeEvent(emitter: EmitterT, event: EventT): Bool {
     let r = match (event.typ) {
         // case EventTypeT_ALIAS_EVENT => emitterAnalyzeAnchor(emitter, event.anchor, true)
         case EventTypeT_SCALAR_EVENT => emitterAnalyzeEventResolve0(emitter, event)
-        case EventTypeT_SEQUENCE_START_EVENT => emitterAnalyzeEventResolve1(emitter, event)
-        case EventTypeT_MAPPING_START_EVENT => emitterAnalyzeEventResolve2(emitter, event)
+        // case EventTypeT_SEQUENCE_START_EVENT => emitterAnalyzeEventResolve1(emitter, event)
+        case EventTypeT_SEQUENCE_START_EVENT => emitterAnalyzeEventResolve1()
+        // case EventTypeT_MAPPING_START_EVENT => emitterAnalyzeEventResolve2(emitter, event)
+        case EventTypeT_MAPPING_START_EVENT => emitterAnalyzeEventResolve2()
         case _ => true
     }
     if (let Some(ok) = r) {
@@ -406,7 +410,6 @@ func emitterAnalyzeScalarResolve1(
     emitter: EmitterT,
     value: Array<UInt8>,
     i: Int64,
-    specialCharacters: Bool,
     specialCharactersBox: Box<Bool>,
     leadingSpaceBox: Box<Bool>,
     trailingSpaceBox: Box<Bool>,
@@ -522,7 +525,6 @@ func emitterAnalyzeScalar(emitter: EmitterT, value: Array<UInt8>): Bool {
             emitter,
             value,
             i,
-            specialCharacters,
             specialCharactersBox,
             leadingSpaceBox,
             trailingSpaceBox,

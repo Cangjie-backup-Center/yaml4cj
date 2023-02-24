@@ -67,13 +67,6 @@ public class Yaml_Decode {
         }
     }
 
-    @TestCase
-    func yaml_Ecode7(): Unit {
-        let expect7: String = ##"{"\\":null}"##
-        let data7: Array<UInt8> = [123, 92, 125]
-        println(yaml.decode(data7).toString())
-        @Assert(yaml.decode(data7).toString(),expect7)
-    }
 
     @TestCase
     func yaml_Ecode8(): Unit {

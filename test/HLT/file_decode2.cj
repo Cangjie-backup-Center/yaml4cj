@@ -24,13 +24,13 @@ public class Yaml_Decode {
     @TestCase
     func yaml_Decode56(): Unit {
         for (i in 1..211) {
-            let pathname1: String = "json/1.json"
+            let pathname1: String = "json/${i}.json"
             println(pathname1)
             var fs1: File = File(pathname1, Open(true, true))
             var res1: Array<UInt8> = fs1.readToEnd()
             var expect: String = String.fromUtf8(res1)
             println(expect)
-            let pathname: String = "yaml/1.yaml"
+            let pathname: String = "yaml/${i}.yaml"
             println(pathname)
             var fs: File = File(pathname, Open(true, true))
             var res: Array<UInt8> = fs.readToEnd()

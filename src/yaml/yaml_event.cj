@@ -7,14 +7,14 @@
  * This file is about yaml event.
  */
 
-package common
+package yaml
 
 /**
  * The class is EventT
  * @author changeden
  * @since 0.30.4
  */
-public class EventT {
+class EventT {
     public var typ: EventTypeT = EventTypeT_NO_EVENT
     public var startMark: MarkT = MarkT()
     public var endMark: MarkT = MarkT()
@@ -34,7 +34,7 @@ public class EventT {
      * @return Type of ScalarStyleT
      * @since 0.30.4
      */
-    public func scalarStyle(): ScalarStyleT {
+    func scalarStyle(): ScalarStyleT {
         ScalarStyleT.get(this.style)
     }
 
@@ -44,7 +44,7 @@ public class EventT {
      * @return Type of SequenceStyleT
      * @since 0.30.4
      */
-    public func sequenceStyle(): SequenceStyleT {
+    func sequenceStyle(): SequenceStyleT {
         SequenceStyleT.get(this.style)
     }
 
@@ -54,7 +54,7 @@ public class EventT {
      * @return Type of MappingStyleT
      * @since 0.30.4
      */
-    public func mappingStyle(): MappingStyleT {
+    func mappingStyle(): MappingStyleT {
         MappingStyleT.get(this.style)
     }
 }

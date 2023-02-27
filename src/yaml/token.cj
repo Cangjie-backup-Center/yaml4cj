@@ -7,14 +7,14 @@
  * This file is about yaml token.
  */
 
-package common
+package yaml
 
 /**
  * The class is TokenT inherited from ToString
  * @author changeden
  * @since 0.30.4
  */
-public class TokenT <: ToString {
+class TokenT <: ToString {
     public var typ: TokenTypeT = TokenTypeT_NO_TOKEN
     public var startMark: MarkT = MarkT()
     public var endMark: MarkT = MarkT()

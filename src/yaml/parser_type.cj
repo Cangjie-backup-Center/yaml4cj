@@ -7,7 +7,7 @@
  * This file is about yaml parser.
  */
 
-package common
+package yaml
 
 type ReadHandlerT = (ParserT, Array<UInt8>) -> Int64
 
@@ -16,7 +16,7 @@ type ReadHandlerT = (ParserT, Array<UInt8>) -> Int64
  * @author changeden
  * @since 0.30.4
  */
-public class ParserT {
+class ParserT {
     public var error: ErrorTypeT = ErrorTypeT_NO_ERROR
 
     public var problem: String = ""

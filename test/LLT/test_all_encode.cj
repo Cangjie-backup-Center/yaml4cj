@@ -7,9 +7,9 @@ from std import os.posix.*
 from std import fs.*
 from encoding import json.*
 
-//public func decode(data: Array<UInt8>): JsonValue
-//public func decode(data: Array<UInt8>, strict: Bool): JsonValue
-//public func encode(input: JsonValue): Array<UInt8>
+//func decode(data: Array<UInt8>): JsonValue
+//func decode(data: Array<UInt8>, strict: Bool): JsonValue
+//func encode(input: JsonValue): Array<UInt8>
 main() {
     var path: String = getcwd()
     let pathname: String = "${path}/test_all.json"

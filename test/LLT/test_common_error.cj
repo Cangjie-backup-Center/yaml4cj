@@ -1,16 +1,18 @@
 // EXEC: cjc %import-path %L %l %f
 // EXEC: ./main
 
-from yaml import common.*
+from yaml import yaml.*
 
 main() {
-    let m: Array<String> = ["this is error"]
-    let res = TypeError(m)
-    println()
-    if(  
-        res.toString() != "yaml: unmarshal errors:\n this is error"
-    ) {
-        return-1
-    }
+    // 2023年2月27日 不再提供外部能力
+
+    // let m: Array<String> = ["this is error"]
+    // let res = TypeError(m)
+    // println()
+    // if(  
+    //     res.toString() != "yaml: unmarshal errors:\n this is error"
+    // ) {
+    //     return-1
+    // }
     return 0
 }

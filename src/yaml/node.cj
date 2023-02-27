@@ -7,7 +7,7 @@
  * This file is about yaml node.
  */
 
-package common
+package yaml
 
 public type NodeItemT = Int64
 
@@ -16,7 +16,7 @@ public type NodeItemT = Int64
  * @author changeden
  * @since 0.30.4
  */
-public class NodeT {
+class NodeT {
     var typ: NodeTypeT = NodeTypeT_NO_NODE
     var tag: Array<UInt8> = Array<UInt8>()
     var scalar: NodeScalarT = NodeScalarT()
@@ -31,7 +31,7 @@ public class NodeT {
  * @author changeden
  * @since 0.30.4
  */
-public class NodeScalarT {
+class NodeScalarT {
     var value: Array<UInt8> = Array<UInt8>()
     var length: Int64 = 0
     var style: ScalarStyleT = ScalarStyleT_ANY_SCALAR_STYLE
@@ -42,7 +42,7 @@ public class NodeScalarT {
  * @author changeden
  * @since 0.30.4
  */
-public class NodeSequenceT {
+class NodeSequenceT {
     var items_data: Array<NodeItemT> = Array<NodeItemT>()
     var style: SequenceStyleT = SequenceStyleT_ANY_SEQUENCE_STYLE
 }
@@ -52,7 +52,7 @@ public class NodeSequenceT {
  * @author changeden
  * @since 0.30.4
  */
-public class NodeMappingT {
+class NodeMappingT {
     var pairsData: Array<NodePairT> = Array<NodePairT>()
     var pairsStart: NodePairT = NodePairT()
     var pairsEnd: NodePairT = NodePairT()

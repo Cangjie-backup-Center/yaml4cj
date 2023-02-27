@@ -7,7 +7,7 @@
  * This file is about yaml null style.
  */
 
-package common
+package yaml
 
 /**
  * The interface is StyleT inherited from ToString
@@ -19,7 +19,7 @@ public interface StyleT <: ToString {
     func getCode(): Int64
 }
 
-public enum NullStyleT <: StyleT & Hashable {
+enum NullStyleT <: StyleT & Hashable {
     NullStyleT_NULL_STYLE
 
     /**
@@ -87,7 +87,7 @@ public enum NullStyleT <: StyleT & Hashable {
     }
 }
 
-public enum ScalarStyleT <: StyleT & Hashable {
+enum ScalarStyleT <: StyleT & Hashable {
     | ScalarStyleT_ANY_SCALAR_STYLE
     | ScalarStyleT_PLAIN_SCALAR_STYLE
     | ScalarStyleT_SINGLE_QUOTED_SCALAR_STYLE
@@ -198,7 +198,7 @@ public enum ScalarStyleT <: StyleT & Hashable {
     }
 }
 
-public enum SequenceStyleT <: StyleT & Hashable {
+enum SequenceStyleT <: StyleT & Hashable {
     | SequenceStyleT_ANY_SEQUENCE_STYLE
     | SequenceStyleT_BLOCK_SEQUENCE_STYLE
     | SequenceStyleT_FLOW_SEQUENCE_STYLE
@@ -297,7 +297,7 @@ public enum SequenceStyleT <: StyleT & Hashable {
     }
 }
 
-public enum MappingStyleT <: StyleT & Hashable {
+enum MappingStyleT <: StyleT & Hashable {
     | MappingStyleT_ANY_MAPPING_STYLE
     | MappingStyleT_BLOCK_MAPPING_STYLE
     | MappingStyleT_FLOW_MAPPING_STYLE

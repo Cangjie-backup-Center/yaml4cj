@@ -18,12 +18,12 @@ extend ArrayList<T> where T <: UInt8 {
      * @return Type of Unit
      * @since 0.30.4
      */
-    public func fill(length!: Int64 = (this.capacity() - this.size)): Unit {
+    func fill(length!: Int64 = (this.capacity() - this.size)): Unit {
         if (this.size == this.capacity() || length <= 0) {
             return
         }
         let start = this.size
-        let len = common.min(this.capacity() - start, length)
+        let len = min(this.capacity() - start, length)
         for (i in 0..len) {
             this.append(0)
         }

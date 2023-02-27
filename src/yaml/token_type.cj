@@ -7,9 +7,9 @@
  * This file is about yaml token type.
  */
 
-package common
+package yaml
 
-public enum TokenTypeT <: Hashable & ToString {
+enum TokenTypeT <: Hashable & ToString {
     | TokenTypeT_NO_TOKEN
     | TokenTypeT_STREAM_START_TOKEN
     | TokenTypeT_STREAM_END_TOKEN
@@ -72,7 +72,7 @@ public enum TokenTypeT <: Hashable & ToString {
      * @return Type of Int64
      * @since 0.30.4
      */
-    public func getCode(): Int64 {
+    func getCode(): Int64 {
         match (this) {
             case TokenTypeT_NO_TOKEN => 0
             case TokenTypeT_STREAM_START_TOKEN => 1

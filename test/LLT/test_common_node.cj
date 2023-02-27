@@ -1,13 +1,15 @@
 // EXEC: cjc %import-path %L %l %f
 // EXEC: ./main
 
-from yaml import common.*
+from yaml import yaml.*
 
 main() {
-    let res1 = NodeT()
-    let res2 = NodeScalarT()
-    let res3 = NodeSequenceT()
-    let res4 = NodeMappingT()
+    // 2023年2月27日 不再提供外部能力
+
+    // let res1 = NodeT()
+    // let res2 = NodeScalarT()
+    // let res3 = NodeSequenceT()
+    // let res4 = NodeMappingT()
     
     return 0
 }

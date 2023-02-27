@@ -7,11 +7,11 @@ from encoding import json.*
 from std import unittest.*
 from std import unittest.testmacro.*
 
-//public func decode(data: Array<UInt8>): JsonValue
-//public func decode(data: Array<UInt8>, strict: Bool): JsonValue
-//public func encode(input: JsonValue): Array<UInt8>
+//func decode(data: Array<UInt8>): JsonValue
+//func decode(data: Array<UInt8>, strict: Bool): JsonValue
+//func encode(input: JsonValue): Array<UInt8>
 @Test
-public class Yaml_Decode {
+class Yaml_Decode {
     @TestCase
     func yaml_Ecode001(): Unit {
         var expect = ##"{"name":"Google","ag2":true,"school":"\f","school1":10,"url":"http://www.google.com"}"##

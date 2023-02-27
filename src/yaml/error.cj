@@ -7,14 +7,14 @@
  * This file is baout TypeError
  */
 
-package common
+package yaml
 
 /**
  * The class is TypeError inherited from Exception
  * @author changeden
  * @since 0.30.4
  */
-public class TypeError <: Exception {
+class TypeError <: Exception {
     var errors: Array<String>
 
     /**

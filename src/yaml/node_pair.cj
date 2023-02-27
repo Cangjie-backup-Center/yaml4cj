@@ -7,14 +7,14 @@
  * This file is about yaml node pair.
  */
 
-package common
+package yaml
 
 /**
  * The class is NodePairT
  * @author changeden
  * @since 0.30.4
  */
-public class NodePairT {
+class NodePairT {
     var key: Int64 = 0
     var value: Int64 = 0
 }

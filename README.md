@@ -102,22 +102,10 @@ yaml 包使 cangjie 程序能够轻松地编码和解码 YAML 值，可以快速
 
 ### 编译
 
+  ```
+  cpm build -V
+  ```
 
--  引入 testJekins 包
-
-    ```
-    git clone https://gitee.com/HW-PLLab/testJekins
-    ```
-
-    将 src 下 ci_test 放入 yaml 根目录下,执行：
-
-    ```
-    cpm clean
-    cpm update
-    python3 ci_test/main.py build    ---> 编译
-    python3 ci_test/main.py test     ---> 执行 test/LLT 用例
-    ```
-    test/LLT 用例书写参考：https://gitee.com/HW-PLLab/cangjie-library-pages/wikis 的门禁测试脚本使用方式
 
 ### 功能示例
 
@@ -210,9 +198,6 @@ key: >-
 ```
 
 ```cangjie
-// DEPENDENCE: test_all.yaml
-// EXEC: cjc %import-path %L %l %f
-// EXEC: ./main
 from yaml import yaml.*
 from std import os.posix.*
 from std import io.*
@@ -247,9 +232,6 @@ test_all.json 文件内容为
 ```
 
 ```cangjie
-// DEPENDENCE: test_all.json
-// EXEC: cjc %import-path %L %l %f
-// EXEC: ./main
 from yaml import yaml.*
 from std import os.posix.*
 from std import io.*

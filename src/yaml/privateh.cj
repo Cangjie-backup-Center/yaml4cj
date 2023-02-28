@@ -9,17 +9,17 @@
 
 package yaml
 
-public let inputRawBufferSize = 512
+let inputRawBufferSize = 512
 
-public let inputBufferSize = inputRawBufferSize * 3
+let inputBufferSize = inputRawBufferSize * 3
 
-public let outputBufferSize = 128
+let outputBufferSize = 128
 
-public let outputRawBufferSize = (outputBufferSize * 2 + 2)
+let outputRawBufferSize = (outputBufferSize * 2 + 2)
 
-public let initialStackSize = 16
-public let initialQueueSize = 16
-public let initialStringSize = 16
+let initialStackSize = 16
+let initialQueueSize = 16
+let initialStringSize = 16
 
 /**
  * The Function is isAlpha

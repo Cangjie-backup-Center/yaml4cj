@@ -15,6 +15,6 @@ package yaml
  * @since 0.30.4
  */
 class VersionDirectiveT {
-    public var major: Int8 = 0
-    public var minor: Int8 = 0
+    var major: Int8 = 0
+    var minor: Int8 = 0
 }

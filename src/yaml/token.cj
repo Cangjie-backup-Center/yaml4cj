@@ -15,22 +15,22 @@ package yaml
  * @since 0.30.4
  */
 class TokenT <: ToString {
-    public var typ: TokenTypeT = TokenTypeT_NO_TOKEN
-    public var startMark: MarkT = MarkT()
-    public var endMark: MarkT = MarkT()
+    var typ: TokenTypeT = TokenTypeT_NO_TOKEN
+    var startMark: MarkT = MarkT()
+    var endMark: MarkT = MarkT()
 
-    public var encoding: EncodingT = EncodingT_ANY_ENCODING
+    var encoding: EncodingT = EncodingT_ANY_ENCODING
 
-    public var value: Array<UInt8> = Array<UInt8>()
+    var value: Array<UInt8> = Array<UInt8>()
 
-    public var suffix: Array<UInt8> = Array<UInt8>()
+    var suffix: Array<UInt8> = Array<UInt8>()
 
-    public var prefix: Array<UInt8> = Array<UInt8>()
+    var prefix: Array<UInt8> = Array<UInt8>()
 
-    public var style: ScalarStyleT = ScalarStyleT_ANY_SCALAR_STYLE
+    var style: ScalarStyleT = ScalarStyleT_ANY_SCALAR_STYLE
 
-    public var major: Int8 = 0
-    public var minor: Int8 = 0
+    var major: Int8 = 0
+    var minor: Int8 = 0
 
     /**
      * The Function is toString

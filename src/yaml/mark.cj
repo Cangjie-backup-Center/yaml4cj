@@ -15,9 +15,9 @@ package yaml
  * @since 0.30.4
  */
 class MarkT <: ToString {
-    public var index: Int64 = 0
-    public var line: Int64 = 0
-    public var column: Int64 = 0
+    var index: Int64 = 0
+    var line: Int64 = 0
+    var column: Int64 = 0
 
     /**
      * The Function is clone

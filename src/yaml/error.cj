@@ -34,7 +34,7 @@ class TypeError <: Exception {
      * @return Type of String
      * @since 0.30.4
      */
-    public override func toString(): String {
+    /*public override func toString(): String {
         "yaml: unmarshal errors:\n ${String.join(errors,delimiter:"\r\n")}"
-    }
+    }*/
 }

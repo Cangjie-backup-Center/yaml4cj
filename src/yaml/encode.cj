@@ -196,14 +196,14 @@ class Encoder {
         var canUsePlain = true
         var tag = ntag
         if (!utf8ValidString(s)) {
-            if (tag == YAML_BINARY_TAG) {
+           /* if (tag == YAML_BINARY_TAG) {
                 failf("explicitly tagged !!binary data must be base64-encoded")
             }
             if (tag != "") {
                 failf("cannot marshal invalid UTF-8 data as ${shortTag(tag)}")
             }
             tag = YAML_BINARY_TAG
-            s = encodeBase64(s)
+            s = encodeBase64(s)*/
         } else if (tag == "") {
             let (rtag, _) = resolve("", s)
             canUsePlain = rtag == YAML_STR_TAG && !isBase60Float(s)

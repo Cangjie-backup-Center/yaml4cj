@@ -9,7 +9,7 @@
 
 package yaml
 
-enum ParserStateT <: Hashable & ToString {
+enum ParserStateT {
     | ParserStateT_PARSE_STREAM_START_STATE
     | ParserStateT_PARSE_IMPLICIT_DOCUMENT_START_STATE
     | ParserStateT_PARSE_DOCUMENT_START_STATE
@@ -41,7 +41,7 @@ enum ParserStateT <: Hashable & ToString {
      * @return Type of Array<ParserStateT>
      * @since 0.30.4
      */
-    public static func getValues(): Array<ParserStateT> {
+    /*public static func getValues(): Array<ParserStateT> {
         [
             ParserStateT_PARSE_STREAM_START_STATE,
             ParserStateT_PARSE_IMPLICIT_DOCUMENT_START_STATE,
@@ -68,7 +68,7 @@ enum ParserStateT <: Hashable & ToString {
             ParserStateT_PARSE_FLOW_MAPPING_EMPTY_VALUE_STATE,
             ParserStateT_PARSE_END_STATE
         ]
-    }
+    }*/
 
     /**
      * The Function is getCode
@@ -111,9 +111,9 @@ enum ParserStateT <: Hashable & ToString {
      * @return Type of Int64
      * @since 0.30.4
      */
-    public func hashCode(): Int64 {
+    /*public func hashCode(): Int64 {
         genHashCode([getCode()], name: "ParserStateT")
-    }
+    }*/
 
     /**
      * The Function is ==
@@ -135,7 +135,7 @@ enum ParserStateT <: Hashable & ToString {
      * @return Type of Bool
      * @since 0.30.4
      */
-    public operator func !=(b: ParserStateT): Bool {
+    /*public operator func !=(b: ParserStateT): Bool {
         ne(getCode(), b.getCode())
     }
 
@@ -172,5 +172,5 @@ enum ParserStateT <: Hashable & ToString {
             case ParserStateT_PARSE_FLOW_MAPPING_EMPTY_VALUE_STATE => "ParserStateT_PARSE_FLOW_MAPPING_EMPTY_VALUE_STATE"
             case ParserStateT_PARSE_END_STATE => "ParserStateT_PARSE_END_STATE"
         }
-    }
+    }*/
 }

@@ -72,12 +72,12 @@ func initResolve() {
     }
 }
 
-func shortTag(tag: String): String {
+/*func shortTag(tag: String): String {
     if (tag.startsWith(longTagPrefix)) {
         return "!!${tag[longTagPrefix.size..tag.size]}"
     }
     return tag
-}
+}*/
 
 func resolvableTag(tag: String): Bool {
     if (tag == "" || tag == YAML_STR_TAG || tag == YAML_BOOL_TAG || tag == YAML_INT_TAG || tag == YAML_FLOAT_TAG ||
@@ -177,6 +177,6 @@ func parseTimestamp(s: String): (?Time, String) {
     (None, "")
 }
 
-func encodeBase64(s: String): String {
+/*func encodeBase64(s: String): String {
     toBase64String(s.toUtf8Array())
-}
+}*/

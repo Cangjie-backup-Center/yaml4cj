@@ -14,12 +14,12 @@ package yaml
  * @author changeden
  * @since 0.30.4
  */
-interface StyleT <: ToString {
+interface StyleT {
     static func getValues(): Array<StyleT>
     func getCode(): Int64
 }
 
-enum NullStyleT <: StyleT & Hashable {
+enum NullStyleT <: StyleT {
     NullStyleT_NULL_STYLE
 
     /**
@@ -48,9 +48,9 @@ enum NullStyleT <: StyleT & Hashable {
      * @return Type of Int64
      * @since 0.30.4
      */
-    public func hashCode(): Int64 {
+    /*public func hashCode(): Int64 {
         genHashCode([getCode()], name: "NullStyleT")
-    }
+}
 
     /**
      * The Function is ==
@@ -84,10 +84,10 @@ enum NullStyleT <: StyleT & Hashable {
      */
     public func toString(): String {
         "NullStyleT_NULL_STYLE"
-    }
+    }*/
 }
 
-enum ScalarStyleT <: StyleT & Hashable {
+enum ScalarStyleT <: StyleT {
     | ScalarStyleT_ANY_SCALAR_STYLE
     | ScalarStyleT_PLAIN_SCALAR_STYLE
     | ScalarStyleT_SINGLE_QUOTED_SCALAR_STYLE
@@ -152,9 +152,9 @@ enum ScalarStyleT <: StyleT & Hashable {
      * @return Type of Int64
      * @since 0.30.4
      */
-    public func hashCode(): Int64 {
+    /*public func hashCode(): Int64 {
         genHashCode([getCode()], name: "ScalarStyleT")
-    }
+    }*/
 
     /**
      * The Function is ==
@@ -186,7 +186,7 @@ enum ScalarStyleT <: StyleT & Hashable {
      * @return Type of String
      * @since 0.30.4
      */
-    public func toString(): String {
+    /*public func toString(): String {
         match (this) {
             case ScalarStyleT_ANY_SCALAR_STYLE => "ScalarStyleT_ANY_SCALAR_STYLE"
             case ScalarStyleT_PLAIN_SCALAR_STYLE => "ScalarStyleT_PLAIN_SCALAR_STYLE"
@@ -195,10 +195,10 @@ enum ScalarStyleT <: StyleT & Hashable {
             case ScalarStyleT_LITERAL_SCALAR_STYLE => "ScalarStyleT_LITERAL_SCALAR_STYLE"
             case ScalarStyleT_FOLDED_SCALAR_STYLE => "ScalarStyleT_FOLDED_SCALAR_STYLE"
         }
-    }
+    }*/
 }
 
-enum SequenceStyleT <: StyleT & Hashable {
+enum SequenceStyleT <: StyleT {
     | SequenceStyleT_ANY_SEQUENCE_STYLE
     | SequenceStyleT_BLOCK_SEQUENCE_STYLE
     | SequenceStyleT_FLOW_SEQUENCE_STYLE
@@ -254,9 +254,9 @@ enum SequenceStyleT <: StyleT & Hashable {
      * @return Type of Int64
      * @since 0.30.4
      */
-    public func hashCode(): Int64 {
+    /*public func hashCode(): Int64 {
         genHashCode([getCode()], name: "SequenceStyleT")
-    }
+    }*/
 
     /**
      * The Function is ==
@@ -278,9 +278,9 @@ enum SequenceStyleT <: StyleT & Hashable {
      * @return Type of Bool
      * @since 0.30.4
      */
-    public operator func !=(b: StyleT): Bool {
+    /*public operator func !=(b: StyleT): Bool {
         ne(getCode(), b.getCode())
-    }
+}
 
     /**
      * The Function is toString
@@ -294,10 +294,10 @@ enum SequenceStyleT <: StyleT & Hashable {
             case SequenceStyleT_BLOCK_SEQUENCE_STYLE => "SequenceStyleT_BLOCK_SEQUENCE_STYLE"
             case SequenceStyleT_FLOW_SEQUENCE_STYLE => "SequenceStyleT_FLOW_SEQUENCE_STYLE"
         }
-    }
+    }*/
 }
 
-enum MappingStyleT <: StyleT & Hashable {
+enum MappingStyleT <: StyleT {
     | MappingStyleT_ANY_MAPPING_STYLE
     | MappingStyleT_BLOCK_MAPPING_STYLE
     | MappingStyleT_FLOW_MAPPING_STYLE
@@ -353,9 +353,9 @@ enum MappingStyleT <: StyleT & Hashable {
      * @return Type of Int64
      * @since 0.30.4
      */
-    public func hashCode(): Int64 {
+    /*public func hashCode(): Int64 {
         genHashCode([getCode()], name: "MappingStyleT")
-    }
+    }*/
 
     /**
      * The Function is ==
@@ -377,7 +377,7 @@ enum MappingStyleT <: StyleT & Hashable {
      * @return Type of Bool
      * @since 0.30.4
      */
-    public operator func !=(b: StyleT): Bool {
+    /*public operator func !=(b: StyleT): Bool {
         ne(getCode(), b.getCode())
     }
 
@@ -393,5 +393,5 @@ enum MappingStyleT <: StyleT & Hashable {
             case MappingStyleT_BLOCK_MAPPING_STYLE => "MappingStyleT_BLOCK_MAPPING_STYLE"
             case MappingStyleT_FLOW_MAPPING_STYLE => "MappingStyleT_FLOW_MAPPING_STYLE"
         }
-    }
+    }*/
 }

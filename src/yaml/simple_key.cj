@@ -14,7 +14,7 @@ package yaml
  * @author changeden
  * @since 0.30.4
  */
-class SimpleKeyT <: ToString {
+class SimpleKeyT {
     var possible: Bool = false
     var required: Bool = false
     var tokenNumber: Int64 = 0
@@ -26,7 +26,7 @@ class SimpleKeyT <: ToString {
      * @return Type of String
      * @since 0.30.4
      */
-    public func toString(): String {
+    /*public func toString(): String {
         "possible=${possible} required=${required} tokenNumber=${tokenNumber} mark=${mark}"
-    }
+    }*/
 }

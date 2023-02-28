@@ -9,7 +9,7 @@
 
 package yaml
 
-enum NodeTypeT <: Hashable {
+enum NodeTypeT {
     | NodeTypeT_NO_NODE
     | NodeTypeT_SCALAR_NODE
     | NodeTypeT_SEQUENCE_NODE
@@ -21,7 +21,7 @@ enum NodeTypeT <: Hashable {
      * @return Type of Array<NodeTypeT>
      * @since 0.30.4
      */
-    public static func getValues(): Array<NodeTypeT> {
+    /*public static func getValues(): Array<NodeTypeT> {
         [
             NodeTypeT_NO_NODE,
             NodeTypeT_SCALAR_NODE,
@@ -77,5 +77,5 @@ enum NodeTypeT <: Hashable {
      */
     public operator func !=(b: NodeTypeT): Bool {
         ne(getCode(), b.getCode())
-    }
+    }*/
 }

@@ -30,11 +30,11 @@ let initialStringSize = 16
  * @return Type of Bool
  * @since 0.30.4
  */
-func isAlpha(b: Array<UInt8>, i: Int64): Bool {
+/*func isAlpha(b: Array<UInt8>, i: Int64): Bool {
     let bi = b[i]
     let bc = Char(UInt32(bi))
     bc >= '0' && bc <= '9' || bc >= 'A' && bc <= 'Z' || bc >= 'a' && bc <= 'z' || bc == '_' || bc == '-'
-}
+}*/
 
 /**
  * The Function is isAlpha
@@ -60,11 +60,11 @@ func isAlpha(b: ArrayList<UInt8>, i: Int64): Bool {
  * @return Type of Bool
  * @since 0.30.4
  */
-func isDigit(b: Array<UInt8>, i: Int64): Bool {
+/*func isDigit(b: Array<UInt8>, i: Int64): Bool {
     let bi = b[i]
     let bc = Char(UInt32(bi))
     bc >= '0' && bc <= '9'
-}
+}*/
 
 /**
  * The Function is isDigit
@@ -90,10 +90,10 @@ func isDigit(b: ArrayList<UInt8>, i: Int64): Bool {
  * @return Type of Int64
  * @since 0.30.4
  */
-@overflowWrapping
+/*@overflowWrapping
 func asDigit(b: Array<UInt8>, i: Int64): Int64 {
     Int64(UInt32(b[i]) - UInt32('0'))
-}
+}*/
 
 /**
  * The Function is asDigit
@@ -118,11 +118,11 @@ func asDigit(b: ArrayList<UInt8>, i: Int64): Int64 {
  * @return Type of Bool
  * @since 0.30.4
  */
-func isHex(b: Array<UInt8>, i: Int64): Bool {
+/*func isHex(b: Array<UInt8>, i: Int64): Bool {
     let bi = b[i]
     let bc = Char(UInt32(bi))
     bc >= '0' && bc <= '9' || bc >= 'A' && bc <= 'F' || bc >= 'a' && bc <= 'f'
-}
+}*/
 
 /**
  * The Function is isHex
@@ -148,10 +148,10 @@ func isHex(b: ArrayList<UInt8>, i: Int64): Bool {
  * @return Type of Int64
  * @since 0.30.4
  */
-@overflowWrapping
+/*@overflowWrapping
 func asHex(b: Array<UInt8>, i: Int64): Int64 {
     asHex(b[i])
-}
+}*/
 
 /**
  * The Function is asHex
@@ -229,11 +229,11 @@ func isPrintable(b: Array<UInt8>, i: Int64): Bool {
  * @return Type of Bool
  * @since 0.30.4
  */
-func isPrintable(b: ArrayList<UInt8>, i: Int64): Bool {
+/*func isPrintable(b: ArrayList<UInt8>, i: Int64): Bool {
     (b[i] == 0x0A) || (b[i] >= 0x20 && b[i] <= 0x7E) || (b[i] == 0xC2 && b[i + 1] >= 0xA0) || (b[i] > 0xC2 && b[i] < 0xED)||
         (b[i] == 0xED && b[i + 1] < 0xA0) || (b[i] == 0xEE) || (b[i] == 0xEF && !(b[i + 1] == 0xBB && b[i + 2] == 0xBF) &&
         !(b[i + 1] == 0xBF && (b[i + 2] == 0xBE || b[i + 2] == 0xBF)))
-}
+}*/
 
 /**
  * The Function is isZ
@@ -244,9 +244,9 @@ func isPrintable(b: ArrayList<UInt8>, i: Int64): Bool {
  * @return Type of Bool
  * @since 0.30.4
  */
-func isZ(b: Array<UInt8>, i: Int64): Bool {
+/*func isZ(b: Array<UInt8>, i: Int64): Bool {
     b[i] == 0x00
-}
+}*/
 
 /**
  * The Function is isZ
@@ -406,9 +406,9 @@ func isBreak(b: ArrayList<UInt8>, i: Int64): Bool {
  * @return Type of Bool
  * @since 0.30.4
  */
-func isCRLF(b: Array<UInt8>, i: Int64): Bool {
+/*func isCRLF(b: Array<UInt8>, i: Int64): Bool {
     UInt32(b[i]) == UInt32('\r') && UInt32(b[i + 1]) == UInt32('\n')
-}
+}*/
 
 /**
  * The Function is isCRLF

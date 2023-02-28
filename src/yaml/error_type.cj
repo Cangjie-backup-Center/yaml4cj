@@ -9,7 +9,7 @@
 
 package yaml
 
-enum ErrorTypeT <: Hashable {
+enum ErrorTypeT {
     | ErrorTypeT_NO_ERROR
     | ErrorTypeT_MEMORY_ERROR
     | ErrorTypeT_READER_ERROR
@@ -63,9 +63,9 @@ enum ErrorTypeT <: Hashable {
      * @return Type of Int64
      * @since 0.30.4
      */
-    public func hashCode(): Int64 {
+    /*public func hashCode(): Int64 {
         genHashCode([getCode()], name: "ErrorTypeT")
-    }
+    }*/
 
     /**
      * The Function is ==
@@ -125,9 +125,9 @@ class YamlError <: Exception & ToString {
      *
      * @since 0.30.4
      */
-    func getMessage() {
+    /*func getMessage() {
         this.err.message
-    }
+    }*/
 
     /**
      * The Function is toString

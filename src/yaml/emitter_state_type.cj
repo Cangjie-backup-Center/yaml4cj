@@ -66,7 +66,7 @@ enum EmitterStateT <: Hashable & ToString {
      * @return Type of Bool
      * @since 0.30.4
      */
-    public operator func ==(b: EmitterStateT): Bool {
+    /*public operator func ==(b: EmitterStateT): Bool {
         eq(this, b)
     }
 
@@ -80,7 +80,7 @@ enum EmitterStateT <: Hashable & ToString {
      */
     public operator func !=(b: EmitterStateT): Bool {
         ne(this, b)
-    }
+    }*/
 
     /**
      * The Function is toString

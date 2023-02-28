@@ -9,7 +9,7 @@
 
 package yaml
 
-enum TokenTypeT <: Hashable & ToString {
+enum TokenTypeT {
     | TokenTypeT_NO_TOKEN
     | TokenTypeT_STREAM_START_TOKEN
     | TokenTypeT_STREAM_END_TOKEN
@@ -39,7 +39,7 @@ enum TokenTypeT <: Hashable & ToString {
      * @return Type of Array<TokenTypeT>
      * @since 0.30.4
      */
-    public static func getValues(): Array<TokenTypeT> {
+    /*public static func getValues(): Array<TokenTypeT> {
         [
             TokenTypeT_NO_TOKEN,
             TokenTypeT_STREAM_START_TOKEN,
@@ -64,7 +64,7 @@ enum TokenTypeT <: Hashable & ToString {
             TokenTypeT_TAG_TOKEN,
             TokenTypeT_SCALAR_TOKEN
         ]
-    }
+    }*/
 
     /**
      * The Function is getCode
@@ -105,9 +105,9 @@ enum TokenTypeT <: Hashable & ToString {
      * @return Type of Int64
      * @since 0.30.4
      */
-    public func hashCode(): Int64 {
+    /*public func hashCode(): Int64 {
         genHashCode([getCode()], name: "TokenTypeT")
-    }
+    }*/
 
     /**
      * The Function is ==
@@ -139,7 +139,7 @@ enum TokenTypeT <: Hashable & ToString {
      * @return Type of String
      * @since 0.30.4
      */
-    public func toString(): String {
+    /*public func toString(): String {
         match (this) {
             case TokenTypeT_NO_TOKEN => "TokenTypeT_NO_TOKEN"
             case TokenTypeT_STREAM_START_TOKEN => "TokenTypeT_STREAM_START_TOKEN"
@@ -164,5 +164,5 @@ enum TokenTypeT <: Hashable & ToString {
             case TokenTypeT_TAG_TOKEN => "TokenTypeT_TAG_TOKEN"
             case TokenTypeT_SCALAR_TOKEN => "TokenTypeT_SCALAR_TOKEN"
         }
-    }
+    }*/
 }

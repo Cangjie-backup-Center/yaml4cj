@@ -7,9 +7,9 @@
  * this file is about yaml break.
  */
 
-package common
+package yaml
 
-public enum BreakT <: Hashable & ToString {
+enum BreakT <: Hashable & ToString {
     | BreakT_ANY_BREAK
     | BreakT_CR_BREAK
     | BreakT_LN_BREAK

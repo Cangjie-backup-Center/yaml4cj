@@ -7,14 +7,14 @@
  * This file is about yaml mark.
  */
 
-package common
+package yaml
 
 /**
  * The class is MarkT inherited from ToString
  * @author changeden
  * @since 0.30.4
  */
-public class MarkT <: ToString {
+class MarkT <: ToString {
     public var index: Int64 = 0
     public var line: Int64 = 0
     public var column: Int64 = 0
@@ -25,7 +25,7 @@ public class MarkT <: ToString {
      * @return Type of MarkT
      * @since 0.30.4
      */
-    public func clone(): MarkT {
+    func clone(): MarkT {
         let m = MarkT()
         m.index = index
         m.line = line

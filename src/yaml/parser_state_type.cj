@@ -7,9 +7,9 @@
  * This file is about yaml parser state.
  */
 
-package common
+package yaml
 
-public enum ParserStateT <: Hashable & ToString {
+enum ParserStateT <: Hashable & ToString {
     | ParserStateT_PARSE_STREAM_START_STATE
     | ParserStateT_PARSE_IMPLICIT_DOCUMENT_START_STATE
     | ParserStateT_PARSE_DOCUMENT_START_STATE

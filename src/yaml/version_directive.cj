@@ -7,14 +7,14 @@
  * This file is about yaml version directive.
  */
 
-package common
+package yaml
 
 /**
  * The class is VersionDirectiveT
  * @author changeden
  * @since 0.30.4
  */
-public class VersionDirectiveT {
+class VersionDirectiveT {
     public var major: Int8 = 0
     public var minor: Int8 = 0
 }

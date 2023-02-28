@@ -7,9 +7,9 @@
  * This file is about yaml emitter state.
  */
 
-package common
+package yaml
 
-public enum EmitterStateT <: Hashable & ToString {
+enum EmitterStateT <: Hashable & ToString {
     | EmitterStateT_EMIT_STREAM_START_STATE
     | EmitterStateT_EMIT_FIRST_DOCUMENT_START_STATE
     | EmitterStateT_EMIT_DOCUMENT_START_STATE

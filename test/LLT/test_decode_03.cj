@@ -3,9 +3,9 @@
 
 from yaml import yaml.*
 
-//public func decode(data: Array<UInt8>): JsonValue
-//public func decode(data: Array<UInt8>, strict: Bool): JsonValue
-//public func encode(input: JsonValue): Array<UInt8>
+//func decode(data: Array<UInt8>): JsonValue
+//func decode(data: Array<UInt8>, strict: Bool): JsonValue
+//func encode(input: JsonValue): Array<UInt8>
 main() {
     var str: String = ###"
 anchors:
@@ -54,7 +54,7 @@ inlineSequenceMap:
 "###
     var res: Array<UInt8> = str.toUtf8Array()
     var jv = decode(res)
-    println(jv.toString())
+    // println(jv.toString())
 
     
       

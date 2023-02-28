@@ -5,7 +5,7 @@ from yaml import yaml.*
 from encoding import json.*
 from std import collection.*
 
-//public func encode(input: JsonValue): Array<UInt8>
+//func encode(input: JsonValue): Array<UInt8>
 main() {
     var res0: String = ##"{"ñoño":"very yes"}"##
     var res1: String = ##"{"ñoño": "very yes 🟔"}"##

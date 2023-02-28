@@ -3,8 +3,8 @@
 
 from yaml import yaml.*
 
-//public func decode(data: Array<UInt8>): JsonValue
-//public func decode(data: Array<UInt8>, strict: Bool): JsonValue
+//func decode(data: Array<UInt8>): JsonValue
+//func decode(data: Array<UInt8>, strict: Bool): JsonValue
 main() {
     var arr: Array<String> = [
 		"",
@@ -140,7 +140,7 @@ main() {
     for(i in 0..arr.size) {
         var res: Array<UInt8> = arr[i].toUtf8Array()
         var jv = decode(res)
-        println(jv.toString())
+        // println(jv.toString())
     }
     
       

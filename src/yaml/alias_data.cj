@@ -7,14 +7,14 @@
  * This file is about yaml alias data.
  */
 
-package common
+package yaml
 
 /**
  * The class is AliasDataT
  * @author changeden
  * @since 0.30.4
  */
-public class AliasDataT {
+class AliasDataT {
     var anchor: Array<UInt8> = Array<UInt8>()
     var index: Int64 = 0
     var mark: MarkT = MarkT()

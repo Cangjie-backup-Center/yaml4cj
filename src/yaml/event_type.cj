@@ -7,9 +7,9 @@
  * This file is about yaml event type.
  */
 
-package common
+package yaml
 
-public enum EventTypeT <: Hashable & ToString {
+enum EventTypeT <: Hashable & ToString {
     | EventTypeT_NO_EVENT
     | EventTypeT_STREAM_START_EVENT
     | EventTypeT_STREAM_END_EVENT

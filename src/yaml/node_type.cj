@@ -7,9 +7,9 @@
  * This file is about yaml node type.
  */
 
-package common
+package yaml
 
-public enum NodeTypeT <: Hashable {
+enum NodeTypeT <: Hashable {
     | NodeTypeT_NO_NODE
     | NodeTypeT_SCALAR_NODE
     | NodeTypeT_SEQUENCE_NODE
@@ -36,7 +36,7 @@ public enum NodeTypeT <: Hashable {
      * @return Type of Int64
      * @since 0.30.4
      */
-    public func getCode(): Int64 {
+    func getCode(): Int64 {
         match (this) {
             case NodeTypeT_NO_NODE => 0
             case NodeTypeT_SCALAR_NODE => 1

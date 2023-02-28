@@ -7,9 +7,9 @@
  * This file is about yaml error type.
  */
 
-package common
+package yaml
 
-public enum ErrorTypeT <: Hashable {
+enum ErrorTypeT <: Hashable {
     | ErrorTypeT_NO_ERROR
     | ErrorTypeT_MEMORY_ERROR
     | ErrorTypeT_READER_ERROR
@@ -44,7 +44,7 @@ public enum ErrorTypeT <: Hashable {
      * @return Type of Int64
      * @since 0.30.4
      */
-    public func getCode(): Int64 {
+    func getCode(): Int64 {
         match (this) {
             case ErrorTypeT_NO_ERROR => 0
             case ErrorTypeT_MEMORY_ERROR => 1
@@ -97,7 +97,7 @@ public enum ErrorTypeT <: Hashable {
  * @author changeden
  * @since 0.30.4
  */
-public class YamlError <: Exception & ToString {
+class YamlError <: Exception & ToString {
     var err: Exception
 
     /**
@@ -125,7 +125,7 @@ public class YamlError <: Exception & ToString {
      *
      * @since 0.30.4
      */
-    public func getMessage() {
+    func getMessage() {
         this.err.message
     }
 

@@ -7,9 +7,9 @@
  * This file is about yaml encoding.
  */
 
-package common
+package yaml
 
-public enum EncodingT <: Hashable & ToString {
+enum EncodingT <: Hashable & ToString {
     | EncodingT_ANY_ENCODING
     | EncodingT_UTF8_ENCODING
     | EncodingT_UTF16LE_ENCODING

@@ -24,8 +24,8 @@ from std import os.posix.*
 from std import collection.*
 from std import fs.*
 
-//public func decode(data: Array<UInt8>): JsonValue
-//public func decode(data: Array<UInt8>, strict: Bool): JsonValue
+//func decode(data: Array<UInt8>): JsonValue
+//func decode(data: Array<UInt8>, strict: Bool): JsonValue
 main() {
     var path: String = getcwd()
     let pathname: String = "${path}/test_all.yaml"

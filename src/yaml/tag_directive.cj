@@ -7,14 +7,14 @@
  * This file is baout yaml tag directive.
  */
 
-package common
+package yaml
 
 /**
  * The class is TagDirectiveT
  * @author changeden
  * @since 0.30.4
  */
-public class TagDirectiveT {
+class TagDirectiveT {
     public var handle: Array<UInt8>
     public var prefix: Array<UInt8>
 

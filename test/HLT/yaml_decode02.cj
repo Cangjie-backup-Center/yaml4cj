@@ -6,7 +6,7 @@ from std import unittest.*
 from std import unittest.testmacro.*
 
 @Test
-public class Yaml_Decode {
+class Yaml_Decode {
     @TestCase
     func yaml_Ecode(): Unit {
         let expect: String = ##"{"xzzzzzzzzz":null}"##

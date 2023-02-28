@@ -7,14 +7,14 @@
  * This file is about yaml simple key.
  */
 
-package common
+package yaml
 
 /**
  * The class is SimpleKeyT inherited from ToString
  * @author changeden
  * @since 0.30.4
  */
-public class SimpleKeyT <: ToString {
+class SimpleKeyT <: ToString {
     public var possible: Bool = false
     public var required: Bool = false
     public var tokenNumber: Int64 = 0

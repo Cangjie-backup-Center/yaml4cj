@@ -7,14 +7,14 @@
  * This file is about  yaml document.
  */
 
-package common
+package yaml
 
 /**
  * The class is DocumentT
  * @author changeden
  * @since 0.30.4
  */
-public class DocumentT {
+class DocumentT {
     var nodes: Array<NodeT> = Array<NodeT>()
     var versionDirective: VersionDirectiveT = VersionDirectiveT()
     var tagDirectivesData: Array<TagDirectiveT> = Array<TagDirectiveT>()

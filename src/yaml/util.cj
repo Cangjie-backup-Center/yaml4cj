@@ -7,7 +7,7 @@
  * This file is about judgement function.
  */
 
-package common
+package yaml
 
 /**
  * The Function is eq
@@ -18,7 +18,7 @@ package common
  * @return Type of Bool
  * @since 0.30.4
  */
-public func eq(a: Int64, b: Int64): Bool {
+func eq(a: Int64, b: Int64): Bool {
     a == b
 }
 
@@ -31,7 +31,7 @@ public func eq(a: Int64, b: Int64): Bool {
  * @return Type of Bool
  * @since 0.30.4
  */
-public func ne(a: Int64, b: Int64): Bool {
+func ne(a: Int64, b: Int64): Bool {
     a != b
 }
 
@@ -44,7 +44,7 @@ public func ne(a: Int64, b: Int64): Bool {
  * @return Type of Bool
  * @since 0.30.4
  */
-public func eq(a: Hashable, b: Hashable): Bool {
+func eq(a: Hashable, b: Hashable): Bool {
     a.hashCode() == b.hashCode()
 }
 
@@ -57,7 +57,7 @@ public func eq(a: Hashable, b: Hashable): Bool {
  * @return Type of Bool
  * @since 0.30.4
  */
-public func ne(a: Hashable, b: Hashable): Bool {
+func ne(a: Hashable, b: Hashable): Bool {
     a.hashCode() != b.hashCode()
 }
 
@@ -70,7 +70,7 @@ public func ne(a: Hashable, b: Hashable): Bool {
  * @return Type of Int64
  * @since 0.30.4
  */
-public func genHashCode(arr: Array<Hashable>, name!: String = ""): Int64 {
+func genHashCode(arr: Array<Hashable>, name!: String = ""): Int64 {
     var dfh: DefaultHasher = DefaultHasher()
     dfh.write("name=${name}:{")
     for (i in 0..arr.size) {
@@ -89,7 +89,7 @@ public func genHashCode(arr: Array<Hashable>, name!: String = ""): Int64 {
  * @return Type of Int64
  * @since 0.30.4
  */
-public func min(x: Int64, y: Int64): Int64 {
+func min(x: Int64, y: Int64): Int64 {
     if (x > y) {
         y
     } else {
@@ -127,7 +127,7 @@ extend ArrayList<T> <: Indexable<T> {
  * @return Type of Int64
  * @since 0.30.4
  */
-public func copy<T>(
+func copy<T>(
     dst: Indexable<T>,
     src: Indexable<T>,
     dstStart!: Int64 = 0,
@@ -150,7 +150,7 @@ public func copy<T>(
  * @return Type of Unit
  * @since 0.30.4
  */
-public func failf(msg: String): Unit {
+func failf(msg: String): Unit {
     throw YamlError("yaml: ${msg}")
 }
 
@@ -163,7 +163,7 @@ public func failf(msg: String): Unit {
  * @return Type of Bool
  * @since 0.30.4
  */
-public func startsWith(s: Array<UInt8>, prefix: Array<UInt8>): Bool {
+func startsWith(s: Array<UInt8>, prefix: Array<UInt8>): Bool {
     if (s.size < prefix.size) {
         return false
     }
@@ -456,7 +456,7 @@ let acceptRanges: Array<Array<UInt8>> = [
  * @return Type of Bool
  * @since 0.30.4
  */
-public func utf8ValidString(ns: String): Bool {
+func utf8ValidString(ns: String): Bool {
     var p = ns.toUtf8Array()
     var i = 0
     while ((p.size - i) >= 8) {

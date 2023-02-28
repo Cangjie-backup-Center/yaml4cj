@@ -7,7 +7,7 @@
  * This is about constant.
  */
 
-package common
+package yaml
 
 public let YAML_NULL_TAG = "tag:yaml.org,2002:null" // The tag !!null with the only possible value: null.
 public let YAML_BOOL_TAG = "tag:yaml.org,2002:bool" // The tag !!bool with the values: true and false.

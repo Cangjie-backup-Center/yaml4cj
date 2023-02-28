@@ -39,11 +39,11 @@ func parserDetermineEncoding(parser: ParserT): Bool {
         parser.encoding = EncodingT_UTF16BE_ENCODING
         parser.rawBufferPos += 2
         parser.offset += 2
-    } /*else if (avail >= 3 && buf[pos] == BOM_UTF8[0] && buf[pos + 1] == BOM_UTF8[1] && buf[pos + 2] == BOM_UTF8[2]) {
+    } else if (avail >= 3 && buf[pos] == BOM_UTF8[0] && buf[pos + 1] == BOM_UTF8[1] && buf[pos + 2] == BOM_UTF8[2]) {
         parser.encoding = EncodingT_UTF8_ENCODING
         parser.rawBufferPos += 3
         parser.offset += 3
-    }*/ else {
+    } else {
         parser.encoding = EncodingT_UTF8_ENCODING
     }
     true

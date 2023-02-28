@@ -97,7 +97,7 @@ func min(x: Int64, y: Int64): Int64 {
     }
 }
 
-public interface Indexable<T> {
+interface Indexable<T> {
     operator func [](idx: Int64): T
     operator func [](idx: Int64, value!: T): Unit
 
@@ -170,7 +170,7 @@ func startsWith(s: Array<UInt8>, prefix: Array<UInt8>): Bool {
     String.fromUtf8(prefix).equals(String.fromUtf8(s[0..prefix.size]))
 }
 
-public let RuneSelf: UInt32 = 0x80
+let RuneSelf: UInt32 = 0x80
 let locb: UInt8 = 0b10000000
 let hicb: UInt8 = 0b10111111
 let xx: UInt8 = 0xF1

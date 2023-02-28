@@ -14,7 +14,7 @@ package yaml
  * @author changeden
  * @since 0.30.4
  */
-public interface StyleT <: ToString {
+interface StyleT <: ToString {
     static func getValues(): Array<StyleT>
     func getCode(): Int64
 }

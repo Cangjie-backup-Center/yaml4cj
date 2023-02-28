@@ -49,7 +49,7 @@ yaml 包使 cangjie 程序能够轻松地编码和解码 YAML 值，可以快速
 ├── README.md
 ├── doc 
 ├── src
-│   ├── common
+│   └── yaml
 │       ├── alias_data.cj
 │       ├── break_type.cj
 │       ├── document.cj
@@ -74,7 +74,6 @@ yaml 包使 cangjie 程序能够轻松地编码和解码 YAML 值，可以快速
 │       ├── util.cj
 │       ├── version_directive.cj
 │       └── yaml_event.cj
-│   └── yaml
 │       ├── api.cj
 │       ├── decode.cj
 │       ├── emitter.cj

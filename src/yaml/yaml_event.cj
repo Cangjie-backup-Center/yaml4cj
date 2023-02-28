@@ -15,18 +15,18 @@ package yaml
  * @since 0.30.4
  */
 class EventT {
-    public var typ: EventTypeT = EventTypeT_NO_EVENT
-    public var startMark: MarkT = MarkT()
-    public var endMark: MarkT = MarkT()
-    public var encoding: EncodingT = EncodingT_ANY_ENCODING
-    public var versionDirective: ?VersionDirectiveT = None
-    public var tagDirectives: ArrayList<TagDirectiveT> = ArrayList<TagDirectiveT>()
-    public var anchor: Array<UInt8> = Array<UInt8>()
-    public var tag: Array<UInt8> = Array<UInt8>()
-    public var value: Array<UInt8> = Array<UInt8>()
-    public var implicit: Bool = false
-    public var quotedImplicit: Bool = false
-    public var style: StyleT = NullStyleT_NULL_STYLE
+    var typ: EventTypeT = EventTypeT_NO_EVENT
+    var startMark: MarkT = MarkT()
+    var endMark: MarkT = MarkT()
+    var encoding: EncodingT = EncodingT_ANY_ENCODING
+    var versionDirective: ?VersionDirectiveT = None
+    var tagDirectives: ArrayList<TagDirectiveT> = ArrayList<TagDirectiveT>()
+    var anchor: Array<UInt8> = Array<UInt8>()
+    var tag: Array<UInt8> = Array<UInt8>()
+    var value: Array<UInt8> = Array<UInt8>()
+    var implicit: Bool = false
+    var quotedImplicit: Bool = false
+    var style: StyleT = NullStyleT_NULL_STYLE
 
     /**
      * The Function is scalar_style

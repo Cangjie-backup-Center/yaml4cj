@@ -15,10 +15,10 @@ package yaml
  * @since 0.30.4
  */
 class SimpleKeyT <: ToString {
-    public var possible: Bool = false
-    public var required: Bool = false
-    public var tokenNumber: Int64 = 0
-    public var mark: MarkT = MarkT()
+    var possible: Bool = false
+    var required: Bool = false
+    var tokenNumber: Int64 = 0
+    var mark: MarkT = MarkT()
 
     /**
      * The Function is toString

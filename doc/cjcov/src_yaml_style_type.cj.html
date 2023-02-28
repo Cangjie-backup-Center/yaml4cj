@@ -275,7 +275,7 @@ pre
         <table cellpadding="1" border="0" width="100%">
           <tr>
             <td class="headerName">File:</td>
-            <td class="headerValue">src/common/style_type.cj</td>
+            <td class="headerValue">src/yaml/style_type.cj</td>
             <td width="5%"></td>
             <td width="15%"></td>
             <td width="10%" class="headerValue" style="text-align:right;">Hit</td>
@@ -284,12 +284,12 @@ pre
           </tr>
           <tr>
             <td class="headerName">Date:</td>
-            <td class="headerValue">2023-02-08 10:16:46</td>
+            <td class="headerValue">2023-02-28 16:39:39</td>
             <td></td>
             <td class="headerName">Lines:</td>
-            <td class="headerTableEntry">90</td>
+            <td class="headerTableEntry">51</td>
             <td class="headerTableEntry">93</td>
-            <td class="headerTableEntry" style="background-color:LightGreen">96.8 %</td>
+            <td class="headerTableEntry" style="background-color:LightPink">54.8 %</td>
           </tr>
           <tr>
             <td class="headerName">Legend:</td>
@@ -378,7 +378,7 @@ pre
 <td align="right" class="lineno"><pre>10</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount "><pre></pre></td>
-<td align="left" class="src "><pre>package common</pre></td>
+<td align="left" class="src "><pre>package yaml</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>11</pre></td>
@@ -420,7 +420,7 @@ pre
 <td align="right" class="lineno"><pre>17</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount "><pre></pre></td>
-<td align="left" class="src "><pre>public interface StyleT &lt;: ToString {</pre></td>
+<td align="left" class="src "><pre>interface StyleT &lt;: ToString {</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>18</pre></td>
@@ -450,7 +450,7 @@ pre
 <td align="right" class="lineno"><pre>22</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount "><pre></pre></td>
-<td align="left" class="src "><pre>public enum NullStyleT &lt;: StyleT &amp; Hashable {</pre></td>
+<td align="left" class="src "><pre>enum NullStyleT &lt;: StyleT &amp; Hashable {</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>23</pre></td>
@@ -503,14 +503,14 @@ pre
 <tr>
 <td align="right" class="lineno"><pre>31</pre></td>
 <td align="right" class="linebranch"></td>
-<td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>    public static func getValues(): Array&lt;StyleT&gt; {</pre></td>
+<td align="center" class="linecount uncoveredLine"><pre>N</pre></td>
+<td align="left" class="src uncoveredLine"><pre>    public static func getValues(): Array&lt;StyleT&gt; {</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>32</pre></td>
 <td align="right" class="linebranch"></td>
-<td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>        [NullStyleT_NULL_STYLE]</pre></td>
+<td align="center" class="linecount uncoveredLine"><pre>N</pre></td>
+<td align="left" class="src uncoveredLine"><pre>        [NullStyleT_NULL_STYLE]</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>33</pre></td>
@@ -563,14 +563,14 @@ pre
 <tr>
 <td align="right" class="lineno"><pre>41</pre></td>
 <td align="right" class="linebranch"></td>
-<td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>    public func getCode(): Int64 {</pre></td>
+<td align="center" class="linecount uncoveredLine"><pre>N</pre></td>
+<td align="left" class="src uncoveredLine"><pre>    public func getCode(): Int64 {</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>42</pre></td>
 <td align="right" class="linebranch"></td>
-<td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>        0</pre></td>
+<td align="center" class="linecount uncoveredLine"><pre>N</pre></td>
+<td align="left" class="src uncoveredLine"><pre>        0</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>43</pre></td>
@@ -623,14 +623,14 @@ pre
 <tr>
 <td align="right" class="lineno"><pre>51</pre></td>
 <td align="right" class="linebranch"></td>
-<td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>    public func hashCode(): Int64 {</pre></td>
+<td align="center" class="linecount uncoveredLine"><pre>N</pre></td>
+<td align="left" class="src uncoveredLine"><pre>    public func hashCode(): Int64 {</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>52</pre></td>
 <td align="right" class="linebranch"></td>
-<td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>        genHashCode([getCode()], name: "NullStyleT")</pre></td>
+<td align="center" class="linecount uncoveredLine"><pre>N</pre></td>
+<td align="left" class="src uncoveredLine"><pre>        genHashCode([getCode()], name: "NullStyleT")</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>53</pre></td>
@@ -695,14 +695,14 @@ pre
 <tr>
 <td align="right" class="lineno"><pre>63</pre></td>
 <td align="right" class="linebranch"></td>
-<td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>    public operator func ==(b: StyleT): Bool {</pre></td>
+<td align="center" class="linecount uncoveredLine"><pre>N</pre></td>
+<td align="left" class="src uncoveredLine"><pre>    public operator func ==(b: StyleT): Bool {</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>64</pre></td>
 <td align="right" class="linebranch"></td>
-<td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>        eq(getCode(), b.getCode())</pre></td>
+<td align="center" class="linecount uncoveredLine"><pre>N</pre></td>
+<td align="left" class="src uncoveredLine"><pre>        eq(getCode(), b.getCode())</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>65</pre></td>
@@ -767,14 +767,14 @@ pre
 <tr>
 <td align="right" class="lineno"><pre>75</pre></td>
 <td align="right" class="linebranch"></td>
-<td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>    public operator func !=(b: StyleT): Bool {</pre></td>
+<td align="center" class="linecount uncoveredLine"><pre>N</pre></td>
+<td align="left" class="src uncoveredLine"><pre>    public operator func !=(b: StyleT): Bool {</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>76</pre></td>
 <td align="right" class="linebranch"></td>
-<td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>        ne(getCode(), b.getCode())</pre></td>
+<td align="center" class="linecount uncoveredLine"><pre>N</pre></td>
+<td align="left" class="src uncoveredLine"><pre>        ne(getCode(), b.getCode())</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>77</pre></td>
@@ -827,14 +827,14 @@ pre
 <tr>
 <td align="right" class="lineno"><pre>85</pre></td>
 <td align="right" class="linebranch"></td>
-<td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>    public func toString(): String {</pre></td>
+<td align="center" class="linecount uncoveredLine"><pre>N</pre></td>
+<td align="left" class="src uncoveredLine"><pre>    public func toString(): String {</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>86</pre></td>
 <td align="right" class="linebranch"></td>
-<td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>        "NullStyleT_NULL_STYLE"</pre></td>
+<td align="center" class="linecount uncoveredLine"><pre>N</pre></td>
+<td align="left" class="src uncoveredLine"><pre>        "NullStyleT_NULL_STYLE"</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>87</pre></td>
@@ -858,7 +858,7 @@ pre
 <td align="right" class="lineno"><pre>90</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount "><pre></pre></td>
-<td align="left" class="src "><pre>public enum ScalarStyleT &lt;: StyleT &amp; Hashable {</pre></td>
+<td align="left" class="src "><pre>enum ScalarStyleT &lt;: StyleT &amp; Hashable {</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>91</pre></td>
@@ -1247,14 +1247,14 @@ pre
 <tr>
 <td align="right" class="lineno"><pre>155</pre></td>
 <td align="right" class="linebranch"></td>
-<td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>    public func hashCode(): Int64 {</pre></td>
+<td align="center" class="linecount uncoveredLine"><pre>N</pre></td>
+<td align="left" class="src uncoveredLine"><pre>    public func hashCode(): Int64 {</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>156</pre></td>
 <td align="right" class="linebranch"></td>
-<td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>        genHashCode([getCode()], name: "ScalarStyleT")</pre></td>
+<td align="center" class="linecount uncoveredLine"><pre>N</pre></td>
+<td align="left" class="src uncoveredLine"><pre>        genHashCode([getCode()], name: "ScalarStyleT")</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>157</pre></td>
@@ -1391,14 +1391,14 @@ pre
 <tr>
 <td align="right" class="lineno"><pre>179</pre></td>
 <td align="right" class="linebranch"></td>
-<td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>    public operator func !=(b: StyleT): Bool {</pre></td>
+<td align="center" class="linecount uncoveredLine"><pre>N</pre></td>
+<td align="left" class="src uncoveredLine"><pre>    public operator func !=(b: StyleT): Bool {</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>180</pre></td>
 <td align="right" class="linebranch"></td>
-<td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>        ne(getCode(), b.getCode())</pre></td>
+<td align="center" class="linecount uncoveredLine"><pre>N</pre></td>
+<td align="left" class="src uncoveredLine"><pre>        ne(getCode(), b.getCode())</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>181</pre></td>
@@ -1451,8 +1451,8 @@ pre
 <tr>
 <td align="right" class="lineno"><pre>189</pre></td>
 <td align="right" class="linebranch"></td>
-<td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>    public func toString(): String {</pre></td>
+<td align="center" class="linecount uncoveredLine"><pre>N</pre></td>
+<td align="left" class="src uncoveredLine"><pre>    public func toString(): String {</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>190</pre></td>
@@ -1463,38 +1463,38 @@ pre
 <tr>
 <td align="right" class="lineno"><pre>191</pre></td>
 <td align="right" class="linebranch"></td>
-<td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>            case ScalarStyleT_ANY_SCALAR_STYLE =&gt; "ScalarStyleT_ANY_SCALAR_STYLE"</pre></td>
+<td align="center" class="linecount uncoveredLine"><pre>N</pre></td>
+<td align="left" class="src uncoveredLine"><pre>            case ScalarStyleT_ANY_SCALAR_STYLE =&gt; "ScalarStyleT_ANY_SCALAR_STYLE"</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>192</pre></td>
 <td align="right" class="linebranch"></td>
-<td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>            case ScalarStyleT_PLAIN_SCALAR_STYLE =&gt; "ScalarStyleT_PLAIN_SCALAR_STYLE"</pre></td>
+<td align="center" class="linecount uncoveredLine"><pre>N</pre></td>
+<td align="left" class="src uncoveredLine"><pre>            case ScalarStyleT_PLAIN_SCALAR_STYLE =&gt; "ScalarStyleT_PLAIN_SCALAR_STYLE"</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>193</pre></td>
 <td align="right" class="linebranch"></td>
-<td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>            case ScalarStyleT_SINGLE_QUOTED_SCALAR_STYLE =&gt; "ScalarStyleT_SINGLE_QUOTED_SCALAR_STYLE"</pre></td>
+<td align="center" class="linecount uncoveredLine"><pre>N</pre></td>
+<td align="left" class="src uncoveredLine"><pre>            case ScalarStyleT_SINGLE_QUOTED_SCALAR_STYLE =&gt; "ScalarStyleT_SINGLE_QUOTED_SCALAR_STYLE"</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>194</pre></td>
 <td align="right" class="linebranch"></td>
-<td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>            case ScalarStyleT_DOUBLE_QUOTED_SCALAR_STYLE =&gt; "ScalarStyleT_DOUBLE_QUOTED_SCALAR_STYLE"</pre></td>
+<td align="center" class="linecount uncoveredLine"><pre>N</pre></td>
+<td align="left" class="src uncoveredLine"><pre>            case ScalarStyleT_DOUBLE_QUOTED_SCALAR_STYLE =&gt; "ScalarStyleT_DOUBLE_QUOTED_SCALAR_STYLE"</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>195</pre></td>
 <td align="right" class="linebranch"></td>
-<td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>            case ScalarStyleT_LITERAL_SCALAR_STYLE =&gt; "ScalarStyleT_LITERAL_SCALAR_STYLE"</pre></td>
+<td align="center" class="linecount uncoveredLine"><pre>N</pre></td>
+<td align="left" class="src uncoveredLine"><pre>            case ScalarStyleT_LITERAL_SCALAR_STYLE =&gt; "ScalarStyleT_LITERAL_SCALAR_STYLE"</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>196</pre></td>
 <td align="right" class="linebranch"></td>
-<td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>            case ScalarStyleT_FOLDED_SCALAR_STYLE =&gt; "ScalarStyleT_FOLDED_SCALAR_STYLE"</pre></td>
+<td align="center" class="linecount uncoveredLine"><pre>N</pre></td>
+<td align="left" class="src uncoveredLine"><pre>            case ScalarStyleT_FOLDED_SCALAR_STYLE =&gt; "ScalarStyleT_FOLDED_SCALAR_STYLE"</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>197</pre></td>
@@ -1524,7 +1524,7 @@ pre
 <td align="right" class="lineno"><pre>201</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount "><pre></pre></td>
-<td align="left" class="src "><pre>public enum SequenceStyleT &lt;: StyleT &amp; Hashable {</pre></td>
+<td align="left" class="src "><pre>enum SequenceStyleT &lt;: StyleT &amp; Hashable {</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>202</pre></td>
@@ -1859,14 +1859,14 @@ pre
 <tr>
 <td align="right" class="lineno"><pre>257</pre></td>
 <td align="right" class="linebranch"></td>
-<td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>    public func hashCode(): Int64 {</pre></td>
+<td align="center" class="linecount uncoveredLine"><pre>N</pre></td>
+<td align="left" class="src uncoveredLine"><pre>    public func hashCode(): Int64 {</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>258</pre></td>
 <td align="right" class="linebranch"></td>
-<td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>        genHashCode([getCode()], name: "SequenceStyleT")</pre></td>
+<td align="center" class="linecount uncoveredLine"><pre>N</pre></td>
+<td align="left" class="src uncoveredLine"><pre>        genHashCode([getCode()], name: "SequenceStyleT")</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>259</pre></td>
@@ -2003,14 +2003,14 @@ pre
 <tr>
 <td align="right" class="lineno"><pre>281</pre></td>
 <td align="right" class="linebranch"></td>
-<td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>    public operator func !=(b: StyleT): Bool {</pre></td>
+<td align="center" class="linecount uncoveredLine"><pre>N</pre></td>
+<td align="left" class="src uncoveredLine"><pre>    public operator func !=(b: StyleT): Bool {</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>282</pre></td>
 <td align="right" class="linebranch"></td>
-<td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>        ne(getCode(), b.getCode())</pre></td>
+<td align="center" class="linecount uncoveredLine"><pre>N</pre></td>
+<td align="left" class="src uncoveredLine"><pre>        ne(getCode(), b.getCode())</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>283</pre></td>
@@ -2063,8 +2063,8 @@ pre
 <tr>
 <td align="right" class="lineno"><pre>291</pre></td>
 <td align="right" class="linebranch"></td>
-<td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>    public func toString(): String {</pre></td>
+<td align="center" class="linecount uncoveredLine"><pre>N</pre></td>
+<td align="left" class="src uncoveredLine"><pre>    public func toString(): String {</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>292</pre></td>
@@ -2075,20 +2075,20 @@ pre
 <tr>
 <td align="right" class="lineno"><pre>293</pre></td>
 <td align="right" class="linebranch"></td>
-<td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>            case SequenceStyleT_ANY_SEQUENCE_STYLE =&gt; "SequenceStyleT_ANY_SEQUENCE_STYLE"</pre></td>
+<td align="center" class="linecount uncoveredLine"><pre>N</pre></td>
+<td align="left" class="src uncoveredLine"><pre>            case SequenceStyleT_ANY_SEQUENCE_STYLE =&gt; "SequenceStyleT_ANY_SEQUENCE_STYLE"</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>294</pre></td>
 <td align="right" class="linebranch"></td>
-<td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>            case SequenceStyleT_BLOCK_SEQUENCE_STYLE =&gt; "SequenceStyleT_BLOCK_SEQUENCE_STYLE"</pre></td>
+<td align="center" class="linecount uncoveredLine"><pre>N</pre></td>
+<td align="left" class="src uncoveredLine"><pre>            case SequenceStyleT_BLOCK_SEQUENCE_STYLE =&gt; "SequenceStyleT_BLOCK_SEQUENCE_STYLE"</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>295</pre></td>
 <td align="right" class="linebranch"></td>
-<td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>            case SequenceStyleT_FLOW_SEQUENCE_STYLE =&gt; "SequenceStyleT_FLOW_SEQUENCE_STYLE"</pre></td>
+<td align="center" class="linecount uncoveredLine"><pre>N</pre></td>
+<td align="left" class="src uncoveredLine"><pre>            case SequenceStyleT_FLOW_SEQUENCE_STYLE =&gt; "SequenceStyleT_FLOW_SEQUENCE_STYLE"</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>296</pre></td>
@@ -2118,7 +2118,7 @@ pre
 <td align="right" class="lineno"><pre>300</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount "><pre></pre></td>
-<td align="left" class="src "><pre>public enum MappingStyleT &lt;: StyleT &amp; Hashable {</pre></td>
+<td align="left" class="src "><pre>enum MappingStyleT &lt;: StyleT &amp; Hashable {</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>301</pre></td>
@@ -2453,14 +2453,14 @@ pre
 <tr>
 <td align="right" class="lineno"><pre>356</pre></td>
 <td align="right" class="linebranch"></td>
-<td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>    public func hashCode(): Int64 {</pre></td>
+<td align="center" class="linecount uncoveredLine"><pre>N</pre></td>
+<td align="left" class="src uncoveredLine"><pre>    public func hashCode(): Int64 {</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>357</pre></td>
 <td align="right" class="linebranch"></td>
-<td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>        genHashCode([getCode()], name: "MappingStyleT")</pre></td>
+<td align="center" class="linecount uncoveredLine"><pre>N</pre></td>
+<td align="left" class="src uncoveredLine"><pre>        genHashCode([getCode()], name: "MappingStyleT")</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>358</pre></td>
@@ -2597,14 +2597,14 @@ pre
 <tr>
 <td align="right" class="lineno"><pre>380</pre></td>
 <td align="right" class="linebranch"></td>
-<td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>    public operator func !=(b: StyleT): Bool {</pre></td>
+<td align="center" class="linecount uncoveredLine"><pre>N</pre></td>
+<td align="left" class="src uncoveredLine"><pre>    public operator func !=(b: StyleT): Bool {</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>381</pre></td>
 <td align="right" class="linebranch"></td>
-<td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>        ne(getCode(), b.getCode())</pre></td>
+<td align="center" class="linecount uncoveredLine"><pre>N</pre></td>
+<td align="left" class="src uncoveredLine"><pre>        ne(getCode(), b.getCode())</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>382</pre></td>
@@ -2657,8 +2657,8 @@ pre
 <tr>
 <td align="right" class="lineno"><pre>390</pre></td>
 <td align="right" class="linebranch"></td>
-<td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>    public func toString(): String {</pre></td>
+<td align="center" class="linecount uncoveredLine"><pre>N</pre></td>
+<td align="left" class="src uncoveredLine"><pre>    public func toString(): String {</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>391</pre></td>
@@ -2669,20 +2669,20 @@ pre
 <tr>
 <td align="right" class="lineno"><pre>392</pre></td>
 <td align="right" class="linebranch"></td>
-<td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>            case MappingStyleT_ANY_MAPPING_STYLE =&gt; "MappingStyleT_ANY_MAPPING_STYLE"</pre></td>
+<td align="center" class="linecount uncoveredLine"><pre>N</pre></td>
+<td align="left" class="src uncoveredLine"><pre>            case MappingStyleT_ANY_MAPPING_STYLE =&gt; "MappingStyleT_ANY_MAPPING_STYLE"</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>393</pre></td>
 <td align="right" class="linebranch"></td>
-<td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>            case MappingStyleT_BLOCK_MAPPING_STYLE =&gt; "MappingStyleT_BLOCK_MAPPING_STYLE"</pre></td>
+<td align="center" class="linecount uncoveredLine"><pre>N</pre></td>
+<td align="left" class="src uncoveredLine"><pre>            case MappingStyleT_BLOCK_MAPPING_STYLE =&gt; "MappingStyleT_BLOCK_MAPPING_STYLE"</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>394</pre></td>
 <td align="right" class="linebranch"></td>
-<td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>            case MappingStyleT_FLOW_MAPPING_STYLE =&gt; "MappingStyleT_FLOW_MAPPING_STYLE"</pre></td>
+<td align="center" class="linecount uncoveredLine"><pre>N</pre></td>
+<td align="left" class="src uncoveredLine"><pre>            case MappingStyleT_FLOW_MAPPING_STYLE =&gt; "MappingStyleT_FLOW_MAPPING_STYLE"</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>395</pre></td>

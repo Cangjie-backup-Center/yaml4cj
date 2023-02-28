@@ -284,12 +284,12 @@ pre
           </tr>
           <tr>
             <td class="headerName">Date:</td>
-            <td class="headerValue">2023-02-28 16:39:39</td>
+            <td class="headerValue">2023-02-28 23:31:14</td>
             <td></td>
             <td class="headerName">Lines:</td>
-            <td class="headerTableEntry">743</td>
-            <td class="headerTableEntry">869</td>
-            <td class="headerTableEntry" style="background-color:Yellow">85.5 %</td>
+            <td class="headerTableEntry">742</td>
+            <td class="headerTableEntry">854</td>
+            <td class="headerTableEntry" style="background-color:Yellow">86.9 %</td>
           </tr>
           <tr>
             <td class="headerName">Legend:</td>
@@ -2915,14 +2915,14 @@ pre
 <tr>
 <td align="right" class="lineno"><pre>433</pre></td>
 <td align="right" class="linebranch"></td>
-<td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>        case ParserStateT_PARSE_FLOW_SEQUENCE_ENTRY_MAPPING_KEY_STATE =&gt;</pre></td>
+<td align="center" class="linecount "><pre></pre></td>
+<td align="left" class="src "><pre>        /*case ParserStateT_PARSE_FLOW_SEQUENCE_ENTRY_MAPPING_KEY_STATE =&gt;</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>434</pre></td>
 <td align="right" class="linebranch"></td>
-<td align="center" class="linecount uncoveredLine"><pre>N</pre></td>
-<td align="left" class="src uncoveredLine"><pre>            parserParseFlowSequenceEntryMappingKey(</pre></td>
+<td align="center" class="linecount "><pre></pre></td>
+<td align="left" class="src "><pre>            parserParseFlowSequenceEntryMappingKey(</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>435</pre></td>
@@ -2940,7 +2940,7 @@ pre
 <td align="right" class="lineno"><pre>437</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount "><pre></pre></td>
-<td align="left" class="src "><pre>            )</pre></td>
+<td align="left" class="src "><pre>            )*/</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>438</pre></td>
@@ -7559,44 +7559,44 @@ pre
 <tr>
 <td align="right" class="lineno"><pre>1207</pre></td>
 <td align="right" class="linebranch"></td>
-<td align="center" class="linecount uncoveredLine"><pre>N</pre></td>
-<td align="left" class="src uncoveredLine"><pre>func parserParseFlowSequenceEntryMappingKey(parser: ParserT, oEvent: EventT): (EventT, Bool) {</pre></td>
+<td align="center" class="linecount "><pre></pre></td>
+<td align="left" class="src "><pre>/*func parserParseFlowSequenceEntryMappingKey(parser: ParserT, oEvent: EventT): (EventT, Bool) {</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>1208</pre></td>
 <td align="right" class="linebranch"></td>
-<td align="center" class="linecount uncoveredLine"><pre>N</pre></td>
-<td align="left" class="src uncoveredLine"><pre>    var event = oEvent</pre></td>
+<td align="center" class="linecount "><pre></pre></td>
+<td align="left" class="src "><pre>    var event = oEvent</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>1209</pre></td>
 <td align="right" class="linebranch"></td>
-<td align="center" class="linecount uncoveredLine"><pre>N</pre></td>
-<td align="left" class="src uncoveredLine"><pre>    match (peekToken(parser)) {</pre></td>
+<td align="center" class="linecount "><pre></pre></td>
+<td align="left" class="src "><pre>    match (peekToken(parser)) {</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>1210</pre></td>
 <td align="right" class="linebranch"></td>
-<td align="center" class="linecount uncoveredLine"><pre>N</pre></td>
-<td align="left" class="src uncoveredLine"><pre>        case None =&gt; (event, false)</pre></td>
+<td align="center" class="linecount "><pre></pre></td>
+<td align="left" class="src "><pre>        case None =&gt; (event, false)</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>1211</pre></td>
 <td align="right" class="linebranch"></td>
-<td align="center" class="linecount uncoveredLine"><pre>N</pre></td>
-<td align="left" class="src uncoveredLine"><pre>        case Some(tok) =&gt;</pre></td>
+<td align="center" class="linecount "><pre></pre></td>
+<td align="left" class="src "><pre>        case Some(tok) =&gt;</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>1212</pre></td>
 <td align="right" class="linebranch"></td>
-<td align="center" class="linecount uncoveredLine"><pre>N</pre></td>
-<td align="left" class="src uncoveredLine"><pre>            var token = tok</pre></td>
+<td align="center" class="linecount "><pre></pre></td>
+<td align="left" class="src "><pre>            var token = tok</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>1213</pre></td>
 <td align="right" class="linebranch"></td>
-<td align="center" class="linecount uncoveredLine"><pre>N</pre></td>
-<td align="left" class="src uncoveredLine"><pre>            if (token.typ != TokenTypeT_VALUE_TOKEN &amp;&amp; token.typ != TokenTypeT_FLOW_ENTRY_TOKEN &amp;&amp; token.typ !=</pre></td>
+<td align="center" class="linecount "><pre></pre></td>
+<td align="left" class="src "><pre>            if (token.typ != TokenTypeT_VALUE_TOKEN &amp;&amp; token.typ != TokenTypeT_FLOW_ENTRY_TOKEN &amp;&amp; token.typ !=</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>1214</pre></td>
@@ -7607,14 +7607,14 @@ pre
 <tr>
 <td align="right" class="lineno"><pre>1215</pre></td>
 <td align="right" class="linebranch"></td>
-<td align="center" class="linecount uncoveredLine"><pre>N</pre></td>
-<td align="left" class="src uncoveredLine"><pre>                parser.states.append(ParserStateT_PARSE_FLOW_SEQUENCE_ENTRY_MAPPING_VALUE_STATE)</pre></td>
+<td align="center" class="linecount "><pre></pre></td>
+<td align="left" class="src "><pre>                parser.states.append(ParserStateT_PARSE_FLOW_SEQUENCE_ENTRY_MAPPING_VALUE_STATE)</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>1216</pre></td>
 <td align="right" class="linebranch"></td>
-<td align="center" class="linecount uncoveredLine"><pre>N</pre></td>
-<td align="left" class="src uncoveredLine"><pre>                return parserParseNode(parser, event, false, false)</pre></td>
+<td align="center" class="linecount "><pre></pre></td>
+<td align="left" class="src "><pre>                return parserParseNode(parser, event, false, false)</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>1217</pre></td>
@@ -7625,26 +7625,26 @@ pre
 <tr>
 <td align="right" class="lineno"><pre>1218</pre></td>
 <td align="right" class="linebranch"></td>
-<td align="center" class="linecount uncoveredLine"><pre>N</pre></td>
-<td align="left" class="src uncoveredLine"><pre>            let mark = token.endMark</pre></td>
+<td align="center" class="linecount "><pre></pre></td>
+<td align="left" class="src "><pre>            let mark = token.endMark</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>1219</pre></td>
 <td align="right" class="linebranch"></td>
-<td align="center" class="linecount uncoveredLine"><pre>N</pre></td>
-<td align="left" class="src uncoveredLine"><pre>            skipToken(parser)</pre></td>
+<td align="center" class="linecount "><pre></pre></td>
+<td align="left" class="src "><pre>            skipToken(parser)</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>1220</pre></td>
 <td align="right" class="linebranch"></td>
-<td align="center" class="linecount uncoveredLine"><pre>N</pre></td>
-<td align="left" class="src uncoveredLine"><pre>            parser.state = ParserStateT_PARSE_FLOW_SEQUENCE_ENTRY_MAPPING_VALUE_STATE</pre></td>
+<td align="center" class="linecount "><pre></pre></td>
+<td align="left" class="src "><pre>            parser.state = ParserStateT_PARSE_FLOW_SEQUENCE_ENTRY_MAPPING_VALUE_STATE</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>1221</pre></td>
 <td align="right" class="linebranch"></td>
-<td align="center" class="linecount uncoveredLine"><pre>N</pre></td>
-<td align="left" class="src uncoveredLine"><pre>            return parserProcessEmptyScalar(mark)</pre></td>
+<td align="center" class="linecount "><pre></pre></td>
+<td align="left" class="src "><pre>            return parserProcessEmptyScalar(mark)</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>1222</pre></td>
@@ -7656,7 +7656,7 @@ pre
 <td align="right" class="lineno"><pre>1223</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount "><pre></pre></td>
-<td align="left" class="src "><pre>}</pre></td>
+<td align="left" class="src "><pre>}*/</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>1224</pre></td>

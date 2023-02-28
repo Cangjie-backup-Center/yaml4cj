@@ -9,7 +9,7 @@
 
 package yaml
 
-enum EncodingT <: Hashable & ToString {
+enum EncodingT <: Hashable {
     | EncodingT_ANY_ENCODING
     | EncodingT_UTF8_ENCODING
     | EncodingT_UTF16LE_ENCODING
@@ -50,7 +50,7 @@ enum EncodingT <: Hashable & ToString {
      * @return Type of Bool
      * @since 0.30.4
      */
-    public operator func !=(b: EncodingT): Bool {
+    /*public operator func !=(b: EncodingT): Bool {
         ne(this, b)
     }
 
@@ -67,5 +67,5 @@ enum EncodingT <: Hashable & ToString {
             case EncodingT_UTF16LE_ENCODING => "EncodingT_UTF16LE_ENCODING"
             case EncodingT_UTF16BE_ENCODING => "EncodingT_UTF16BE_ENCODING"
         }
-    }
+    }*/
 }

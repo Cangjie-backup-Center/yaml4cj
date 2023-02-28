@@ -9,7 +9,7 @@
 
 package yaml
 
-enum BreakT <: Hashable & ToString {
+enum BreakT <: Hashable {
     | BreakT_ANY_BREAK
     | BreakT_CR_BREAK
     | BreakT_LN_BREAK
@@ -50,7 +50,7 @@ enum BreakT <: Hashable & ToString {
      * @return Type of Bool
      * @since 0.30.4
      */
-    public operator func !=(b: BreakT): Bool {
+    /*public operator func !=(b: BreakT): Bool {
         ne(this, b)
     }
 
@@ -67,5 +67,5 @@ enum BreakT <: Hashable & ToString {
             case BreakT_LN_BREAK => "BreakT_LN_BREAK"
             case BreakT_CRLN_BREAK => "BreakT_CRLN_BREAK"
         }
-    }
+    }*/
 }

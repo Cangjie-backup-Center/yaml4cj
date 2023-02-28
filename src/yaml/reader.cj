@@ -119,14 +119,14 @@ func parserUpdateBufferInner(parser: ParserT, bufferLenBox: Box<Int64>): ?Bool {
                 }
 
                 if (width > rawUnread) {
-                    if (parser.eof) {
+                    /*if (parser.eof) {
                         return parserSetReaderError(
                             parser,
                             "incomplete UTF-8 octet sequence",
                             parser.offset,
                             -1
                         )
-                    }
+                    }*/
                     return None
                 }
 
@@ -146,12 +146,12 @@ func parserUpdateBufferInner(parser: ParserT, bufferLenBox: Box<Int64>): ?Bool {
                     octet = parser.rawBuffer[parser.rawBufferPos + k]
 
                     if ((octet & 0xC0) != 0x80) {
-                        return parserSetReaderError(
+                        /*return parserSetReaderError(
                             parser,
                             "invalid trailing UTF-8 octet",
                             parser.offset + k,
                             Int64(octet)
-                        )
+                        )*/
                     }
 
                     value = (UInt32(value) << 6) + UInt32(octet & 0x3F)
@@ -168,12 +168,12 @@ func parserUpdateBufferInner(parser: ParserT, bufferLenBox: Box<Int64>): ?Bool {
                 }
 
                 if (value >= 0xD800 && value <= 0xDFFF || value > 0x10FFFF) {
-                    return parserSetReaderError(
+                    /*return parserSetReaderError(
                         parser,
                         "invalid Unicode character",
                         parser.offset,
                         Int64(UInt32(value))
-                    )
+                    )*/
                 }
             case EncodingT_UTF16LE_ENCODING | EncodingT_UTF16BE_ENCODING =>
                 let (low, high) = if (parser.encoding == EncodingT_UTF16LE_ENCODING) {
@@ -210,12 +210,12 @@ func parserUpdateBufferInner(parser: ParserT, bufferLenBox: Box<Int64>): ?Bool {
 
                     if (rawUnread < 4) {
                         if (parser.eof) {
-                            return parserSetReaderError(
+                            /*return parserSetReaderError(
                                 parser,
                                 "incomplete UTF-16 surrogate pair",
                                 parser.offset,
                                 -1
-                            )
+                            )*/
                         }
                         return None
                     }

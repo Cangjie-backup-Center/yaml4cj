@@ -430,11 +430,11 @@ func parserStateMachine(parser: ParserT, event: EventT): (EventT, Bool) {
                 true
             )
         case ParserStateT_PARSE_FLOW_SEQUENCE_ENTRY_STATE => parserParseFlowSequenceEntry(parser, event, false)
-        case ParserStateT_PARSE_FLOW_SEQUENCE_ENTRY_MAPPING_KEY_STATE =>
+        /*case ParserStateT_PARSE_FLOW_SEQUENCE_ENTRY_MAPPING_KEY_STATE =>
             parserParseFlowSequenceEntryMappingKey(
                 parser,
                 event
-            )
+            )*/
         case ParserStateT_PARSE_FLOW_SEQUENCE_ENTRY_MAPPING_VALUE_STATE =>
             parserParseFlowSequenceEntryMappingValue(parser, event)
         case ParserStateT_PARSE_FLOW_SEQUENCE_ENTRY_MAPPING_END_STATE =>
@@ -1204,7 +1204,7 @@ func parserParseFlowSequenceEntry(parser: ParserT, oEvent: EventT, first: Bool):
     }
 }
 
-func parserParseFlowSequenceEntryMappingKey(parser: ParserT, oEvent: EventT): (EventT, Bool) {
+/*func parserParseFlowSequenceEntryMappingKey(parser: ParserT, oEvent: EventT): (EventT, Bool) {
     var event = oEvent
     match (peekToken(parser)) {
         case None => (event, false)
@@ -1220,7 +1220,7 @@ func parserParseFlowSequenceEntryMappingKey(parser: ParserT, oEvent: EventT): (E
             parser.state = ParserStateT_PARSE_FLOW_SEQUENCE_ENTRY_MAPPING_VALUE_STATE
             return parserProcessEmptyScalar(mark)
     }
-}
+}*/
 
 func parserParseFlowSequenceEntryMappingValue(parser: ParserT, oEvent: EventT): (EventT, Bool) {
     var event = oEvent

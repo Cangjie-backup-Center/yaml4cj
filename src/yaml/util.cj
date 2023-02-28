@@ -70,7 +70,7 @@ func ne(a: Hashable, b: Hashable): Bool {
  * @return Type of Int64
  * @since 0.30.4
  */
-func genHashCode(arr: Array<Hashable>, name!: String = ""): Int64 {
+/*func genHashCode(arr: Array<Hashable>, name!: String = ""): Int64 {
     var dfh: DefaultHasher = DefaultHasher()
     dfh.write("name=${name}:{")
     for (i in 0..arr.size) {
@@ -78,7 +78,7 @@ func genHashCode(arr: Array<Hashable>, name!: String = ""): Int64 {
     }
     dfh.write("}[length=${arr.size}]")
     return dfh.finish()
-}
+}*/
 
 /**
  * The Function is min

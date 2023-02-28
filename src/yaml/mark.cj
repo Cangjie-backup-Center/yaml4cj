@@ -14,7 +14,7 @@ package yaml
  * @author changeden
  * @since 0.30.4
  */
-class MarkT <: ToString {
+class MarkT {
     var index: Int64 = 0
     var line: Int64 = 0
     var column: Int64 = 0
@@ -39,9 +39,9 @@ class MarkT <: ToString {
      * @return Type of String
      * @since 0.30.4
      */
-    public func toString(): String {
+    /*public func toString(): String {
         """
         { index=${index}, line=${line}, column=${column} }
         """
-    }
+    }*/
 }

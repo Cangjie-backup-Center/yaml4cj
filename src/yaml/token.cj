@@ -14,7 +14,7 @@ package yaml
  * @author changeden
  * @since 0.30.4
  */
-class TokenT <: ToString {
+class TokenT {
     var typ: TokenTypeT = TokenTypeT_NO_TOKEN
     var startMark: MarkT = MarkT()
     var endMark: MarkT = MarkT()
@@ -38,7 +38,7 @@ class TokenT <: ToString {
      * @return Type of String
      * @since 0.30.4
      */
-    public func toString(): String {
+    /*public func toString(): String {
         """
         {
             typ=${typ}
@@ -53,5 +53,5 @@ class TokenT <: ToString {
             minor=${minor}
         }
         """
-    }
+    }*/
 }

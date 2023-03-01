@@ -275,7 +275,7 @@ enum ErrorTypeT {
     public operator func !=(b: ErrorTypeT): Bool
 }
 
-enum ErrorTypeT <: Hashable {
+enum ErrorTypeT {
     | ErrorTypeT_NO_ERROR
     | ErrorTypeT_MEMORY_ERROR
     | ErrorTypeT_READER_ERROR
@@ -286,7 +286,6 @@ enum ErrorTypeT <: Hashable {
     | ErrorTypeT_EMITTER_ERROR
 
     public static func getValues(): Array<ErrorTypeT>
-    public func hashCode(): Int64
     public operator func ==(b: ErrorTypeT): Bool
     public operator func !=(b: ErrorTypeT): Bool
 }
@@ -378,10 +377,7 @@ enum SequenceStyleT <: StyleT & Hashable {
     public static func get(i: StyleT): SequenceStyleT
     public static func getValues(): Array<StyleT>
     public func getCode(): Int64
-    public func hashCode(): Int64 
     public operator func ==(b: StyleT): Bool
-    public operator func !=(b: StyleT): Bool 
-    public func toString(): String
 }
 
 enum MappingStyleT <: StyleT {
@@ -423,7 +419,7 @@ enum TokenTypeT {
     | TokenTypeT_TAG_TOKEN
     | TokenTypeT_SCALAR_TOKEN
 
-    public static func getValues(): Array<TokenTypeT>
     public operator func ==(b: TokenTypeT): Bool
+    public operator func !=(b: TokenTypeT): Bool
 }
 ```

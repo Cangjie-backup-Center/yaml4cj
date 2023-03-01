@@ -224,8 +224,6 @@ enum BreakT <: Hashable & ToString {
 
     public func hashCode(): Int64
     public operator func ==(b: BreakT): Bool
-    public operator func !=(b: BreakT): Bool
-    public func toString(): String
 }
 
 enum EmitterStateT <: Hashable & ToString {
@@ -249,8 +247,6 @@ enum EmitterStateT <: Hashable & ToString {
     | EmitterStateT_EMIT_END_STATE
 
     public func hashCode(): Int64
-    public operator func ==(b: EmitterStateT): Bool
-    public operator func !=(b: EmitterStateT): Bool
     public func toString(): String
 }
 
@@ -262,11 +258,9 @@ enum EncodingT <: Hashable & ToString {
 
     public func hashCode(): Int64
     public operator func ==(b: EncodingT): Bool
-    public operator func !=(b: EncodingT): Bool
-    public func toString(): String
 }
 
-enum ErrorTypeT <: Hashable {
+enum ErrorTypeT {
     | ErrorTypeT_NO_ERROR
     | ErrorTypeT_MEMORY_ERROR
     | ErrorTypeT_READER_ERROR
@@ -277,7 +271,6 @@ enum ErrorTypeT <: Hashable {
     | ErrorTypeT_EMITTER_ERROR
 
     public static func getValues(): Array<ErrorTypeT>
-    public func hashCode(): Int64
     public operator func ==(b: ErrorTypeT): Bool
     public operator func !=(b: ErrorTypeT): Bool
 }
@@ -306,7 +299,6 @@ class YamlError <: Exception & ToString {
 
 public class TypeError <: Exception {
     public init(errors: Array<String>)
-    public override func toString(): String
 }
 
 enum EventTypeT <: Hashable & ToString {
@@ -326,24 +318,6 @@ enum EventTypeT <: Hashable & ToString {
     public operator func ==(b: EventTypeT): Bool
     public operator func !=(b: EventTypeT): Bool
     public func toString(): String
-}
-
-public class MarkT <: ToString {
-    public func toString(): String
-}
-
-public class NodePairT
-
-enum NodeTypeT <: Hashable {
-    | NodeTypeT_NO_NODE
-    | NodeTypeT_SCALAR_NODE
-    | NodeTypeT_SEQUENCE_NODE
-    | NodeTypeT_MAPPING_NODE
-
-    public static func getValues(): Array<NodeTypeT>
-    public func hashCode(): Int64
-    public operator func ==(b: NodeTypeT): Bool
-    public operator func !=(b: NodeTypeT): Bool
 }
 
 enum ParserStateT <: Hashable & ToString {
@@ -371,26 +345,19 @@ enum ParserStateT <: Hashable & ToString {
     | ParserStateT_PARSE_FLOW_MAPPING_VALUE_STATE
     | ParserStateT_PARSE_FLOW_MAPPING_EMPTY_VALUE_STATE
     | ParserStateT_PARSE_END_STATE
-    public static func getValues(): Array<ParserStateT>
+
     public func getCode(): Int64
-    public func hashCode(): Int64 
     public operator func ==(b: ParserStateT): Bool
-    public operator func !=(b: ParserStateT): Bool
-    public func toString(): String
 }
 
-enum NullStyleT <: StyleT & Hashable {
+enum NullStyleT <: StyleT {
     NullStyleT_NULL_STYLE
 
     public static func getValues(): Array<StyleT>
     public func getCode(): Int64
-    public func hashCode(): Int64
-    public operator func ==(b: StyleT): Bool
-    public operator func !=(b: StyleT): Bool
-    public func toString(): String
 }
 
-enum ScalarStyleT <: StyleT & Hashable {
+enum ScalarStyleT <: StyleT {
     | ScalarStyleT_ANY_SCALAR_STYLE
     | ScalarStyleT_PLAIN_SCALAR_STYLE
     | ScalarStyleT_SINGLE_QUOTED_SCALAR_STYLE
@@ -400,10 +367,8 @@ enum ScalarStyleT <: StyleT & Hashable {
     public static func get(i: StyleT): ScalarStyleT
     public static func getValues(): Array<StyleT>
     public func getCode(): Int64
-    public func hashCode(): Int64
     public operator func ==(b: StyleT): Bool
     public operator func !=(b: StyleT): Bool
-    public func toString(): String
 }
 
 enum SequenceStyleT <: StyleT & Hashable {
@@ -419,17 +384,14 @@ enum SequenceStyleT <: StyleT & Hashable {
     public func toString(): String
 }
 
-enum MappingStyleT <: StyleT & Hashable {
+enum MappingStyleT <: StyleT {
     | MappingStyleT_ANY_MAPPING_STYLE
     | MappingStyleT_BLOCK_MAPPING_STYLE
     | MappingStyleT_FLOW_MAPPING_STYLE
     public static func get(i: StyleT): MappingStyleT
     public static func getValues(): Array<StyleT>
     public func getCode(): Int64
-    public func hashCode(): Int64
     public operator func ==(b: StyleT): Bool
-    public operator func !=(b: StyleT): Bool
-    public func toString(): String
 }
 
 class TagDirectiveT {
@@ -437,7 +399,7 @@ class TagDirectiveT {
     public init(handle: Array<UInt8>, prefix: Array<UInt8>)
 }
 
-enum TokenTypeT <: Hashable & ToString {
+enum TokenTypeT {
     | TokenTypeT_NO_TOKEN
     | TokenTypeT_STREAM_START_TOKEN
     | TokenTypeT_STREAM_END_TOKEN
@@ -462,13 +424,6 @@ enum TokenTypeT <: Hashable & ToString {
     | TokenTypeT_SCALAR_TOKEN
 
     public static func getValues(): Array<TokenTypeT>
-    public func hashCode(): Int64
     public operator func ==(b: TokenTypeT): Bool
-    public operator func !=(b: TokenTypeT): Bool
-    public func toString(): String
-}
-
-class TokenT <: ToString {
-    public func toString(): String
 }
 ```

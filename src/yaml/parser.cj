@@ -435,13 +435,13 @@ func parserStateMachine(parser: ParserT, event: EventT): (EventT, Bool) {
                 parser,
                 event
             )*/
-        case ParserStateT_PARSE_FLOW_SEQUENCE_ENTRY_MAPPING_VALUE_STATE =>
+       /* case ParserStateT_PARSE_FLOW_SEQUENCE_ENTRY_MAPPING_VALUE_STATE =>
             parserParseFlowSequenceEntryMappingValue(parser, event)
         case ParserStateT_PARSE_FLOW_SEQUENCE_ENTRY_MAPPING_END_STATE =>
             parserParseFlowSequenceEntryMappingEnd(
                 parser,
                 event
-            )
+            )*/
         case ParserStateT_PARSE_FLOW_MAPPING_FIRST_KEY_STATE => parserParseFlowMappingKey(parser, event, true)
         case ParserStateT_PARSE_FLOW_MAPPING_KEY_STATE => parserParseFlowMappingKey(parser, event, false)
         case ParserStateT_PARSE_FLOW_MAPPING_VALUE_STATE => parserParseFlowMappingValue(parser, event, false)
@@ -1222,7 +1222,7 @@ func parserParseFlowSequenceEntry(parser: ParserT, oEvent: EventT, first: Bool):
     }
 }*/
 
-func parserParseFlowSequenceEntryMappingValue(parser: ParserT, oEvent: EventT): (EventT, Bool) {
+/*func parserParseFlowSequenceEntryMappingValue(parser: ParserT, oEvent: EventT): (EventT, Bool) {
     var event = oEvent
     match (peekToken(parser)) {
         case None => (event, false)
@@ -1257,7 +1257,7 @@ func parserParseFlowSequenceEntryMappingEnd(parser: ParserT, oEvent: EventT): (E
             event.endMark = token.startMark
             return (event, true)
     }
-}
+}*/
 
 func parserParseFlowMappingKey(parser: ParserT, oEvent: EventT, first: Bool): (EventT, Bool) {
     if (first) {

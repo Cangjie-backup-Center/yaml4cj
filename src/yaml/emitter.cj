@@ -1171,7 +1171,7 @@ func emitterWritePlainScalarResolve0(
     allowBreaks: Bool,
     iBox: Box<Int64>,
     spacesBox: Box<Bool>
-) {
+): Bool {
     if (allowBreaks && !spacesBox.value && emitter.column > emitter.bestWidth && !isSpace(value, iBox.value + 1)) {
         if (!emitterWriteIndent(emitter)) {
             return false
@@ -1185,6 +1185,7 @@ func emitterWritePlainScalarResolve0(
         }
     }
     spacesBox.value = true
+    return true
 }
 
 /*
@@ -1214,7 +1215,7 @@ func emitterWritePlainScalarResolve2(
     iBox: Box<Int64>,
     spacesBox: Box<Bool>,
     breaksBox: Box<Bool>
-) {
+): Bool {
     if (breaksBox.value) {
         if (!emitterWriteIndent(emitter)) {
             return false
@@ -1228,6 +1229,7 @@ func emitterWritePlainScalarResolve2(
     emitter.indention = false
     spacesBox.value = false
     breaksBox.value = false
+    return true
 }
 
 func emitterWritePlainScalarLoop(
@@ -1274,7 +1276,7 @@ func emitterWriteSingleQuotedScalarReslove0(
     allowBreaks: Bool,
     iBox: Box<Int64>,
     spacesBox: Box<Bool>
-) {
+): Bool {
     if (allowBreaks && !spacesBox.value && emitter.column > emitter.bestWidth && iBox.value > 0 && iBox.value <
         value.size - 1 && !isSpace(value, iBox.value + 1)) {
         if (!emitterWriteIndent(emitter)) {
@@ -1289,6 +1291,7 @@ func emitterWriteSingleQuotedScalarReslove0(
         }
     }
     spacesBox.value = true
+    return true
 }
 
 /*
@@ -1318,7 +1321,7 @@ func emitterWriteSingleQuotedScalarReslove2(
     iBox: Box<Int64>,
     spacesBox: Box<Bool>,
     breaksBox: Box<Bool>
-) {
+): Bool {
     if (breaksBox.value) {
         if (!emitterWriteIndent(emitter)) {
             return false
@@ -1337,6 +1340,7 @@ func emitterWriteSingleQuotedScalarReslove2(
     emitter.indention = false
     spacesBox.value = false
     breaksBox.value = false
+    return true
 }
 
 func emitterWriteSingleQuotedScalarLoop(

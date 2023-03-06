@@ -7,17 +7,15 @@ from yaml import yaml.*
 //func decode(data: Array<UInt8>, strict: Bool): JsonValue
 //func encode(input: JsonValue): Array<UInt8>
 main() {
-    var str: String = "\u{fe}\u{ff}\u{00}\u{f1}\u{00}o\u{00}\u{f1}\u{00}o\u{00}fsaf"
-    let b = str.toUtf16Array()
-    let c = Array<UInt8>(b.size, {n=>UInt8(b[n])})
+    var str: Array<UInt8> = b"\u{fe}\u{ff}\u{00}\u{f1}\u{00}o\u{00}\u{f1}\u{00}o\u{00}fsaf\u{00}"
     try {
-        yaml.decode(c)
+        yaml.decode(str)
     }catch(e: Exception) {
         if(!e.toString().contains("yaml: incomplete UTF-16 character")) {
             return -1
         }
-        return 0
+        return -2
     }
 
-    return -2
+    return 0
 }

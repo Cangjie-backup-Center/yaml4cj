@@ -311,7 +311,7 @@ func parserUpdateBuffer(parser: ParserT, length: Int64): Bool {
     var first = true
 
     while (parser.unread < length) {
-        if (!first || parser.rawBufferPos == parser.rawBuffer.size && !parserUpdateRawBuffer(parser)) {
+        if ((!first || parser.rawBufferPos == parser.rawBuffer.size) && !parserUpdateRawBuffer(parser)) {
             parser.buffer = parser.buffer[0..bufferLen.value]
             return false
         }

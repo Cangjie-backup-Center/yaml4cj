@@ -13,7 +13,7 @@ main() {
     try {
         yaml.decode(c)
     }catch(e: Exception) {
-        if(!e.toString().contains("yaml: unknown problem parsing YAML content")) {
+        if(!e.toString().contains("yaml: incomplete UTF-16 character")) {
             return -1
         }
         return 0

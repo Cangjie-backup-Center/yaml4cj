@@ -72,13 +72,12 @@ func initResolve() {
     }
 }
 
-/*func shortTag(tag: String): String {
-    if (tag.startsWith(longTagPrefix)) {
-        return "!!${tag[longTagPrefix.size..tag.size]}"
-    }
-    return tag
-}*/
-
+/* func shortTag(tag: String): String {
+   if (tag.startsWith(longTagPrefix)) {
+       return "!!${tag[longTagPrefix.size..tag.size]}"
+   }
+   return tag
+   }*/
 func resolvableTag(tag: String): Bool {
     if (tag == "" || tag == YAML_STR_TAG || tag == YAML_BOOL_TAG || tag == YAML_INT_TAG || tag == YAML_FLOAT_TAG ||
         tag == YAML_NULL_TAG || tag == YAML_TIMESTAMP_TAG) {
@@ -119,9 +118,15 @@ func resolve(tag: String, input: String): (String, JsonValue) {
                 }
                 let plain = input.replace("_", "")
                 if (let Some(i) = Int64.tryParse(plain)) {
+                    if (isOverflow("${Int64.Max}", plain)) {
+                        return (YAML_STR_TAG, JsonString(plain))
+                    }
                     return (YAML_INT_TAG, JsonInt(i))
                 }
                 if (let Some(i) = UInt64.tryParse(plain)) {
+                    if (isOverflow("${UInt64.Max}", plain)) {
+                        return (YAML_STR_TAG, JsonString(plain))
+                    }
                     return (YAML_INT_TAG, JsonInt(Int64(i)))
                 }
                 if (let Some(r) = yamlStyleFloat.matches(input)) {
@@ -131,10 +136,16 @@ func resolve(tag: String, input: String): (String, JsonValue) {
                 }
                 if (input.startsWith("0b")) {
                     if (let Some(i) = Int64.tryParse(plain[2..plain.size])) {
+                        if (isOverflow("${Int64.Max}", plain[2..plain.size])) {
+                            return (YAML_STR_TAG, JsonString(plain))
+                        }
                         return (YAML_INT_TAG, JsonInt(i))
                     }
                 } else if (input.startsWith("-0b")) {
                     if (let Some(i) = Int64.tryParse("-${plain[2..plain.size]}")) {
+                        if (isOverflow("${Int64.Max}", "-${plain[2..plain.size]}")) {
+                            return (YAML_STR_TAG, JsonString(plain))
+                        }
                         return (YAML_INT_TAG, JsonInt(i))
                     }
                 }
@@ -143,6 +154,23 @@ func resolve(tag: String, input: String): (String, JsonValue) {
     }
 
     (YAML_STR_TAG, JsonString(input))
+}
+
+func isOverflow(maxValue: String, targetValue: String): Bool {
+    if (maxValue.size < targetValue.size) {
+        true
+    } else if (maxValue.size == targetValue.size) {
+        let mA = maxValue.toUtf8Array()
+        let tA = targetValue.toUtf8Array()
+        for (i in 0..mA.size) {
+            if (mA[i] < tA[i]) {
+                return true
+            }
+        }
+        false
+    } else {
+        false
+    }
 }
 
 let allowedTimestampFormats = [
@@ -176,7 +204,6 @@ func parseTimestamp(s: String): (?Time, String) {
     }
     (None, "")
 }
-
 /*func encodeBase64(s: String): String {
     toBase64String(s.toUtf8Array())
 }*/

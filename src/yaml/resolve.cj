@@ -127,7 +127,11 @@ func resolve(tag: String, input: String): (String, JsonValue) {
                     if (isOverflow("${UInt64.Max}", plain)) {
                         return (YAML_STR_TAG, JsonString(plain))
                     }
-                    return (YAML_INT_TAG, JsonInt(Int64(i)))
+                    try {
+                        return (YAML_INT_TAG, JsonInt(Int64(i)))
+                    } catch (e: OverflowException) {
+                        return (YAML_STR_TAG, JsonString(plain))
+                    }
                 }
                 if (let Some(r) = yamlStyleFloat.matches(input)) {
                     if (let Some(f) = Float64.tryParse(input)) {

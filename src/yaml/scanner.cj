@@ -78,8 +78,10 @@ func parserSetScannerTagError(
 }
 
 func parserFetchNextTokenResolve0(parser: ParserT): ?Bool {
-    if (parser.unread < 1 && !parserUpdateBuffer(parser, 1)) {
-        return false
+    if (parser.unread < 1) {
+        if(!parserUpdateBuffer(parser, 1)){
+            return false
+        }
     }
 
     if (!parser.streamStartProduced) {
@@ -94,8 +96,10 @@ func parserFetchNextTokenResolve0(parser: ParserT): ?Bool {
         return false
     }
 
-    if (parser.unread < 4 && !parserUpdateBuffer(parser, 4)) {
-        return false
+    if (parser.unread < 4) {
+        if(!parserUpdateBuffer(parser, 4)) {
+            return false
+        }
     }
 
     if (isZ(parser.buffer, parser.bufferPos)) {
@@ -280,16 +284,21 @@ func parserScanToNextTokenResolve(parser: ParserT): ?Bool {
     while (parser.buffer[parser.bufferPos] == 0x20 || ((parser.flowLevel > 0 || !parser.simpleKeyAllowed) &&
             parser.buffer[parser.bufferPos] == 0x09)) {
         skip(parser)
-        if (parser.unread < 1 && !parserUpdateBuffer(parser, 1)) {
-            return false
+        if (parser.unread < 1) {
+            if(!parserUpdateBuffer(parser, 1)){
+                return false
+            }
         }
     }
 
     if (parser.buffer[parser.bufferPos] == 0x23) {
         while (!isBreakz(parser.buffer, parser.bufferPos)) {
             skip(parser)
-            if (parser.unread < 1 && !parserUpdateBuffer(parser, 1)) {
-                return false
+            if (parser.unread < 1) {
+                if(!parserUpdateBuffer(parser, 1)){
+                    return false
+                }
+                
             }
         }
     }
@@ -300,12 +309,16 @@ func parserScanToNextTokenLoop(parser: ParserT): ?(Bool, Bool) {
     if (parser.unread < 1 && !parserUpdateBuffer(parser, 1)) {
         return (false, false)
     }
-    if (parser.mark.column == 0 && isBom(parser.buffer, parser.bufferPos)) {
-        skip(parser)
+    if (parser.mark.column == 0) {
+        if(isBom(parser.buffer)) {
+            skip(parser)
+        } 
     }
 
-    if (parser.unread < 1 && !parserUpdateBuffer(parser, 1)) {
-        return (false, false)
+    if (parser.unread < 1) {
+        if(!parserUpdateBuffer(parser, 1)){
+            return (false, false)
+        }
     }
 
     if (let Some(ok) = parserScanToNextTokenResolve(parser)) {
@@ -313,8 +326,10 @@ func parserScanToNextTokenLoop(parser: ParserT): ?(Bool, Bool) {
     }
 
     if (isBreak(parser.buffer, parser.bufferPos)) {
-        if (parser.unread < 2 && !parserUpdateBuffer(parser, 2)) {
-            return (false, false)
+        if (parser.unread < 2 ) {
+            if(!parserUpdateBuffer(parser, 2)){
+                return (false, false)
+            }
         }
         skipLine(parser)
 
@@ -538,22 +553,28 @@ func parserScanDirective(parser: ParserT): (TokenT, Bool) {
         return (token, false)
     }
 
-    if (parser.unread < 1 && !parserUpdateBuffer(parser, 1)) {
-        return (token, false)
+    if (parser.unread < 1) {
+        if(!parserUpdateBuffer(parser, 1)) {
+            return (token, false)
+        }
     }
 
     while (isBlank(parser.buffer, parser.bufferPos)) {
         skip(parser)
-        if (parser.unread < 1 && !parserUpdateBuffer(parser, 1)) {
-            return (token, false)
+        if (parser.unread < 1) {
+            if(!parserUpdateBuffer(parser, 1)){
+                return (token, false)
+            }
         }
     }
 
     if (parser.buffer[parser.bufferPos] == 0x23) {
         while (!isBreakz(parser.buffer, parser.bufferPos)) {
             skip(parser)
-            if (parser.unread < 1 && !parserUpdateBuffer(parser, 1)) {
-                return (token, false)
+            if (parser.unread < 1) {
+                if(!parserUpdateBuffer(parser, 1)) {
+                    return (token, false)
+                }
             }
         }
     }
@@ -569,8 +590,10 @@ func parserScanDirective(parser: ParserT): (TokenT, Bool) {
     }
 
     if (isBreak(parser.buffer, parser.bufferPos)) {
-        if (parser.unread < 2 && !parserUpdateBuffer(parser, 2)) {
-            return (token, false)
+        if (parser.unread < 2) {
+            if(!parserUpdateBuffer(parser, 2)) {
+                return (token, false)
+            }
         }
         skipLine(parser)
     }
@@ -579,14 +602,18 @@ func parserScanDirective(parser: ParserT): (TokenT, Bool) {
 }
 
 func parserScanDirectiveName(parser: ParserT, startMark: MarkT): (Array<UInt8>, Bool) {
-    if (parser.unread < 1 && !parserUpdateBuffer(parser, 1)) {
-        return ([], false)
+    if (parser.unread < 1) {
+        if(!parserUpdateBuffer(parser, 1)) {
+            return ([], false)
+        }
     }
     var s = ArrayList<UInt8>()
     while (isAlpha(parser.buffer, parser.bufferPos)) {
         s.appendAll(read(parser))
-        if (parser.unread < 1 && !parserUpdateBuffer(parser, 1)) {
-            return ([], false)
+        if (parser.unread < 1) {
+            if (!parserUpdateBuffer(parser, 1)) {
+                return ([], false)
+            }
         }
     }
     if (s.size == 0) {
@@ -611,13 +638,17 @@ func parserScanDirectiveName(parser: ParserT, startMark: MarkT): (Array<UInt8>, 
 }
 
 func parserScanVersionDirectiveValue(parser: ParserT, startMark: MarkT): (Int8, Int8, Bool) {
-    if (parser.unread < 1 && !parserUpdateBuffer(parser, 1)) {
-        return (0, 0, false)
+    if (parser.unread < 1) {
+        if (!parserUpdateBuffer(parser, 1)) {
+            return (0, 0, false)
+        }
     }
     while (isBlank(parser.buffer, parser.bufferPos)) {
         skip(parser)
-        if (parser.unread < 1 && !parserUpdateBuffer(parser, 1)) {
-            return (0, 0, false)
+        if (parser.unread < 1) {
+            if (!parserUpdateBuffer(parser, 1)) {
+                return (0, 0, false)
+            }
         }
     }
 
@@ -647,8 +678,10 @@ func parserScanVersionDirectiveValue(parser: ParserT, startMark: MarkT): (Int8, 
 let maxNumberLength: Int8 = 2
 
 func parserScanVersionDirectiveNumber(parser: ParserT, startMark: MarkT): (Int8, Bool) {
-    if (parser.unread < 1 && !parserUpdateBuffer(parser, 1)) {
-        return (0, false)
+    if (parser.unread < 1) {
+        if (!parserUpdateBuffer(parser, 1)) {
+            return (0, false)
+        }
     }
     var value: Int8 = 0
     var length: Int8 = 0
@@ -664,22 +697,28 @@ func parserScanVersionDirectiveNumber(parser: ParserT, startMark: MarkT): (Int8,
         }
         value = value * 10 + Int8(asDigit(parser.buffer, parser.bufferPos))
         skip(parser)
-        if (parser.unread < 1 && !parserUpdateBuffer(parser, 1)) {
-            return (0, false)
+        if (parser.unread < 1) {
+            if (!parserUpdateBuffer(parser, 1)) {
+                return (0, false)
+            }
         }
     }
     (value, true)
 }
 
 func parserScanTagDirectiveValue(parser: ParserT, startMark: MarkT): (Array<UInt8>, Array<UInt8>, Bool) {
-    if (parser.unread < 1 && !parserUpdateBuffer(parser, 1)) {
-        return ([], [], false)
+    if (parser.unread < 1) {
+        if (!parserUpdateBuffer(parser, 1)) {
+            return ([], [], false)
+        }
     }
 
     while (isBlank(parser.buffer, parser.bufferPos)) {
         skip(parser)
-        if (parser.unread < 1 && !parserUpdateBuffer(parser, 1)) {
-            return ([], [], false)
+        if (parser.unread < 1) {
+            if (!parserUpdateBuffer(parser, 1)) {
+                return ([], [], false)
+            }
         }
     }
 
@@ -688,8 +727,10 @@ func parserScanTagDirectiveValue(parser: ParserT, startMark: MarkT): (Array<UInt
         return ([], [], false)
     }
 
-    if (parser.unread < 1 && !parserUpdateBuffer(parser, 1)) {
-        return ([], [], false)
+    if (parser.unread < 1) {
+        if (!parserUpdateBuffer(parser, 1)) {
+            return ([], [], false)
+        }
     }
     if (!isBlank(parser.buffer, parser.bufferPos)) {
         parserSetScannerError(
@@ -703,8 +744,10 @@ func parserScanTagDirectiveValue(parser: ParserT, startMark: MarkT): (Array<UInt
 
     while (isBlank(parser.buffer, parser.bufferPos)) {
         skip(parser)
-        if (parser.unread < 1 && !parserUpdateBuffer(parser, 1)) {
-            return ([], [], false)
+        if (parser.unread < 1) {
+            if (!parserUpdateBuffer(parser, 1)) {
+                return ([], [], false)
+            }
         }
     }
 
@@ -713,8 +756,10 @@ func parserScanTagDirectiveValue(parser: ParserT, startMark: MarkT): (Array<UInt
         return ([], [], false)
     }
 
-    if (parser.unread < 1 && !parserUpdateBuffer(parser, 1)) {
-        return ([], [], false)
+    if (parser.unread < 1) {
+        if (!parserUpdateBuffer(parser, 1)) {
+            return ([], [], false)
+        }
     }
     if (!isBlankz(parser.buffer, parser.bufferPos)) {
         parserSetScannerError(
@@ -729,8 +774,10 @@ func parserScanTagDirectiveValue(parser: ParserT, startMark: MarkT): (Array<UInt
 }
 
 func parserScanTagHandle(parser: ParserT, directive: Bool, startMark: MarkT): (Array<UInt8>, Bool) {
-    if (parser.unread < 1 && !parserUpdateBuffer(parser, 1)) {
-        return ([], false)
+    if (parser.unread < 1) {
+        if (!parserUpdateBuffer(parser, 1)) {
+            return ([], false)
+        }
     }
     if (parser.buffer[parser.bufferPos] != 0x21) {
         parserSetScannerTagError(
@@ -744,13 +791,17 @@ func parserScanTagHandle(parser: ParserT, directive: Bool, startMark: MarkT): (A
     let s = ArrayList<UInt8>()
     s.appendAll(read(parser))
 
-    if (parser.unread < 1 && !parserUpdateBuffer(parser, 1)) {
-        return ([], false)
+    if (parser.unread < 1) {
+        if (!parserUpdateBuffer(parser, 1)) {
+            return ([], false)
+        }
     }
     while (isAlpha(parser.buffer, parser.bufferPos)) {
         s.appendAll(read(parser))
-        if (parser.unread < 1 && !parserUpdateBuffer(parser, 1)) {
-            return ([], false)
+        if (parser.unread < 1) {
+            if (!parserUpdateBuffer(parser, 1)) {
+                return ([], false)
+            }
         }
     }
 
@@ -793,8 +844,10 @@ func parserScanTagURI(parser: ParserT, directive: Bool, head: ?Array<UInt8>, sta
         case _ => ()
     }
 
-    if (parser.unread < 1 && !parserUpdateBuffer(parser, 1)) {
-        return ([], false)
+    if (parser.unread < 1) {
+        if (!parserUpdateBuffer(parser, 1)) {
+            return ([], false)
+        }
     }
 
     while (isAlpha(parser.buffer, parser.bufferPos) || checkBufferChar(parser.buffer, parser.bufferPos)) {
@@ -805,8 +858,10 @@ func parserScanTagURI(parser: ParserT, directive: Bool, head: ?Array<UInt8>, sta
         } else {
             s.appendAll(read(parser))
         }
-        if (parser.unread < 1 && !parserUpdateBuffer(parser, 1)) {
-            return ([], false)
+        if (parser.unread < 1) {
+            if (!parserUpdateBuffer(parser, 1)) {
+                return ([], false)
+            }
         }
         hasTag = true
     }
@@ -826,8 +881,10 @@ func parserScanTagURI(parser: ParserT, directive: Bool, head: ?Array<UInt8>, sta
 func parserScanURIEscapes(parser: ParserT, directive: Bool, startMark: MarkT, s: ArrayList<UInt8>): Bool {
     var w = 1024
     while (w > 0) {
-        if (parser.unread < 3 && !parserUpdateBuffer(parser, 3)) {
-            return false
+        if (parser.unread < 3) {
+            if (!parserUpdateBuffer(parser, 3)) {
+                return false
+            }
         }
 
         if (!(parser.buffer[parser.bufferPos] == 0x25 && isHex(parser.buffer, parser.bufferPos + 1) && isHex(
@@ -1186,16 +1243,20 @@ func parserScanAnchor(parser: ParserT, typ: TokenTypeT): (TokenT, Bool) {
     let startMark = parser.mark
     skip(parser)
 
-    if (parser.unread < 1 && !parserUpdateBuffer(parser, 1)) {
-        return (TokenT(), false)
+    if (parser.unread < 1) {
+        if (!parserUpdateBuffer(parser, 1)) {
+            return (TokenT(), false)
+        }
     }
 
     let s = ArrayList<UInt8>()
 
     while (isAlpha(parser.buffer, parser.bufferPos)) {
         s.appendAll(read(parser))
-        if (parser.unread < 1 && !parserUpdateBuffer(parser, 1)) {
-            return (TokenT(), false)
+        if (parser.unread < 1) {
+            if (!parserUpdateBuffer(parser, 1)) {
+                return (TokenT(), false)
+            }
         }
     }
 
@@ -1246,8 +1307,10 @@ func parserFetchAnchor(parser: ParserT, typ: TokenTypeT): Bool {
 func parserScanTag(parser: ParserT): (TokenT, Bool) {
     let startMark = parser.mark
 
-    if (parser.unread < 2 && !parserUpdateBuffer(parser, 2)) {
-        return (TokenT(), false)
+    if (parser.unread < 2) {
+        if (!parserUpdateBuffer(parser, 2)) {
+            return (TokenT(), false)
+        }
     }
 
     var han: Array<UInt8> = []
@@ -1303,8 +1366,10 @@ func parserScanTag(parser: ParserT): (TokenT, Bool) {
         }
     }
 
-    if (parser.unread < 1 && !parserUpdateBuffer(parser, 1)) {
-        return (TokenT(), false)
+    if (parser.unread < 1) {
+        if (!parserUpdateBuffer(parser, 1)) {
+            return (TokenT(), false)
+        }
     }
     if (!isBlankz(parser.buffer, parser.bufferPos)) {
         parserSetScannerError(
@@ -1355,8 +1420,10 @@ func parserScanBlockScalarResloveAddOrSub(
     }
     skip(parser)
 
-    if (parser.unread < 1 && !parserUpdateBuffer(parser, 1)) {
-        return (TokenT(), false)
+    if (parser.unread < 1) {
+        if (!parserUpdateBuffer(parser, 1)) {
+            return (TokenT(), false)
+        }
     }
     if (isDigit(parser.buffer, parser.bufferPos)) {
         if (parser.buffer[parser.bufferPos] == 0x30) {
@@ -1393,8 +1460,10 @@ func parserScanBlockScalarResolveDigit(
     incrementBox.value = asDigit(parser.buffer, parser.bufferPos)
     skip(parser)
 
-    if (parser.unread < 1 && !parserUpdateBuffer(parser, 1)) {
-        return (TokenT(), false)
+    if (parser.unread < 1) {
+        if(!parserUpdateBuffer(parser, 1)) {
+            return (TokenT(), false)
+        }
     }
     if (parser.buffer[parser.bufferPos] == 0x2B || parser.buffer[parser.bufferPos] == 0x2D) {
         chompingBox.value = if (parser.buffer[parser.bufferPos] == 0x2B) {
@@ -1408,20 +1477,26 @@ func parserScanBlockScalarResolveDigit(
 }
 
 func parserScanBlockScalarReslove0(parser: ParserT, startMark: MarkT): (?TokenT, Bool) {
-    if (parser.unread < 1 && !parserUpdateBuffer(parser, 1)) {
-        return (TokenT(), false)
+    if (parser.unread < 1) {
+        if(!parserUpdateBuffer(parser, 1)) {
+            return (TokenT(), false)
+        }
     }
     while (isBlank(parser.buffer, parser.bufferPos)) {
         skip(parser)
-        if (parser.unread < 1 && !parserUpdateBuffer(parser, 1)) {
-            return (TokenT(), false)
+        if (parser.unread < 1) {
+            if (!parserUpdateBuffer(parser, 1)) {
+                return (TokenT(), false)
+            }
         }
     }
     if (parser.buffer[parser.bufferPos] == 0x23) {
         while (!isBreakz(parser.buffer, parser.bufferPos)) {
             skip(parser)
-            if (parser.unread < 1 && !parserUpdateBuffer(parser, 1)) {
-                return (TokenT(), false)
+            if (parser.unread < 1) {
+                if (!parserUpdateBuffer(parser, 1)) {
+                    return (TokenT(), false)
+                }
             }
         }
     }
@@ -1437,8 +1512,10 @@ func parserScanBlockScalarReslove0(parser: ParserT, startMark: MarkT): (?TokenT,
     }
 
     if (isBreak(parser.buffer, parser.bufferPos)) {
-        if (parser.unread < 2 && !parserUpdateBuffer(parser, 2)) {
-            return (TokenT(), false)
+        if (parser.unread < 2) {
+            if (!parserUpdateBuffer(parser, 2)) {
+                return (TokenT(), false)
+            }
         }
         skipLine(parser)
     }
@@ -1477,13 +1554,17 @@ func parserScanBlockScalarReslove1(
 
         while (!isBreakz(parser.buffer, parser.bufferPos)) {
             s.appendAll(read(parser))
-            if (parser.unread < 1 && !parserUpdateBuffer(parser, 1)) {
-                return (TokenT(), false)
+            if (parser.unread < 1) {
+                if (!parserUpdateBuffer(parser, 1)) {
+                    return (TokenT(), false)
+                }
             }
         }
 
-        if (parser.unread < 2 && !parserUpdateBuffer(parser, 2)) {
-            return (TokenT(), false)
+        if (parser.unread < 2) {
+            if (!parserUpdateBuffer(parser, 2)) {
+                return (TokenT(), false)
+            }
         }
 
         leadingBreak.appendAll(readLine(parser))
@@ -1638,13 +1719,17 @@ func parserScanBlockScalarBreaks(
 
     var max_indent = 0
     while (true) {
-        if (parser.unread < 1 && !parserUpdateBuffer(parser, 1)) {
-            return (breaks.toArray(), endMark, false)
+        if (parser.unread < 1) {
+            if (!parserUpdateBuffer(parser, 1)) {
+                return (breaks.toArray(), endMark, false)
+            }
         }
         while ((indent.value == 0 || parser.mark.column < indent.value) && isSpace(parser.buffer, parser.bufferPos)) {
             skip(parser)
-            if (parser.unread < 1 && !parserUpdateBuffer(parser, 1)) {
-                return (breaks.toArray(), endMark, false)
+            if (parser.unread < 1) {
+                if (!parserUpdateBuffer(parser, 1)) {
+                    return (breaks.toArray(), endMark, false)
+                }
             }
         }
         if (parser.mark.column > max_indent) {
@@ -1820,7 +1905,7 @@ func parserScanFlowScalarResolveNonBlankz(
                     s.append(UInt8(0x80 + (value & 0x3F)))
                 }
 
-                for (k in 0..codeLength) {
+                for (_ in 0..codeLength) {
                     skip(parser)
                 }
             }

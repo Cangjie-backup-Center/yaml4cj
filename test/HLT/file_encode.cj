@@ -1,6 +1,6 @@
-// 3rd_party_lib:yaml/build/yaml
+// 3rd_party_lib:yaml4cj/build/yaml4cj
 // data_file:test_all.json:test_all1.json:test_all2.json:test_all3.json:test_all4.json
-from yaml import yaml.*
+from yaml4cj import yaml.*
 from std import os.posix.*
 from std import fs.*
 from encoding import json.*

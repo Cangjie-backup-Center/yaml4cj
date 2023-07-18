@@ -118,7 +118,7 @@ class Parser {
 
     func parserSetInputString(b: Array<UInt8>) {
         match (this.parser.readHandler) {
-            case Some(p) => throw Exception("failed to initialize YAML emitter")
+            case Some(_) => throw Exception("failed to initialize YAML emitter")
             case _ => ()
         }
         this.parser.readHandler = stringReadHandler

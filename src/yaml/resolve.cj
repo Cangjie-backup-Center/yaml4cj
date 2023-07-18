@@ -133,7 +133,7 @@ func resolve(tag: String, input: String): (String, JsonValue) {
                         return (YAML_STR_TAG, JsonString(plain))
                     }
                 }
-                if (let Some(r) = yamlStyleFloat.matches(input)) {
+                if (let Some(_) = yamlStyleFloat.matches(input)) {
                     if (let Some(f) = Float64.tryParse(input)) {
                         return (YAML_FLOAT_TAG, JsonFloat(f))
                     }
@@ -199,10 +199,10 @@ let allowedTimestampFormats = [
     "HH:mm:ss"
 ]
 
-func parseTimestamp(s: String): (?Time, String) {
+func parseTimestamp(s: String): (?DateTime, String) {
     for (t in allowedTimestampFormats) {
         try {
-            let n = Time.parse(s, t)
+            let n = DateTime.parse(s, t)
             return (n, t)
         } catch (e: Exception) {}
     }

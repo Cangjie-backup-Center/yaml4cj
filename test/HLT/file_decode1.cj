@@ -1,7 +1,7 @@
-// 3rd_party_lib:yaml/build/yaml
+// 3rd_party_lib:yaml4cj/build/yaml4cj
 // data_file:file_26.yaml:file_27.yaml:file_30.yaml:file_31.yaml:file_32.yaml:file_35.yaml:file_40.yaml:file_42.yaml:file_43.yaml:file_44.yaml:file_45.yaml:file_46.yaml:file_51.yaml:file_53.yaml:file_54.yaml:file_56.yaml:file_57.yaml
 // data_file:file_1.yaml:file_2.yaml:file_4.yaml:file_5.yaml:file_6.yaml:file_7.yaml:file_9.yaml:file_12.yaml:file_13.yaml:file_15.yaml:file_16.yaml:file_18.yaml:file_19.yaml:file_21.yaml:file_25.yaml 
-from yaml import yaml.*
+from yaml4cj import yaml.*
 from std import os.posix.*
 from std import fs.*
 from encoding import json.*

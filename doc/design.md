@@ -79,7 +79,7 @@ public func encode(input: JsonValue): Array<UInt8>
 
 ```cangjie
 // demo No.1
-from yaml import yaml.*
+from yaml4cj import yaml.*
 
 main () {
     let data : Array<UInt8>= [97, 58, 10, 32, 32, 32, 98, 58, 10, 32, 32, 32, 32, 32, 32, 45, 32, 99, 10, 32, 32, 32, 32, 32, 32, 45, 32, 32, 100, 10, 32, 32, 32, 32, 32, 32, 45, 32, 101, 10, 102, 58, 10, 32, 32, 32, 32, 32, 32, 34, 103, 104, 105, 34]
@@ -99,7 +99,7 @@ main () {
 // demo No.2
 from std import collection.*
 from encoding import json.*
-from yaml import yaml.*
+from yaml4cj import yaml.*
 
 main () {
     let jsonValue = JsonObject(HashMap<String, JsonValue>([("strKey", JsonString("strValue")), ("intKey", JsonInt(1008))]))

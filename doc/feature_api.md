@@ -1,8 +1,8 @@
-## yaml 库
+## yaml4cj 库
 
 ### 介绍
 
-yaml 包使 cangjie 程序能够轻松地编码和解码 YAML 值，可以快速可靠地解析和生成 YAML 数据，参考地址：https://github.com/go-yaml/yaml/tree/v2。
+yaml4cj 包使 cangjie 程序能够轻松地编码和解码 YAML 值，可以快速可靠地解析和生成 YAML 数据，参考地址：https://github.com/go-yaml/yaml/tree/v2。
 
 ### 1 快速解析 YAML 数据并转换成 JSON 对象或生成 YAML 数据
 
@@ -132,7 +132,7 @@ key: >-
 ```
 
 ```cangjie
-from yaml import yaml.*
+from yaml4cj import yaml.*
 from std import os.posix.*
 from std import io.*
 
@@ -182,7 +182,7 @@ test_all.json 文件数据
 ```
 
 ```cangjie
-from yaml import yaml.*
+from yaml4cj import yaml.*
 from std import os.posix.*
 from std import io.*
 from encoding import json.*

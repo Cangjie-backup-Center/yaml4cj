@@ -47,7 +47,7 @@ class Encoder {
 
     func emitterInitialize() {
         this.emitter = EmitterT()
-        this.emitter.buffer = ArrayList<UInt8>(outputBufferSize, {n => 0})
+        this.emitter.buffer = ArrayList<UInt8>(outputBufferSize, {_ => 0})
         this.emitter.rawBuffer = ArrayList<UInt8>(outputRawBufferSize)
         this.emitter.states = ArrayList<EmitterStateT>(initialStackSize)
         this.emitter.events = ArrayList<EventT>(initialQueueSize)
@@ -57,7 +57,7 @@ class Encoder {
     }
 
     func emitterSetOutputString() {
-        if (let Some(e) = emitter.writeHandler) {
+        if (let Some(_) = emitter.writeHandler) {
             throw Exception("must set the output target only once")
         }
         emitter.writeHandler = stringWriteHandler

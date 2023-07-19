@@ -1,5 +1,5 @@
-// 3rd_party_lib:yaml/build/yaml
-from yaml import yaml.*
+// 3rd_party_lib:yaml4cj/build/yaml4cj
+from yaml4cj import yaml.*
 from std import os.posix.*
 from std import fs.*
 from std import unittest.*

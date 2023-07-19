@@ -1,6 +1,6 @@
-// 3rd_party_lib:yaml/build/yaml
+// 3rd_party_lib:yaml4cj/build/yaml4cj
 
-from yaml import yaml.*
+from yaml4cj import yaml.*
 from std import os.posix.*
 from std import fs.*
 from encoding import json.*

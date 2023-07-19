@@ -104,7 +104,7 @@ func asDigit(b: Array<UInt8>, i: Int64): Int64 {
  * @return Type of Int64
  * @since 0.30.4
  */
-@overflowWrapping
+@OverflowWrapping
 func asDigit(b: ArrayList<UInt8>, i: Int64): Int64 {
     Int64(UInt32(b[i]) - UInt32('0'))
 }
@@ -162,12 +162,12 @@ func asHex(b: Array<UInt8>, i: Int64): Int64 {
  * @return Type of Int64
  * @since 0.30.4
  */
-@overflowWrapping
+@OverflowWrapping
 func asHex(b: ArrayList<UInt8>, i: Int64): Int64 {
     asHex(b[i])
 }
 
-@overflowWrapping
+@OverflowWrapping
 func asHex(bi: UInt8): Int64 {
     let bc = Char(UInt32(bi))
     if (bc >= 'A' && bc <= 'F') {
@@ -265,12 +265,11 @@ func isZ(b: ArrayList<UInt8>, i: Int64): Bool {
  * The Function is isBom
  *
  * @param b of Array<UInt8>
- * @param i of Int64
  *
  * @return Type of Bool
  * @since 0.30.4
  */
-func isBom(b: Array<UInt8>, i: Int64): Bool {
+func isBom(b: Array<UInt8>): Bool {
     b[0] == 0xEF && b[1] == 0xBB && b[2] == 0xBF
 }
 
@@ -278,12 +277,11 @@ func isBom(b: Array<UInt8>, i: Int64): Bool {
  * The Function is isBom
  *
  * @param b of ArrayList<UInt8>
- * @param i of Int64
  *
  * @return Type of Bool
  * @since 0.30.4
  */
-func isBom(b: ArrayList<UInt8>, i: Int64): Bool {
+func isBom(b: ArrayList<UInt8>): Bool {
     b[0] == 0xEF && b[1] == 0xBB && b[2] == 0xBF
 }
 

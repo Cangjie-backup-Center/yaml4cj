@@ -1,6 +1,6 @@
 // EXEC: cjc %import-path %L %l %f
 // EXEC: ./main
-from yaml import yaml.*
+from yaml4cj import yaml.*
 from std import os.posix.*
 from std import fs.*
 from std import collection.*

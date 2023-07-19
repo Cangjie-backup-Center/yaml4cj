@@ -1,7 +1,7 @@
 // DEPENDENCE: test_all.json
 // EXEC: cjc %import-path %L %l %f
 // EXEC: ./main
-from yaml import yaml.*
+from yaml4cj import yaml.*
 from encoding import json.*
 from std import collection.*
 

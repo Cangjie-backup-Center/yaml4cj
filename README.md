@@ -1,26 +1,26 @@
 <div align="center">
-<h1>YAML</h1>
+<h1>yaml4cj</h1>
 </div>
 
 <p align="center">
 <img alt="" src="https://img.shields.io/badge/release-v0.0.3-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/build-pass-brightgreen" style="display: inline-block;" />
-<img alt="" src="https://img.shields.io/badge/cjc-v0.37.2-brightgreen" style="display: inline-block;" />
+<img alt="" src="https://img.shields.io/badge/cjc-v0.39.4-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/cjcov-85.3%25-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/project-open-brightgreen" style="display: inline-block;" />
 </p>
 
 ## <img alt="" src="./doc/assets/readme-icon-introduction.png" style="display: inline-block;" width=3%/> 简介
 
-yaml 包使 cangjie 程序能够轻松地编码和解码 YAML 值，可以快速可靠地解析和生成 YAML 数据，参考地址：https://github.com/go-yaml/yaml/tree/v2。
+yaml4cj 包使 cangjie 程序能够轻松地编码和解码 YAML 值，可以快速可靠地解析和生成 YAML 数据，参考地址：https://github.com/go-yaml/yaml/tree/v2。
 
 ### 特性
 
-- 🚀 yaml 包支持 YAML 1.1 和 1.2 的大部分内容，包括对锚点，标签，地图合并等的支持。
+- 🚀 yaml4cj 包支持 YAML 1.1 和 1.2 的大部分内容，包括对锚点，标签，地图合并等的支持。
 
 - 🚀 多文档解组尚未实现，并且故意不支持来自 YAML 1.1 的 base-60 浮点数，因为它们设计很差，并在 YAML 1.2 中消失了。
 
-- 💪 yaml v2 的包 API 将保持稳定。
+- 💪 yaml4cj v2 的包 API 将保持稳定。
   
 - 🛠️ v0.0.1版本迁移自 [https://github.com/go-yaml/yaml](https://github.com/go-yaml/yaml) v2分支
 
@@ -197,7 +197,7 @@ key: >-
 ```
 
 ```cangjie
-from yaml import yaml.*
+from yaml4cj import yaml.*
 from std import os.posix.*
 from std import io.*
 
@@ -231,7 +231,7 @@ test_all.json 文件内容为
 ```
 
 ```cangjie
-from yaml import yaml.*
+from yaml4cj import yaml.*
 from std import os.posix.*
 from std import io.*
 from encoding import json.*

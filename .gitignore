@@ -9,3 +9,6 @@
 *.gcda
 *.gcno
 /output
+log/
+test/report/
+test/tmp/

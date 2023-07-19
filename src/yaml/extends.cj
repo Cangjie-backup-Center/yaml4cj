@@ -24,7 +24,7 @@ extend ArrayList<T> where T <: UInt8 {
         }
         let start = this.size
         let len = min(this.capacity() - start, length)
-        for (i in 0..len) {
+        for (_ in 0..len) {
             this.append(0)
         }
     }

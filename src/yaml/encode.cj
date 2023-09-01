@@ -57,7 +57,7 @@ class Encoder {
     }
 
     func emitterSetOutputString() {
-        if (let Some(_) = emitter.writeHandler) {
+        if (let Some(_) <- emitter.writeHandler) {
             throw Exception("must set the output target only once")
         }
         emitter.writeHandler = stringWriteHandler

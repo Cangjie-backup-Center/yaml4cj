@@ -220,19 +220,19 @@ func parserFetchNextTokenResolve3(parser: ParserT): ?Bool {
 }
 
 func parserFetchNextToken(parser: ParserT): Bool {
-    if (let Some(ok) = parserFetchNextTokenResolve0(parser)) {
+    if (let Some(ok) <- parserFetchNextTokenResolve0(parser)) {
         return ok
     }
 
-    if (let Some(ok) = parserFetchNextTokenResolve1(parser)) {
+    if (let Some(ok) <- parserFetchNextTokenResolve1(parser)) {
         return ok
     }
 
-    if (let Some(ok) = parserFetchNextTokenResolve2(parser)) {
+    if (let Some(ok) <- parserFetchNextTokenResolve2(parser)) {
         return ok
     }
 
-    if (let Some(ok) = parserFetchNextTokenResolve3(parser)) {
+    if (let Some(ok) <- parserFetchNextTokenResolve3(parser)) {
         return ok
     }
 
@@ -321,7 +321,7 @@ func parserScanToNextTokenLoop(parser: ParserT): ?(Bool, Bool) {
         }
     }
 
-    if (let Some(ok) = parserScanToNextTokenResolve(parser)) {
+    if (let Some(ok) <- parserScanToNextTokenResolve(parser)) {
         return (ok, false)
     }
 
@@ -344,7 +344,7 @@ func parserScanToNextTokenLoop(parser: ParserT): ?(Bool, Bool) {
 
 func parserScanToNextToken(parser: ParserT): Bool {
     while (true) {
-        if (let Some((ok, isBreak)) = parserScanToNextTokenLoop(parser)) {
+        if (let Some((ok, isBreak)) <- parserScanToNextTokenLoop(parser)) {
             if (isBreak) {
                 break
             }
@@ -1597,7 +1597,7 @@ func parserScanBlockScalarReslove2(
     chomping: Box<Int64>
 ): ?(TokenT, Bool) {
     if (parser.buffer[parser.bufferPos] == 0x2B || parser.buffer[parser.bufferPos] == 0x2D) {
-        if (let (Some(t), ok) = parserScanBlockScalarResloveAddOrSub(
+        if (let (Some(t), ok) <- parserScanBlockScalarResloveAddOrSub(
             parser,
             startMark,
             increment,
@@ -1606,7 +1606,7 @@ func parserScanBlockScalarReslove2(
             return (t, ok)
         }
     } else if (isDigit(parser.buffer, parser.bufferPos)) {
-        if (let (Some(t), ok) = parserScanBlockScalarResolveDigit(
+        if (let (Some(t), ok) <- parserScanBlockScalarResolveDigit(
             parser,
             startMark,
             increment,
@@ -1615,7 +1615,7 @@ func parserScanBlockScalarReslove2(
             return (t, ok)
         }
     }
-    if (let (Some(t), ok) = parserScanBlockScalarReslove0(parser, startMark)) {
+    if (let (Some(t), ok) <- parserScanBlockScalarReslove0(parser, startMark)) {
         return (t, ok)
     }
     return None
@@ -1645,7 +1645,7 @@ func parserScanBlockScalar(parser: ParserT, literal: Bool): (TokenT, Bool) {
     let increment = Box<Int64>(0)
     let chomping = Box<Int64>(0)
 
-    if (let Some((t, ok)) = parserScanBlockScalarReslove2(parser, startMark, increment, chomping)) {
+    if (let Some((t, ok)) <- parserScanBlockScalarReslove2(parser, startMark, increment, chomping)) {
         return (t, ok)
     }
 
@@ -1666,7 +1666,7 @@ func parserScanBlockScalar(parser: ParserT, literal: Bool): (TokenT, Bool) {
     let s = ArrayList<UInt8>()
     let trailingBreaksBox = Box<Array<UInt8>>(trailingBreaks)
     let endMarkBox = Box<MarkT>(endMark)
-    if (let (Some(t), ok) = parserScanBlockScalarReslove1(
+    if (let (Some(t), ok) <- parserScanBlockScalarReslove1(
         parser,
         literal,
         chomping.value,
@@ -2024,13 +2024,13 @@ func parserScanFlowScalarLoop(
     trailingBreaks: ArrayList<UInt8>,
     whitespaces: ArrayList<UInt8>
 ): ?(TokenT, Bool, Bool) {
-    if (let (Some(t), ok) = parserScanFlowScalarResolvePreConditions(parser, token, startMark)) {
+    if (let (Some(t), ok) <- parserScanFlowScalarResolvePreConditions(parser, token, startMark)) {
         return (t, ok, false)
     }
 
     var leadingBlanks = false
     let leadingBlanksBox = Box<Bool>(leadingBlanks)
-    if (let (Some(t), ok) = parserScanFlowScalarResolveNonBlankz(
+    if (let (Some(t), ok) <- parserScanFlowScalarResolveNonBlankz(
         parser,
         single,
         s,
@@ -2056,7 +2056,7 @@ func parserScanFlowScalarLoop(
         }
     }
 
-    if (let (Some(t), ok) = parserScanFlowScalarResolveBlankOrBreak(
+    if (let (Some(t), ok) <- parserScanFlowScalarResolveBlankOrBreak(
         parser,
         leadingBreak,
         trailingBreaks,
@@ -2088,7 +2088,7 @@ func parserScanFlowScalar(parser: ParserT, single: Bool): (TokenT, Bool) {
     let trailingBreaks = ArrayList<UInt8>()
     let whitespaces = ArrayList<UInt8>()
     while (true) {
-        if (let Some((t, ok, isBreak)) = parserScanFlowScalarLoop(
+        if (let Some((t, ok, isBreak)) <- parserScanFlowScalarLoop(
             parser,
             single,
             token,
@@ -2239,7 +2239,7 @@ func parserScanPlainScalarLoop(
         return (token, false, true)
     }
 
-    if (let (Some(t), ok) = parserScanPlainScalarResolve0(
+    if (let (Some(t), ok) <- parserScanPlainScalarResolve0(
         parser,
         s,
         leadingBreak,
@@ -2260,7 +2260,7 @@ func parserScanPlainScalarLoop(
         return (token, false, false)
     }
 
-    if (let (Some(t), ok) = parserScanPlainScalarResolve0(
+    if (let (Some(t), ok) <- parserScanPlainScalarResolve0(
         parser,
         indent,
         startMark,
@@ -2292,7 +2292,7 @@ func parserScanPlainScalar(parser: ParserT): (TokenT, Bool) {
     var endMark = Box<MarkT>(parser.mark)
 
     while (true) {
-        if (let Some((t, ok, isBreak)) = parserScanPlainScalarLoop(
+        if (let Some((t, ok, isBreak)) <- parserScanPlainScalarLoop(
             parser,
             token,
             indent,

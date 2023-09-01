@@ -709,7 +709,7 @@ func parserParseNodeReslove0(
 
 func parserParseNode(parser: ParserT, oEvent: EventT, block: Bool, indentlessSequence: Bool): (EventT, Bool) {
     var event = oEvent
-    if (let Some(tok) = peekToken(parser)) {
+    if (let Some(tok) <- peekToken(parser)) {
         var token = tok
         if (token.typ == TokenTypeT_ALIAS_TOKEN) {
             parser.state = parser.states[parser.states.size - 1]
@@ -739,7 +739,7 @@ func parserParseNode(parser: ParserT, oEvent: EventT, block: Bool, indentlessSeq
             startMark = token.startMark
             endMark = token.endMark
             skipToken(parser)
-            if (let Some(tok) = peekToken(parser)) {
+            if (let Some(tok) <- peekToken(parser)) {
                 token = tok
             } else {
                 return (event, false)
@@ -752,7 +752,7 @@ func parserParseNode(parser: ParserT, oEvent: EventT, block: Bool, indentlessSeq
             tagMark = token.startMark
             endMark = token.endMark
             skipToken(parser)
-            if (let Some(tok) = peekToken(parser)) {
+            if (let Some(tok) <- peekToken(parser)) {
                 token = tok
             } else {
                 return (event, false)
@@ -765,7 +765,7 @@ func parserParseNode(parser: ParserT, oEvent: EventT, block: Bool, indentlessSeq
             tagMark = token.startMark
             endMark = token.endMark
             skipToken(parser)
-            if (let Some(tok) = peekToken(parser)) {
+            if (let Some(tok) <- peekToken(parser)) {
                 token = tok
             } else {
                 return (event, false)
@@ -774,7 +774,7 @@ func parserParseNode(parser: ParserT, oEvent: EventT, block: Bool, indentlessSeq
                 anchor = token.value
                 endMark = token.endMark
                 skipToken(parser)
-                if (let Some(tok) = peekToken(parser)) {
+                if (let Some(tok) <- peekToken(parser)) {
                     token = tok
                 } else {
                     return (event, false)
@@ -784,7 +784,7 @@ func parserParseNode(parser: ParserT, oEvent: EventT, block: Bool, indentlessSeq
         let tag = ArrayList<UInt8>()
         if (tagToken) {
             let tagSuffixBox = Box<Array<UInt8>>(tagSuffix)
-            if (let (Some(e), ok) = parserParseNodeReslove0(
+            if (let (Some(e), ok) <- parserParseNodeReslove0(
                 parser,
                 event,
                 tag,

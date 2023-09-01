@@ -278,7 +278,7 @@ func parserUpdateBufferInner(parser: ParserT, bufferLenBox: Box<Int64>): ?Bool {
 }
 
 func parserUpdateBuffer(parser: ParserT, length: Int64): Bool {
-    if (let None = parser.readHandler) {
+    if (let None <- parser.readHandler) {
         throw Exception("read handler must be set")
     }
 
@@ -318,7 +318,7 @@ func parserUpdateBuffer(parser: ParserT, length: Int64): Bool {
 
         first = false
 
-        if (let Some(b) = parserUpdateBufferInner(parser, bufferLen)) {
+        if (let Some(b) <- parserUpdateBufferInner(parser, bufferLen)) {
             return b
         }
 

@@ -259,7 +259,7 @@ func emitterAnalyzeEvent(emitter: EmitterT, event: EventT): Bool {
         case EventTypeT_MAPPING_START_EVENT => emitterAnalyzeEventResolve2()
         case _ => true
     }
-    if (let Some(ok) = r) {
+    if (let Some(ok) <- r) {
         ok
     } else {
         true
@@ -1056,7 +1056,7 @@ func emitterWriteDoubleQuotedScalar(emitter: EmitterT, value: Array<UInt8>, allo
     var spaces = Box<Bool>(false)
     var i = Box<Int64>(0)
     while (i.value < value.size) {
-        if (let Some((ok, isBreak)) = emitterWriteDoubleQuotedScalarLoop(
+        if (let Some((ok, isBreak)) <- emitterWriteDoubleQuotedScalarLoop(
             emitter,
             value,
             allowBreaks,

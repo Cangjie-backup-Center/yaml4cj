@@ -99,13 +99,13 @@ func resolve(tag: String, input: String): (String, JsonValue) {
     }
 
     if (hint != Char(0) && tag != YAML_STR_TAG && tag != YAML_BINARY_TAG) {
-        if (let Some(item) = resolveMap.get(input)) {
+        if (let Some(item) <- resolveMap.get(input)) {
             return (item.tag, item.value)
         }
         match (hint) {
             case 'M' => ()
             case '.' =>
-                if (let Some(f) = Float64.tryParse(input)) {
+                if (let Some(f) <- Float64.tryParse(input)) {
                     return (YAML_FLOAT_TAG, JsonFloat(f))
                 }
             case 'D' | 'S' =>
@@ -117,13 +117,13 @@ func resolve(tag: String, input: String): (String, JsonValue) {
                     }
                 }
                 let plain = input.replace("_", "")
-                if (let Some(i) = Int64.tryParse(plain)) {
+                if (let Some(i) <- Int64.tryParse(plain)) {
                     if (isOverflow("${Int64.Max}", plain)) {
                         return (YAML_STR_TAG, JsonString(plain))
                     }
                     return (YAML_INT_TAG, JsonInt(i))
                 }
-                if (let Some(i) = UInt64.tryParse(plain)) {
+                if (let Some(i) <- UInt64.tryParse(plain)) {
                     if (isOverflow("${UInt64.Max}", plain)) {
                         return (YAML_STR_TAG, JsonString(plain))
                     }
@@ -133,20 +133,20 @@ func resolve(tag: String, input: String): (String, JsonValue) {
                         return (YAML_STR_TAG, JsonString(plain))
                     }
                 }
-                if (let Some(_) = yamlStyleFloat.matches(input)) {
-                    if (let Some(f) = Float64.tryParse(input)) {
+                if (let Some(_) <- yamlStyleFloat.matches(input)) {
+                    if (let Some(f) <- Float64.tryParse(input)) {
                         return (YAML_FLOAT_TAG, JsonFloat(f))
                     }
                 }
                 if (input.startsWith("0b")) {
-                    if (let Some(i) = Int64.tryParse(plain[2..plain.size])) {
+                    if (let Some(i) <- Int64.tryParse(plain[2..plain.size])) {
                         if (isOverflow("${Int64.Max}", plain[2..plain.size])) {
                             return (YAML_STR_TAG, JsonString(plain))
                         }
                         return (YAML_INT_TAG, JsonInt(i))
                     }
                 } else if (input.startsWith("-0b")) {
-                    if (let Some(i) = Int64.tryParse("-${plain[2..plain.size]}")) {
+                    if (let Some(i) <- Int64.tryParse("-${plain[2..plain.size]}")) {
                         if (isOverflow("${Int64.Max}", "-${plain[2..plain.size]}")) {
                             return (YAML_STR_TAG, JsonString(plain))
                         }

@@ -1,5 +1,5 @@
 {
-  "cjc_version": "0.39.7",
+  "cjc_version": "0.39.8",
   "organization": "PLLab",
   "name": "yaml4cj",
   "description": "YAML解析工具",

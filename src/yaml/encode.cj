@@ -134,9 +134,9 @@ class Encoder {
     func emitScalar(value: String, anchor: String, tag: String, style: ScalarStyleT) {
         let implicit = tag == ""
         let (eve, ok) = scalarEventInitialize(
-            anchor.toUtf8Array(),
-            tag.toUtf8Array(),
-            value.toUtf8Array(),
+            anchor.toArray(),
+            tag.toArray(),
+            value.toArray(),
             implicit,
             implicit,
             style
@@ -164,7 +164,7 @@ class Encoder {
             this.flow = false
             style = MappingStyleT_FLOW_MAPPING_STYLE
         }
-        this.event = mappingStartEventInitialize([], tag.toUtf8Array(), implicit, style)
+        this.event = mappingStartEventInitialize([], tag.toArray(), implicit, style)
         emit()
         f()
         this.event = mappingEndEventInitialize()
@@ -178,7 +178,7 @@ class Encoder {
             this.flow = false
             style = SequenceStyleT_FLOW_SEQUENCE_STYLE
         }
-        let (eve0, ok0) = sequenceStartEventInitialize([], tag.toUtf8Array(), implicit, style)
+        let (eve0, ok0) = sequenceStartEventInitialize([], tag.toArray(), implicit, style)
         this.event = eve0
         must(ok0)
         emit()
@@ -312,7 +312,7 @@ func isBase60Float(s: String): Bool {
         return false
     }
     let c = s[0]
-    if (!(c == '+' || c == '-' || c >= '0' && c <= '9') || match (s.indexOf(':')) {
+    if (!(c == b'+' || c == b'-' || c >= b'0' && c <= b'9') || match (s.indexOf(b':')) {
         case None => true
         case _ => false
     }) {

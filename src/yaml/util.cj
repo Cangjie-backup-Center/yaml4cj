@@ -70,7 +70,7 @@ func ne(a: Hashable, b: Hashable): Bool {
  * @return Type of Int64
  * @since 0.30.4
  */
-/*func genHashCode(arr: Array<Hashable>, name!: String = ""): Int64 {
+/* func genHashCode(arr: Array<Hashable>, name!: String = ""): Int64 {
     var dfh: DefaultHasher = DefaultHasher()
     dfh.write("name=${name}:{")
     for (i in 0..arr.size) {
@@ -78,7 +78,7 @@ func ne(a: Hashable, b: Hashable): Bool {
     }
     dfh.write("}[length=${arr.size}]")
     return dfh.finish()
-}*/
+   }*/
 
 /**
  * The Function is min
@@ -167,7 +167,7 @@ func startsWith(s: Array<UInt8>, prefix: Array<UInt8>): Bool {
     if (s.size < prefix.size) {
         return false
     }
-    String.fromUtf8(prefix).equals(String.fromUtf8(s[0..prefix.size]))
+    String.fromUtf8(prefix) == (String.fromUtf8(s[0..prefix.size]))
 }
 
 let RuneSelf: UInt32 = 0x80
@@ -457,7 +457,7 @@ let acceptRanges: Array<Array<UInt8>> = [
  * @since 0.30.4
  */
 func utf8ValidString(ns: String): Bool {
-    var p = ns.toUtf8Array()
+    var p = ns.toArray()
     var i = 0
     while ((p.size - i) >= 8) {
         let first32 = UInt32(p[i + 0]) | (UInt32(p[i + 1]) << 8) | (UInt32(p[i + 2]) << 16) | (UInt32(p[i + 3]) << 24)

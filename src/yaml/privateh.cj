@@ -522,7 +522,7 @@ func containsChinese(b: Array<UInt8>): Bool {
         return false
     }
     let str = String.fromUtf8(b)
-    let arr = str.toCharArray()
+    let arr = str.toRuneArray()
     for (c in arr) {
         let f = UInt32(c)
         if (f >= 0x4E00 && f <= 0x9FA5) {

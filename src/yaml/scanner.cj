@@ -79,7 +79,7 @@ func parserSetScannerTagError(
 
 func parserFetchNextTokenResolve0(parser: ParserT): ?Bool {
     if (parser.unread < 1) {
-        if(!parserUpdateBuffer(parser, 1)){
+        if (!parserUpdateBuffer(parser, 1)) {
             return false
         }
     }
@@ -97,7 +97,7 @@ func parserFetchNextTokenResolve0(parser: ParserT): ?Bool {
     }
 
     if (parser.unread < 4) {
-        if(!parserUpdateBuffer(parser, 4)) {
+        if (!parserUpdateBuffer(parser, 4)) {
             return false
         }
     }
@@ -210,7 +210,7 @@ func parserFetchNextTokenResolve3(parser: ParserT): ?Bool {
 
     let bc = Char(UInt32(parser.buffer[parser.bufferPos]))
     if (!(isBlankz(parser.buffer, parser.bufferPos) || bc == '-' || bc == '?' || bc == ':' || bc == ',' || bc == '[' ||
-        bc == ']' || bc == '{' || bc == '}' || bc == '#' || bc == '&' || bc == '*' || bc == '!' || bc == '|' || bc == '>'||
+        bc == ']' || bc == '{' || bc == '}' || bc == '#' || bc == '&' || bc == '*' || bc == '!' || bc == '|' || bc == '>' ||
         bc == '\'' || bc == '"' || bc == '%' || bc == '@' || bc == '`') || (bc == '-' &&
         !isBlank(parser.buffer, parser.bufferPos + 1)) || (parser.flowLevel == 0 && (bc == '?' || bc == ':') &&
         !isBlankz(parser.buffer, parser.bufferPos + 1))) {
@@ -285,7 +285,7 @@ func parserScanToNextTokenResolve(parser: ParserT): ?Bool {
             parser.buffer[parser.bufferPos] == 0x09)) {
         skip(parser)
         if (parser.unread < 1) {
-            if(!parserUpdateBuffer(parser, 1)){
+            if (!parserUpdateBuffer(parser, 1)) {
                 return false
             }
         }
@@ -295,10 +295,9 @@ func parserScanToNextTokenResolve(parser: ParserT): ?Bool {
         while (!isBreakz(parser.buffer, parser.bufferPos)) {
             skip(parser)
             if (parser.unread < 1) {
-                if(!parserUpdateBuffer(parser, 1)){
+                if (!parserUpdateBuffer(parser, 1)) {
                     return false
                 }
-                
             }
         }
     }
@@ -310,13 +309,13 @@ func parserScanToNextTokenLoop(parser: ParserT): ?(Bool, Bool) {
         return (false, false)
     }
     if (parser.mark.column == 0) {
-        if(isBom(parser.buffer)) {
+        if (isBom(parser.buffer)) {
             skip(parser)
-        } 
+        }
     }
 
     if (parser.unread < 1) {
-        if(!parserUpdateBuffer(parser, 1)){
+        if (!parserUpdateBuffer(parser, 1)) {
             return (false, false)
         }
     }
@@ -326,8 +325,8 @@ func parserScanToNextTokenLoop(parser: ParserT): ?(Bool, Bool) {
     }
 
     if (isBreak(parser.buffer, parser.bufferPos)) {
-        if (parser.unread < 2 ) {
-            if(!parserUpdateBuffer(parser, 2)){
+        if (parser.unread < 2) {
+            if (!parserUpdateBuffer(parser, 2)) {
                 return (false, false)
             }
         }
@@ -523,7 +522,7 @@ func parserScanDirective(parser: ParserT): (TokenT, Bool) {
         return (token, false)
     }
 
-    if ("YAML".equals(String.fromUtf8(name))) {
+    if ("YAML" == String.fromUtf8(name)) {
         let (major, minor, ok) = parserScanVersionDirectiveValue(parser, startMark)
         if (!ok) {
             return (token, false)
@@ -533,7 +532,7 @@ func parserScanDirective(parser: ParserT): (TokenT, Bool) {
         token.endMark = parser.mark
         token.major = major
         token.minor = minor
-    } else if ("TAG".equals(String.fromUtf8(name))) {
+    } else if ("TAG" == String.fromUtf8(name)) {
         let (handle, prefix, ok) = parserScanTagDirectiveValue(parser, startMark)
         if (!ok) {
             return (token, false)
@@ -554,7 +553,7 @@ func parserScanDirective(parser: ParserT): (TokenT, Bool) {
     }
 
     if (parser.unread < 1) {
-        if(!parserUpdateBuffer(parser, 1)) {
+        if (!parserUpdateBuffer(parser, 1)) {
             return (token, false)
         }
     }
@@ -562,7 +561,7 @@ func parserScanDirective(parser: ParserT): (TokenT, Bool) {
     while (isBlank(parser.buffer, parser.bufferPos)) {
         skip(parser)
         if (parser.unread < 1) {
-            if(!parserUpdateBuffer(parser, 1)){
+            if (!parserUpdateBuffer(parser, 1)) {
                 return (token, false)
             }
         }
@@ -572,7 +571,7 @@ func parserScanDirective(parser: ParserT): (TokenT, Bool) {
         while (!isBreakz(parser.buffer, parser.bufferPos)) {
             skip(parser)
             if (parser.unread < 1) {
-                if(!parserUpdateBuffer(parser, 1)) {
+                if (!parserUpdateBuffer(parser, 1)) {
                     return (token, false)
                 }
             }
@@ -591,7 +590,7 @@ func parserScanDirective(parser: ParserT): (TokenT, Bool) {
 
     if (isBreak(parser.buffer, parser.bufferPos)) {
         if (parser.unread < 2) {
-            if(!parserUpdateBuffer(parser, 2)) {
+            if (!parserUpdateBuffer(parser, 2)) {
                 return (token, false)
             }
         }
@@ -603,7 +602,7 @@ func parserScanDirective(parser: ParserT): (TokenT, Bool) {
 
 func parserScanDirectiveName(parser: ParserT, startMark: MarkT): (Array<UInt8>, Bool) {
     if (parser.unread < 1) {
-        if(!parserUpdateBuffer(parser, 1)) {
+        if (!parserUpdateBuffer(parser, 1)) {
             return ([], false)
         }
     }
@@ -810,7 +809,7 @@ func parserScanTagHandle(parser: ParserT, directive: Bool, startMark: MarkT): (A
     } else {
         // It's either the '!' tag or not really a tag handle.  If it's a %TAG
         // directive, it's an error.  If it's a tag token, it must be a part of URI.
-        if (directive && "!".equals(String.fromUtf8(s.toArray()))) {
+        if (directive && b'!' == s[0]) {
             parserSetScannerTagError(
                 parser,
                 directive,
@@ -1461,7 +1460,7 @@ func parserScanBlockScalarResolveDigit(
     skip(parser)
 
     if (parser.unread < 1) {
-        if(!parserUpdateBuffer(parser, 1)) {
+        if (!parserUpdateBuffer(parser, 1)) {
             return (TokenT(), false)
         }
     }
@@ -1478,7 +1477,7 @@ func parserScanBlockScalarResolveDigit(
 
 func parserScanBlockScalarReslove0(parser: ParserT, startMark: MarkT): (?TokenT, Bool) {
     if (parser.unread < 1) {
-        if(!parserUpdateBuffer(parser, 1)) {
+        if (!parserUpdateBuffer(parser, 1)) {
             return (TokenT(), false)
         }
     }
@@ -1991,8 +1990,8 @@ func parserScanFlowScalarResolvePreConditions(
 
     if (parser.mark.column == 0 && ((parser.buffer[parser.bufferPos + 0] == 0x2D &&
         parser.buffer[parser.bufferPos + 1] == 0x2D && parser.buffer[parser.bufferPos + 2] == 0x2D) || (parser.buffer[parser.
-        bufferPos + 0] == 0x2E && parser.buffer[parser.bufferPos + 1] == 0x2E && parser.buffer[parser.bufferPos + 2] ==
-        0x2E)) && isBlankz(parser.buffer, parser.bufferPos + 3)) {
+            bufferPos + 0] == 0x2E && parser.buffer[parser.bufferPos + 1] == 0x2E &&
+        parser.buffer[parser.bufferPos + 2] == 0x2E)) && isBlankz(parser.buffer, parser.bufferPos + 3)) {
         parserSetScannerError(
             parser,
             "while scanning a quoted scalar",
@@ -2128,7 +2127,7 @@ func parserScanPlainScalarResolve0(
 ): (?TokenT, Bool) {
     while (!isBlankz(parser.buffer, parser.bufferPos)) {
         if ((parser.buffer[parser.bufferPos] == 0x3A && isBlankz(parser.buffer, parser.bufferPos + 1)) || (parser.
-        flowLevel > 0 && (parser.buffer[parser.bufferPos] == 0x2C || parser.buffer[parser.bufferPos] == 0x3F ||
+            flowLevel > 0 && (parser.buffer[parser.bufferPos] == 0x2C || parser.buffer[parser.bufferPos] == 0x3F ||
             parser.buffer[parser.bufferPos] == 0x5B || parser.buffer[parser.bufferPos] == 0x5D ||
             parser.buffer[parser.bufferPos] == 0x7B || parser.buffer[parser.bufferPos] == 0x7D))) {
             break
@@ -2230,8 +2229,8 @@ func parserScanPlainScalarLoop(
     }
     if (parser.mark.column == 0 && ((parser.buffer[parser.bufferPos + 0] == 0x2D &&
         parser.buffer[parser.bufferPos + 1] == 0x2D && parser.buffer[parser.bufferPos + 2] == 0x2D) || (parser.buffer[parser.
-        bufferPos + 0] == 0x2E && parser.buffer[parser.bufferPos + 1] == 0x2E && parser.buffer[parser.bufferPos + 2] ==
-        0x2E)) && isBlankz(parser.buffer, parser.bufferPos + 3)) {
+            bufferPos + 0] == 0x2E && parser.buffer[parser.bufferPos + 1] == 0x2E &&
+        parser.buffer[parser.bufferPos + 2] == 0x2E)) && isBlankz(parser.buffer, parser.bufferPos + 3)) {
         return (token, false, true)
     }
 

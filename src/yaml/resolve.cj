@@ -93,7 +93,7 @@ func resolve(tag: String, input: String): (String, JsonValue) {
     }
 
     let hint: Char = if (input != "") {
-        Char(UInt32(resolveTable[Int64(input.toUtf8Array()[0])]))
+        Char(UInt32(resolveTable[Int64(input.toArray()[0])]))
     } else {
         'N'
     }
@@ -164,8 +164,8 @@ func isOverflow(maxValue: String, targetValue: String): Bool {
     if (maxValue.size < targetValue.size) {
         true
     } else if (maxValue.size == targetValue.size) {
-        let mA = maxValue.toUtf8Array()
-        let tA = targetValue.toUtf8Array()
+        let mA = maxValue.toArray()
+        let tA = targetValue.toArray()
         for (i in 0..mA.size) {
             if (mA[i] < tA[i]) {
                 return true
@@ -208,6 +208,4 @@ func parseTimestamp(s: String): (?DateTime, String) {
     }
     (None, "")
 }
-/*func encodeBase64(s: String): String {
-    toBase64String(s.toUtf8Array())
-}*/
+

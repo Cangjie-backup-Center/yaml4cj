@@ -7,7 +7,7 @@ from yaml4cj import yaml.*
 //func decode(data: Array<UInt8>, strict: Bool): JsonValue
 main() {
     var str: String = ###"{:"-"}"###
-    var res: Array<UInt8> = str.toUtf8Array()
+    var res: Array<UInt8> = str.toArray()
     try {
         decode(res)
     }catch(e: Exception) {

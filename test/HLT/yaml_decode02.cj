@@ -10,7 +10,7 @@ class Yaml_Decode {
     @TestCase
     func yaml_Ecode(): Unit {
         let expect: String = ##"{"xzzzzzzzzz":null}"##
-        let data = "{\u{78}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}}".toUtf8Array()
+        let data = "{\u{78}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}}".toArray()
         println(data)
         @Assert(yaml.decode(data).toString(),expect)
     }
@@ -18,7 +18,7 @@ class Yaml_Decode {
     @TestCase
     func yaml_Ecode01(): Unit {
         let expect1: String = ##"{"x":null}"##
-        let data1 = "{\u{78}}".toUtf8Array()
+        let data1 = "{\u{78}}".toArray()
         println(data1)
         @Assert(yaml.decode(data1).toString(),expect1)
     }
@@ -28,7 +28,7 @@ class Yaml_Decode {
         let expect2: String = ##"{"xzzzzz!zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz":null}"##
         let data2 = 
             "{\u{78}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{21}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}}".
-        toUtf8Array()
+        toArray()
         println(data2)
         @Assert(yaml.decode(data2).toString(),expect2)
     }
@@ -36,7 +36,7 @@ class Yaml_Decode {
     @TestCase
     func yaml_Ecode03(): Unit {
         let expect3: String = ##"{}"##
-        let data3 = "{}".toUtf8Array()
+        let data3 = "{}".toArray()
         println(data3)
         @Assert(yaml.decode(data3).toString(),expect3)
     }
@@ -45,7 +45,7 @@ class Yaml_Decode {
     func yaml_Ecode04(): Unit {
         try {
             let expect04: String = ##""""##
-            let data04 = "{\u{21}}".toUtf8Array()
+            let data04 = "{\u{21}}".toArray()
             println(data04)
             @Assert(yaml.decode(data04).toString(),expect04)
         } catch (e: Exception) {
@@ -56,7 +56,7 @@ class Yaml_Decode {
     @TestCase
     func yaml_Ecode05(): Unit {
         let expect05: String = ##""""##
-        let data05 = "\u{21}".toUtf8Array()
+        let data05 = "\u{21}".toArray()
         println(data05)
         @Assert(yaml.decode(data05,true).toString(),expect05)
     }
@@ -64,7 +64,7 @@ class Yaml_Decode {
     @TestCase
     func yaml_Ecode06(): Unit {
         let expect06: String = ##""""##
-        let data06 = "\u{21}".toUtf8Array()
+        let data06 = "\u{21}".toArray()
         println(data06)
         @Assert(yaml.decode(data06,false).toString(),expect06)
     }
@@ -72,7 +72,7 @@ class Yaml_Decode {
     @TestCase
     func yaml_Ecode07(): Unit {
         let expect07: String = ##""""##
-        let data07 = "\u{21}".toUtf8Array()
+        let data07 = "\u{21}".toArray()
         println(data07)
         @Assert(yaml.decode(data07,true).toString(),expect07)
     }
@@ -80,7 +80,7 @@ class Yaml_Decode {
     @TestCase
     func yaml_Ecode08(): Unit {
         let expect08: String = ##""""##
-        let data08 = "\u{21}".toUtf8Array()
+        let data08 = "\u{21}".toArray()
         println(data08)
         @Assert(yaml.decode(data08,false).toString(),expect08)
     }
@@ -90,7 +90,7 @@ class Yaml_Decode {
         let expect9: String = ##""x,:zzzzz!zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz""##
         let data9 = 
             "\u{78},:\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{21}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}".
-        toUtf8Array()
+        toArray()
         println(data9)
         @Assert(yaml.decode(data9,true).toString(),expect9)
     }
@@ -100,7 +100,7 @@ class Yaml_Decode {
         let expect10: String = ##""x,:zzzzz!zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz""##
         let data10 = 
             "\u{78},:\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{21}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}\u{7A}".
-        toUtf8Array()
+        toArray()
         println(data10)
         @Assert(yaml.decode(data10,false).toString(),expect10)
     }

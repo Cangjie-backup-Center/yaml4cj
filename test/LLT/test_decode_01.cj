@@ -138,7 +138,7 @@ main() {
 		"{\"_: null\", \"!!null\", nil}"
     ]
     for(i in 0..arr.size) {
-        var res: Array<UInt8> = arr[i].toUtf8Array()
+        var res: Array<UInt8> = arr[i].toArray()
         var jv = decode(res)
         // println(jv.toString())
     }

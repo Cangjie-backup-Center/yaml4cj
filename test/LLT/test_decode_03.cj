@@ -52,7 +52,7 @@ inlineSequenceMap:
   << : [ *CENTER, {\"r\": 10} ]
   label: center/big
 "###
-    var res: Array<UInt8> = str.toUtf8Array()
+    var res: Array<UInt8> = str.toArray()
     var jv = decode(res)
     // println(jv.toString())
 

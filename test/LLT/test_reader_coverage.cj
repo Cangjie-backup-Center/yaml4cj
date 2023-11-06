@@ -220,13 +220,13 @@ main() {
 
     testDecode(b"%TAH !yaml!")
 
-    testDecode("%TAG !yaml! tag:yaml.org,2002:     #仓颉".toUtf8Array())
+    testDecode("%TAG !yaml! tag:yaml.org,2002:     #仓颉".toArray())
 
-    testDecode("%TAG !yaml! tag:yaml.org,2002:   1".toUtf8Array())
+    testDecode("%TAG !yaml! tag:yaml.org,2002:   1".toArray())
 
-    testDecode("%TAG !foo! tag:example.com,2015:app/仓颉".toUtf8Array())
+    testDecode("%TAG !foo! tag:example.com,2015:app/仓颉".toArray())
 
-    testDecode("%TAG !foo! 仓颉".toUtf8Array())
+    testDecode("%TAG !foo! 仓颉".toArray())
 
     testDecode(
         [
@@ -465,7 +465,7 @@ main() {
         ]
     )
 
-    testDecode("example: >-\n  -1".toUtf8Array())
+    testDecode("example: >-\n  -1".toArray())
 
     return 0
 }

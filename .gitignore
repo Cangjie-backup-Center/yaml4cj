@@ -14,3 +14,4 @@ test/report/
 test/tmp/
 /.cache
 module-lock.json
+/.vnext

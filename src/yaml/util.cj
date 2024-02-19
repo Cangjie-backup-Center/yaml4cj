@@ -1,504 +1,187 @@
-/*
- * Copyright (c) Cangjie Library Team 2022-2022. All rights resvered.
- */
-
-/**
- * @file
- * This file is about judgement function.
- */
-
 package yaml
 
-/**
- * The Function is eq
- *
- * @param a of Int64
- * @param b of Int64
- *
- * @return Type of Bool
- * @since 0.30.4
- */
-func eq(a: Int64, b: Int64): Bool {
-    a == b
+// The size of the input raw buffer.
+const input_raw_buffer_size = 512
+
+// The size of the input buffer.
+// It should be possible to decode the whole raw buffer.
+const input_buffer_size = input_raw_buffer_size * 3
+
+// The size of the output buffer.
+const output_buffer_size = 128
+
+// The size of the output raw buffer.
+// It should be possible to encode the whole output buffer.
+const output_raw_buffer_size = (output_buffer_size * 2 + 2)
+
+// The size of other stacks and queues.
+const initial_stack_size = 16
+const initial_queue_size = 16
+const initial_string_size = 16
+
+// Check if the character at the specified position is an alphabetical
+// character, a digit, '_', or '-'.
+func is_alpha(b: Array<UInt8>, i: Int64): Bool {
+    b[i] >= b'0' && b[i] <= b'9' || b[i] >= b'A' && b[i] <= b'Z' || b[i] >= b'a' && b[i] <= b'z' || b[i] == b'_' ||
+        b[i] == b'-'
 }
 
-/**
- * The Function is ne
- *
- * @param a of Int64
- * @param b of Int64
- *
- * @return Type of Bool
- * @since 0.30.4
- */
-func ne(a: Int64, b: Int64): Bool {
-    a != b
+// Check if the character at the specified position is a digit.
+func is_digit(b: Array<UInt8>, i: Int64): Bool {
+    b[i] >= b'0' && b[i] <= b'9'
 }
 
-/**
- * The Function is eq
- *
- * @param a of Hashable
- * @param b of Hashable
- *
- * @return Type of Bool
- * @since 0.30.4
- */
-func eq(a: Hashable, b: Hashable): Bool {
-    a.hashCode() == b.hashCode()
+// Get the value of a digit.
+func as_digit(b: Array<UInt8>, i: Int64): Int8 {
+    Int8(b[i]) - Int8(b'0')
 }
 
-/**
- * The Function is ne
- *
- * @param a of Hashable
- * @param b of Hashable
- *
- * @return Type of Bool
- * @since 0.30.4
- */
-func ne(a: Hashable, b: Hashable): Bool {
-    a.hashCode() != b.hashCode()
+// Check if the character at the specified position is a hex-digit.
+func is_hex(b: Array<UInt8>, i: Int64): Bool {
+    b[i] >= b'0' && b[i] <= b'9' || b[i] >= b'A' && b[i] <= b'F' || b[i] >= b'a' && b[i] <= b'f'
 }
 
-/**
- * The Function is genHashCode
- *
- * @param arr of Array<Hashable>
- * @param name of String, and the Default value is ""
- *
- * @return Type of Int64
- * @since 0.30.4
- */
-/* func genHashCode(arr: Array<Hashable>, name!: String = ""): Int64 {
-    var dfh: DefaultHasher = DefaultHasher()
-    dfh.write("name=${name}:{")
-    for (i in 0..arr.size) {
-        dfh.write("index=${i}:code=${arr[i].hashCode()}")
-    }
-    dfh.write("}[length=${arr.size}]")
-    return dfh.finish()
-   }*/
-
-/**
- * The Function is min
- *
- * @param x of Int64
- * @param y of Int64
- *
- * @return Type of Int64
- * @since 0.30.4
- */
-func min(x: Int64, y: Int64): Int64 {
-    if (x > y) {
-        y
+// Get the value of a hex-digit.
+func as_hex(b: Array<UInt8>, i: Int64): Int8 {
+    let bi = b[i]
+    if (bi >= b'A' && bi <= b'F') {
+        Int8(bi) - Int8(b'A') + 10
+    } else if (bi >= b'a' && bi <= b'f') {
+        Int8(bi) - Int8(b'a') + 10
     } else {
-        x
+        Int8(bi) - Int8(b'0')
     }
 }
 
-interface Indexable<T> {
-    operator func [](idx: Int64): T
-    operator func [](idx: Int64, value!: T): Unit
-
-    func length(): Int64
-}
-extend Array<T> <: Indexable<T> {
-    public func length(): Int64 {
-        this.size
-    }
-}
-extend ArrayList<T> <: Indexable<T> {
-    public func length(): Int64 {
-        this.size
-    }
+// Check if the character is ASCII.
+func is_ascii(b: Array<UInt8>, i: Int64): Bool {
+    return b[i] <= 0x7F
 }
 
-/**
- * The Function is copy<T>
- *
- * @param dst of Array<T>
- * @param src of Array<T>
- * @param dstStart of Int64, and the Default value is 0
- * @param dstEnd of Int64, and the Default value is dst.size
- * @param srcStart of Int64, and the Default value is 0
- * @param srcEnd of Int64, and the Default value is src.size
- *
- * @return Type of Int64
- * @since 0.30.4
- */
-func copy<T>(
-    dst: Indexable<T>,
-    src: Indexable<T>,
+// Check if the character at the start of the buffer can be printed unescaped.
+func is_printable(b: Array<UInt8>, i: Int64): Bool {
+    return ((b[i] == 0x0A) || // . == #x0A
+        (b[i] >= 0x20 && b[i] <= 0x7E) || // #x20 <= . <= #x7E
+        (b[i] == 0xC2 && b[i + 1] >= 0xA0) || // #0xA0 <= . <= #xD7FF
+        (b[i] > 0xC2 &&
+        b[i] < 0xED) || (b[i] == 0xED && b[i + 1] < 0xA0) || (b[i] == 0xEE) || (b[i] == 0xEF && // #xE000 <= . <= #xFFFD
+        !(b[i + 1] == 0xBB && b[i + 2] == 0xBF) && // && . != #xFEFF
+            !(b[i + 1] == 0xBF && (b[i + 2] == 0xBE || b[i + 2] == 0xBF))))
+}
+
+// Check if the character at the specified position is NUL.
+func is_z(b: Array<UInt8>, i: Int64): Bool {
+    b[i] == 0x00
+}
+
+// Check if the beginning of the buffer is a BOM.
+func is_bom(b: Array<UInt8>, i: Int64): Bool {
+    b[0] == 0xEF && b[1] == 0xBB && b[2] == 0xBF
+}
+
+// Check if the character at the specified position is space.
+func is_space(b: Array<UInt8>, i: Int64): Bool {
+    b[i] == b' '
+}
+
+// Check if the character at the specified position is tab.
+func is_tab(b: Array<UInt8>, i: Int64): Bool {
+    b[i] == b'\t'
+}
+
+// Check if the character at the specified position is blank (space or tab).
+func is_blank(b: Array<UInt8>, i: Int64): Bool {
+    //return is_space(b, i) || is_tab(b, i)
+    b[i] == b' ' || b[i] == b'\t'
+}
+
+// Check if the character at the specified position is a line break.
+func is_break(b: Array<UInt8>, i: Int64): Bool {
+    (b[i] == b'\r' || // CR (#xD)
+        b[i] == b'\n' || // LF (#xA)
+        b[i] == 0xC2 && b[i + 1] == 0x85 || // NEL (#x85)
+        b[i] == 0xE2 && b[i + 1] == 0x80 &&
+        b[i + 2] == 0xA8 || // LS (#x2028)
+            b[i] == 0xE2 && b[i + 1] == 0x80 && b[i + 2] == 0xA9) // PS (#x2029)
+}
+
+func is_crlf(b: Array<UInt8>, i: Int64): Bool {
+    b[i] == b'\r' && b[i + 1] == b'\n'
+}
+
+// Check if the character is a line break or NUL.
+func is_breakz(b: Array<UInt8>, i: Int64): Bool {
+    //return is_break(b, i) || is_z(b, i)
+    (
+        // is_break:
+        b[i] == b'\r' || // CR (#xD)
+        b[i] == b'\n' || // LF (#xA)
+        b[i] == 0xC2 && b[i + 1] == 0x85 || // NEL (#x85)
+        b[i] == 0xE2 && b[i + 1] == 0x80 &&
+        b[i + 2] == 0xA8 || // LS (#x2028)
+            b[i] == 0xE2 && b[i + 1] == 0x80 && b[i + 2] == 0xA9 || // PS (#x2029)
+            // is_z:
+            b[i] == 0)
+}
+
+// Check if the character is a line break, space, or NUL.
+func is_spacez(b: Array<UInt8>, i: Int64): Bool {
+    //return is_space(b, i) || is_breakz(b, i)
+    (
+        // is_space:
+        b[i] == b' ' ||
+        // is_breakz:
+        b[i] == b'\r' || // CR (#xD)
+        b[i] == b'\n' || // LF (#xA)
+        b[i] == 0xC2 && b[i + 1] == 0x85 || // NEL (#x85)
+        b[i] == 0xE2 && b[i + 1] == 0x80 && b[i + 2] == 0xA8 || // LS (#x2028)
+            b[i] == 0xE2 && b[i + 1] == 0x80 && b[i + 2] == 0xA9 || // PS (#x2029)
+        b[i] == 0)
+}
+
+// Check if the character is a line break, space, tab, or NUL.
+func is_blankz(b: Array<UInt8>, i: Int64): Bool {
+    //return is_blank(b, i) || is_breakz(b, i)
+    (
+        // is_blank:
+        b[i] == b' ' || b[i] == b'\t' ||
+        // is_breakz:
+        b[i] == b'\r' || // CR (#xD)
+        b[i] == b'\n' || // LF (#xA)
+        b[i] == 0xC2 && b[i + 1] == 0x85 || // NEL (#x85)
+        b[i] == 0xE2 && b[i + 1] == 0x80 && b[i + 2] == 0xA8 || // LS (#x2028)
+            b[i] == 0xE2 && b[i + 1] == 0x80 && b[i + 2] == 0xA9 || // PS (#x2029)
+        b[i] == 0)
+}
+
+// Determine the width of the character.
+func width(b: UInt8): Int64 {
+    // Don't replace these by a switch without first
+    // confirming that it is being inlined.
+    if ((b & 0x80) == 0x00) {
+        1
+    } else if ((b & 0xE0) == 0xC0) {
+        2
+    } else if ((b & 0xF0) == 0xE0) {
+        3
+    } else if ((b & 0xF8) == 0xF0) {
+        4
+    } else {
+        0
+    }
+}
+
+func copyTo<T>(
+    dst: ArrayList<T>,
+    src: ArrayList<T>,
     dstStart!: Int64 = 0,
-    dstEnd!: Int64 = dst.length(),
+    dstEnd!: Int64 = dst.size,
     srcStart!: Int64 = 0,
-    srcEnd!: Int64 = src.length()
+    srcEnd!: Int64 = src.size
 ): Int64 {
-    let n = min(min(dst.length(), dstEnd - dstStart), min(src.length(), srcEnd - srcStart))
+    let n = min(min(dst.size, dstEnd - dstStart), min(src.size, srcEnd - srcStart))
     for (i in 0..n) {
         dst[i + dstStart] = src[i + srcStart]
     }
     n
-}
-
-/**
- * The Function is failf
- *
- * @param msg of String
- *
- * @return Type of Unit
- * @since 0.30.4
- */
-func failf(msg: String): Unit {
-    throw YamlError("yaml: ${msg}")
-}
-
-/**
- * The Function is startsWith
- *
- * @param s of Array<UInt8>
- * @param prefix of Array<UInt8>
- *
- * @return Type of Bool
- * @since 0.30.4
- */
-func startsWith(s: Array<UInt8>, prefix: Array<UInt8>): Bool {
-    if (s.size < prefix.size) {
-        return false
-    }
-    String.fromUtf8(prefix) == (String.fromUtf8(s[0..prefix.size]))
-}
-
-let RuneSelf: UInt32 = 0x80
-let locb: UInt8 = 0b10000000
-let hicb: UInt8 = 0b10111111
-let xx: UInt8 = 0xF1
-let asx: UInt8 = 0xF0
-let s1: UInt8 = 0x02
-let s2: UInt8 = 0x13
-let s3: UInt8 = 0x03
-let s4: UInt8 = 0x23
-let s5: UInt8 = 0x34
-let s6: UInt8 = 0x04
-let s7: UInt8 = 0x44
-let first: Array<UInt8> = [
-    asx,
-    asx,
-    asx,
-    asx,
-    asx,
-    asx,
-    asx,
-    asx,
-    asx,
-    asx,
-    asx,
-    asx,
-    asx,
-    asx,
-    asx,
-    asx,
-    asx,
-    asx,
-    asx,
-    asx,
-    asx,
-    asx,
-    asx,
-    asx,
-    asx,
-    asx,
-    asx,
-    asx,
-    asx,
-    asx,
-    asx,
-    asx,
-    asx,
-    asx,
-    asx,
-    asx,
-    asx,
-    asx,
-    asx,
-    asx,
-    asx,
-    asx,
-    asx,
-    asx,
-    asx,
-    asx,
-    asx,
-    asx,
-    asx,
-    asx,
-    asx,
-    asx,
-    asx,
-    asx,
-    asx,
-    asx,
-    asx,
-    asx,
-    asx,
-    asx,
-    asx,
-    asx,
-    asx,
-    asx,
-    asx,
-    asx,
-    asx,
-    asx,
-    asx,
-    asx,
-    asx,
-    asx,
-    asx,
-    asx,
-    asx,
-    asx,
-    asx,
-    asx,
-    asx,
-    asx,
-    asx,
-    asx,
-    asx,
-    asx,
-    asx,
-    asx,
-    asx,
-    asx,
-    asx,
-    asx,
-    asx,
-    asx,
-    asx,
-    asx,
-    asx,
-    asx,
-    asx,
-    asx,
-    asx,
-    asx,
-    asx,
-    asx,
-    asx,
-    asx,
-    asx,
-    asx,
-    asx,
-    asx,
-    asx,
-    asx,
-    asx,
-    asx,
-    asx,
-    asx,
-    asx,
-    asx,
-    asx,
-    asx,
-    asx,
-    asx,
-    asx,
-    asx,
-    asx,
-    asx,
-    asx,
-    asx,
-    asx,
-    asx,
-    xx,
-    xx,
-    xx,
-    xx,
-    xx,
-    xx,
-    xx,
-    xx,
-    xx,
-    xx,
-    xx,
-    xx,
-    xx,
-    xx,
-    xx,
-    xx,
-    xx,
-    xx,
-    xx,
-    xx,
-    xx,
-    xx,
-    xx,
-    xx,
-    xx,
-    xx,
-    xx,
-    xx,
-    xx,
-    xx,
-    xx,
-    xx,
-    xx,
-    xx,
-    xx,
-    xx,
-    xx,
-    xx,
-    xx,
-    xx,
-    xx,
-    xx,
-    xx,
-    xx,
-    xx,
-    xx,
-    xx,
-    xx,
-    xx,
-    xx,
-    xx,
-    xx,
-    xx,
-    xx,
-    xx,
-    xx,
-    xx,
-    xx,
-    xx,
-    xx,
-    xx,
-    xx,
-    xx,
-    xx,
-    xx,
-    xx,
-    s1,
-    s1,
-    s1,
-    s1,
-    s1,
-    s1,
-    s1,
-    s1,
-    s1,
-    s1,
-    s1,
-    s1,
-    s1,
-    s1,
-    s1,
-    s1,
-    s1,
-    s1,
-    s1,
-    s1,
-    s1,
-    s1,
-    s1,
-    s1,
-    s1,
-    s1,
-    s1,
-    s1,
-    s1,
-    s1,
-    s2,
-    s3,
-    s3,
-    s3,
-    s3,
-    s3,
-    s3,
-    s3,
-    s3,
-    s3,
-    s3,
-    s3,
-    s3,
-    s4,
-    s3,
-    s3,
-    s5,
-    s6,
-    s6,
-    s6,
-    s7,
-    xx,
-    xx,
-    xx,
-    xx,
-    xx,
-    xx,
-    xx,
-    xx,
-    xx,
-    xx,
-    xx
-]
-let acceptRanges: Array<Array<UInt8>> = [
-    [locb, hicb],
-    [0xA0, hicb],
-    [locb, 0x9F],
-    [0x90, hicb],
-    [locb, 0x8F]
-]
-
-/**
- * The Function is utf8ValidString
- *
- * @param ns of String
- *
- * @return Type of Bool
- * @since 0.30.4
- */
-func utf8ValidString(ns: String): Bool {
-    var p = ns.toArray()
-    var i = 0
-    while ((p.size - i) >= 8) {
-        let first32 = UInt32(p[i + 0]) | (UInt32(p[i + 1]) << 8) | (UInt32(p[i + 2]) << 16) | (UInt32(p[i + 3]) << 24)
-        let second32 = UInt32(p[i + 4]) | (UInt32(p[i + 5]) << 8) | (UInt32(p[i + 6]) << 16) | (UInt32(p[i + 7]) << 24)
-        if (((first32 | second32) & 0x80808080) != 0) {
-            break
-        }
-        i += 8
-    }
-    p = if (i >= p.size) {
-        []
-    } else {
-        p[i..p.size]
-    }
-    i = 0
-    let n = p.size
-    while (i < n) {
-        let pi = p[i]
-        if (UInt32(pi) < RuneSelf) {
-            i++
-            continue
-        }
-        let x = first[Int64(pi)]
-        if (x == xx) {
-            return false
-        }
-        var size = Int64(x & 7)
-        if (i + size > n) {
-            return false
-        }
-        let accept = acceptRanges[Int64(x >> 4)]
-        if (p[i + 1] < accept[0] || accept[1] < p[i + 1]) {
-            return false
-        } else if (size == 2) {}
-        else if (p[i + 2] < locb || hicb < p[i + 2]) {
-            return false
-        } else if (size == 3) {}
-        else if (p[i + 3] < locb || hicb < p[i + 3]) {
-            return false
-        }
-        i += size
-    }
-    true
 }

@@ -1,195 +1,201 @@
-/*
- * Copyright (c) Cangjie Library Team 2022-2022. All rights resvered.
- */
-
-/**
- * @file
- * This file is about resolve.
- */
-
 package yaml
 
-let longTagPrefix = "tag:yaml.org,2002:"
-
-var resolveInited = false
-let resolveTable = Array<UInt8>(256, item: 0)
-let resolveMap = HashMap<String, ResolveMapItem>()
-
-open class ResolveMapItem {
-    let value: JsonValue
-    let tag: String
-
-    protected init(value: JsonValue, tag: String) {
-        this.value = value
-        this.tag = tag
+struct ResolveMapItem {
+    ResolveMapItem(let value: YamlValue, let tag: String) {
     }
 }
 
-class ResolveMapListItem <: ResolveMapItem {
-    let list: Array<String>
-
-    init(value: JsonValue, tag: String, list: Array<String>) {
-        super(value, tag)
-        this.list = list
+struct ResolveMapItemInfo {
+    ResolveMapItemInfo(let v: YamlValue, let tag: String, let l: Array<String>) {
     }
+}
+
+const nullTag: String = "!!null"
+const boolTag: String = "!!bool"
+const strTag: String = "!!str"
+const intTag: String = "!!int"
+const floatTag: String = "!!float"
+const timestampTag: String = "!!timestamp"
+const seqTag: String = "!!seq"
+const mapTag: String = "!!map"
+const binaryTag: String = "!!binary"
+const mergeTag: String = "!!merge"
+
+const longTagPrefix = "tag:yaml.org,2002:"
+
+let resolveTable: Array<UInt8> = getResolveTable()
+let resolveMap: HashMap<String, ResolveMapItem> = getResolveMap()
+
+let (longTags, shortTags): (HashMap<String, String>, HashMap<String, String>) = getTags()
+
+func getResolveTable(): Array<UInt8> {
+    let t: Array<UInt8> = Array<UInt8>(256, item: 0)
+    t[Int64(b'+')] = b'S' // Sign
+    t[Int64(b'-')] = b'S'
+    for (c in b"0123456789") {
+        t[Int64(c)] = b'D' // Digit
+    }
+    for (c in b"yYnNtTfFoO~") {
+        t[Int64(c)] = b'M' // In map
+    }
+    t[Int64(b'.')] = b'.' // Float (potentially in map)
+    t
+}
+
+func getResolveMap(): HashMap<String, ResolveMapItem> {
+    let resolveMapList = [
+        ResolveMapItemInfo(YamlBool(true), boolTag, ["true", "True", "TRUE"]),
+        ResolveMapItemInfo(YamlBool(false), boolTag, ["false", "False", "FALSE"]),
+        ResolveMapItemInfo(YamlNull(), nullTag, ["", "~", "null", "Null", "NULL"]),
+        ResolveMapItemInfo(YamlFloat(Float64.NaN), floatTag, [".nan", ".NaN", ".NAN"]),
+        ResolveMapItemInfo(YamlFloat(Float64.Inf), floatTag, [".inf", ".Inf", ".INF"]),
+        ResolveMapItemInfo(YamlFloat(Float64.Inf), floatTag, ["+.inf", "+.Inf", "+.INF"]),
+        ResolveMapItemInfo(YamlFloat(-Float64.Inf), floatTag, ["-.inf", "-.Inf", "-.INF"]),
+        ResolveMapItemInfo(YamlString("<<"), mergeTag, ["<<"])
+    ]
+    let m = HashMap<String, ResolveMapItem>()
+    for (item in resolveMapList) {
+        for (s in item.l) {
+            m[s] = ResolveMapItem(item.v, item.tag)
+        }
+    }
+    m
+}
+
+func getTags(): (HashMap<String, String>, HashMap<String, String>) {
+    let (longTags, shortTags) = (HashMap<String, String>(), HashMap<String, String>())
+    for (stag in [nullTag, boolTag, strTag, intTag, floatTag, timestampTag, seqTag, mapTag, binaryTag, mergeTag]) {
+        let ltag = longTag(longTags, stag)
+        longTags[stag] = ltag
+        shortTags[ltag] = stag
+    }
+    (longTags, shortTags)
+}
+
+func shortTag(tag: String): String {
+    if (tag.startsWith(longTagPrefix)) {
+        if (shortTags.contains(tag)) {
+            return shortTags[tag]
+        }
+        return "!!" + tag[longTagPrefix.size..]
+    }
+    return tag
+}
+
+func longTag(tag: String): String {
+    if (tag.startsWith("!!")) {
+        if (longTags.contains(tag)) {
+            return longTags[tag]
+        }
+        return longTagPrefix + tag[2..]
+    }
+    return tag
+}
+
+func longTag(longTags: HashMap<String, String>, tag: String): String {
+    if (tag.startsWith("!!")) {
+        if (longTags.contains(tag)) {
+            return longTags[tag]
+        }
+        return longTagPrefix + tag[2..]
+    }
+    return tag
+}
+
+func resolvableTag(tag: String): Bool {
+    tag == "" || tag == strTag || tag == boolTag || tag == intTag || tag == floatTag || tag == nullTag || tag ==
+        timestampTag
 }
 
 let yamlStyleFloat = Regex("^[-+]?(\\.[0-9]+|[0-9]+(\\.[0-9]*)?)([eE][-+]?[0-9]+)?$")
 
-// 初始化
-func initResolve() {
-    if (resolveInited) {
-        return
-    }
-    resolveTable[0x2B] = 0x53 // + => S
-    resolveTable[0x2D] = 0x53 // - => S
-    for (v in [0x30, 0x31, 0x32, 0x33, 0x34, 0x35, 0x36, 0x37, 0x38, 0x39]) { // 数字 => D
-        resolveTable[v] = 0x44
-    }
-    for (v in [0x79, 0x59, 0x6E, 0x4E, 0x74, 0x54, 0x66, 0x46, 0x6F, 0x4F, 0x7E]) { // Map => M
-        resolveTable[v] = 0x4D
-    }
-    resolveTable[0x2E] = 0x2E // . => .
-
-    let resolveMapList = [
-        ResolveMapListItem(JsonBool(true), YAML_BOOL_TAG, ["y", "Y", "yes", "Yes", "YES"]),
-        ResolveMapListItem(JsonBool(true), YAML_BOOL_TAG, ["true", "True", "TRUE"]),
-        ResolveMapListItem(JsonBool(true), YAML_BOOL_TAG, ["on", "On", "ON"]),
-        ResolveMapListItem(JsonBool(false), YAML_BOOL_TAG, ["n", "N", "no", "No", "NO"]),
-        ResolveMapListItem(JsonBool(false), YAML_BOOL_TAG, ["false", "False", "FALSE"]),
-        ResolveMapListItem(JsonBool(false), YAML_BOOL_TAG, ["off", "Off", "OFF"]),
-        ResolveMapListItem(JsonNull(), YAML_NULL_TAG, ["", "~", "null", "Null", "NULL"]),
-        ResolveMapListItem(JsonFloat(Float64.Inf), YAML_FLOAT_TAG, [".inf", ".Inf", ".INF"]),
-        ResolveMapListItem(JsonFloat(Float64.Inf), YAML_FLOAT_TAG, ["+.inf", "+.Inf", "+.INF"]),
-        ResolveMapListItem(JsonFloat(-Float64.Inf), YAML_FLOAT_TAG, ["-.inf", "-.Inf", "-.INF"]),
-        ResolveMapListItem(JsonString("<<"), YAML_MERGE_TAG, ["<<"])
-    ]
-
-    for (item in resolveMapList) {
-        for (s in item.list) {
-            resolveMap[s] = ResolveMapItem(item.value, item.tag)
-        }
-    }
-}
-
-/* func shortTag(tag: String): String {
-   if (tag.startsWith(longTagPrefix)) {
-       return "!!${tag[longTagPrefix.size..tag.size]}"
-   }
-   return tag
-   }*/
-func resolvableTag(tag: String): Bool {
-    if (tag == "" || tag == YAML_STR_TAG || tag == YAML_BOOL_TAG || tag == YAML_INT_TAG || tag == YAML_FLOAT_TAG ||
-        tag == YAML_NULL_TAG || tag == YAML_TIMESTAMP_TAG) {
-        true
-    } else {
-        false
-    }
-}
-
-func resolve(tag: String, input: String): (String, JsonValue) {
+func resolve(_tag: String, input: String): (String, YamlValue) {
+    let tag = shortTag(_tag)
     if (!resolvableTag(tag)) {
-        return (tag, JsonString(input))
+        return (tag, YamlString(input))
     }
 
-    let hint: Char = if (input != "") {
-        Char(UInt32(resolveTable[Int64(input.toArray()[0])]))
+    let hint: UInt8 = if (input.size > 0) {
+        resolveTable[Int64(input[0])]
     } else {
-        'N'
+        b'N'
     }
 
-    if (hint != Char(0) && tag != YAML_STR_TAG && tag != YAML_BINARY_TAG) {
-        if (let Some(item) <- resolveMap.get(input)) {
-            return (item.tag, item.value)
+    let resolveResult: (String, YamlValue) -> (String, YamlValue) = {
+        rtag, out =>
+        if (tag == floatTag && out.isInt()) {
+            let intv = (out as YamlInt).getOrThrow().value ?? 0
+            return (floatTag, YamlFloat(Float64(intv)))
+        }
+
+        return (rtag, out)
+    }
+
+    if (hint != 0 && tag != strTag && tag != binaryTag) {
+        if (resolveMap.contains(input)) {
+            let item = resolveMap[input]
+            return resolveResult(item.tag, item.value)
         }
         match (hint) {
-            case 'M' => ()
-            case '.' =>
-                if (let Some(f) <- Float64.tryParse(input)) {
-                    return (YAML_FLOAT_TAG, JsonFloat(f))
-                }
-            case 'D' | 'S' =>
-                if (tag == "" || tag == YAML_TIMESTAMP_TAG) {
-                    let (t, f) = parseTimestamp(input)
-                    match (t) {
-                        case Some(ti) => return (YAML_TIMESTAMP_TAG, JsonString(ti.toString(f)))
-                        case _ => ()
-                    }
-                }
-                let plain = input.replace("_", "")
-                if (let Some(i) <- Int64.tryParse(plain)) {
-                    if (isOverflow("${Int64.Max}", plain)) {
-                        return (YAML_STR_TAG, JsonString(plain))
-                    }
-                    return (YAML_INT_TAG, JsonInt(i))
-                }
-                if (let Some(i) <- UInt64.tryParse(plain)) {
-                    if (isOverflow("${UInt64.Max}", plain)) {
-                        return (YAML_STR_TAG, JsonString(plain))
-                    }
-                    try {
-                        return (YAML_INT_TAG, JsonInt(Int64(i)))
-                    } catch (e: OverflowException) {
-                        return (YAML_STR_TAG, JsonString(plain))
-                    }
-                }
-                if (let Some(_) <- yamlStyleFloat.matches(input)) {
-                    if (let Some(f) <- Float64.tryParse(input)) {
-                        return (YAML_FLOAT_TAG, JsonFloat(f))
-                    }
-                }
-                if (input.startsWith("0b")) {
-                    if (let Some(i) <- Int64.tryParse(plain[2..plain.size])) {
-                        if (isOverflow("${Int64.Max}", plain[2..plain.size])) {
-                            return (YAML_STR_TAG, JsonString(plain))
-                        }
-                        return (YAML_INT_TAG, JsonInt(i))
-                    }
-                } else if (input.startsWith("-0b")) {
-                    if (let Some(i) <- Int64.tryParse("-${plain[2..plain.size]}")) {
-                        if (isOverflow("${Int64.Max}", "-${plain[2..plain.size]}")) {
-                            return (YAML_STR_TAG, JsonString(plain))
-                        }
-                        return (YAML_INT_TAG, JsonInt(i))
-                    }
-                }
-            case _ => throw Exception("resolveTable item not yet handled: ${hint} (with ${input})")
-        }
-    }
+            case b'M' => ()
 
-    (YAML_STR_TAG, JsonString(input))
-}
-
-func isOverflow(maxValue: String, targetValue: String): Bool {
-    if (maxValue.size < targetValue.size) {
-        true
-    } else if (maxValue.size == targetValue.size) {
-        let mA = maxValue.toArray()
-        let tA = targetValue.toArray()
-        for (i in 0..mA.size) {
-            if (mA[i] < tA[i]) {
-                return true
+            case b'.' => if (let Some(floatv) <- Float64.tryParse(input)) {
+                return resolveResult(floatTag, YamlFloat(floatv))
             }
+
+            case b'D' | b'S' =>
+                if ((tag == "") || (tag == timestampTag)) {
+                    let (t, ok) = parseTimestamp(input)
+                    if (ok) {
+                        return resolveResult(timestampTag, YamlDateTime(t))
+                    }
+                }
+
+                let plain = input.replace("_", "")
+                if (let Some(intv) <- Int64.tryParse(plain)) {
+                    return resolveResult(intTag, YamlInt(intv))
+                }
+                if (let Some(uintv) <- UInt64.tryParse(plain)) {
+                    return resolveResult(intTag, YamlUInt(uintv))
+                }
+                if (yamlStyleFloat.matches(plain).isSome()) {
+                    if (let Some(floatv) <- Float64.tryParse(plain)) {
+                        return resolveResult(floatTag, YamlFloat(floatv))
+                    }
+                }
+                if (plain.startsWith("0b") || plain.startsWith("0o")) {
+                    if (let Some(intv) <- Int64.tryParse(plain)) {
+                        return resolveResult(intTag, YamlInt(intv))
+                    }
+                    if (let Some(uintv) <- UInt64.tryParse(plain)) {
+                        return resolveResult(intTag, YamlUInt(uintv))
+                    }
+                } else if (plain.startsWith("-0b") || plain.startsWith("-0o")) {
+                    if (let Some(intv) <- Int64.tryParse(plain)) {
+                        return resolveResult(intTag, YamlInt(intv))
+                    }
+                }
+
+            case _ => throw IllegalArgumentException(
+                "internal error: missing handler for resolver table: ${Char(hint)} (with ${input})")
         }
-        false
-    } else {
-        false
     }
+    return resolveResult(strTag, YamlString(input))
 }
 
-let allowedTimestampFormats = [
+let allowedTimestampFormats: Array<String> = [
     "dd MMM yyyy HH:mm:ss z",
     "MMM dd HH:mm:ss zzz yyyy",
     "yyyy-MM-dd'T'HH:mm:ss'Z'",
-    "yyyy-MM-dd'T'HH:mm:ss.SSS'Z'",
+    "yyyy-MM-dd'T'HH:mm:ss.S'Z'",
     "yyyy-MM-dd'T'HH:mm:ssZ",
-    "yyyy-MM-dd'T'HH:mm:ss.SSSZ",
+    "yyyy-MM-dd'T'HH:mm:ss.SZ",
     "yyyy年MM月dd日 HH时mm分ss秒",
-    "yyyy-MM-dd HH:mm:ss.SSS",
+    "yyyy-MM-dd HH:mm:ss.S",
     "yyyy/MM/dd HH:mm:ss",
     "yyyy.MM.dd HH:mm:ss",
     "yyyy-MM-dd HH:mm",
-    "yyyyMMddHHmmssSSS",
+    "yyyyMMddHHmmssS",
     "yyyyMMddHHmmss",
     "yyyyMMdd",
     "HH时mm分ss秒",
@@ -199,13 +205,12 @@ let allowedTimestampFormats = [
     "HH:mm:ss"
 ]
 
-func parseTimestamp(s: String): (?DateTime, String) {
+func parseTimestamp(s: String): (DateTime, Bool) {
     for (t in allowedTimestampFormats) {
         try {
             let n = DateTime.parse(s, t)
-            return (n, t)
+            return (n, true)
         } catch (e: Exception) {}
     }
-    (None, "")
+    (time.DateTime.ofEpoch(second: 0, nanosecond: 0), false)
 }
-

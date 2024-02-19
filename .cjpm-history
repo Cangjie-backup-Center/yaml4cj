@@ -4,9 +4,9 @@
       "name": "yaml4cj",
       "packagePath": "D:\\Changeden\\cangjie\\cangjie-lib\\yaml4cj\\src\\yaml",
       "packageName": "yaml4cj/yaml",
-      "build_dir": "build",
+      "build_dir": "D:\\Changeden\\cangjie\\cangjie-lib\\yaml4cj\\build",
       "isMacroPackage": false,
-      "output_type": "dynamic",
+      "output_type": "static",
       "command_option": "-O2",
       "condition_option": {},
       "link_option": "",
@@ -14,7 +14,27 @@
       "package_requires": {},
       "foreign_requires": {},
       "cross_compile_configuration": {},
-      "isTestPkg": false
+      "isTestPkg": false,
+      "test_configuration": {}
+    },
+    {
+      "name": "yaml4cj",
+      "packagePath": "D:\\Changeden\\cangjie\\cangjie-lib\\yaml4cj\\src",
+      "packageName": "yaml4cj/default",
+      "build_dir": "D:\\Changeden\\cangjie\\cangjie-lib\\yaml4cj\\build",
+      "isMacroPackage": false,
+      "output_type": "executable",
+      "command_option": "-O2",
+      "condition_option": {},
+      "link_option": "",
+      "requires": [
+        "yaml4cj/yaml"
+      ],
+      "package_requires": {},
+      "foreign_requires": {},
+      "cross_compile_configuration": {},
+      "isTestPkg": false,
+      "test_configuration": {}
     }
   ]
 }

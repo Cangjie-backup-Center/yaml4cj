@@ -1,19 +1,19 @@
 {
-  "cjc_version": "0.45.2",
-  "organization": "PLLab",
-  "name": "yaml4cj",
-  "description": "YAML解析工具",
-  "version": "0.0.4",
-  "requires": {},
-  "package_requires": {
-    "path_option": [],
-    "package_option": {}
-  },
-  "foreign_requires": {},
-  "output_type": "dynamic",
-  "command_option": "-O2",
-  "condition_option": {},
-  "link_option": "",
-  "cross_compile_configuration": {},
-  "package_configuration": {}
+	"cjc_version": "0.47.2",
+	"organization": "PLLab",
+	"name": "yaml4cj",
+	"description": "YAML解析工具",
+	"version": "0.0.4",
+	"requires": {},
+	"package_requires": {
+		"path_option": [],
+		"package_option": {}
+	},
+	"foreign_requires": {},
+	"output_type": "executable",
+	"command_option": "-O2",
+	"condition_option": {},
+	"link_option": "",
+	"cross_compile_configuration": {},
+	"package_configuration": {}
 }

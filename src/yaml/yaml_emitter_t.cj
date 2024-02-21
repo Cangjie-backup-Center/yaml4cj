@@ -9,10 +9,8 @@ class yaml_emitter_t {
 
     // Writer stuff
 
-    var write_handler: ?yaml_write_handler_t = None // Write handler.
-
-    var output_buffer: ?ArrayList<UInt8> = None // String output data.
-    var output_writer: ?OutputStream = None // File output data.
+    let output_buffer: ?ArrayList<UInt8> // String output data.
+    let output_writer: ?OutputStream // File output data.
 
     let buffer: Array<UInt8> // The working buffer.
     var buffer_pos: Int64 = 0 // The current position of the buffer.
@@ -27,36 +25,36 @@ class yaml_emitter_t {
     var canonical: Bool = false // If the output is in the canonical style?
     var best_indent: Int64 = 0 // The number of indentation spaces.
     var best_width: Int64 = 0 // The preferred width of the output lines.
-    var unicode: Bool = false // Allow unescaped non-ASCII characters?
+    var unicode: Bool // Allow unescaped non-ASCII characters?
     var line_break: yaml_break_t = yaml_ANY_BREAK // The preferred line break.
 
     var state: yaml_emitter_state_t = yaml_EMIT_STREAM_START_STATE // The current emitter state.
     let states: ArrayList<yaml_emitter_state_t> // The stack of states.
 
     let events: ArrayList<yaml_event_t> // The event queue.
-    let events_head: Int64 = 0 // The head of the event queue.
+    var events_head: Int64 = 0 // The head of the event queue.
 
-    let indents: Array<Int64> = [] // The stack of indentation levels.
+    let indents: ArrayList<Int64> // The stack of indentation levels.
 
-    let tag_directives: Array<yaml_tag_directive_t> = [] // The list of tag directives.
+    let tag_directives: ArrayList<yaml_tag_directive_t> // The list of tag directives.
 
-    let indent: Int64 = 0 // The current indentation level.
+    var indent: Int64 = 0 // The current indentation level.
 
-    let flow_level: Int64 = 0 // The current flow level.
+    var flow_level: Int64 = 0 // The current flow level.
 
-    let root_context: Bool = false // Is it the document root context?
-    let sequence_context: Bool = false // Is it a sequence context?
-    let mapping_context: Bool = false // Is it a mapping context?
-    let simple_key_context: Bool = false // Is it a simple mapping key context?
+    var root_context: Bool = false // Is it the document root context?
+    var sequence_context: Bool = false // Is it a sequence context?
+    var mapping_context: Bool = false // Is it a mapping context?
+    var simple_key_context: Bool = false // Is it a simple mapping key context?
 
-    let line: Int64 = 0 // The current line.
-    let column: Int64 = 0 // The current column.
-    let whitespace: Bool = false // If the last character was a whitespace?
-    let indention: Bool = false // If the last character was an indentation character (' ', '-', '?', ':')?
-    let open_ended: Bool = false // If an explicit document end is required?
+    var line: Int64 = 0 // The current line.
+    var column: Int64 = 0 // The current column.
+    var whitespace: Bool = false // If the last character was a whitespace?
+    var indention: Bool = false // If the last character was an indentation character (' ', '-', '?', ':')?
+    var open_ended: Bool = false // If an explicit document end is required?
 
-    let space_above: Bool = false // Is there's an empty line above?
-    let foot_indent: Int64 = 0 // The indent used to write the foot comment above, or -1 if none.
+    var space_above: Bool = false // Is there's an empty line above?
+    var foot_indent: Int64 = 0 // The indent used to write the foot comment above, or -1 if none.
 
     // Anchor analysis.
     var anchor_data: yaml_emitter_t_anchor_data = yaml_emitter_t_anchor_data.empty
@@ -68,12 +66,12 @@ class yaml_emitter_t {
     let scalar_data: yaml_emitter_t_scalar_data = yaml_emitter_t_scalar_data.empty
 
     // Comments
-    let head_comment: Array<UInt8> = []
-    let line_comment: Array<UInt8> = []
-    let foot_comment: Array<UInt8> = []
-    let tail_comment: Array<UInt8> = []
+    var head_comment: Array<UInt8> = []
+    var line_comment: Array<UInt8> = []
+    var foot_comment: Array<UInt8> = []
+    var tail_comment: Array<UInt8> = []
 
-    let key_line_comment: Array<UInt8> = []
+    var key_line_comment: Array<UInt8> = []
 
     // Dumper stuff
 
@@ -92,12 +90,22 @@ class yaml_emitter_t {
         buffer!: Array<UInt8> = [],
         states!: ArrayList<yaml_emitter_state_t> = ArrayList<yaml_emitter_state_t>(),
         events!: ArrayList<yaml_event_t> = ArrayList<yaml_event_t>(),
-        best_width!: Int64 = 0
+        tag_directives!: ArrayList<yaml_tag_directive_t> = ArrayList<yaml_tag_directive_t>(),
+        indents!: ArrayList<Int64> = ArrayList<Int64>(),
+        best_width!: Int64 = 0,
+        unicode!: Bool = false,
+        output_buffer!: ?ArrayList<UInt8> = None,
+        output_writer!: ?OutputStream = None
     ) {
         this.raw_buffer = raw_buffer
         this.buffer = buffer
         this.states = states
         this.events = events
+        this.tag_directives = tag_directives
+        this.indents = indents
         this.best_width = best_width
+        this.unicode = unicode
+        this.output_buffer = output_buffer
+        this.output_writer = output_writer
     }
 }

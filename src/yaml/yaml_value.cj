@@ -50,7 +50,7 @@ public enum YamlValueKind <: ToString {
     }
 }
 
-public interface YamlValue <: ToString & Hashable & Equatable<YamlValue> & JsonSerializable {
+public sealed interface YamlValue <: ToString & Hashable & Equatable<YamlValue> & JsonSerializable {
     prop kind: YamlValueKind
 
     func isInt(): Bool {
@@ -97,12 +97,21 @@ public interface YamlValue <: ToString & Hashable & Equatable<YamlValue> & JsonS
         this.kind != other.kind || this.hashCode() != other.hashCode()
     }
 
+    func toJsonBuffer(): ByteArrayStream {
+        let buf = ByteArrayStream()
+        let writer = JsonWriter(buf)
+        this.toJson(writer)
+        writer.flush()
+        buf.flush()
+        buf
+    }
+
     mut func updateValue(v: Any): Unit
 
     mut func toNull(): Unit
 }
 
-public struct YamlInt <: YamlValue {
+public struct YamlInt <: YamlValue & JsonDeserializable<YamlInt> {
     public prop kind: YamlValueKind {
         get() {
             IntKind
@@ -139,9 +148,23 @@ public struct YamlInt <: YamlValue {
             w.writeNullValue()
         }
     }
+
+    public static func fromJson(r: JsonReader): YamlInt {
+        var v: ?Int64 = None
+        while (let Some(rv) <- r.peek()) {
+            match (rv) {
+                case JsonNumber =>
+                    v = r.readValue<Int64>()
+                    break
+
+                case _ => r.skip()
+            }
+        }
+        YamlInt(v)
+    }
 }
 
-public struct YamlUInt <: YamlValue {
+public struct YamlUInt <: YamlValue & JsonDeserializable<YamlUInt> {
     public prop kind: YamlValueKind {
         get() {
             UIntKind
@@ -178,9 +201,23 @@ public struct YamlUInt <: YamlValue {
             w.writeNullValue()
         }
     }
+
+    public static func fromJson(r: JsonReader): YamlUInt {
+        var v: ?UInt64 = None
+        while (let Some(rv) <- r.peek()) {
+            match (rv) {
+                case JsonNumber =>
+                    v = r.readValue<UInt64>()
+                    break
+
+                case _ => r.skip()
+            }
+        }
+        YamlUInt(v)
+    }
 }
 
-public struct YamlFloat <: YamlValue {
+public struct YamlFloat <: YamlValue & JsonDeserializable<YamlFloat> {
     public prop kind: YamlValueKind {
         get() {
             FloatKind
@@ -217,9 +254,23 @@ public struct YamlFloat <: YamlValue {
             w.writeNullValue()
         }
     }
+
+    public static func fromJson(r: JsonReader): YamlFloat {
+        var v: ?Float64 = None
+        while (let Some(rv) <- r.peek()) {
+            match (rv) {
+                case JsonNumber =>
+                    v = r.readValue<Float64>()
+                    break
+
+                case _ => r.skip()
+            }
+        }
+        YamlFloat(v)
+    }
 }
 
-public struct YamlString <: YamlValue {
+public struct YamlString <: YamlValue & JsonDeserializable<YamlString> {
     public prop kind: YamlValueKind {
         get() {
             StringKind
@@ -252,9 +303,23 @@ public struct YamlString <: YamlValue {
             w.writeNullValue()
         }
     }
+
+    public static func fromJson(r: JsonReader): YamlString {
+        var v: ?String = None
+        while (let Some(rv) <- r.peek()) {
+            match (rv) {
+                case JsonString =>
+                    v = r.readValue<String>()
+                    break
+
+                case _ => r.skip()
+            }
+        }
+        YamlString(v)
+    }
 }
 
-public struct YamlDateTime <: YamlValue {
+public struct YamlDateTime <: YamlValue & JsonDeserializable<YamlDateTime> {
     public prop kind: YamlValueKind {
         get() {
             DateTimeKind
@@ -299,9 +364,27 @@ public struct YamlDateTime <: YamlValue {
             w.writeNullValue()
         }
     }
+
+    public static func fromJson(r: JsonReader): YamlDateTime {
+        var v: ?String = None
+        while (let Some(rv) <- r.peek()) {
+            match (rv) {
+                case JsonString =>
+                    v = r.readValue<String>()
+                    break
+
+                case _ => r.skip()
+            }
+        }
+        if (let Some(v) <- v) {
+            YamlDateTime(DateTime.parse(v))
+        } else {
+            YamlDateTime(None)
+        }
+    }
 }
 
-public struct YamlBool <: YamlValue {
+public struct YamlBool <: YamlValue & JsonDeserializable<YamlBool> {
     public prop kind: YamlValueKind {
         get() {
             BoolKind
@@ -338,9 +421,23 @@ public struct YamlBool <: YamlValue {
             w.writeNullValue()
         }
     }
+
+    public static func fromJson(r: JsonReader): YamlBool {
+        var v: ?Bool = None
+        while (let Some(rv) <- r.peek()) {
+            match (rv) {
+                case JsonBool =>
+                    v = r.readValue<Bool>()
+                    break
+
+                case _ => r.skip()
+            }
+        }
+        YamlBool(v)
+    }
 }
 
-public struct YamlNull <: YamlValue {
+public struct YamlNull <: YamlValue & JsonDeserializable<YamlNull> {
     public prop kind: YamlValueKind {
         get() {
             NullKind
@@ -367,9 +464,20 @@ public struct YamlNull <: YamlValue {
     public func toJson(w: JsonWriter): Unit {
         w.writeNullValue()
     }
+
+    public static func fromJson(r: JsonReader): YamlNull {
+        while (let Some(rv) <- r.peek()) {
+            match (rv) {
+                case JsonNull => break
+
+                case _ => r.skip()
+            }
+        }
+        YamlNull()
+    }
 }
 
-public struct YamlMap <: YamlValue {
+public struct YamlMap <: YamlValue & JsonDeserializable<YamlMap> {
     public var keyset: ?Array<String>
 
     public prop kind: YamlValueKind {
@@ -452,9 +560,26 @@ public struct YamlMap <: YamlValue {
             w.writeNullValue()
         }
     }
+
+    public static func fromJson(r: JsonReader): YamlMap {
+        let m = HashMap<String, YamlValue>()
+        while (let Some(rv) <- r.peek()) {
+            match (rv) {
+                case BeginObject =>
+                    r.startObject()
+                    let n = r.readName()
+                    m[n] = YamlNull() // TODO 根据不同类型进行读取
+                    r.endObject()
+                    break
+
+                case _ => r.skip()
+            }
+        }
+        YamlMap(m)
+    }
 }
 
-public struct YamlArray <: YamlValue {
+public struct YamlArray <: YamlValue & JsonDeserializable<YamlArray> {
     public prop kind: YamlValueKind {
         get() {
             ArrayKind
@@ -494,5 +619,23 @@ public struct YamlArray <: YamlValue {
         } else {
             w.writeNullValue()
         }
+    }
+
+    public static func fromJson(r: JsonReader): YamlArray {
+        let m = ArrayList<YamlValue>()
+        while (let Some(rv) <- r.peek()) {
+            match (rv) {
+                case BeginArray =>
+                    r.startArray()
+                    while (r.peek() != EndArray) {
+                        m.append(YamlNull()) // TODO 根据不同类型进行读取
+                    }
+                    r.endArray()
+                    break
+
+                case _ => r.skip()
+            }
+        }
+        YamlArray(m.toArray())
     }
 }

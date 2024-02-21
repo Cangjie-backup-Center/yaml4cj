@@ -270,10 +270,11 @@ func yaml_parser_parse_document_content(parser: yaml_parser_t): (?yaml_event_t, 
         yaml_STREAM_END_TOKEN) {
         parser.state = parser.states[parser.states.size - 1]
         parser.states.remove(parser.states.size - 1)
-        return yaml_parser_process_empty_scalar(
+        let event = yaml_parser_process_empty_scalar(
             parser,
             tokenValue.start_mark
         )
+        return (event, true)
     }
     return yaml_parser_parse_node(parser, true, false)
 }
@@ -592,7 +593,8 @@ func yaml_parser_parse_block_sequence_entry(parser: yaml_parser_t, first: Bool):
             return yaml_parser_parse_node(parser, true, false)
         } else {
             parser.state = yaml_PARSE_BLOCK_SEQUENCE_ENTRY_STATE
-            return yaml_parser_process_empty_scalar(parser, mark)
+            let event = yaml_parser_process_empty_scalar(parser, mark)
+            return (event, true)
         }
     }
     if (tokenValue.typ == yaml_BLOCK_END_TOKEN) {
@@ -639,7 +641,8 @@ func yaml_parser_parse_indentless_sequence_entry(parser: yaml_parser_t): (?yaml_
             return yaml_parser_parse_node(parser, true, false)
         }
         parser.state = yaml_PARSE_INDENTLESS_SEQUENCE_ENTRY_STATE
-        return yaml_parser_process_empty_scalar(parser, mark)
+        let event = yaml_parser_process_empty_scalar(parser, mark)
+        return (event, true)
     }
     parser.state = parser.states[parser.states.size - 1]
     parser.states.remove(parser.states.size - 1)
@@ -720,7 +723,8 @@ func yaml_parser_parse_block_mapping_key(parser: yaml_parser_t, first: Bool): (?
             return yaml_parser_parse_node(parser, true, true)
         } else {
             parser.state = yaml_PARSE_BLOCK_MAPPING_VALUE_STATE
-            return yaml_parser_process_empty_scalar(parser, mark)
+            let event = yaml_parser_process_empty_scalar(parser, mark)
+            return (event, true)
         }
     } else if (tokenValue.typ == yaml_BLOCK_END_TOKEN) {
         parser.state = parser.states[parser.states.size - 1]
@@ -763,10 +767,12 @@ func yaml_parser_parse_block_mapping_value(parser: yaml_parser_t): (?yaml_event_
             return yaml_parser_parse_node(parser, true, true)
         }
         parser.state = yaml_PARSE_BLOCK_MAPPING_KEY_STATE
-        return yaml_parser_process_empty_scalar(parser, mark)
+        let event = yaml_parser_process_empty_scalar(parser, mark)
+        return (event, true)
     }
     parser.state = yaml_PARSE_BLOCK_MAPPING_KEY_STATE
-    return yaml_parser_process_empty_scalar(parser, tokenValue.start_mark)
+    let event = yaml_parser_process_empty_scalar(parser, tokenValue.start_mark)
+    return (event, true)
 }
 
 func yaml_parser_parse_flow_sequence_entry(parser: yaml_parser_t, first: Bool): (?yaml_event_t, Bool) {
@@ -848,7 +854,8 @@ func yaml_parser_parse_flow_sequence_entry_mapping_key(parser: yaml_parser_t): (
     let mark = tokenValue.end_mark
     skip_token(parser)
     parser.state = yaml_PARSE_FLOW_SEQUENCE_ENTRY_MAPPING_VALUE_STATE
-    return yaml_parser_process_empty_scalar(parser, mark)
+    let event = yaml_parser_process_empty_scalar(parser, mark)
+    return (event, true)
 }
 
 func yaml_parser_parse_flow_sequence_entry_mapping_value(parser: yaml_parser_t): (?yaml_event_t, Bool) {
@@ -871,7 +878,8 @@ func yaml_parser_parse_flow_sequence_entry_mapping_value(parser: yaml_parser_t):
         }
     }
     parser.state = yaml_PARSE_FLOW_SEQUENCE_ENTRY_MAPPING_END_STATE
-    return yaml_parser_process_empty_scalar(parser, tokenValue.start_mark)
+    let event = yaml_parser_process_empty_scalar(parser, tokenValue.start_mark)
+    return (event, true)
 }
 
 func yaml_parser_parse_flow_sequence_entry_mapping_end(parser: yaml_parser_t): (?yaml_event_t, Bool) {
@@ -933,7 +941,8 @@ func yaml_parser_parse_flow_mapping_key(parser: yaml_parser_t, first: Bool): (?y
                 return yaml_parser_parse_node(parser, false, false)
             } else {
                 parser.state = yaml_PARSE_FLOW_MAPPING_VALUE_STATE
-                return yaml_parser_process_empty_scalar(parser, tokenValue.start_mark)
+                let event = yaml_parser_process_empty_scalar(parser, tokenValue.start_mark)
+                return (event, true)
             }
         } else if (tokenValue.typ != yaml_FLOW_MAPPING_END_TOKEN) {
             parser.states.append(yaml_PARSE_FLOW_MAPPING_EMPTY_VALUE_STATE)
@@ -963,7 +972,8 @@ func yaml_parser_parse_flow_mapping_value(parser: yaml_parser_t, empty: Bool): (
     var tokenValue = token.getOrThrow()
     if (empty) {
         parser.state = yaml_PARSE_FLOW_MAPPING_KEY_STATE
-        return yaml_parser_process_empty_scalar(parser, tokenValue.start_mark)
+        let event = yaml_parser_process_empty_scalar(parser, tokenValue.start_mark)
+        return (event, true)
     }
     if (tokenValue.typ == yaml_VALUE_TOKEN) {
         skip_token(parser)
@@ -978,11 +988,12 @@ func yaml_parser_parse_flow_mapping_value(parser: yaml_parser_t, empty: Bool): (
         }
     }
     parser.state = yaml_PARSE_FLOW_MAPPING_KEY_STATE
-    return yaml_parser_process_empty_scalar(parser, tokenValue.start_mark)
+    let event = yaml_parser_process_empty_scalar(parser, tokenValue.start_mark)
+    return (event, true)
 }
 
-func yaml_parser_process_empty_scalar(parser: yaml_parser_t, mark: yaml_mark_t): (?yaml_event_t, Bool) {
-    let event = yaml_event_t(
+func yaml_parser_process_empty_scalar(_: yaml_parser_t, mark: yaml_mark_t): yaml_event_t {
+    return yaml_event_t(
         typ: yaml_SCALAR_EVENT,
         start_mark: mark,
         end_mark: mark,
@@ -990,7 +1001,6 @@ func yaml_parser_process_empty_scalar(parser: yaml_parser_t, mark: yaml_mark_t):
         implicit: true,
         style: yaml_PLAIN_SCALAR_STYLE
     )
-    return (event, true)
 }
 
 let default_tag_directives: Array<yaml_tag_directive_t> = [

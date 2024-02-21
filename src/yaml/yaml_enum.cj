@@ -22,6 +22,10 @@ enum yaml_encoding_t {
     public operator func ==(other: yaml_encoding_t): Bool {
         this.code == other.code
     }
+
+    public operator func !=(other: yaml_encoding_t): Bool {
+        this.code != other.code
+    }
 }
 
 enum yaml_break_t {
@@ -30,6 +34,26 @@ enum yaml_break_t {
     | yaml_CR_BREAK // Use CR for line breaks (Mac style).
     | yaml_LN_BREAK // Use LN for line breaks (Unix style).
     | yaml_CRLN_BREAK // Use CR LN for line breaks (DOS style).
+
+    prop code: Int8 {
+        get() {
+            match (this) {
+                case yaml_ANY_BREAK => 0
+
+                case yaml_CR_BREAK => 1
+                case yaml_LN_BREAK => 2
+                case yaml_CRLN_BREAK => 3
+            }
+        }
+    }
+
+    public operator func ==(other: yaml_break_t): Bool {
+        this.code == other.code
+    }
+
+    public operator func !=(other: yaml_break_t): Bool {
+        this.code != other.code
+    }
 }
 
 enum yaml_error_type_t {
@@ -126,6 +150,14 @@ enum yaml_sequence_style_t <: yaml_style_t {
     public operator func &(other: yaml_sequence_style_t): Int8 {
         this.code & other.code
     }
+
+    public operator func ==(other: yaml_sequence_style_t): Bool {
+        this.code == other.code
+    }
+
+    public operator func !=(other: yaml_sequence_style_t): Bool {
+        this.code != other.code
+    }
 }
 
 enum yaml_mapping_style_t <: yaml_style_t {
@@ -147,6 +179,14 @@ enum yaml_mapping_style_t <: yaml_style_t {
 
     public operator func &(other: yaml_mapping_style_t): Int8 {
         this.code & other.code
+    }
+
+    public operator func ==(other: yaml_mapping_style_t): Bool {
+        this.code == other.code
+    }
+
+    public operator func !=(other: yaml_mapping_style_t): Bool {
+        this.code != other.code
     }
 }
 
@@ -380,6 +420,41 @@ enum yaml_emitter_state_t {
     | yaml_EMIT_BLOCK_MAPPING_SIMPLE_VALUE_STATE // Expect a value for a simple key of a block mapping.
     | yaml_EMIT_BLOCK_MAPPING_VALUE_STATE // Expect a value of a block mapping.
     | yaml_EMIT_END_STATE // Expect nothing.
+
+    prop code: Int8 {
+        get() {
+            match (this) {
+                case yaml_EMIT_STREAM_START_STATE => 0
+                case yaml_EMIT_FIRST_DOCUMENT_START_STATE => 1
+                case yaml_EMIT_DOCUMENT_START_STATE => 2
+                case yaml_EMIT_DOCUMENT_CONTENT_STATE => 3
+                case yaml_EMIT_DOCUMENT_END_STATE => 4
+                case yaml_EMIT_FLOW_SEQUENCE_FIRST_ITEM_STATE => 5
+                case yaml_EMIT_FLOW_SEQUENCE_TRAIL_ITEM_STATE => 6
+                case yaml_EMIT_FLOW_SEQUENCE_ITEM_STATE => 7
+                case yaml_EMIT_FLOW_MAPPING_FIRST_KEY_STATE => 8
+                case yaml_EMIT_FLOW_MAPPING_TRAIL_KEY_STATE => 9
+                case yaml_EMIT_FLOW_MAPPING_KEY_STATE => 10
+                case yaml_EMIT_FLOW_MAPPING_SIMPLE_VALUE_STATE => 11
+                case yaml_EMIT_FLOW_MAPPING_VALUE_STATE => 12
+                case yaml_EMIT_BLOCK_SEQUENCE_FIRST_ITEM_STATE => 13
+                case yaml_EMIT_BLOCK_SEQUENCE_ITEM_STATE => 14
+                case yaml_EMIT_BLOCK_MAPPING_FIRST_KEY_STATE => 15
+                case yaml_EMIT_BLOCK_MAPPING_KEY_STATE => 16
+                case yaml_EMIT_BLOCK_MAPPING_SIMPLE_VALUE_STATE => 17
+                case yaml_EMIT_BLOCK_MAPPING_VALUE_STATE => 18
+                case yaml_EMIT_END_STATE => 19
+            }
+        }
+    }
+
+    public operator func ==(other: yaml_emitter_state_t): Bool {
+        this.code == other.code
+    }
+
+    public operator func !=(other: yaml_emitter_state_t): Bool {
+        this.code != other.code
+    }
 }
 
 public enum Kind <: ToString {

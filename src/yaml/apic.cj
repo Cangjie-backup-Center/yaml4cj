@@ -46,87 +46,8 @@ func yaml_parser_set_input_reader(parser: yaml_parser_t, r: InputStream) {
     parser.input_reader = r
 }
 
-func yaml_parser_set_encoding(parser: yaml_parser_t, encoding: yaml_encoding_t) {
-    match (parser.encoding) {
-        case yaml_ANY_ENCODING => parser.encoding = encoding
-
-        case _ => throw IllegalStateException("must set the encoding only once")
-    }
-}
-
-func yaml_emitter_initialize(): yaml_emitter_t {
-    yaml_emitter_t(
-        buffer: Array<UInt8>(output_buffer_size, item: 0),
-        raw_buffer: ArrayList<UInt8>(output_raw_buffer_size),
-        states: ArrayList<yaml_emitter_state_t>(initial_stack_size),
-        events: ArrayList<yaml_event_t>(initial_queue_size),
-        best_width: -1,
-    )
-}
-
 func yaml_emitter_delete(): yaml_emitter_t {
     yaml_emitter_t()
-}
-
-func yaml_string_write_handler(emitter: yaml_emitter_t, buffer: Array<UInt8>): Unit {
-    emitter.output_buffer?.appendAll(buffer)
-}
-
-func yaml_writer_write_handler(emitter: yaml_emitter_t, buffer: Array<UInt8>): Unit {
-    emitter.output_writer?.write(buffer)
-}
-
-func yaml_emitter_set_output_string(emitter: yaml_emitter_t, output_buffer: Array<UInt8>) {
-    emitter.write_handler = yaml_string_write_handler
-    emitter.output_buffer = ArrayList<UInt8>(output_buffer)
-}
-
-func yaml_emitter_set_output_writer(emitter: yaml_emitter_t, w: OutputStream) {
-    emitter.write_handler = yaml_writer_write_handler
-    emitter.output_writer = w
-}
-
-func yaml_emitter_set_encoding(emitter: yaml_emitter_t, encoding: yaml_encoding_t) {
-    match (emitter.encoding) {
-        case yaml_ANY_ENCODING => emitter.encoding = encoding
-
-        case _ => throw IllegalStateException("must set the output encoding only once")
-    }
-}
-
-func yaml_emitter_set_canonical(emitter: yaml_emitter_t, canonical: Bool) {
-    emitter.canonical = canonical
-}
-
-func yaml_emitter_set_indent(emitter: yaml_emitter_t, indent: Int64) {
-    emitter.best_indent = if (indent < 2 || indent > 9) {
-        2
-    } else {
-        indent
-    }
-}
-
-func yaml_emitter_set_width(emitter: yaml_emitter_t, width: Int64) {
-    emitter.best_width = if (width < 0) {
-        -1
-    } else {
-        width
-    }
-}
-
-func yaml_emitter_set_unicode(emitter: yaml_emitter_t, unicode: Bool) {
-    emitter.unicode = unicode
-}
-
-func yaml_emitter_set_break(emitter: yaml_emitter_t, line_break: yaml_break_t) {
-    emitter.line_break = line_break
-}
-
-func yaml_stream_start_event_initialize(encoding: yaml_encoding_t): yaml_event_t {
-    yaml_event_t(
-        typ: yaml_STREAM_START_EVENT,
-        encoding: encoding
-    )
 }
 
 func yaml_stream_end_event_initialize(): yaml_event_t {
@@ -150,13 +71,6 @@ func yaml_document_end_event_initialize(implicit: Bool): yaml_event_t {
     yaml_event_t(
         typ: yaml_DOCUMENT_END_EVENT,
         implicit: implicit,
-    )
-}
-
-func yaml_alias_event_initialize(anchor: Array<UInt8>): yaml_event_t {
-    yaml_event_t(
-        typ: yaml_ALIAS_EVENT,
-        anchor: anchor,
     )
 }
 
@@ -217,6 +131,11 @@ func yaml_mapping_end_event_initialize(): yaml_event_t {
     yaml_event_t(typ: yaml_MAPPING_END_EVENT)
 }
 
-func yaml_event_delete(): yaml_event_t {
-    yaml_event_t()
+func yaml_event_delete(event: ?yaml_event_t): yaml_event_t {
+    if (let Some(event) <- event) {
+        event.reset()
+        event
+    } else {
+        yaml_event_t()
+    }
 }

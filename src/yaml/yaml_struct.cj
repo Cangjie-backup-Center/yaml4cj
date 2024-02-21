@@ -132,45 +132,46 @@ class yaml_comment_t {
 
 type yaml_write_handler_t = (yaml_emitter_t, Array<UInt8>) -> Unit
 
-struct yaml_emitter_t_anchor_data {
+class yaml_emitter_t_anchor_data {
     static prop empty: yaml_emitter_t_anchor_data {
         get() {
             yaml_emitter_t_anchor_data([], false)
         }
     }
     yaml_emitter_t_anchor_data(
-        let anchor: Array<UInt8>, // The anchor value.
-        let alias: Bool // Is it an alias?
+        var anchor: Array<UInt8>, // The anchor value.
+        var alias: Bool // Is it an alias?
     ) {}
 }
 
-struct yaml_emitter_t_tag_data {
+class yaml_emitter_t_tag_data {
     static prop empty: yaml_emitter_t_tag_data {
         get() {
             yaml_emitter_t_tag_data([], [])
         }
     }
     yaml_emitter_t_tag_data(
-        let handle: Array<UInt8>, // The tag handle.
-        let suffix: Array<UInt8> // The tag suffix.
+        var handle: Array<UInt8>, // The tag handle.
+        var suffix: Array<UInt8> // The tag suffix.
     ) {}
 }
 
-struct yaml_emitter_t_scalar_data {
+class yaml_emitter_t_scalar_data {
     static prop empty: yaml_emitter_t_scalar_data {
         get() {
             yaml_emitter_t_scalar_data([], false, false, false, false, false, yaml_ANY_SCALAR_STYLE)
         }
     }
     yaml_emitter_t_scalar_data(
-        let value: Array<UInt8>, // The scalar value.
-        let multiline: Bool, // Does the scalar contain line breaks?
-        let flow_plain_allowed: Bool, // Can the scalar be expessed in the flow plain style?
-        let block_plain_allowed: Bool, // Can the scalar be expressed in the block plain style?
-        let single_quoted_allowed: Bool, // Can the scalar be expressed in the single quoted style?
-        let block_allowed: Bool, // Can the scalar be expressed in the literal or folded styles?
-        let style: yaml_scalar_style_t // The output style.
+        var value: Array<UInt8>, // The scalar value.
+        var multiline: Bool, // Does the scalar contain line breaks?
+        var flow_plain_allowed: Bool, // Can the scalar be expessed in the flow plain style?
+        var block_plain_allowed: Bool, // Can the scalar be expressed in the block plain style?
+        var single_quoted_allowed: Bool, // Can the scalar be expressed in the single quoted style?
+        var block_allowed: Bool, // Can the scalar be expressed in the literal or folded styles?
+        var style: yaml_scalar_style_t // The output style.
     ) {}
+
 }
 
 struct yaml_emitter_t_anchors {

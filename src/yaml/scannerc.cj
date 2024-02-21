@@ -1,9 +1,5 @@
 package yaml
 
-func cache(parser: yaml_parser_t, length: Int64): Bool {
-    parser.unread >= length || yaml_parser_update_buffer(parser, length)
-}
-
 func skip(parser: yaml_parser_t) {
     if (!is_blank(parser.buffer, parser.buffer_pos)) {
         parser.newlines = 0
@@ -78,33 +74,6 @@ func read_line(parser: yaml_parser_t, s: ArrayList<UInt8>) {
     parser.unread--
     parser.newlines++
     s
-}
-
-func yaml_parser_scan(parser: yaml_parser_t): (yaml_token_t, Bool) {
-    // Erase the token object.
-    var token = yaml_token_t() // [Go] Is this necessary?
-
-    // No tokens after STREAM-END or error.
-    if (parser.stream_end_produced || parser.error != yaml_NO_ERROR) {
-        return (token, true)
-    }
-
-    // Ensure that the tokens queue contains enough tokens.
-    if (!parser.token_available && !yaml_parser_fetch_more_tokens(parser)) {
-        return (token, false)
-    }
-
-    // Fetch the next token from the queue.
-    token = parser.tokens[parser.tokens_head]
-    parser.tokens_head++
-    parser.tokens_parsed++
-    parser.token_available = false
-
-    if (token.typ == yaml_STREAM_END_TOKEN) {
-        parser.stream_end_produced = true
-    }
-
-    (token, true)
 }
 
 func yaml_parser_set_scanner_error(

@@ -214,3 +214,18 @@ func parseTimestamp(s: String): (DateTime, Bool) {
     }
     (time.DateTime.ofEpoch(second: 0, nanosecond: 0), false)
 }
+
+func encodeBase64(s: String): String {
+    const lineLen = 70
+    let b = toBase64String(s.toArray())
+    let str = StringBuilder()
+    let maxSize = b.size
+    for (i in 0..maxSize : lineLen) {
+        let end = math.min(i + lineLen, maxSize)
+        if (i > 0) {
+            str.append('\n')
+        }
+        str.append(b[i..end])
+    }
+    str.toString()
+}

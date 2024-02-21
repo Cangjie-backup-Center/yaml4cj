@@ -1,7 +1,6 @@
 package yaml
 
 class yaml_event_t {
-
     // The event type.
     var typ: yaml_event_type_t
 
@@ -10,38 +9,38 @@ class yaml_event_t {
     var end_mark: yaml_mark_t
 
     // The document encoding (for yaml_STREAM_START_EVENT).
-    let encoding: yaml_encoding_t
+    var encoding: yaml_encoding_t
 
     // The version directive (for yaml_DOCUMENT_START_EVENT).
-    let version_directive: ?yaml_version_directive_t
+    var version_directive: ?yaml_version_directive_t
 
     // The list of tag directives (for yaml_DOCUMENT_START_EVENT).
-    let tag_directives: Array<yaml_tag_directive_t>
+    var tag_directives: Array<yaml_tag_directive_t>
 
     // The comments
     var head_comment: Array<UInt8>
     var line_comment: Array<UInt8>
     var foot_comment: Array<UInt8>
-    let tail_comment: Array<UInt8>
+    var tail_comment: Array<UInt8>
 
     // The anchor (for yaml_SCALAR_EVENT, yaml_SEQUENCE_START_EVENT, yaml_MAPPING_START_EVENT, yaml_ALIAS_EVENT).
-    let anchor: Array<UInt8>
+    var anchor: Array<UInt8>
 
     // The tag (for yaml_SCALAR_EVENT, yaml_SEQUENCE_START_EVENT, yaml_MAPPING_START_EVENT).
-    let tag: Array<UInt8>
+    var tag: Array<UInt8>
 
     // The scalar value (for yaml_SCALAR_EVENT).
-    let value: Array<UInt8>
+    var value: Array<UInt8>
 
     // Is the document start/end indicator implicit, or the tag optional?
     // (for yaml_DOCUMENT_START_EVENT, yaml_DOCUMENT_END_EVENT, yaml_SEQUENCE_START_EVENT, yaml_MAPPING_START_EVENT, yaml_SCALAR_EVENT).
-    let implicit: Bool
+    var implicit: Bool
 
     // Is the tag optional for any non-plain style? (for yaml_SCALAR_EVENT).
-    let quoted_implicit: Bool
+    var quoted_implicit: Bool
 
     // The style (for yaml_SCALAR_EVENT, yaml_SEQUENCE_START_EVENT, yaml_MAPPING_START_EVENT).
-    let style: yaml_style_t
+    var style: yaml_style_t
 
     init(
         typ!: yaml_event_type_t = yaml_NO_EVENT,
@@ -89,5 +88,24 @@ class yaml_event_t {
 
     func mapping_style(): yaml_mapping_style_t {
         (this.style as yaml_mapping_style_t).getOrThrow()
+    }
+
+    func reset() {
+        this.typ = yaml_NO_EVENT
+        this.encoding = yaml_ANY_ENCODING
+        this.version_directive = None
+        this.tag_directives = []
+        this.implicit = false
+        this.quoted_implicit = false
+        this.anchor = []
+        this.tag = []
+        this.value = []
+        this.style = yaml_ANY_SCALAR_STYLE
+        this.start_mark = yaml_mark_t.empty
+        this.end_mark = yaml_mark_t.empty
+        this.head_comment = []
+        this.line_comment = []
+        this.foot_comment = []
+        this.tail_comment = []
     }
 }

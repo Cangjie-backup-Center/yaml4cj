@@ -35,7 +35,7 @@ class Parser <: Resource {
 
     public func close() {
         if (this.event.typ != yaml_NO_EVENT) {
-            this.event = yaml_event_delete()
+            this.event = yaml_event_delete(None)
         }
         this.parser = yaml_parser_delete()
         this._isClosed = true
@@ -54,13 +54,13 @@ class Parser <: Resource {
             }
         }
         if (this.event.typ == yaml_STREAM_END_EVENT) {
-            failf("attempted to go past the end of stream; corrupted value?")
+            fail("attempted to go past the end of stream; corrupted value?")
         }
         if (this.event.typ != e) {
             this.parser.problem = "expected ${e} event but got ${this.event.typ}"
             this.fail()
         }
-        this.event = yaml_event_delete()
+        this.event = yaml_event_delete(None)
         this.event.typ = yaml_NO_EVENT
     }
 
@@ -104,7 +104,7 @@ class Parser <: Resource {
         } else {
             "unknown problem parsing YAML content"
         }
-        failf("${whereStr}${msg}")
+        fail("${whereStr}${msg}")
     }
 
     func anchor(n: Node, anchor: Array<UInt8>) {
@@ -192,7 +192,7 @@ class Parser <: Resource {
         let n = this.node(AliasNode, "", "", String.fromUtf8(this.event.anchor))
         n.alias = this.anchors[n.value]
         if (n.alias.isNone()) {
-            failf("unknown anchor '${n.value}' referenced")
+            fail("unknown anchor '${n.value}' referenced")
         }
         this.expect(yaml_ALIAS_EVENT)
         return n
@@ -287,7 +287,7 @@ class Parser <: Resource {
     }
 }
 
-class YamlDecoder {
+class Decoder {
     var doc: ?Node = None
     let aliases: HashMap<Node, Bool>
     var terrors: ArrayList<String>
@@ -328,7 +328,7 @@ class YamlDecoder {
         }
         if (this.aliasCount > 100 && this.decodeCount > 1000 && Float64(this.aliasCount) / Float64(this.decodeCount) >
             allowedAliasRatio(this.decodeCount)) {
-            failf("document contains excessive aliasing")
+            fail("document contains excessive aliasing")
         }
 
         if (n.kind == DocumentNode) {
@@ -345,7 +345,7 @@ class YamlDecoder {
                 if (n.isZero()) {
                     return this.null()
                 }
-                failf("cannot decode node with unknown kind ${n.kind}")
+                fail("cannot decode node with unknown kind ${n.kind}")
         }
         return (YamlNull(), false)
     }
@@ -362,7 +362,7 @@ class YamlDecoder {
     func alias(n: Node): (YamlValue, Bool) {
         if (this.aliases[n]) {
             // TODO this could actually be allowed in some circumstances.
-            failf("anchor '${n.value}' value contains itself")
+            fail("anchor '${n.value}' value contains itself")
         }
         this.aliases[n] = true
         this.aliasDepth++
@@ -370,14 +370,6 @@ class YamlDecoder {
         this.aliasDepth--
         this.aliases.remove(n)
         return (out, good)
-    }
-
-    func resetMap(out: YamlMap) {
-        if (let Some(value) <- out.value) {
-            for ((_, v) in value) {
-                v.toNull()
-            }
-        }
     }
 
     func null(): (YamlValue, Bool) {
@@ -397,10 +389,10 @@ class YamlDecoder {
                     if (let Some(data) <- data) {
                         resolved = YamlString(String.fromUtf8(data))
                     } else {
-                        failf("!!binary value contains invalid base64 data")
+                        fail("!!binary value contains invalid base64 data")
                     }
                 } catch (_: Exception) {
-                    failf("!!binary value contains invalid base64 data")
+                    fail("!!binary value contains invalid base64 data")
                 }
             }
         }
@@ -463,7 +455,7 @@ class YamlDecoder {
                 mergedFields[key] = true
             }
             if (key.isMap() || key.isArray()) {
-                failf("invalid map key: ${key}")
+                fail("invalid map key: ${key}")
             }
             let (value, vgood) = this.unmarshal(n.content[i + 1])
             if (vgood || n.content[i + 1].shortTag() == nullTag) {
@@ -555,5 +547,5 @@ func isMerge(n: Node): Bool {
 }
 
 func failWantMap() {
-    failf("map merge requires map or sequence of maps as the value")
+    fail("map merge requires map or sequence of maps as the value")
 }

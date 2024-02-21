@@ -75,7 +75,7 @@ func is_z(b: Array<UInt8>, i: Int64): Bool {
 }
 
 // Check if the beginning of the buffer is a BOM.
-func is_bom(b: Array<UInt8>, i: Int64): Bool {
+func is_bom(b: Array<UInt8>, _: Int64): Bool {
     b[0] == 0xEF && b[1] == 0xBB && b[2] == 0xBF
 }
 
@@ -124,20 +124,6 @@ func is_breakz(b: Array<UInt8>, i: Int64): Bool {
             b[i] == 0)
 }
 
-// Check if the character is a line break, space, or NUL.
-func is_spacez(b: Array<UInt8>, i: Int64): Bool {
-    //return is_space(b, i) || is_breakz(b, i)
-    (
-        // is_space:
-        b[i] == b' ' ||
-        // is_breakz:
-        b[i] == b'\r' || // CR (#xD)
-        b[i] == b'\n' || // LF (#xA)
-        b[i] == 0xC2 && b[i + 1] == 0x85 || // NEL (#x85)
-        b[i] == 0xE2 && b[i + 1] == 0x80 && b[i + 2] == 0xA8 || // LS (#x2028)
-            b[i] == 0xE2 && b[i + 1] == 0x80 && b[i + 2] == 0xA9 || // PS (#x2029)
-        b[i] == 0)
-}
 
 // Check if the character is a line break, space, tab, or NUL.
 func is_blankz(b: Array<UInt8>, i: Int64): Bool {
@@ -184,4 +170,34 @@ func copyTo<T>(
         dst[i + dstStart] = src[i + srcStart]
     }
     n
+}
+
+func startsWith(s: Array<UInt8>, prefix: Array<UInt8>): Bool {
+    s.size >= prefix.size && s[0..prefix.size] == prefix
+}
+
+func utf8Check(s: String): Bool {
+    let r = s.toRuneArray()
+    var nBytes: UInt8 = 0
+    for (c in r) {
+        var ch = UInt32(c)
+        if (nBytes == 0) {
+            if ((ch & 0x80) != 0) {
+                while ((ch & 0x80) != 0) {
+                    ch <<= 1
+                    nBytes++
+                }
+                if (nBytes < 2 || nBytes > 6) {
+                    return false
+                }
+                nBytes--
+            }
+        } else {
+            if ((ch & 0xC0) != 0x80) {
+                return false
+            }
+            nBytes--
+        }
+    }
+    nBytes == 0
 }

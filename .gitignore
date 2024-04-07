@@ -15,3 +15,5 @@ test/tmp/
 /.cache
 module-lock.json
 /target
+test_temp/
+*.macrocal

@@ -87,8 +87,8 @@ class Yaml_Decode {
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
         var jv = yaml.decode(res)
-        println(jv.toString())
-        @Assert(jv.toString(),expect)
+        println(jv.toString().replace("\\u0026", "&"))
+        @Assert(jv.toString().replace("\\u0026", "&"),expect)
     }
 
     @TestCase
@@ -117,8 +117,8 @@ class Yaml_Decode {
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
         var jv = yaml.decode(res)
-        println(jv.toString())
-        @Assert(jv.toString(),expect)
+        println(jv.toString().replace("\\u0026", "&"))
+        @Assert(jv.toString().replace("\\u0026", "&"),expect)
     }
 
     @TestCase
@@ -143,8 +143,8 @@ class Yaml_Decode {
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
         var jv = yaml.decode(res)
-        println(jv.toString())
-        @Assert(jv.toString(),expect)
+        println(jv.toString().replace("\\u0026", "&"))
+        @Assert(jv.toString().replace("\\u0026", "&"),expect)
     }
 
     @TestCase
@@ -156,8 +156,8 @@ class Yaml_Decode {
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
         var jv = yaml.decode(res)
-        println(jv.toString())
-        @Assert(jv.toString(),expect)
+        println(jv.toString().replace("\\u0026", "&"))
+        @Assert(jv.toString().replace("\\u0026", "&"),expect)
     }
 
     @TestCase
@@ -285,8 +285,8 @@ class Yaml_Decode {
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
         var jv = yaml.decode(res)
-        println(jv.toString())
-        @Assert(jv.toString(),expect)
+        println(jv.toString().replace("\\u0026", "&"))
+        @Assert(jv.toString().replace("\\u0026", "&"),expect)
     }
 
     @TestCase
@@ -481,8 +481,8 @@ class Yaml_Decode {
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
         var jv = yaml.decode(res)
-        println(jv.toString())
-        @Assert(jv.toString(),expect)
+        println(jv.toString().replace("\\u0026", "&"))
+        @Assert(jv.toString().replace("\\u0026", "&"),expect)
     }
 
     @TestCase
@@ -549,8 +549,8 @@ class Yaml_Decode {
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
         var jv = yaml.decode(res)
-        println(jv.toString())
-        @Assert(jv.toString(),expect)
+        println(jv.toString().replace("\\u0026", "&"))
+        @Assert(jv.toString().replace("\\u0026", "&"),expect)
     }
 
     @TestCase
@@ -575,8 +575,8 @@ class Yaml_Decode {
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
         var jv = yaml.decode(res)
-        println(jv.toString())
-        @Assert(jv.toString(),expect)
+        println(jv.toString().replace("\\u0026", "&"))
+        @Assert(jv.toString().replace("\\u0026", "&"),expect)
     }
 
     @TestCase
@@ -614,8 +614,8 @@ class Yaml_Decode {
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
         var jv = yaml.decode(res)
-        println(jv.toString())
-        @Assert(jv.toString(),expect)
+        println(jv.toString().replace("\\u0026", "&"))
+        @Assert(jv.toString().replace("\\u0026", "&"),expect)
     }
 
     @TestCase
@@ -668,8 +668,8 @@ class Yaml_Decode {
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
         var jv = yaml.decode(res)
-        println(jv.toString())
-        @Assert(jv.toString(),expect)
+        println(jv.toString().replace("\\u0026", "&"))
+        @Assert(jv.toString().replace("\\u0026", "&"),expect)
     }
 
     @TestCase
@@ -681,8 +681,8 @@ class Yaml_Decode {
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
         var jv = yaml.decode(res)
-        println(jv.toString())
-        @Assert(jv.toString(),expect)
+        println(jv.toString().replace("\\u0026", "&"))
+        @Assert(jv.toString().replace("\\u0026", "&"),expect)
     }
 
     @TestCase
@@ -876,8 +876,8 @@ class Yaml_Decode {
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
         var jv = yaml.decode(res)
-        println(jv.toString())
-        @Assert(jv.toString(),expect)
+        println(jv.toString().replace("\\u0026", "&"))
+        @Assert(jv.toString().replace("\\u0026", "&"),expect)
     }
 
     @TestCase

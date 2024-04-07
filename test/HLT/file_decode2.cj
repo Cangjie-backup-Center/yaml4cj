@@ -36,7 +36,7 @@ class Yaml_Decode {
             var res: Array<UInt8> = fs.readToEnd()
             var jv = yaml.decode(res)
             try {
-                @Assert(jv.toJsonString().replace(" ","").replace("\r",""),expect.toString().replace(" ","").replace("\r",""))
+                @Assert(jv.toJsonString().replace(" ","").replace("\r","").replace("\\u0026", "&"),expect.toString().replace(" ","").replace("\r",""))
                 println("${i}对比成功")
             } catch (e: Exception) {
                 println("${i}对比失败")

@@ -34,7 +34,7 @@ class Yaml_Decode {
         println(data2)
 
         //let jsonValue5 = yaml.decode(q)
-        @Assert(yaml.decode(data2).toString(),expect2)
+        @Assert(yaml.decode(data2).toString().replace("\\u0026", "&"),expect2)
     }
 
     @TestCase

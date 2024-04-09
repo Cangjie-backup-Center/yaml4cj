@@ -97,6 +97,37 @@ public sealed interface YamlValue <: ToString & Hashable & Equatable<YamlValue> 
         this.kind != other.kind || this.hashCode() != other.hashCode()
     }
 
+    static func fromJsonValue(jv: JsonValue): YamlValue {
+        var root: YamlValue = YamlNull()
+        match (jv) {
+            case v: JsonBool => root = YamlBool(v.getValue())
+
+            case v: JsonInt => root = YamlInt(v.getValue())
+
+            case v: JsonFloat => root = YamlFloat(v.getValue())
+
+            case v: JsonString => root = YamlString(v.getValue())
+
+            case v: JsonObject =>
+                let fields: HashMap<String, JsonValue> = v.getFields()
+                let fieldMap = HashMap<String, YamlValue>()
+                for ((key, val) in fields) {
+                    fieldMap[key] = YamlValue.fromJsonValue(val)
+                }
+                root = YamlMap(fieldMap)
+
+            case v: JsonArray =>
+                let items: ArrayList<JsonValue> = v.getItems()
+                let elements = Array<YamlValue>(items.size, {
+                    n => YamlValue.fromJsonValue(items[n])
+                })
+                root = YamlArray(elements)
+
+            case _: JsonNull => root = root
+        }
+        root
+    }
+
     func toJsonBuffer(): ByteArrayStream {
         let buf = ByteArrayStream()
         let writer = JsonWriter(buf)
@@ -106,9 +137,15 @@ public sealed interface YamlValue <: ToString & Hashable & Equatable<YamlValue> 
         buf
     }
 
+    func toJsonReader(): json.stream.JsonReader {
+        return JsonReader(this.toJsonBuffer())
+    }
+
     mut func updateValue(v: Any): Unit
 
     mut func toNull(): Unit
+
+    func isNone(): Bool
 }
 
 public struct YamlInt <: YamlValue & JsonDeserializable<YamlInt> {
@@ -161,6 +198,10 @@ public struct YamlInt <: YamlValue & JsonDeserializable<YamlInt> {
             }
         }
         YamlInt(v)
+    }
+
+    public func isNone(): Bool {
+        this.value.isNone()
     }
 }
 
@@ -215,6 +256,10 @@ public struct YamlUInt <: YamlValue & JsonDeserializable<YamlUInt> {
         }
         YamlUInt(v)
     }
+
+    public func isNone(): Bool {
+        this.value.isNone()
+    }
 }
 
 public struct YamlFloat <: YamlValue & JsonDeserializable<YamlFloat> {
@@ -268,6 +313,10 @@ public struct YamlFloat <: YamlValue & JsonDeserializable<YamlFloat> {
         }
         YamlFloat(v)
     }
+
+    public func isNone(): Bool {
+        this.value.isNone()
+    }
 }
 
 public struct YamlString <: YamlValue & JsonDeserializable<YamlString> {
@@ -316,6 +365,10 @@ public struct YamlString <: YamlValue & JsonDeserializable<YamlString> {
             }
         }
         YamlString(v)
+    }
+
+    public func isNone(): Bool {
+        this.value.isNone()
     }
 }
 
@@ -382,6 +435,10 @@ public struct YamlDateTime <: YamlValue & JsonDeserializable<YamlDateTime> {
             YamlDateTime(None)
         }
     }
+
+    public func isNone(): Bool {
+        this.value.isNone()
+    }
 }
 
 public struct YamlBool <: YamlValue & JsonDeserializable<YamlBool> {
@@ -435,6 +492,10 @@ public struct YamlBool <: YamlValue & JsonDeserializable<YamlBool> {
         }
         YamlBool(v)
     }
+
+    public func isNone(): Bool {
+        this.value.isNone()
+    }
 }
 
 public struct YamlNull <: YamlValue & JsonDeserializable<YamlNull> {
@@ -475,6 +536,10 @@ public struct YamlNull <: YamlValue & JsonDeserializable<YamlNull> {
         }
         YamlNull()
     }
+
+    public func isNone(): Bool {
+        true
+    }
 }
 
 public struct YamlMap <: YamlValue & JsonDeserializable<YamlMap> {
@@ -500,7 +565,32 @@ public struct YamlMap <: YamlValue & JsonDeserializable<YamlMap> {
     }
 
     public func toString(): String {
-        ""
+        if (let Some(value) <- this.value) {
+            let str = StringBuilder()
+            str.append('{')
+            var i = 0
+            for ((k, v) in value) {
+                if (i > 0) {
+                    str.append(',')
+                }
+                str.append('"')
+                str.append(k)
+                str.append('"')
+                str.append(':')
+                if (!v.isNone() && v.isString()) {
+                    str.append('"')
+                }
+                str.append(v.toString())
+                if (!v.isNone() && v.isString()) {
+                    str.append('"')
+                }
+                i++
+            }
+            str.append('}')
+            str.toString()
+        } else {
+            "null"
+        }
     }
 
     public func hashCode(): Int64 {
@@ -577,6 +667,10 @@ public struct YamlMap <: YamlValue & JsonDeserializable<YamlMap> {
         }
         YamlMap(m)
     }
+
+    public func isNone(): Bool {
+        this.value.isNone()
+    }
 }
 
 public struct YamlArray <: YamlValue & JsonDeserializable<YamlArray> {
@@ -590,7 +684,28 @@ public struct YamlArray <: YamlValue & JsonDeserializable<YamlArray> {
     }
 
     public func toString(): String {
-        ""
+        if (let Some(value) <- this.value) {
+            let str = StringBuilder()
+            str.append('[')
+            var i = 0
+            for (v in value) {
+                if (i > 0) {
+                    str.append(',')
+                }
+                if (!v.isNone() && v.isString()) {
+                    str.append('"')
+                }
+                str.append(v.toString())
+                if (!v.isNone() && v.isString()) {
+                    str.append('"')
+                }
+                i++
+            }
+            str.append(']')
+            str.toString()
+        } else {
+            "null"
+        }
     }
 
     public func hashCode(): Int64 {
@@ -637,5 +752,9 @@ public struct YamlArray <: YamlValue & JsonDeserializable<YamlArray> {
             }
         }
         YamlArray(m.toArray())
+    }
+
+    public func isNone(): Bool {
+        this.value.isNone()
     }
 }

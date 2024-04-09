@@ -1,0 +1,235 @@
+// 3rd_party_lib:yaml4cj/build/yaml4cj
+from yaml4cj import yaml.*
+from std import os.posix.*
+from std import fs.*
+from std import unittest.*
+from std import unittest.testmacro.*
+
+@Test
+class Yaml_Decode {
+    @TestCase
+    func yaml_Ecode000(): Unit {
+        let expect: String = ##"{}"##
+        let data = "{}:".toArray()
+        println(data)
+
+        //let jsonValue5 = yaml.decode(q)
+        @Assert(yaml.decode(data).toString(),expect)
+    }
+
+    @TestCase
+    func yaml_Ecode001(): Unit { //待确定
+        let expect1: String = ##"{}"##
+        let data1 = 
+            "{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}".
+        toArray()
+        println(data1)
+        @Assert(yaml.decode(data1).toString(),expect1)
+    }
+
+    @TestCase
+    func yaml_Ecode002(): Unit {
+        let expect2: String = ##"{"()&*!/:":null}"##
+        let data2 = "{()&*!/:}".toArray()
+        println(data2)
+
+        //let jsonValue5 = yaml.decode(q)
+        @Assert(yaml.decode(data2).toString().replace("\\u0026", "&"),expect2)
+    }
+
+    @TestCase
+    func yaml_Ecode003(): Unit {
+        let expect3: String = ##"{}"##
+        let data3 = "{}()&*!/:".toArray()
+        println(data3)
+
+        //let jsonValue5 = yaml.decode(q)
+        @Assert(yaml.decode(data3).toString(),expect3)
+    }
+
+    @TestCase
+    func yaml_Ecode004(): Unit { //An exception has occurred:Exception: yaml: did not find expected whitespace or line break
+        try {
+            let expect4: String = ##"{}"##
+            let data4 = "{!&*}".toArray()
+            println(data4)
+
+            //let jsonValue5 = yaml.decode(q)
+            @Assert(yaml.decode(data4).toString(),expect4)
+        } catch (e: Exception) {
+            @Assert(e.toString(),"Exception: yaml: did not find expected whitespace or line break")
+        }
+    }
+
+    @TestCase
+    func yaml_Ecode005(): Unit {
+        try {
+            let expect5: String = ##"{}"## //An exception has occurred:Exception: yaml: did not find expected alphabetic or numeric character
+            let data5 = "&".toArray()
+            println(data5)
+
+            //let jsonValue5 = yaml.decode(q)
+            @Assert(yaml.decode(data5).toString(),expect5)
+        } catch (e: Exception) {
+            @Assert(e.toString(),"Exception: yaml: did not find expected alphabetic or numeric character")
+        }
+    }
+
+    @TestCase
+    func yaml_Ecode006(): Unit {
+        let expect6: String = ##"null"##
+        let data6 = "!".toArray()
+        println(data6)
+
+        //let jsonValue5 = yaml.decode(q)
+        @Assert(yaml.decode(data6).toString(),expect6)
+    }
+
+    @TestCase
+    func yaml_Ecode007(): Unit {
+        let expect7: String = ##"{}"##
+        let data7 = "{}:".toArray()
+        println(data7)
+
+        //let jsonValue5 = yaml.decode(q)
+        @Assert(yaml.decode(data7).toString(),expect7)
+    }
+
+    @TestCase
+    func yaml_Ecode008(): Unit { //An exception has occurred:Exception: yaml: did not find expected key
+        try {
+            let expect8: String = ##"{}"##
+            let data8 = ":".toArray()
+            println(data8)
+
+            //let jsonValue5 = yaml.decode(q)
+            @Assert(yaml.decode(data8).toString(),expect8)
+        } catch (e: Exception) {
+            @Assert(e.toString(),"Exception: yaml: did not find expected key")
+        }
+    }
+
+    @TestCase
+    func yaml_Ecode009(): Unit {
+        let expect9: String = ##"{}"##
+        let data9 = 
+            "{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}".
+        toArray()
+        println(data9)
+        @Assert(yaml.decode(data9).toString(),expect9)
+    }
+
+    @TestCase
+    func yaml_Ecode010(): Unit {
+        let expect10: String = ##"{}"##
+        let data10 = 
+            "{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}".
+        toArray()
+        println(data10)
+        @Assert(yaml.decode(data10).toString(),expect10)
+    }
+
+    @TestCase
+    func yaml_Ecode011(): Unit {
+        let expect11: String = ##"{}"##
+        let data11 = "{}()&*!/:".toArray()
+        println(data11)
+
+        //let jsonValue5 = yaml.decode(q)
+        @Assert(yaml.decode(data11).toString(),expect11)
+    }
+
+    @TestCase
+    func yaml_Ecode012(): Unit {
+        let expect12: String = ##"{}"##
+        let data12 = "{}()&*!/:".toArray()
+        println(data12)
+
+        //let jsonValue5 = yaml.decode(q)
+        @Assert(yaml.decode(data12).toString(),expect12)
+    }
+
+    @TestCase
+    func yaml_Ecode013(): Unit {
+        try {
+            let expect13: String = ##"{}"## //An exception has occurred:Exception: yaml: did not find expected alphabetic or numeric character
+            let data13 = "&".toArray()
+            println(data13)
+
+            //let jsonValue5 = yaml.decode(q)
+            @Assert(yaml.decode(data13).toString(),expect13)
+        } catch (e: Exception) {
+            @Assert(e.toString(),"Exception: yaml: did not find expected alphabetic or numeric character")
+        }
+    }
+
+    @TestCase
+    func yaml_Ecode014(): Unit {
+        try {
+            let expect14: String = ##"{}"## //An exception has occurred:Exception: yaml: did not find expected alphabetic or numeric character
+            let data14 = "&".toArray()
+            println(data14)
+
+            //let jsonValue5 = yaml.decode(q)
+            @Assert(yaml.decode(data14).toString(),expect14)
+        } catch (e: Exception) {
+            @Assert(e.toString(),"Exception: yaml: did not find expected alphabetic or numeric character")
+        }
+    }
+
+    @TestCase
+    func yaml_Ecode015(): Unit {
+        try {
+            let expect15: String = ##"null"## //An exception has occurred:Exception: yaml: did not find expected alphabetic or numeric character
+            let data15 = "".toArray()
+            println(data15)
+
+            //let jsonValue5 = yaml.decode(q)
+            @Assert(yaml.decode(data15).toString(),expect15)
+        } catch (e: Exception) {
+            @Assert(e.toString(),"Exception: yaml: did not find expected alphabetic or numeric character")
+        }
+    }
+
+    @TestCase
+    func yaml_Ecode016(): Unit {
+        try {
+            let expect16: String = ##"null"## //An exception has occurred:Exception: yaml: did not find expected alphabetic or numeric character
+            let data16 = "".toArray()
+            println(data16)
+
+            //let jsonValue5 = yaml.decode(q)
+            @Assert(yaml.decode(data16).toString(),expect16)
+        } catch (e: Exception) {
+            @Assert(e.toString(),"Exception: yaml: did not find expected alphabetic or numeric character")
+        }
+    }
+
+    @TestCase
+    func yaml_Ecode017(): Unit { //An exception has occurred:Exception: yaml: did not find expected key
+        try {
+            let expect17: String = ##"{}"##
+            let data17 = ":".toArray()
+            println(data17)
+
+            //let jsonValue5 = yaml.decode(q)
+            @Assert(yaml.decode(data17).toString(),expect17)
+        } catch (e: Exception) {
+            @Assert(e.toString(),"Exception: yaml: did not find expected key")
+        }
+    }
+
+    @TestCase
+    func yaml_Ecode018(): Unit { //An exception has occurred:Exception: yaml: did not find expected key
+        try {
+            let expect18: String = ##"{}"##
+            let data18 = ":".toArray()
+            println(data18)
+
+            //let jsonValue5 = yaml.decode(q)
+            @Assert(yaml.decode(data18).toString(),expect18)
+        } catch (e: Exception) {
+            @Assert(e.toString(),"Exception: yaml: did not find expected key")
+        }
+    }
+}

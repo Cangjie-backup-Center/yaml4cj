@@ -574,15 +574,19 @@ public struct YamlMap <: YamlValue & JsonDeserializable<YamlMap> {
                     str.append(',')
                 }
                 str.append('"')
-                str.append(k)
+                str.append(escape(k))
                 str.append('"')
                 str.append(':')
-                if (!v.isNone() && v.isString()) {
-                    str.append('"')
-                }
-                str.append(v.toString())
-                if (!v.isNone() && v.isString()) {
-                    str.append('"')
+                if (v.isString()) {
+                    if (!v.isNone()) {
+                        str.append('"')
+                    }
+                    str.append(escape(v))
+                    if (!v.isNone()) {
+                        str.append('"')
+                    }
+                } else {
+                    str.append(v.toString())
                 }
                 i++
             }
@@ -692,12 +696,16 @@ public struct YamlArray <: YamlValue & JsonDeserializable<YamlArray> {
                 if (i > 0) {
                     str.append(',')
                 }
-                if (!v.isNone() && v.isString()) {
-                    str.append('"')
-                }
-                str.append(v.toString())
-                if (!v.isNone() && v.isString()) {
-                    str.append('"')
+                if (v.isString()) {
+                    if (!v.isNone()) {
+                        str.append('"')
+                    }
+                    str.append(escape(v))
+                    if (!v.isNone()) {
+                        str.append('"')
+                    }
+                } else {
+                    str.append(v.toString())
                 }
                 i++
             }

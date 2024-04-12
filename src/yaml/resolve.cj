@@ -20,9 +20,7 @@ const seqTag: String = "!!seq"
 const mapTag: String = "!!map"
 const binaryTag: String = "!!binary"
 const mergeTag: String = "!!merge"
-
 const longTagPrefix = "tag:yaml.org,2002:"
-
 let resolveTable: Array<UInt8> = getResolveTable()
 let resolveMap: HashMap<String, ResolveMapItem> = getResolveMap()
 
@@ -228,4 +226,23 @@ func encodeBase64(s: String): String {
         str.append(b[i..end])
     }
     str.toString()
+}
+
+let escapeTag = [
+    ("\n", "\\n"),
+    ("\r", "\\r"),
+    ("\t", "\\t"),
+    ("\"", "\\\"")
+]
+
+func escape(s: String): String {
+    var result = s.replace("\\", "\\\\") // 必须优先处理
+    for ((o, n) in escapeTag) {
+        result = result.replace(o, n)
+    }
+    result
+}
+
+func escape(s: ToString): String {
+    escape(s.toString())
 }

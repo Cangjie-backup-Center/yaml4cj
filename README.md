@@ -12,7 +12,7 @@
 
 ## <img alt="" src="./doc/assets/readme-icon-introduction.png" style="display: inline-block;" width=3%/> 简介
 
-yaml4cj 包使 cangjie 程序能够轻松地编码和解码 YAML 值，可以快速可靠地解析和生成 YAML 数据，参考地址：https://github.com/go-yaml/yaml/tree/v2。
+yaml4cj 包使 cangjie 程序能够轻松地编码和解码 YAML 值，可以快速可靠地解析和生成 YAML 数据，参考地址：https://github.com/go-yaml/yaml/tree/v2.0.0
 
 ### 特性
 
@@ -22,7 +22,7 @@ yaml4cj 包使 cangjie 程序能够轻松地编码和解码 YAML 值，可以快
 
 - 💪 yaml4cj v2 的包 API 将保持稳定。
   
-- 🛠️ v0.0.1版本迁移自 [https://github.com/go-yaml/yaml](https://github.com/go-yaml/yaml) v2分支
+- 🛠️ v0.0.1版本迁移自 [https://github.com/go-yaml/yaml](https://github.com/go-yaml/yaml) Tags: v2.0.0
 
 ### 路线
 
@@ -200,11 +200,12 @@ key: >-
 from yaml4cj import yaml.*
 from std import os.posix.*
 from std import io.*
+from std import fs.*
 
 main() {
     var path: String = getcwd()
     let pathname: String = "${path}/test_all.yaml"
-    var fs: File = File(pathname, ReadWrite, OpenOrCreate)
+    var fs: File = File(pathname, Open(true, true))
     if (fs.canRead()) {
         var res: Array<UInt8> = fs.readToEnd()
         fs.close()
@@ -234,12 +235,13 @@ test_all.json 文件内容为
 from yaml4cj import yaml.*
 from std import os.posix.*
 from std import io.*
+from std import fs.*
 from encoding import json.*
 
 main() {
     var path: String = getcwd()
     let pathname: String = "${path}/test_all.json"
-    var fs: File = File(pathname, ReadWrite, OpenOrCreate)
+    var fs: File = File(pathname, Open(true, true))
     if (fs.canRead()) {
         var res: String = String.fromUtf8(fs.readToEnd())
         fs.close()
@@ -261,6 +263,16 @@ main() {
 ---success---
 ```
 
-## <img alt="" src="./doc/assets/readme-icon-contribute.png" style="display: inline-block;" width=3%/>参与贡献
+## 约束与限制
 
-欢迎给我们提交 PR，欢迎给我们提交 issue，欢迎参与任何形式的贡献。
+在下述版本验证通过：
+
+    Cangjie Version: 0.51.4
+
+## 开源协议
+
+Apache License 2.0
+
+## 参与贡献
+
+欢迎给我们提交PR，欢迎给我们提交Issue，欢迎参与任何形式的贡献。

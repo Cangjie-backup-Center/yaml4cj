@@ -16,4 +16,4 @@ test/tmp/
 module-lock.json
 /target
 test_temp/
-*.macrocal
+*.macrocall

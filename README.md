@@ -271,7 +271,8 @@ main() {
 
 ## 开源协议
 
-Apache License 2.0
+    Apache License 2.0
+    MIT License
 
 ## 参与贡献
 

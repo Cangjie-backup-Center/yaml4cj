@@ -132,10 +132,10 @@ key: >-
 ```
 
 ```cangjie
-from yaml4cj import yaml.*
-from std import os.posix.*
-from std import io.*
-from std import fs.*
+import yaml4cj.yaml.*
+import std.os.posix.*
+import std.io.*
+import std.fs.*
 
 main() {
     var path: String = getcwd()
@@ -183,11 +183,11 @@ test_all.json 文件数据
 ```
 
 ```cangjie
-from yaml4cj import yaml.*
-from std import os.posix.*
-from std import io.*
-from std import fs.*
-from encoding import json.*
+import yaml4cj.yaml.*
+import std.os.posix.*
+import std.io.*
+import std.fs.*
+import encoding.json.*
 
 main() {
     var path: String = getcwd()

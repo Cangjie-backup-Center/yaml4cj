@@ -3,7 +3,7 @@
  * This file is about yaml parser state.
  */
 
-package yaml
+package yaml4cj.yaml
 
 enum ParserStateT {
     | ParserStateT_PARSE_STREAM_START_STATE

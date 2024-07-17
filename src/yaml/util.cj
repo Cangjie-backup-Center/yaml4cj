@@ -3,7 +3,7 @@
  * This file is about judgement function.
  */
 
-package yaml
+package yaml4cj.yaml
 
 /**
  * The Function is eq
@@ -99,12 +99,12 @@ interface Indexable<T> {
 
     func length(): Int64
 }
-extend Array<T> <: Indexable<T> {
+extend<T> Array<T> <: Indexable<T> {
     public func length(): Int64 {
         this.size
     }
 }
-extend ArrayList<T> <: Indexable<T> {
+extend<T> ArrayList<T> <: Indexable<T> {
     public func length(): Int64 {
         this.size
     }

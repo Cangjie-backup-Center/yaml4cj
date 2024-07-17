@@ -3,7 +3,7 @@
  * This file is about yaml node.
  */
 
-package yaml
+package yaml4cj.yaml
 
 public type NodeItemT = Int64
 

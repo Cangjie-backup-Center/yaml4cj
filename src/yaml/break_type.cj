@@ -3,7 +3,7 @@
  * this file is about yaml break.
  */
 
-package yaml
+package yaml4cj.yaml
 
 enum BreakT <: Hashable {
     | BreakT_ANY_BREAK

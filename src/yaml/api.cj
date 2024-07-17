@@ -3,7 +3,7 @@
  * This file is about yaml api.
  */
 
-package yaml
+package yaml4cj.yaml
 
 func insertToken(parser: ParserT, pos: Int64, token: TokenT) {
     if (parser.tokensHead > 0 && parser.tokens.size == parser.tokens.capacity()) {

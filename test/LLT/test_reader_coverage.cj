@@ -2,10 +2,10 @@
 // DEPENDENCE: test_decode_exception.yaml
 // EXEC: cjc %import-path %L %l %f
 // EXEC: ./main
-from yaml4cj import yaml.*
-from std import os.posix.*
-from std import fs.*
-from encoding import json.*
+import yaml4cj.yaml.*
+import std.os.posix.*
+import std.fs.*
+import encoding.json.*
 
 //func decode(data: Array<UInt8>): JsonValue
 //func decode(data: Array<UInt8>, strict: Bool): JsonValue
@@ -20,7 +20,7 @@ main() {
         var jv = decode(res)
 
         // println(jv.toString())
-        decode(b"# l: !!map {    ? &A1 !!str \"foo\"   : !!str \"bar\",    ? !!str &A2 \"baz\"   : *a1}")
+        decode("# l: !!map {    ? &A1 !!str \"foo\"   : !!str \"bar\",    ? !!str &A2 \"baz\"   : *a1}".toArray())
     } else {
         println("open fail")
     }
@@ -216,9 +216,9 @@ main() {
         ]
     )
 
-    testDecode(b"%TAG !yaml! tag:yaml.org,2002:")
+    testDecode("%TAG !yaml! tag:yaml.org,2002:".toArray())
 
-    testDecode(b"%TAH !yaml!")
+    testDecode("%TAH !yaml!".toArray())
 
     testDecode("%TAG !yaml! tag:yaml.org,2002:     #仓颉".toArray())
 

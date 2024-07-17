@@ -1,12 +1,12 @@
 // 3rd_party_lib:yaml4cj/build/yaml4cj
 // data_file:file_26.yaml:file_27.yaml:file_30.yaml:file_31.yaml:file_32.yaml:file_35.yaml:file_40.yaml:file_42.yaml:file_43.yaml:file_44.yaml:file_45.yaml:file_46.yaml:file_51.yaml:file_53.yaml:file_54.yaml:file_56.yaml:file_57.yaml
 // data_file:file_1.yaml:file_2.yaml:file_4.yaml:file_5.yaml:file_6.yaml:file_7.yaml:file_9.yaml:file_12.yaml:file_13.yaml:file_15.yaml:file_16.yaml:file_18.yaml:file_19.yaml:file_21.yaml:file_25.yaml 
-from yaml4cj import yaml.*
-from std import os.posix.*
-from std import fs.*
-from encoding import json.*
-from std import unittest.*
-from std import unittest.testmacro.*
+import yaml4cj.yaml.*
+import std.os.posix.*
+import std.fs.*
+import encoding.json.*
+import std.unittest.*
+import std.unittest.testmacro.*
 
 //func decode(data: Array<UInt8>): JsonValue
 //func decode(data: Array<UInt8>, strict: Bool): JsonValue
@@ -34,7 +34,7 @@ class Yaml_Decode {
         println(pathname)
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
-        var jv = yaml.decode(res)
+        var jv = decode(res)
         println(jv.toString())
         @Assert(jv.toJsonString().replace(" ",""),a)
     }
@@ -59,7 +59,7 @@ class Yaml_Decode {
         println(pathname)
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
-        var jv = yaml.decode(res)
+        var jv = decode(res)
         println(jv.toString())
         @Assert(jv.toJsonString().replace(" ",""),a)
     }
@@ -84,7 +84,7 @@ class Yaml_Decode {
         println(pathname)
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
-        var jv = yaml.decode(res)
+        var jv = decode(res)
         println(jv.toJsonString())
         @Assert(jv.toJsonString().replace(" ",""),a)
     }
@@ -109,7 +109,7 @@ class Yaml_Decode {
         println(pathname)
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
-        var jv = yaml.decode(res)
+        var jv = decode(res)
         println(jv.toString())
         @Assert(jv.toJsonString().replace(" ",""),a)
     }
@@ -145,7 +145,7 @@ class Yaml_Decode {
         println(pathname)
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
-        var jv = yaml.decode(res)
+        var jv = decode(res)
         println(jv.toString())
         @Assert(jv.toJsonString().replace(" ",""),a)
     }
@@ -171,7 +171,7 @@ class Yaml_Decode {
         println(pathname)
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
-        var jv = yaml.decode(res)
+        var jv = decode(res)
         println(jv.toJsonString())
         @Assert(jv.toJsonString().replace(" ",""),a)
     }
@@ -221,7 +221,7 @@ class Yaml_Decode {
         println(pathname)
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
-        var jv = yaml.decode(res)
+        var jv = decode(res)
         println(jv.toJsonString())
         @Assert(jv.toJsonString().replace(" ",""),a)
     }
@@ -248,7 +248,7 @@ class Yaml_Decode {
         println(pathname)
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
-        var jv = yaml.decode(res)
+        var jv = decode(res)
         println(jv.toString())
         @Assert(jv.toJsonString().replace(" ",""),a)
     }
@@ -273,7 +273,7 @@ class Yaml_Decode {
         println(pathname)
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
-        var jv = yaml.decode(res)
+        var jv = decode(res)
         println(jv.toString())
         @Assert(jv.toJsonString().replace(" ",""),a)
     }
@@ -297,7 +297,7 @@ class Yaml_Decode {
         println(pathname)
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
-        var jv = yaml.decode(res)
+        var jv = decode(res)
         println(jv.toString())
         @Assert(jv.toJsonString().replace(" ",""),a)
     }
@@ -322,7 +322,7 @@ class Yaml_Decode {
         println(pathname)
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
-        var jv = yaml.decode(res)
+        var jv = decode(res)
         println(jv.toString())
         @Assert(jv.toJsonString().replace(" ",""),a)
     }
@@ -347,7 +347,7 @@ class Yaml_Decode {
         println(pathname)
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
-        var jv = yaml.decode(res)
+        var jv = decode(res)
         println(jv.toString())
         @Assert(jv.toJsonString().replace(" ",""),a)
     }
@@ -372,7 +372,7 @@ class Yaml_Decode {
         println(pathname)
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
-        var jv = yaml.decode(res)
+        var jv = decode(res)
         println(jv.toJsonString())
         @Assert(jv.toJsonString().replace(" ",""),a)
     }
@@ -404,7 +404,7 @@ class Yaml_Decode {
         println(pathname)
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
-        var jv = yaml.decode(res)
+        var jv = decode(res)
         println(jv.toJsonString())
         @Assert(jv.toJsonString().replace(" ",""),a)
     }
@@ -430,7 +430,7 @@ class Yaml_Decode {
         println(pathname)
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
-        var jv = yaml.decode(res)
+        var jv = decode(res)
         println(jv.toJsonString())
         @Assert(jv.toJsonString().replace(" ",""),a)
     }
@@ -456,7 +456,7 @@ class Yaml_Decode {
         println(pathname)
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
-        var jv = yaml.decode(res)
+        var jv = decode(res)
         println(jv.toString())
         @Assert(jv.toJsonString().replace(" ",""),a)
     }
@@ -480,7 +480,7 @@ class Yaml_Decode {
         println(pathname)
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
-        var jv = yaml.decode(res)
+        var jv = decode(res)
         println(jv.toJsonString())
         @Assert(jv.toJsonString().replace(" ",""),a)
     }
@@ -505,7 +505,7 @@ class Yaml_Decode {
         println(pathname)
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
-        var jv = yaml.decode(res)
+        var jv = decode(res)
         println(jv.toString())
         @Assert(jv.toJsonString().replace(" ",""),a)
     }
@@ -530,7 +530,7 @@ class Yaml_Decode {
         println(pathname)
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
-        var jv = yaml.decode(res)
+        var jv = decode(res)
         println(jv.toString())
         @Assert(jv.toJsonString().replace(" ",""),a)
     }
@@ -602,7 +602,7 @@ class Yaml_Decode {
         println(pathname)
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
-        var jv = yaml.decode(res)
+        var jv = decode(res)
         println(jv.toJsonString())
         @Assert(jv.toJsonString().replace(" ",""),a)
     }
@@ -631,7 +631,7 @@ class Yaml_Decode {
         println(pathname)
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
-        var jv = yaml.decode(res)
+        var jv = decode(res)
         println(jv.toJsonString())
         @Assert(jv.toJsonString().replace(" ",""),a)
     }
@@ -657,7 +657,7 @@ class Yaml_Decode {
         println(pathname)
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
-        var jv = yaml.decode(res)
+        var jv = decode(res)
         println(jv.toJsonString())
         @Assert(jv.toJsonString().replace(" ",""),a)
     }
@@ -681,7 +681,7 @@ class Yaml_Decode {
         println(pathname)
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
-        var jv = yaml.decode(res)
+        var jv = decode(res)
         println(jv.toString())
         @Assert(jv.toJsonString().replace(" ",""),a)
     }
@@ -707,7 +707,7 @@ class Yaml_Decode {
         println(pathname)
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
-        var jv = yaml.decode(res)
+        var jv = decode(res)
         println(jv.toString())
         @Assert(jv.toJsonString().replace(" ",""),a)
     }
@@ -732,7 +732,7 @@ class Yaml_Decode {
         println(pathname)
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
-        var jv = yaml.decode(res)
+        var jv = decode(res)
         println(jv.toString())
         @Assert(jv.toJsonString().replace(" ",""),a)
     }
@@ -757,7 +757,7 @@ class Yaml_Decode {
         println(pathname)
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
-        var jv = yaml.decode(res)
+        var jv = decode(res)
         println(jv.toString())
         @Assert(jv.toJsonString().replace(" ",""),a)
     }
@@ -783,7 +783,7 @@ class Yaml_Decode {
         println(pathname)
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
-        var jv = yaml.decode(res)
+        var jv = decode(res)
         println(jv.toJsonString())
         @Assert(jv.toJsonString().replace(" ",""),a)
     }
@@ -807,7 +807,7 @@ class Yaml_Decode {
         let pathname: String = "file_54.yaml"
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
-        var jv = yaml.decode(res)
+        var jv = decode(res)
         println(jv.toString())
         @Assert(jv.toJsonString().replace(" ",""),a)
     }
@@ -830,7 +830,7 @@ class Yaml_Decode {
         let pathname: String = "file_56.yaml"
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
-        var jv = yaml.decode(res)
+        var jv = decode(res)
         println(jv.toJsonString())
         @Assert(jv.toJsonString().replace(" ",""),a)
     }
@@ -855,7 +855,7 @@ class Yaml_Decode {
         println(pathname)
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
-        var jv = yaml.decode(res)
+        var jv = decode(res)
         println(jv.toString())
         @Assert(jv.toJsonString().replace(" ",""),a)
     }

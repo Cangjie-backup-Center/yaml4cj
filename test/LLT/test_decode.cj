@@ -1,7 +1,7 @@
 // EXEC: cjc %import-path %L %l %f
 // EXEC: ./main
 
-from yaml4cj import yaml.*
+import yaml4cj.yaml.*
 
 //func decode(data: Array<UInt8>): JsonValue
 //func decode(data: Array<UInt8>, strict: Bool): JsonValue
@@ -20,7 +20,7 @@ main() {
     for(i in 0..arr.size) {
         let b = arr[i].toArray()
         //let c = Array<UInt8>(b.size, {n=>UInt8(b[n])})
-        let r = yaml.decode(b)
+        let r = decode(b)
         println(r)
     }
     

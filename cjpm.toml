@@ -1,7 +1,7 @@
 [dependencies]
 
 [package]
-  cjc-version = "0.51.4"
+  cjc-version = "0.53.4"
   compile-option = "-O2"
   description = "YAML解析工具"
   link-option = ""
@@ -9,6 +9,6 @@
   output-type = "dynamic"
   src-dir = "src"
   target-dir = ""
-  version = "0.0.5"
+  version = "0.0.1"
   package-configuration = {}
   scripts = {}

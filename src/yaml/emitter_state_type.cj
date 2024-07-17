@@ -3,7 +3,7 @@
  * This file is about yaml emitter state.
  */
 
-package yaml
+package yaml4cj.yaml
 
 enum EmitterStateT <: Hashable & ToString {
     | EmitterStateT_EMIT_STREAM_START_STATE

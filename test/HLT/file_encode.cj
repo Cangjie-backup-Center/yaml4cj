@@ -1,6 +1,6 @@
 // 3rd_party_lib:yaml4cj/build/yaml4cj
 // data_file:test_all.json:test_all1.json:test_all2.json:test_all3.json:test_all4.json
-from yaml4cj import yaml.*
+import yaml4cj.yaml.*
 from std import os.posix.*
 from std import fs.*
 from encoding import json.*
@@ -19,7 +19,7 @@ class Yaml_Decode {
         var fs: File = File(pathname, Open(true, true))
         var res: String = String.fromUtf8(fs.readToEnd())
         var encodeRes: Array<UInt8> = encode(JsonValue.fromStr(res))
-        var decodeRes: String = yaml.decode(encodeRes).toString()
+        var decodeRes: String = decode(encodeRes).toString()
         @Assert(decodeRes,expect)
     }
 
@@ -31,7 +31,7 @@ class Yaml_Decode {
         var fs: File = File(pathname, Open(true, true))
         var res: String = String.fromUtf8(fs.readToEnd())
         var encodeRes: Array<UInt8> = encode(JsonValue.fromStr(res))
-        var decodeRes: String = yaml.decode(encodeRes).toString()
+        var decodeRes: String = decode(encodeRes).toString()
         @Assert(decodeRes,expect)
     }
 
@@ -43,7 +43,7 @@ class Yaml_Decode {
         var fs: File = File(pathname, Open(true, true))
         var res: String = String.fromUtf8(fs.readToEnd())
         var encodeRes: Array<UInt8> = encode(JsonValue.fromStr(res))
-        var decodeRes: String = yaml.decode(encodeRes).toString()
+        var decodeRes: String = decode(encodeRes).toString()
         @Assert(decodeRes,expect)
     }
 
@@ -54,7 +54,7 @@ class Yaml_Decode {
         var fs: File = File(pathname, Open(true, true))
         var res: String = String.fromUtf8(fs.readToEnd())
         var encodeRes: Array<UInt8> = encode(JsonValue.fromStr(res))
-        var decodeRes: String = yaml.decode(encodeRes).toString()
+        var decodeRes: String = decode(encodeRes).toString()
         @Assert(decodeRes,expect)
     }
 
@@ -66,7 +66,7 @@ class Yaml_Decode {
         var fs: File = File(pathname, Open(true, true))
         var res: String = String.fromUtf8(fs.readToEnd())
         var encodeRes: Array<UInt8> = encode(JsonValue.fromStr(res))
-        var decodeRes: String = yaml.decode(encodeRes).toString()
+        var decodeRes: String = decode(encodeRes).toString()
         @Assert(decodeRes,expect)
     }
 }

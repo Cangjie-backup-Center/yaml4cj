@@ -3,7 +3,7 @@
  * This file is about resolve.
  */
 
-package yaml
+package yaml4cj.yaml
 
 let longTagPrefix = "tag:yaml.org,2002:"
 
@@ -88,23 +88,23 @@ func resolve(tag: String, input: String): (String, JsonValue) {
         return (tag, JsonString(input))
     }
 
-    let hint: Char = if (input != "") {
-        Char(UInt32(resolveTable[Int64(input.toArray()[0])]))
+    let hint: Rune = if (input != "") {
+        Rune(UInt32(resolveTable[Int64(input.toArray()[0])]))
     } else {
-        'N'
+        r'N'
     }
 
-    if (hint != Char(0) && tag != YAML_STR_TAG && tag != YAML_BINARY_TAG) {
+    if (hint != Rune(0) && tag != YAML_STR_TAG && tag != YAML_BINARY_TAG) {
         if (let Some(item) <- resolveMap.get(input)) {
             return (item.tag, item.value)
         }
         match (hint) {
-            case 'M' => ()
-            case '.' =>
+            case r'M' => ()
+            case r'.' =>
                 if (let Some(f) <- Float64.tryParse(input)) {
                     return (YAML_FLOAT_TAG, JsonFloat(f))
                 }
-            case 'D' | 'S' =>
+            case r'D' | r'S' =>
                 if (tag == "" || tag == YAML_TIMESTAMP_TAG) {
                     let (t, f) = parseTimestamp(input)
                     match (t) {

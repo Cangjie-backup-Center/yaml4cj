@@ -3,7 +3,7 @@
  * This file is about yaml token type.
  */
 
-package yaml
+package yaml4cj.yaml
 
 enum TokenTypeT {
     | TokenTypeT_NO_TOKEN

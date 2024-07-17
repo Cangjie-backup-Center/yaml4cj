@@ -3,7 +3,7 @@
  * This file is about yaml encode.
  */
 
-package yaml
+package yaml4cj.yaml
 
 /**
  * The Function is encode

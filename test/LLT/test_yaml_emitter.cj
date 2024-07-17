@@ -4,11 +4,11 @@
 // DEPENDENCE: emitter4.json
 // EXEC: cjc %import-path %L %l %f
 // EXEC: ./main
-from yaml4cj import yaml.*
-from std import os.posix.*
-from std import fs.*
-from std import collection.*
-from encoding import json.*
+import yaml4cj.yaml.*
+import std.os.posix.*
+import std.fs.*
+import std.collection.*
+import encoding.json.*
 
 main() {
     var path: String = getcwd()

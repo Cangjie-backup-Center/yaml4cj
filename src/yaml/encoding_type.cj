@@ -3,7 +3,7 @@
  * This file is about yaml encoding.
  */
 
-package yaml
+package yaml4cj.yaml
 
 enum EncodingT <: Hashable {
     | EncodingT_ANY_ENCODING

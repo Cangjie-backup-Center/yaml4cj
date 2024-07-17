@@ -3,7 +3,7 @@
  * This file is about yaml event type.
  */
 
-package yaml
+package yaml4cj.yaml
 
 enum EventTypeT <: Hashable & ToString {
     | EventTypeT_NO_EVENT

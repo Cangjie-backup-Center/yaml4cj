@@ -3,7 +3,7 @@
  * This file is about reader.
  */
 
-package yaml
+package yaml4cj.yaml
 
 let BOM_UTF8: Array<UInt8> = [0xef, 0xbb, 0xbf]
 let BOM_UTF16LE: Array<UInt8> = [0xff, 0xfe]

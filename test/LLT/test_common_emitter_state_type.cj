@@ -1,7 +1,7 @@
 // EXEC: cjc %import-path %L %l %f
 // EXEC: ./main
 
-from yaml4cj import yaml.*
+import yaml4cj.yaml.*
 
 main() {
     // 2023年2月27日 不再提供外部能力

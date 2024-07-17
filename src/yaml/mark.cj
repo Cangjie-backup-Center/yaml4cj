@@ -3,7 +3,7 @@
  * This file is about yaml mark.
  */
 
-package yaml
+package yaml4cj.yaml
 
 /**
  * The class is MarkT inherited from ToString

@@ -3,9 +3,9 @@
  * This file is baout extends.
  */
 
-package yaml
+package yaml4cj.yaml
 
-extend ArrayList<T> where T <: UInt8 {
+extend<T> ArrayList<T> where T <: UInt8 {
     /**
      * The Function is fill
      *

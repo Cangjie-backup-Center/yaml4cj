@@ -3,7 +3,7 @@
  * This file is about yaml node type.
  */
 
-package yaml
+package yaml4cj.yaml
 
 enum NodeTypeT {
     | NodeTypeT_NO_NODE

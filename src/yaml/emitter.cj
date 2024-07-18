@@ -2,7 +2,7 @@
  * @file
  * This file is baout emitter.
  */
-package yaml
+package yaml4cj.yaml
 
 func emitterFlush(emitter: EmitterT): Bool {
     match (emitter.writeHandler) {
@@ -39,7 +39,7 @@ func put(emitter: EmitterT, value: UInt8): Bool {
     true
 }
 
-func put(emitter: EmitterT, value: Char): Bool {
+func put(emitter: EmitterT, value: Rune): Bool {
     put(emitter, UInt8(UInt32(value)))
 }
 
@@ -271,7 +271,7 @@ func emitterAnalyzeScalarResolve0(
     blockIndicatorsBox: Box<Bool>
 ) {
     if (i == 0) {
-        match (Char(UInt32(value[i]))) {
+        match (Rune(UInt32(value[i]))) {
             case '#' | ',' | '[' | ']' | '{' | '}' | '&' | '*' | '!' | '|' | '>' | '\'' | '"' | '%' | '@' | '`' =>
                 flowIndicatorsBox.value = true
                 blockIndicatorsBox.value = true
@@ -288,7 +288,7 @@ func emitterAnalyzeScalarResolve0(
             case _ => ()
         }
     } else {
-        match (Char(UInt32(value[i]))) {
+        match (Rune(UInt32(value[i]))) {
             case ',' | '?' | '[' | ']' | '{' | '}' => flowIndicatorsBox.value = true
             case ':' =>
                 flowIndicatorsBox.value = true
@@ -941,31 +941,31 @@ func emitterWriteSingleQuotedScalar(emitter: EmitterT, value: Array<UInt8>, allo
 
 func emitterWriteDoubleQuotedScalarResolve(emitter: EmitterT, v: UInt32): Bool {
     match (v) {
-        case 0x00 => put(emitter, '0')
-        case 0x07 => put(emitter, 'a')
-        case 0x08 => put(emitter, 'b')
-        case 0x09 => put(emitter, 't')
-        case 0x0A => put(emitter, 'n')
-        case 0x0b => put(emitter, 'v')
-        case 0x0c => put(emitter, 'f')
-        case 0x0d => put(emitter, 'r')
-        case 0x1b => put(emitter, 'e')
-        case 0x22 => put(emitter, '"')
-        case 0x5c => put(emitter, '\\')
-        case 0x85 => put(emitter, 'N')
-        case 0xA0 => put(emitter, '_')
-        case 0x2028 => put(emitter, 'L')
-        case 0x2029 => put(emitter, 'P')
+        case 0x00 => put(emitter, r'0')
+        case 0x07 => put(emitter, r'a')
+        case 0x08 => put(emitter, r'b')
+        case 0x09 => put(emitter, r't')
+        case 0x0A => put(emitter, r'n')
+        case 0x0b => put(emitter, r'v')
+        case 0x0c => put(emitter, r'f')
+        case 0x0d => put(emitter, r'r')
+        case 0x1b => put(emitter, r'e')
+        case 0x22 => put(emitter, r'"')
+        case 0x5c => put(emitter, r'\\')
+        case 0x85 => put(emitter, r'N')
+        case 0xA0 => put(emitter, r'_')
+        case 0x2028 => put(emitter, r'L')
+        case 0x2029 => put(emitter, r'P')
         case _ =>
             var o = false
             let w = if (v <= 0xFF) {
-                o = put(emitter, 'x')
+                o = put(emitter, r'x')
                 2
             } else if (v <= 0xFFFF) {
-                o = put(emitter, 'u')
+                o = put(emitter, r'u')
                 4
             } else {
-                o = put(emitter, 'U')
+                o = put(emitter, r'U')
                 8
             }
             var k = (w - 1) * 4
@@ -1021,13 +1021,13 @@ func emitterWriteDoubleQuotedScalarLoop(
         }
         i.value += w
 
-        if (!put(emitter, '\\') || !emitterWriteDoubleQuotedScalarResolve(emitter, v)) {
+        if (!put(emitter, r'\\') || !emitterWriteDoubleQuotedScalarResolve(emitter, v)) {
             return (false, false)
         }
         spaces.value = false
     } else if (isSpace(value, i.value)) {
         if (allowBreaks && !spaces.value && emitter.column > emitter.bestWidth && i.value > 0 && i.value < value.size - 1) {
-            if (!emitterWriteIndent(emitter) || (isSpace(value, i.value + 1) && !put(emitter, '\\'))) {
+            if (!emitterWriteIndent(emitter) || (isSpace(value, i.value + 1) && !put(emitter, r'\\'))) {
                 return (false, false)
             }
             i.value += width(value[i.value])

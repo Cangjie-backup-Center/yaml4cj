@@ -1,9 +1,9 @@
 // EXEC: cjc %import-path %L %l %f
 // EXEC: ./main
 
-from yaml4cj import yaml.*
-from encoding import json.*
-from std import collection.*
+import yaml4cj.yaml.*
+import encoding.json.*
+import std.collection.*
 
 //func encode(input: JsonValue): Array<UInt8>
 main() {

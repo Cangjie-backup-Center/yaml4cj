@@ -3,7 +3,7 @@
  * This file is about yaml parser.
  */
 
-package yaml
+package yaml4cj.yaml
 
 type ReadHandlerT = (ParserT, Array<UInt8>) -> Int64
 

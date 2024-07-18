@@ -3,7 +3,7 @@
  * This file is about parse.
  */
 
-package yaml
+package yaml4cj.yaml
 
 enum ParserNodeType <: ToString {
     | ParserNodeType_ZERO_NODE

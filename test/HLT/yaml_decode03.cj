@@ -1,9 +1,9 @@
 // 3rd_party_lib:yaml4cj/build/yaml4cj
-from yaml4cj import yaml.*
-from std import os.posix.*
-from std import fs.*
-from std import unittest.*
-from std import unittest.testmacro.*
+import yaml4cj.yaml.*
+import std.os.posix.*
+import std.fs.*
+import std.unittest.*
+import std.unittest.testmacro.*
 
 @Test
 class Yaml_Decode {
@@ -13,8 +13,8 @@ class Yaml_Decode {
         let data = "{}:".toArray()
         println(data)
 
-        //let jsonValue5 = yaml.decode(q)
-        @Assert(yaml.decode(data).toString(),expect)
+        //let jsonValue5 = decode(q)
+        @Assert(decode(data).toString(),expect)
     }
 
     @TestCase
@@ -24,7 +24,7 @@ class Yaml_Decode {
             "{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}".
         toArray()
         println(data1)
-        @Assert(yaml.decode(data1).toString(),expect1)
+        @Assert(decode(data1).toString(),expect1)
     }
 
     @TestCase
@@ -33,8 +33,8 @@ class Yaml_Decode {
         let data2 = "{()&*!/:}".toArray()
         println(data2)
 
-        //let jsonValue5 = yaml.decode(q)
-        @Assert(yaml.decode(data2).toString().replace("\\u0026", "&"),expect2)
+        //let jsonValue5 = decode(q)
+        @Assert(decode(data2).toString().replace("\\u0026", "&"),expect2)
     }
 
     @TestCase
@@ -43,8 +43,8 @@ class Yaml_Decode {
         let data3 = "{}()&*!/:".toArray()
         println(data3)
 
-        //let jsonValue5 = yaml.decode(q)
-        @Assert(yaml.decode(data3).toString(),expect3)
+        //let jsonValue5 = decode(q)
+        @Assert(decode(data3).toString(),expect3)
     }
 
     @TestCase
@@ -54,8 +54,8 @@ class Yaml_Decode {
             let data4 = "{!&*}".toArray()
             println(data4)
 
-            //let jsonValue5 = yaml.decode(q)
-            @Assert(yaml.decode(data4).toString(),expect4)
+            //let jsonValue5 = decode(q)
+            @Assert(decode(data4).toString(),expect4)
         } catch (e: Exception) {
             @Assert(e.toString(),"Exception: yaml: did not find expected whitespace or line break")
         }
@@ -68,8 +68,8 @@ class Yaml_Decode {
             let data5 = "&".toArray()
             println(data5)
 
-            //let jsonValue5 = yaml.decode(q)
-            @Assert(yaml.decode(data5).toString(),expect5)
+            //let jsonValue5 = decode(q)
+            @Assert(decode(data5).toString(),expect5)
         } catch (e: Exception) {
             @Assert(e.toString(),"Exception: yaml: did not find expected alphabetic or numeric character")
         }
@@ -81,8 +81,8 @@ class Yaml_Decode {
         let data6 = "!".toArray()
         println(data6)
 
-        //let jsonValue5 = yaml.decode(q)
-        @Assert(yaml.decode(data6).toString(),expect6)
+        //let jsonValue5 = decode(q)
+        @Assert(decode(data6).toString(),expect6)
     }
 
     @TestCase
@@ -91,8 +91,8 @@ class Yaml_Decode {
         let data7 = "{}:".toArray()
         println(data7)
 
-        //let jsonValue5 = yaml.decode(q)
-        @Assert(yaml.decode(data7,true).toString(),expect7)
+        //let jsonValue5 = decode(q)
+        @Assert(decode(data7,true).toString(),expect7)
     }
 
     @TestCase
@@ -102,8 +102,8 @@ class Yaml_Decode {
             let data8 = ":".toArray()
             println(data8)
 
-            //let jsonValue5 = yaml.decode(q)
-            @Assert(yaml.decode(data8,false).toString(),expect8)
+            //let jsonValue5 = decode(q)
+            @Assert(decode(data8,false).toString(),expect8)
         } catch (e: Exception) {
             @Assert(e.toString(),"Exception: yaml: did not find expected key")
         }
@@ -116,7 +116,7 @@ class Yaml_Decode {
             "{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}".
         toArray()
         println(data9)
-        @Assert(yaml.decode(data9,true).toString(),expect9)
+        @Assert(decode(data9,true).toString(),expect9)
     }
 
     @TestCase
@@ -126,7 +126,7 @@ class Yaml_Decode {
             "{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}".
         toArray()
         println(data10)
-        @Assert(yaml.decode(data10,false).toString(),expect10)
+        @Assert(decode(data10,false).toString(),expect10)
     }
 
     @TestCase
@@ -135,8 +135,8 @@ class Yaml_Decode {
         let data11 = "{}()&*!/:".toArray()
         println(data11)
 
-        //let jsonValue5 = yaml.decode(q)
-        @Assert(yaml.decode(data11,true).toString(),expect11)
+        //let jsonValue5 = decode(q)
+        @Assert(decode(data11,true).toString(),expect11)
     }
 
     @TestCase
@@ -145,8 +145,8 @@ class Yaml_Decode {
         let data12 = "{}()&*!/:".toArray()
         println(data12)
 
-        //let jsonValue5 = yaml.decode(q)
-        @Assert(yaml.decode(data12,false).toString(),expect12)
+        //let jsonValue5 = decode(q)
+        @Assert(decode(data12,false).toString(),expect12)
     }
 
     @TestCase
@@ -156,8 +156,8 @@ class Yaml_Decode {
             let data13 = "&".toArray()
             println(data13)
 
-            //let jsonValue5 = yaml.decode(q)
-            @Assert(yaml.decode(data13,true).toString(),expect13)
+            //let jsonValue5 = decode(q)
+            @Assert(decode(data13,true).toString(),expect13)
         } catch (e: Exception) {
             @Assert(e.toString(),"Exception: yaml: did not find expected alphabetic or numeric character")
         }
@@ -170,8 +170,8 @@ class Yaml_Decode {
             let data14 = "&".toArray()
             println(data14)
 
-            //let jsonValue5 = yaml.decode(q)
-            @Assert(yaml.decode(data14,false).toString(),expect14)
+            //let jsonValue5 = decode(q)
+            @Assert(decode(data14,false).toString(),expect14)
         } catch (e: Exception) {
             @Assert(e.toString(),"Exception: yaml: did not find expected alphabetic or numeric character")
         }
@@ -184,8 +184,8 @@ class Yaml_Decode {
             let data15 = "".toArray()
             println(data15)
 
-            //let jsonValue5 = yaml.decode(q)
-            @Assert(yaml.decode(data15,true).toString(),expect15)
+            //let jsonValue5 = decode(q)
+            @Assert(decode(data15,true).toString(),expect15)
         } catch (e: Exception) {
             @Assert(e.toString(),"Exception: yaml: did not find expected alphabetic or numeric character")
         }
@@ -198,8 +198,8 @@ class Yaml_Decode {
             let data16 = "".toArray()
             println(data16)
 
-            //let jsonValue5 = yaml.decode(q)
-            @Assert(yaml.decode(data16,false).toString(),expect16)
+            //let jsonValue5 = decode(q)
+            @Assert(decode(data16,false).toString(),expect16)
         } catch (e: Exception) {
             @Assert(e.toString(),"Exception: yaml: did not find expected alphabetic or numeric character")
         }
@@ -212,8 +212,8 @@ class Yaml_Decode {
             let data17 = ":".toArray()
             println(data17)
 
-            //let jsonValue5 = yaml.decode(q)
-            @Assert(yaml.decode(data17,true).toString(),expect17)
+            //let jsonValue5 = decode(q)
+            @Assert(decode(data17,true).toString(),expect17)
         } catch (e: Exception) {
             @Assert(e.toString(),"Exception: yaml: did not find expected key")
         }
@@ -226,8 +226,8 @@ class Yaml_Decode {
             let data18 = ":".toArray()
             println(data18)
 
-            //let jsonValue5 = yaml.decode(q)
-            @Assert(yaml.decode(data18,false).toString(),expect18)
+            //let jsonValue5 = decode(q)
+            @Assert(decode(data18,false).toString(),expect18)
         } catch (e: Exception) {
             @Assert(e.toString(),"Exception: yaml: did not find expected key")
         }

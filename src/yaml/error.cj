@@ -3,7 +3,7 @@
  * This file is baout TypeError
  */
 
-package yaml
+package yaml4cj.yaml
 
 /**
  * The class is TypeError inherited from Exception

@@ -3,7 +3,7 @@
  * This file is about yaml null style.
  */
 
-package yaml
+package yaml4cj.yaml
 
 /**
  * The interface is StyleT inherited from ToString

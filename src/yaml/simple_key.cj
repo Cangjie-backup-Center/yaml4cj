@@ -3,7 +3,7 @@
  * This file is about yaml simple key.
  */
 
-package yaml
+package yaml4cj.yaml
 
 /**
  * The class is SimpleKeyT inherited from ToString

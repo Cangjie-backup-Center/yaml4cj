@@ -3,7 +3,7 @@
  * This file is about scanner.
  */
 
-package yaml
+package yaml4cj.yaml
 
 func parserFetchMoreTokens(parser: ParserT): Bool {
     while (true) {
@@ -204,11 +204,11 @@ func parserFetchNextTokenResolve3(parser: ParserT): ?Bool {
         return parserFetchFlowScalar(parser, false)
     }
 
-    let bc = Char(UInt32(parser.buffer[parser.bufferPos]))
-    if (!(isBlankz(parser.buffer, parser.bufferPos) || bc == '-' || bc == '?' || bc == ':' || bc == ',' || bc == '[' ||
-        bc == ']' || bc == '{' || bc == '}' || bc == '#' || bc == '&' || bc == '*' || bc == '!' || bc == '|' || bc == '>' ||
-        bc == '\'' || bc == '"' || bc == '%' || bc == '@' || bc == '`') || (bc == '-' &&
-        !isBlank(parser.buffer, parser.bufferPos + 1)) || (parser.flowLevel == 0 && (bc == '?' || bc == ':') &&
+    let bc = Rune(UInt32(parser.buffer[parser.bufferPos]))
+    if (!(isBlankz(parser.buffer, parser.bufferPos) || bc == r'-' || bc == r'?' || bc == r':' || bc == r',' || bc == r'[' ||
+        bc == r']' || bc == r'{' || bc == r'}' || bc == r'#' || bc == r'&' || bc == r'*' || bc == r'!' || bc == r'|' || bc == r'>' ||
+        bc == r'\'' || bc == r'"' || bc == r'%' || bc == r'@' || bc == r'`') || (bc == r'-' &&
+        !isBlank(parser.buffer, parser.bufferPos + 1)) || (parser.flowLevel == 0 && (bc == r'?' || bc == r':') &&
         !isBlankz(parser.buffer, parser.bufferPos + 1))) {
         return parserFetchPlainScalar(parser)
     }
@@ -819,10 +819,10 @@ func parserScanTagHandle(parser: ParserT, directive: Bool, startMark: MarkT): (A
 }
 
 func checkBufferChar(buffer: ArrayList<UInt8>, bufferPos: Int64): Bool {
-    let bc = Char(UInt32(buffer[bufferPos]))
-    bc == ';' || bc == '/' || bc == '?' || bc == ':' || bc == '@' || bc == '&' || bc == '=' || bc == '+' || bc == '$' ||
-        bc == ',' || bc == '.' || bc == '!' || bc == '~' || bc == '*' || bc == '\'' || bc == '(' || bc == ')' || bc ==
-        '[' || bc == ']' || bc == '%'
+    let bc = Rune(UInt32(buffer[bufferPos]))
+    bc == r';' || bc == r'/' || bc == r'?' || bc == r':' || bc == r'@' || bc == r'&' || bc == r'=' || bc == r'+' || bc == r'$' ||
+        bc == r',' || bc == r'.' || bc == r'!' || bc == r'~' || bc == r'*' || bc == r'\'' || bc == r'(' || bc == r')' || bc ==
+        r'[' || bc == r']' || bc == r'%'
 }
 
 func parserScanTagURI(parser: ParserT, directive: Bool, head: ?Array<UInt8>, startMark: MarkT): (Array<UInt8>, Bool) {
@@ -1257,10 +1257,10 @@ func parserScanAnchor(parser: ParserT, typ: TokenTypeT): (TokenT, Bool) {
 
     let endMark = parser.mark
 
-    let bc = Char(UInt32(parser.buffer[parser.bufferPos]))
+    let bc = Rune(UInt32(parser.buffer[parser.bufferPos]))
     if (s.size == 0 ||
-        !(isBlankz(parser.buffer, parser.bufferPos) || bc == '?' || bc == ':' || bc == ',' || bc == ']' || bc == '}' ||
-        bc == '%' || bc == '@' || bc == '`')) {
+        !(isBlankz(parser.buffer, parser.bufferPos) || bc == r'?' || bc == r':' || bc == r',' || bc == r']' || bc == r'}' ||
+        bc == r'%' || bc == r'@' || bc == r'`')) {
         let context = if (typ == TokenTypeT_ANCHOR_TOKEN) {
             "while scanning an anchor"
         } else {
@@ -1811,7 +1811,7 @@ func parserScanFlowScalarResolveNonBlankz(
         } else if (!single && parser.buffer[parser.bufferPos] == 0x5C) {
             var codeLength = 0
 
-            match (Char(UInt32(parser.buffer[parser.bufferPos + 1]))) {
+            match (Rune(UInt32(parser.buffer[parser.bufferPos + 1]))) {
                 case '0' => s.append(0)
                 case 'a' => s.append(0x07)
                 case 'b' => s.append(0x08)

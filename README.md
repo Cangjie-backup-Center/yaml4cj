@@ -3,9 +3,9 @@
 </div>
 
 <p align="center">
-<img alt="" src="https://img.shields.io/badge/release-v0.0.3-brightgreen" style="display: inline-block;" />
+<img alt="" src="https://img.shields.io/badge/release-v0.0.1-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/build-pass-brightgreen" style="display: inline-block;" />
-<img alt="" src="https://img.shields.io/badge/cjc-v0.51.4-brightgreen" style="display: inline-block;" />
+<img alt="" src="https://img.shields.io/badge/cjc-v0.53.4-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/cjcov-85.3%25-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/project-open-brightgreen" style="display: inline-block;" />
 </p>
@@ -197,10 +197,10 @@ key: >-
 ```
 
 ```cangjie
-from yaml4cj import yaml.*
-from std import os.posix.*
-from std import io.*
-from std import fs.*
+import yaml4cj.yaml.*
+import std.os.posix.*
+import std.io.*
+import std.fs.*
 
 main() {
     var path: String = getcwd()
@@ -232,11 +232,11 @@ test_all.json 文件内容为
 ```
 
 ```cangjie
-from yaml4cj import yaml.*
-from std import os.posix.*
-from std import io.*
-from std import fs.*
-from encoding import json.*
+import yaml4cj.yaml.*
+import std.os.posix.*
+import std.io.*
+import std.fs.*
+import encoding.json.*
 
 main() {
     var path: String = getcwd()
@@ -267,12 +267,11 @@ main() {
 
 在下述版本验证通过：
 
-    Cangjie Version: 0.51.4
+    Cangjie Version: 0.53.4
 
 ## 开源协议
 
-    Apache License 2.0
-    MIT License
+本项目基于 [Apache License 2.0](./LICENSE) 和 [MIT License](./LICENSE.libyaml) ，请自由的享受和参与开源。 
 
 ## 参与贡献
 

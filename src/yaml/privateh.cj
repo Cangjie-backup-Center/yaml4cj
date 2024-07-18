@@ -3,7 +3,7 @@
  * THis file is about judgement function.
  */
 
-package yaml
+package yaml4cj.yaml
 
 let inputRawBufferSize = 512
 
@@ -28,8 +28,8 @@ let initialStringSize = 16
  */
 /*func isAlpha(b: Array<UInt8>, i: Int64): Bool {
     let bi = b[i]
-    let bc = Char(UInt32(bi))
-    bc >= '0' && bc <= '9' || bc >= 'A' && bc <= 'Z' || bc >= 'a' && bc <= 'z' || bc == '_' || bc == '-'
+    let bc = Rune(UInt32(bi))
+    bc >= r'0' && bc <= r'9' || bc >= r'A' && bc <= r'Z' || bc >= r'a' && bc <= r'z' || bc == r'_' || bc == r'-'
 }*/
 
 /**
@@ -43,8 +43,8 @@ let initialStringSize = 16
  */
 func isAlpha(b: ArrayList<UInt8>, i: Int64): Bool {
     let bi = b[i]
-    let bc = Char(UInt32(bi))
-    bc >= '0' && bc <= '9' || bc >= 'A' && bc <= 'Z' || bc >= 'a' && bc <= 'z' || bc == '_' || bc == '-'
+    let bc = Rune(UInt32(bi))
+    bc >= r'0' && bc <= r'9' || bc >= r'A' && bc <= r'Z' || bc >= r'a' && bc <= r'z' || bc == r'_' || bc == r'-'
 }
 
 /**
@@ -58,8 +58,8 @@ func isAlpha(b: ArrayList<UInt8>, i: Int64): Bool {
  */
 /*func isDigit(b: Array<UInt8>, i: Int64): Bool {
     let bi = b[i]
-    let bc = Char(UInt32(bi))
-    bc >= '0' && bc <= '9'
+    let bc = Rune(UInt32(bi))
+    bc >= r'0' && bc <= r'9'
 }*/
 
 /**
@@ -73,8 +73,8 @@ func isAlpha(b: ArrayList<UInt8>, i: Int64): Bool {
  */
 func isDigit(b: ArrayList<UInt8>, i: Int64): Bool {
     let bi = b[i]
-    let bc = Char(UInt32(bi))
-    bc >= '0' && bc <= '9'
+    let bc = Rune(UInt32(bi))
+    bc >= r'0' && bc <= r'9'
 }
 
 /**
@@ -102,7 +102,7 @@ func asDigit(b: Array<UInt8>, i: Int64): Int64 {
  */
 @OverflowWrapping
 func asDigit(b: ArrayList<UInt8>, i: Int64): Int64 {
-    Int64(UInt32(b[i]) - UInt32('0'))
+    Int64(UInt32(b[i]) - UInt32(r'0'))
 }
 
 /**
@@ -116,8 +116,8 @@ func asDigit(b: ArrayList<UInt8>, i: Int64): Int64 {
  */
 /*func isHex(b: Array<UInt8>, i: Int64): Bool {
     let bi = b[i]
-    let bc = Char(UInt32(bi))
-    bc >= '0' && bc <= '9' || bc >= 'A' && bc <= 'F' || bc >= 'a' && bc <= 'f'
+    let bc = Rune(UInt32(bi))
+    bc >= r'0' && bc <= r'9' || bc >= r'A' && bc <= r'F' || bc >= r'a' && bc <= r'f'
 }*/
 
 /**
@@ -131,8 +131,8 @@ func asDigit(b: ArrayList<UInt8>, i: Int64): Int64 {
  */
 func isHex(b: ArrayList<UInt8>, i: Int64): Bool {
     let bi = b[i]
-    let bc = Char(UInt32(bi))
-    bc >= '0' && bc <= '9' || bc >= 'A' && bc <= 'F' || bc >= 'a' && bc <= 'f'
+    let bc = Rune(UInt32(bi))
+    bc >= r'0' && bc <= r'9' || bc >= r'A' && bc <= r'F' || bc >= r'a' && bc <= r'f'
 }
 
 /**
@@ -165,13 +165,13 @@ func asHex(b: ArrayList<UInt8>, i: Int64): Int64 {
 
 @OverflowWrapping
 func asHex(bi: UInt8): Int64 {
-    let bc = Char(UInt32(bi))
-    if (bc >= 'A' && bc <= 'F') {
-        Int64(UInt32(bi) - UInt32('A') + 10)
-    } else if (bc >= 'a' && bc <= 'f') {
-        Int64(UInt32(bi) - UInt32('a') + 10)
+    let bc = Rune(UInt32(bi))
+    if (bc >= r'A' && bc <= r'F') {
+        Int64(UInt32(bi) - UInt32(r'A') + 10)
+    } else if (bc >= r'a' && bc <= r'f') {
+        Int64(UInt32(bi) - UInt32(r'a') + 10)
     } else {
-        Int64(UInt32(bi) - UInt32('0'))
+        Int64(UInt32(bi) - UInt32(r'0'))
     }
 }
 
@@ -291,7 +291,7 @@ func isBom(b: ArrayList<UInt8>): Bool {
  * @since 0.30.4
  */
 func isSpace(b: Array<UInt8>, i: Int64): Bool {
-    UInt32(b[i]) == UInt32(' ')
+    UInt32(b[i]) == UInt32(r' ')
 }
 
 /**
@@ -304,7 +304,7 @@ func isSpace(b: Array<UInt8>, i: Int64): Bool {
  * @since 0.30.4
  */
 func isSpace(b: ArrayList<UInt8>, i: Int64): Bool {
-    UInt32(b[i]) == UInt32(' ')
+    UInt32(b[i]) == UInt32(r' ')
 }
 
 /**
@@ -317,7 +317,7 @@ func isSpace(b: ArrayList<UInt8>, i: Int64): Bool {
  * @since 0.30.4
  */
 func isTab(b: Array<UInt8>, i: Int64): Bool {
-    UInt32(b[i]) == UInt32('\t')
+    UInt32(b[i]) == UInt32(r'\t')
 }
 
 /**
@@ -330,7 +330,7 @@ func isTab(b: Array<UInt8>, i: Int64): Bool {
  * @since 0.30.4
  */
 func isTab(b: ArrayList<UInt8>, i: Int64): Bool {
-    UInt32(b[i]) == UInt32('\t')
+    UInt32(b[i]) == UInt32(r'\t')
 }
 
 /**
@@ -370,8 +370,8 @@ func isBlank(b: ArrayList<UInt8>, i: Int64): Bool {
  */
 func isBreak(b: Array<UInt8>, i: Int64): Bool {
     let bi = b[i]
-    let bc = Char(UInt32(bi))
-    bc == '\r' || bc == '\n' || (bi == 0xC2 && b[i + 1] == 0x85) || (bi == 0xE2 && b[i + 1] == 0x80 && b[i + 2] == 0xA8)||
+    let bc = Rune(UInt32(bi))
+    bc == r'\r' || bc == r'\n' || (bi == 0xC2 && b[i + 1] == 0x85) || (bi == 0xE2 && b[i + 1] == 0x80 && b[i + 2] == 0xA8)||
         (bi == 0xE2 && b[i + 1] == 0x80 && b[i + 2] == 0xA9)
 }
 
@@ -386,8 +386,8 @@ func isBreak(b: Array<UInt8>, i: Int64): Bool {
  */
 func isBreak(b: ArrayList<UInt8>, i: Int64): Bool {
     let bi = b[i]
-    let bc = Char(UInt32(bi))
-    bc == '\r' || bc == '\n' || (bi == 0xC2 && b[i + 1] == 0x85) || (bi == 0xE2 && b[i + 1] == 0x80 && b[i + 2] == 0xA8)||
+    let bc = Rune(UInt32(bi))
+    bc == r'\r' || bc == r'\n' || (bi == 0xC2 && b[i + 1] == 0x85) || (bi == 0xE2 && b[i + 1] == 0x80 && b[i + 2] == 0xA8)||
         (bi == 0xE2 && b[i + 1] == 0x80 && b[i + 2] == 0xA9)
 }
 
@@ -414,7 +414,7 @@ func isBreak(b: ArrayList<UInt8>, i: Int64): Bool {
  * @since 0.30.4
  */
 func isCRLF(b: ArrayList<UInt8>, i: Int64): Bool {
-    UInt32(b[i]) == UInt32('\r') && UInt32(b[i + 1]) == UInt32('\n')
+    UInt32(b[i]) == UInt32(r'\r') && UInt32(b[i + 1]) == UInt32(r'\n')
 }
 
 /**
@@ -428,8 +428,8 @@ func isCRLF(b: ArrayList<UInt8>, i: Int64): Bool {
  */
 func isBreakz(b: Array<UInt8>, i: Int64): Bool {
     let bi = b[i]
-    let bc = Char(UInt32(bi))
-    (bc == '\r' || bc == '\n' || (bi == 0xC2 && b[i + 1] == 0x85) || (bi == 0xE2 && b[i + 1] == 0x80 && b[i + 2] == 0xA8)||
+    let bc = Rune(UInt32(bi))
+    (bc == r'\r' || bc == r'\n' || (bi == 0xC2 && b[i + 1] == 0x85) || (bi == 0xE2 && b[i + 1] == 0x80 && b[i + 2] == 0xA8)||
         (bi == 0xE2 && b[i + 1] == 0x80 && b[i + 2] == 0xA9) || // isZ:
     bi == 0)
 }
@@ -445,8 +445,8 @@ func isBreakz(b: Array<UInt8>, i: Int64): Bool {
  */
 func isBreakz(b: ArrayList<UInt8>, i: Int64): Bool {
     let bi = b[i]
-    let bc = Char(UInt32(bi))
-    (bc == '\r' || bc == '\n' || (bi == 0xC2 && b[i + 1] == 0x85) || (bi == 0xE2 && b[i + 1] == 0x80 && b[i + 2] == 0xA8)||
+    let bc = Rune(UInt32(bi))
+    (bc == r'\r' || bc == r'\n' || (bi == 0xC2 && b[i + 1] == 0x85) || (bi == 0xE2 && b[i + 1] == 0x80 && b[i + 2] == 0xA8)||
         (bi == 0xE2 && b[i + 1] == 0x80 && b[i + 2] == 0xA9) || // isZ:
     bi == 0)
 }
@@ -462,8 +462,8 @@ func isBreakz(b: ArrayList<UInt8>, i: Int64): Bool {
  */
 func isBlankz(b: ArrayList<UInt8>, i: Int64): Bool {
     let bi = b[i]
-    let bc = Char(UInt32(bi))
-    bc == ' ' || bc == '\t' || bc == '\r' || bc == '\n' || (bi == 0xC2 && b[i + 1] == 0x85) || (bi == 0xE2 && b[i + 1] ==
+    let bc = Rune(UInt32(bi))
+    bc == r' ' || bc == r'\t' || bc == r'\r' || bc == r'\n' || (bi == 0xC2 && b[i + 1] == 0x85) || (bi == 0xE2 && b[i + 1] ==
         0x80 && b[i + 2] == 0xA8) || (bi == 0xE2 && b[i + 1] == 0x80 && b[i + 2] == 0xA9) || bi == 0
 }
 
@@ -478,8 +478,8 @@ func isBlankz(b: ArrayList<UInt8>, i: Int64): Bool {
  */
 func isBlankz(b: Array<UInt8>, i: Int64): Bool {
     let bi = b[i]
-    let bc = Char(UInt32(bi))
-    bc == ' ' || bc == '\t' || bc == '\r' || bc == '\n' || (bi == 0xC2 && b[i + 1] == 0x85) || (bi == 0xE2 && b[i + 1] ==
+    let bc = Rune(UInt32(bi))
+    bc == r' ' || bc == r'\t' || bc == r'\r' || bc == r'\n' || (bi == 0xC2 && b[i + 1] == 0x85) || (bi == 0xE2 && b[i + 1] ==
         0x80 && b[i + 2] == 0xA8) || (bi == 0xE2 && b[i + 1] == 0x80 && b[i + 2] == 0xA9) || bi == 0
 }
 

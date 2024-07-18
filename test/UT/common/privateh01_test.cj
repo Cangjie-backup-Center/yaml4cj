@@ -1,5 +1,5 @@
-package yaml
-from std import collection.*
+package yaml4cj
+import std.collection.*
 
 @Test
 class Mytest{

@@ -3,7 +3,7 @@
  * This file is about yaml token.
  */
 
-package yaml
+package yaml4cj.yaml
 
 /**
  * The class is TokenT inherited from ToString

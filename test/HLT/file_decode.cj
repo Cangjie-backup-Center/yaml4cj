@@ -4,12 +4,12 @@
 // data_file:5TYM.yaml:5U3A.yaml:6BFJ.yaml:6CK3.yaml:6H3V.yaml:6JQW.yaml:6JTT.yaml:6JWB.yaml:6KGN.yaml:6LVF.yaml:6M2F.yaml:6PBE.yaml:6S55.yaml:6SLA.yaml:6VJK.yaml:6WLZ.yaml:6XDY.yaml
 // data_file:6ZKB.yaml:7BMT.yaml:7BUB.yaml:7FWL.yaml:7LBH.yaml:7MNF.yaml:7T8X.yaml:7TMG.yaml:7W2P.yaml:7Z25.yaml:7ZZ5.yaml:8KB6.yaml:8CWC.yaml:8MK2.yaml:8QBE.yaml:8UDB.yaml:8XDJ.yaml
 // data_file:8XYN.yaml:3HFZ.yaml:9BXH.yaml:9C9N.yaml:9CWY.yaml:9DXL.yaml:9FMG.yaml:9HCY.yaml
-from yaml4cj import yaml.*
-from std import os.posix.*
-from std import fs.*
-from encoding import json.*
-from std import unittest.*
-from std import unittest.testmacro.*
+import yaml4cj.yaml.*
+import std.os.posix.*
+import std.fs.*
+import encoding.json.*
+import std.unittest.*
+import std.unittest.testmacro.*
 
 //func decode(data: Array<UInt8>): JsonValue
 //func decode(data: Array<UInt8>, strict: Bool): JsonValue
@@ -23,7 +23,7 @@ class Yaml_Decode {
         let pathname: String = "2AUY.yaml"
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
-        var jv = yaml.decode(res)
+        var jv = decode(res)
         println(jv.toString())
         @Assert(jv.toString(),expect)
     }
@@ -35,7 +35,7 @@ class Yaml_Decode {
         let pathname: String = "2CMS.yaml"
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
-        var jv = yaml.decode(res)
+        var jv = decode(res)
         println(jv.toString())
         @Assert(jv.toString(),expect)
     }
@@ -47,7 +47,7 @@ class Yaml_Decode {
         let pathname: String = "2G84.yaml"
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
-        var jv = yaml.decode(res)
+        var jv = decode(res)
         println(jv.toString())
         @Assert(jv.toString(),expect)
     }
@@ -60,7 +60,7 @@ class Yaml_Decode {
         let pathname: String = "2JQS.yaml"
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
-        var jv = yaml.decode(res)
+        var jv = decode(res)
         println(jv.toString())
         @Assert(jv.toString(),expect)
     }
@@ -73,7 +73,7 @@ class Yaml_Decode {
         let pathname: String = "2LFX.yaml"
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
-        var jv = yaml.decode(res)
+        var jv = decode(res)
         println(jv.toString())
         @Assert(jv.toString(),expect)
     }
@@ -86,7 +86,7 @@ class Yaml_Decode {
         let pathname: String = "2SXE.yaml"
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
-        var jv = yaml.decode(res)
+        var jv = decode(res)
         println(jv.toString().replace("\\u0026", "&"))
         @Assert(jv.toString().replace("\\u0026", "&"),expect)
     }
@@ -100,7 +100,7 @@ class Yaml_Decode {
         let pathname: String = "3ALJ.yaml"
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
-        var jv = yaml.decode(res)
+        var jv = decode(res)
         println(jv.toString())
         @Assert(jv.toString(),expect)
         //}catch(e:Exception){
@@ -116,7 +116,7 @@ class Yaml_Decode {
         let pathname: String = "3GZX.yaml"
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
-        var jv = yaml.decode(res)
+        var jv = decode(res)
         println(jv.toString().replace("\\u0026", "&"))
         @Assert(jv.toString().replace("\\u0026", "&"),expect)
     }
@@ -129,7 +129,7 @@ class Yaml_Decode {
         let pathname: String = "3HFZ.yaml"
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
-        var jv = yaml.decode(res)
+        var jv = decode(res)
         println(jv.toString())
         @Assert(jv.toString(),expect)
     }
@@ -142,7 +142,7 @@ class Yaml_Decode {
         let pathname: String = "3MYT.yaml"
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
-        var jv = yaml.decode(res)
+        var jv = decode(res)
         println(jv.toString().replace("\\u0026", "&"))
         @Assert(jv.toString().replace("\\u0026", "&"),expect)
     }
@@ -155,7 +155,7 @@ class Yaml_Decode {
         let pathname: String = "3R3P.yaml"
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
-        var jv = yaml.decode(res)
+        var jv = decode(res)
         println(jv.toString().replace("\\u0026", "&"))
         @Assert(jv.toString().replace("\\u0026", "&"),expect)
     }
@@ -168,7 +168,7 @@ class Yaml_Decode {
         let pathname: String = "3RLN.yaml"
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
-        var jv = yaml.decode(res)
+        var jv = decode(res)
         @Assert(jv.toString(),expect)
     }
 
@@ -180,7 +180,7 @@ class Yaml_Decode {
         let pathname: String = "3UYS.yaml"
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
-        var jv = yaml.decode(res)
+        var jv = decode(res)
         println(jv.toString())
         @Assert(jv.toString(),expect)
     }
@@ -193,7 +193,7 @@ class Yaml_Decode {
         let pathname: String = "4ABK.yaml"
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
-        var jv = yaml.decode(res)
+        var jv = decode(res)
         println(jv.toString())
         @Assert(jv.toString(),expect)
     }
@@ -206,7 +206,7 @@ class Yaml_Decode {
         let pathname: String = "4CQQ.yaml"
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
-        var jv = yaml.decode(res)
+        var jv = decode(res)
         println(jv.toString())
         @Assert(jv.toString(),expect)
     }
@@ -219,7 +219,7 @@ class Yaml_Decode {
         let pathname: String = "4EJS.yaml"
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
-        var jv = yaml.decode(res)
+        var jv = decode(res)
         println(jv.toString())
         @Assert(jv.toString(),expect)
     }
@@ -232,7 +232,7 @@ class Yaml_Decode {
         let pathname: String = "4FJ6.yaml"
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
-        var jv = yaml.decode(res)
+        var jv = decode(res)
         println(jv.toString())
         @Assert(jv.toString(),expect)
     }
@@ -245,7 +245,7 @@ class Yaml_Decode {
         let pathname: String = "4GC6.yaml"
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
-        var jv = yaml.decode(res)
+        var jv = decode(res)
         println(jv.toString())
         @Assert(jv.toString(),expect)
     }
@@ -258,7 +258,7 @@ class Yaml_Decode {
         let pathname: String = "4H7K.yaml"
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
-        var jv = yaml.decode(res)
+        var jv = decode(res)
         println(jv.toString())
         @Assert(jv.toString(),expect)
     }
@@ -271,7 +271,7 @@ class Yaml_Decode {
         let pathname: String = "4HVU.yaml"
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
-        var jv = yaml.decode(res)
+        var jv = decode(res)
         println(jv.toString())
         @Assert(jv.toString(),expect)
     }
@@ -284,7 +284,7 @@ class Yaml_Decode {
         let pathname: String = "4JVG.yaml"
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
-        var jv = yaml.decode(res)
+        var jv = decode(res)
         println(jv.toString().replace("\\u0026", "&"))
         @Assert(jv.toString().replace("\\u0026", "&"),expect)
     }
@@ -297,7 +297,7 @@ class Yaml_Decode {
         let pathname: String = "4MUZ.yaml"
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
-        var jv = yaml.decode(res)
+        var jv = decode(res)
         println(jv.toString())
         @Assert(jv.toString(),expect)
     }
@@ -310,7 +310,7 @@ class Yaml_Decode {
         let pathname: String = "4UYU.yaml"
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
-        var jv = yaml.decode(res)
+        var jv = decode(res)
         println(jv.toString())
         @Assert(jv.toString(),expect)
     }
@@ -323,7 +323,7 @@ class Yaml_Decode {
         let pathname: String = "4V8U.yaml"
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
-        var jv = yaml.decode(res)
+        var jv = decode(res)
         println(jv.toString())
         @Assert(jv.toString(),expect)
     }
@@ -336,7 +336,7 @@ class Yaml_Decode {
         let pathname: String = "4WA9.yaml"
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
-        var jv = yaml.decode(res)
+        var jv = decode(res)
         println(jv.toString())
         @Assert(jv.toString(),expect)
     }
@@ -349,7 +349,7 @@ class Yaml_Decode {
         let pathname: String = "5BVJ.yaml"
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
-        var jv = yaml.decode(res)
+        var jv = decode(res)
         println(jv.toString())
         @Assert(jv.toString(),expect)
     }
@@ -362,7 +362,7 @@ class Yaml_Decode {
         let pathname: String = "5C5M.yaml"
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
-        var jv = yaml.decode(res)
+        var jv = decode(res)
 
         //println(jv.toString())
         @Assert(jv.toString(),expect)
@@ -376,7 +376,7 @@ class Yaml_Decode {
         let pathname: String = "5KJE.yaml"
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
-        var jv = yaml.decode(res)
+        var jv = decode(res)
         println(jv.toString())
         @Assert(jv.toString(),expect)
     }
@@ -389,7 +389,7 @@ class Yaml_Decode {
         let pathname: String = "5MUD.yaml"
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
-        var jv = yaml.decode(res)
+        var jv = decode(res)
         println(jv.toString())
         @Assert(jv.toString(),expect)
     }
@@ -402,7 +402,7 @@ class Yaml_Decode {
         let pathname: String = "5NYZ.yaml"
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
-        var jv = yaml.decode(res)
+        var jv = decode(res)
         println(jv.toString())
         @Assert(jv.toString(),expect)
     }
@@ -415,7 +415,7 @@ class Yaml_Decode {
         let pathname: String = "5T43.yaml"
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
-        var jv = yaml.decode(res)
+        var jv = decode(res)
         println(jv.toString())
         @Assert(jv.toString(),expect)
     }
@@ -428,7 +428,7 @@ class Yaml_Decode {
         let pathname: String = "5TRB.yaml"
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
-        var jv = yaml.decode(res)
+        var jv = decode(res)
         println(jv.toString())
         @Assert(jv.toString(),expect)
     }
@@ -441,7 +441,7 @@ class Yaml_Decode {
         let pathname: String = "5TYM.yaml"
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
-        var jv = yaml.decode(res)
+        var jv = decode(res)
         println(jv.toString())
         @Assert(jv.toString(),expect)
     }
@@ -454,7 +454,7 @@ class Yaml_Decode {
         let pathname: String = "5U3A.yaml"
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
-        var jv = yaml.decode(res)
+        var jv = decode(res)
         println(jv.toString())
         @Assert(jv.toString(),expect)
     }
@@ -467,7 +467,7 @@ class Yaml_Decode {
         let pathname: String = "5WE3.yaml"
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
-        var jv = yaml.decode(res)
+        var jv = decode(res)
         println(jv.toString())
         @Assert(jv.toString(),expect)
     }
@@ -480,7 +480,7 @@ class Yaml_Decode {
         let pathname: String = "6BFJ.yaml"
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
-        var jv = yaml.decode(res)
+        var jv = decode(res)
         println(jv.toString().replace("\\u0026", "&"))
         @Assert(jv.toString().replace("\\u0026", "&"),expect)
     }
@@ -493,7 +493,7 @@ class Yaml_Decode {
         let pathname: String = "6CK3.yaml"
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
-        var jv = yaml.decode(res)
+        var jv = decode(res)
         println(jv.toString())
         @Assert(jv.toString(),expect)
     }
@@ -506,7 +506,7 @@ class Yaml_Decode {
         let pathname: String = "6H3V.yaml"
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
-        var jv = yaml.decode(res)
+        var jv = decode(res)
         println(jv.toString())
         @Assert(jv.toString(),expect)
     }
@@ -522,7 +522,7 @@ class Yaml_Decode {
         let pathname: String = "6JTT.yaml"
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
-        var jv = yaml.decode(res)
+        var jv = decode(res)
         println(jv.toString())
         @Assert(jv.toString(),expect)
     }
@@ -535,7 +535,7 @@ class Yaml_Decode {
         let pathname: String = "6JWB.yaml"
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
-        var jv = yaml.decode(res)
+        var jv = decode(res)
         println(jv.toString())
         @Assert(jv.toString(),expect)
     }
@@ -548,7 +548,7 @@ class Yaml_Decode {
         let pathname: String = "6KGN.yaml"
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
-        var jv = yaml.decode(res)
+        var jv = decode(res)
         println(jv.toString().replace("\\u0026", "&"))
         @Assert(jv.toString().replace("\\u0026", "&"),expect)
     }
@@ -561,7 +561,7 @@ class Yaml_Decode {
         let pathname: String = "6LVF.yaml"
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
-        var jv = yaml.decode(res)
+        var jv = decode(res)
         println(jv.toString())
         @Assert(jv.toString(),expect)
     }
@@ -574,7 +574,7 @@ class Yaml_Decode {
         let pathname: String = "6M2F.yaml"
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
-        var jv = yaml.decode(res)
+        var jv = decode(res)
         println(jv.toString().replace("\\u0026", "&"))
         @Assert(jv.toString().replace("\\u0026", "&"),expect)
     }
@@ -587,7 +587,7 @@ class Yaml_Decode {
         let pathname: String = "6PBE.yaml"
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
-        var jv = yaml.decode(res)
+        var jv = decode(res)
         println(jv.toString())
         @Assert(jv.toString(),expect)
     }
@@ -600,7 +600,7 @@ class Yaml_Decode {
         let pathname: String = "6S55.yaml"
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
-        var jv = yaml.decode(res)
+        var jv = decode(res)
         println(jv.toString())
         @Assert(jv.toString(),expect)
     }
@@ -613,7 +613,7 @@ class Yaml_Decode {
         let pathname: String = "6SLA.yaml"
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
-        var jv = yaml.decode(res)
+        var jv = decode(res)
         println(jv.toString().replace("\\u0026", "&"))
         @Assert(jv.toString().replace("\\u0026", "&"),expect)
     }
@@ -626,7 +626,7 @@ class Yaml_Decode {
         let pathname: String = "6VJK.yaml"
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
-        var jv = yaml.decode(res)
+        var jv = decode(res)
         println(jv.toString())
         @Assert(jv.toString(),expect)
     }
@@ -641,7 +641,7 @@ class Yaml_Decode {
         let pathname: String = "6XDY.yaml"
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
-        var jv = yaml.decode(res)
+        var jv = decode(res)
         println(jv.toString())
         @Assert(jv.toString(),expect)
     }
@@ -654,7 +654,7 @@ class Yaml_Decode {
         let pathname: String = "6ZKB.yaml"
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
-        var jv = yaml.decode(res)
+        var jv = decode(res)
         println(jv.toString())
         @Assert(jv.toString(),expect)
     }
@@ -667,7 +667,7 @@ class Yaml_Decode {
         let pathname: String = "7BMT.yaml"
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
-        var jv = yaml.decode(res)
+        var jv = decode(res)
         println(jv.toString().replace("\\u0026", "&"))
         @Assert(jv.toString().replace("\\u0026", "&"),expect)
     }
@@ -680,7 +680,7 @@ class Yaml_Decode {
         let pathname: String = "7BUB.yaml"
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
-        var jv = yaml.decode(res)
+        var jv = decode(res)
         println(jv.toString().replace("\\u0026", "&"))
         @Assert(jv.toString().replace("\\u0026", "&"),expect)
     }
@@ -693,7 +693,7 @@ class Yaml_Decode {
         let pathname: String = "7FWL.yaml"
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
-        var jv = yaml.decode(res)
+        var jv = decode(res)
         println(jv.toString())
         @Assert(jv.toString(),expect)
     }
@@ -706,7 +706,7 @@ class Yaml_Decode {
         let pathname: String = "7LBH.yaml"
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
-        var jv = yaml.decode(res)
+        var jv = decode(res)
         println(jv.toString())
         @Assert(jv.toString(),expect)
     }
@@ -719,7 +719,7 @@ class Yaml_Decode {
         let pathname: String = "7MNF.yaml"
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
-        var jv = yaml.decode(res)
+        var jv = decode(res)
         println(jv.toString())
         @Assert(jv.toString(),expect)
     }
@@ -732,7 +732,7 @@ class Yaml_Decode {
         let pathname: String = "7T8X.yaml"
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
-        var jv = yaml.decode(res)
+        var jv = decode(res)
         println(jv.toString())
         @Assert(jv.toString(),expect)
     }
@@ -745,7 +745,7 @@ class Yaml_Decode {
         let pathname: String = "7TMG.yaml"
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
-        var jv = yaml.decode(res)
+        var jv = decode(res)
         println(jv.toString())
         @Assert(jv.toString(),expect)
     }
@@ -758,7 +758,7 @@ class Yaml_Decode {
         let pathname: String = "7W2P.yaml"
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
-        var jv = yaml.decode(res)
+        var jv = decode(res)
         println(jv.toString())
         @Assert(jv.toString(),expect)
     }
@@ -771,7 +771,7 @@ class Yaml_Decode {
         let pathname: String = "7Z25.yaml"
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
-        var jv = yaml.decode(res)
+        var jv = decode(res)
         println(jv.toString())
         @Assert(jv.toString(),expect)
     }
@@ -784,7 +784,7 @@ class Yaml_Decode {
         let pathname: String = "7ZZ5.yaml"
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
-        var jv = yaml.decode(res)
+        var jv = decode(res)
         println(jv.toString())
         @Assert(jv.toString(),expect)
     }
@@ -797,7 +797,7 @@ class Yaml_Decode {
         let pathname: String = "8CWC.yaml"
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
-        var jv = yaml.decode(res)
+        var jv = decode(res)
         println(jv.toString())
         @Assert(jv.toString(),expect)
     }
@@ -810,7 +810,7 @@ class Yaml_Decode {
         let pathname: String = "8KB6.yaml"
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
-        var jv = yaml.decode(res)
+        var jv = decode(res)
         println(jv.toString())
         @Assert(jv.toString(),expect)
     }
@@ -823,7 +823,7 @@ class Yaml_Decode {
         let pathname: String = "8MK2.yaml"
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
-        var jv = yaml.decode(res)
+        var jv = decode(res)
         println(jv.toString())
         @Assert(jv.toString(),expect)
     }
@@ -836,7 +836,7 @@ class Yaml_Decode {
         let pathname: String = "8UDB.yaml"
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
-        var jv = yaml.decode(res)
+        var jv = decode(res)
         println(jv.toString())
         @Assert(jv.toString(),expect)
     }
@@ -849,7 +849,7 @@ class Yaml_Decode {
         let pathname: String = "8UDB.yaml"
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
-        var jv = yaml.decode(res)
+        var jv = decode(res)
         println(jv.toString())
         @Assert(jv.toString(),expect)
     }
@@ -862,7 +862,7 @@ class Yaml_Decode {
         let pathname: String = "8XDJ.yaml"
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
-        var jv = yaml.decode(res)
+        var jv = decode(res)
         println(jv.toString())
         @Assert(jv.toString(),expect)
     }
@@ -875,7 +875,7 @@ class Yaml_Decode {
         let pathname: String = "8XYN.yaml"
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
-        var jv = yaml.decode(res)
+        var jv = decode(res)
         println(jv.toString().replace("\\u0026", "&"))
         @Assert(jv.toString().replace("\\u0026", "&"),expect)
     }
@@ -888,7 +888,7 @@ class Yaml_Decode {
         let pathname: String = "9BXH.yaml"
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
-        var jv = yaml.decode(res)
+        var jv = decode(res)
         println(jv.toString())
         @Assert(jv.toString(),expect)
     }
@@ -901,7 +901,7 @@ class Yaml_Decode {
         let pathname: String = "9C9N.yaml"
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
-        var jv = yaml.decode(res)
+        var jv = decode(res)
         println(jv.toString())
         @Assert(jv.toString(),expect)
     }
@@ -914,7 +914,7 @@ class Yaml_Decode {
         let pathname: String = "9CWY.yaml"
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
-        var jv = yaml.decode(res)
+        var jv = decode(res)
         println(jv.toString())
         @Assert(jv.toString(),expect)
     }
@@ -927,7 +927,7 @@ class Yaml_Decode {
         let pathname: String = "9DXL.yaml"
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
-        var jv = yaml.decode(res)
+        var jv = decode(res)
         println(jv.toString())
         @Assert(jv.toString(),expect)
     }
@@ -948,7 +948,7 @@ class Yaml_Decode {
         let pathname: String = "9FMG.yaml"
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
-        var jv = yaml.decode(res)
+        var jv = decode(res)
         println(jv.toString())
         @Assert(jv.toJsonString(),expect)
     }
@@ -972,7 +972,7 @@ class Yaml_Decode {
         let pathname: String = "9HCY.yaml"
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
-        var jv = yaml.decode(res)
+        var jv = decode(res)
         println(jv.toString())
         @Assert(jv.toJsonString(),expect)
     }

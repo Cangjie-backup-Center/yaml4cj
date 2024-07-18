@@ -3,7 +3,7 @@
  * This file is baout yaml tag directive.
  */
 
-package yaml
+package yaml4cj.yaml
 
 /**
  * The class is TagDirectiveT

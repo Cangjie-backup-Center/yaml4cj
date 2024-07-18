@@ -1,9 +1,9 @@
-package yaml
+package yaml4cj.yaml
 
-from std import collection.*
-from std import convert.*
-from std import math.*
-from std import regex.*
-from std import time.*
-from encoding import base64.*
-from encoding import json.*
+internal import std.collection.*
+internal import std.convert.*
+internal import std.math.*
+internal import std.regex.*
+internal import std.time.*
+internal import encoding.base64.*
+internal import encoding.json.*

@@ -3,7 +3,7 @@
  * This file is about yaml error type.
  */
 
-package yaml
+package yaml4cj.yaml
 
 enum ErrorTypeT {
     | ErrorTypeT_NO_ERROR

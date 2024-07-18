@@ -3,7 +3,7 @@
  * This file is about yaml node pair.
  */
 
-package yaml
+package yaml4cj.yaml
 
 /**
  * The class is NodePairT

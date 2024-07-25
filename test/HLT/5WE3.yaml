@@ -1,6 +1,6 @@
 ---
 - name: Spec Example 8.17. Explicit Block Mapping Entries
-  from: http://www.yaml.org/spec/1.2/spec.html#id2798425
+  from: http:192.168.11.128#id2798425
   tags: explicit-key spec mapping comment literal sequence
   yaml: |
     ? explicit key # Empty value

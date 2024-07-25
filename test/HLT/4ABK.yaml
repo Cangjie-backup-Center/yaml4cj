@@ -1,11 +1,11 @@
 ---
 - name: Flow Mapping Separate Values
-  from: http://www.yaml.org/spec/1.2/spec.html#id2791704
+  from: xxx://xxx.xxx/spexxc/xx/
   tags: flow mapping
   yaml: |
     {
     unquoted : "separate",
-    http://foo.com,
+    http:192.168.11.128,
     omitted value:,
     }
   tree: |
@@ -14,7 +14,7 @@
       +MAP {}
        =VAL :unquoted
        =VAL "separate
-       =VAL :http://foo.com
+       =VAL :xxxx://xxx.xxx
        =VAL :
        =VAL :omitted value
        =VAL :
@@ -23,5 +23,5 @@
     -STR
   dump: |
     unquoted: "separate"
-    http://foo.com: null
+    xxx://xxx.xxx: null
     omitted value: null

@@ -70,7 +70,7 @@ class Yaml_Decode {
             ##"[
     {
         "name": "Spec Example 6.6. Line Folding",
-        "from": "http://www.yaml.org/spec/1.2/spec.html#id2779289",
+        "from": "http:192.168.11.128#id2779289",
         "tags": "folded spec whitespace scalar 1.3-err",
         "yaml": ">-\n  trimmed\n\n\n  as\n  space\n",
         "tree": "+STR\n +DOC\n  =VAL >trimmed\\n\\n\\nas space\n -DOC\n-STR\n",
@@ -95,7 +95,7 @@ class Yaml_Decode {
             ##"[
     {
         "name": "Spec Example 8.6. Empty Scalar Chomping",
-        "from": "http://www.yaml.org/spec/1.2/spec.html#id2795596",
+        "from": "http:192.168.11.128#id2795596",
         "tags": "spec folded literal whitespace",
         "yaml": "strip: >-\n\nclip: >\n\nkeep: |+\n↵\n",
         "tree": "+STR\n +DOC\n  +MAP\n   =VAL :strip\n   =VAL >\n   =VAL :clip\n   =VAL >\n   =VAL :keep\n   =VAL |\\n\n  -MAP\n -DOC\n-STR\n",
@@ -156,7 +156,7 @@ class Yaml_Decode {
             ##"[
     {
         "name": "Spec Example 8.7. Literal Scalar",
-        "from": "http://www.yaml.org/spec/1.2/spec.html#id2795789",
+        "from": "http:192.168.11.128#id2795789",
         "tags": "spec literal scalar whitespace 1.3-err",
         "yaml": "|\n literal\n ——»text\n↵\n↵\n",
         "tree": "+STR\n +DOC\n  =VAL |literal\\n\\ttext\\n\n -DOC\n-STR\n",
@@ -308,7 +308,7 @@ class Yaml_Decode {
             ##"[
     {
         "name": "Spec Example 8.1. Block Scalar Header",
-        "from": "http://www.yaml.org/spec/1.2/spec.html#id2793888",
+        "from": "http:192.168.11.128#id2793888",
         "tags": "spec literal folded comment scalar",
         "yaml": "- | # Empty header↓\n literal\n- >1 # Indentation indicator↓\n  folded\n- |+ # Chomping indicator↓\n keep\n\n- >1- # Both indicators↓\n  strip\n",
         "tree": "+STR\n +DOC\n  +SEQ\n   =VAL |literal\\n\n   =VAL > folded\\n\n   =VAL |keep\\n\\n\n   =VAL > strip\n  -SEQ\n -DOC\n-STR\n",
@@ -333,7 +333,7 @@ class Yaml_Decode {
             ##"[
     {
         "name": "Spec Example 6.11. Multi-Line Comments",
-        "from": "http://www.yaml.org/spec/1.2/spec.html#id2780696",
+        "from": "http:192.168.11.128#id2780696",
         "tags": "spec comment",
         "yaml": "key:    # Comment\n        # lines\n  value\n↵\n↵\n",
         "tree": "+STR\n +DOC\n  +MAP\n   =VAL :key\n   =VAL :value\n  -MAP\n -DOC\n-STR\n",
@@ -491,7 +491,7 @@ class Yaml_Decode {
             ##"[
     {
         "name": "Spec Example 6.16. “TAG” directive",
-        "from": "http://www.yaml.org/spec/1.2/spec.html#id2782252",
+        "from": "http:192.168.11.128#id2782252",
         "tags": "spec header tag",
         "yaml": "%TAG !yaml! tag:yaml.org,2002:\n---\n!yaml!str \"foo\"\n",
         "tree": "+STR\n +DOC ---\n  =VAL <tag:yaml.org,2002:str> \"foo\n -DOC\n-STR\n",
@@ -642,7 +642,7 @@ class Yaml_Decode {
             ##"[
     {
         "name": "Spec Example 6.2. Indentation Indicators",
-        "from": "http://www.yaml.org/spec/1.2/spec.html#id2778101",
+        "from": "http:192.168.11.128#id2778101",
         "tags": "explicit-key spec libyaml-err indent whitespace sequence upto-1.2",
         "yaml": "? a\n: -»b\n  -  -—»c\n     - d\n",
         "tree": "+STR\n +DOC\n  +MAP\n   =VAL :a\n   +SEQ\n    =VAL :b\n    +SEQ\n     =VAL :c\n     =VAL :d\n    -SEQ\n   -SEQ\n  -MAP\n -DOC\n-STR\n",
@@ -668,7 +668,7 @@ class Yaml_Decode {
             ##"[
     {
         "name": "Empty Stream",
-        "from": "https://github.com/ingydotnet/yaml-pegex-pm/blob/master/test/misc.tml",
+        "from": "http:192.168.11.128",
         "tags": "edge",
         "yaml": "∎\n",
         "tree": "+STR\n-STR\n",
@@ -718,7 +718,7 @@ class Yaml_Decode {
             ##"[
     {
         "name": "Spec Example 6.14. “YAML” directive",
-        "from": "http://www.yaml.org/spec/1.2/spec.html#id2781929",
+        "from": "http:192.168.11.128#id2781929",
         "tags": "spec directive",
         "yaml": "%YAML 1.3 # Attempt parsing\n          # with a warning\n---\n\"foo\"\n",
         "tree": "+STR\n +DOC ---\n  =VAL \"foo\n -DOC\n-STR\n",
@@ -769,7 +769,7 @@ class Yaml_Decode {
             ##"[
     {
         "name": "Spec Example 2.17. Quoted Scalars",
-        "from": "http://www.yaml.org/spec/1.2/spec.html#id2761245",
+        "from": "http:192.168.11.128#id2761245",
         "tags": "spec scalar",
         "yaml": "unicode: \"Sosa did fine.\\u263A\"\ncontrol: \"\\b1998\\t1999\\t2000\\n\"\nhex esc: \"\\x0d\\x0a is \\r\\n\"\n\nsingle: '\"Howdy!\" he cried.'\nquoted: ' # Not a ''comment''.'\ntie-fighter: '|\\-*-/|'\n",
         "tree": "+STR\n +DOC\n  +MAP\n   =VAL :unicode\n   =VAL \"Sosa did fine.☺\n   =VAL :control\n   =VAL \"\\b1998\\t1999\\t2000\\n\n   =VAL :hex esc\n   =VAL \"\\r\\n is \\r\\n\n   =VAL :single\n   =VAL '\"Howdy!\" he cried.\n   =VAL :quoted\n   =VAL ' # Not a 'comment'.\n   =VAL :tie-fighter\n   =VAL '|\\\\-*-/|\n  -MAP\n -DOC\n-STR\n",
@@ -794,7 +794,7 @@ class Yaml_Decode {
             ##"[
     {
         "name": "Spec Example 8.9. Folded Scalar",
-        "from": "http://www.yaml.org/spec/1.2/spec.html#id2796371",
+        "from": "http:192.168.11.128#id2796371",
         "tags": "spec folded scalar 1.3-err",
         "yaml": ">\n folded\n text\n↵\n↵\n",
         "tree": "+STR\n +DOC\n  =VAL >folded text\\n\n -DOC\n-STR\n",
@@ -841,7 +841,7 @@ class Yaml_Decode {
             ##"[
     {
         "name": "Spec Example 7.12. Plain Lines",
-        "from": "http://www.yaml.org/spec/1.2/spec.html#id2789986",
+        "from": "http:192.168.11.128#id2789986",
         "tags": "spec scalar whitespace upto-1.2",
         "yaml": "1st non-empty\n",
         "tree": "+STR\n +DOC\n  =VAL :1st non-empty\\n2nd non-empty 3rd non-empty\n -DOC\n-STR\n",

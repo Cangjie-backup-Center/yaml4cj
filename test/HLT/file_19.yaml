@@ -1,6 +1,6 @@
 ---
 - name: Spec Example 6.11. Multi-Line Comments
-  from: http://www.yaml.org/spec/1.2/spec.html#id2780696
+  from: http:192.168.11.128#id2780696
   tags: spec comment
   yaml: |
     key:    # Comment

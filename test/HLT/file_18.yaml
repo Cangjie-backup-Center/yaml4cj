@@ -1,6 +1,6 @@
 ---
 - name: Spec Example 8.1. Block Scalar Header
-  from: http://www.yaml.org/spec/1.2/spec.html#id2793888
+  from: http:192.168.11.128#id2793888
   tags: spec literal folded comment scalar
   yaml: |
     - | # Empty header↓

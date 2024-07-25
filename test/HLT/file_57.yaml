@@ -1,6 +1,6 @@
 ---
 - name: Spec Example 7.12. Plain Lines
-  from: http://www.yaml.org/spec/1.2/spec.html#id2789986
+  from: http:192.168.11.128#id2789986
   tags: spec scalar whitespace upto-1.2
   yaml: |
     1st non-empty

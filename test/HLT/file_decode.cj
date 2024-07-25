@@ -93,7 +93,7 @@ class Yaml_Decode {
 
     @TestCase
     func yaml_Decode08(): Unit {
-        //try{
+
         var expect = 
             ##"[{"name":"Block Sequence in Block Sequence","from":"NimYAML tests","tags":"sequence","yaml":"- - s1_i1\n  - s1_i2\n- s2\n","tree":"+STR\n +DOC\n  +SEQ\n   +SEQ\n    =VAL :s1_i1\n    =VAL :s1_i2\n   -SEQ\n   =VAL :s2\n  -SEQ\n -DOC\n-STR\n","json":"[\n  [\n    \"s1_i1\",\n    \"s1_i2\"\n  ],\n  \"s2\"\n]\n"}]"##
 
@@ -103,21 +103,18 @@ class Yaml_Decode {
         var jv = decode(res)
         println(jv.toString())
         @Assert(jv.toString(),expect)
-        //}catch(e:Exception){
-        //@Assert(e.toString(),"FSException: The file does not exist!")
-        //}
-    }
 
+    }
+   
     @TestCase
     func yaml_Decode09(): Unit {
         var expect = 
-            ##"[{"name":"Spec Example 7.1. Alias Nodes","from":"http://www.yaml.org/spec/1.2/spec.html#id2786448","tags":"mapping spec alias","yaml":"First occurrence: &anchor Foo\nSecond occurrence: *anchor\nOverride anchor: &anchor Bar\nReuse anchor: *anchor\n","tree":"+STR\n +DOC\n  +MAP\n   =VAL :First occurrence\n   =VAL &anchor :Foo\n   =VAL :Second occurrence\n   =ALI *anchor\n   =VAL :Override anchor\n   =VAL &anchor :Bar\n   =VAL :Reuse anchor\n   =ALI *anchor\n  -MAP\n -DOC\n-STR\n","json":"{\n  \"First occurrence\": \"Foo\",\n  \"Second occurrence\": \"Foo\",\n  \"Override anchor\": \"Bar\",\n  \"Reuse anchor\": \"Bar\"\n}\n"}]"##
+            ##"[{"name":"xxx Example 7.1. Alias Nodes","from":"xxx://xxx.xxx.xxx/xxx/xxx/xxx.xxx#id2786448","tags":"mapping xxx alias","xxx":"First occurrence: &anchor Foo\nSecond occurrence: *anchor\nOverride anchor: &anchor Bar\nReuse anchor: *anchor\n","tree":"+STR\n +DOC\n  +MAP\n   =VAL :First occurrence\n   =VAL &anchor :Foo\n   =VAL :Second occurrence\n   =ALI *anchor\n   =VAL :Override anchor\n   =VAL &anchor :Bar\n   =VAL :Reuse anchor\n   =ALI *anchor\n  -MAP\n -DOC\n-STR\n","json":"{\n  \"First occurrence\": \"Foo\",\n  \"Second occurrence\": \"Foo\",\n  \"Override anchor\": \"Bar\",\n  \"Reuse anchor\": \"Bar\"\n}\n"}]"##
 
         let pathname: String = "3GZX.yaml"
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
         var jv = decode(res)
-        println(jv.toString().replace("\\u0026", "&"))
         @Assert(jv.toString().replace("\\u0026", "&"),expect)
     }
 
@@ -137,13 +134,12 @@ class Yaml_Decode {
     @TestCase
     func yaml_Decode11(): Unit {
         var expect = 
-            ##"[{"name":"Plain Scalar looking like key, comment, anchor and tag","from":"https://gist.github.com/anonymous/a98d50ce42a59b1e999552bea7a31f57 via @ingydotnet","tags":"scalar","yaml":"---\nk:#foo\n &a !t s\n","tree":"+STR\n +DOC ---\n  =VAL :k:#foo &a !t s\n -DOC\n-STR\n","json":"\"k:#foo &a !t s\"\n","dump":"--- k:#foo &a !t s\n"}]"##
+            ##"[{"name":"Plain Scalar looking like key, comment, anchor and tag","from":"http:192.168.11.128 via @ingydotnet","tags":"scalar","yaml":"---\nk:#foo\n &a !t s\n","tree":"+STR\n +DOC ---\n  =VAL :k:#foo &a !t s\n -DOC\n-STR\n","json":"\"k:#foo &a !t s\"\n","dump":"--- k:#foo &a !t s\n"}]"##
 
         let pathname: String = "3MYT.yaml"
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
         var jv = decode(res)
-        println(jv.toString().replace("\\u0026", "&"))
         @Assert(jv.toString().replace("\\u0026", "&"),expect)
     }
 
@@ -188,26 +184,24 @@ class Yaml_Decode {
     @TestCase
     func yaml_Decode15(): Unit {
         var expect = 
-            ##"[{"name":"Flow Mapping Separate Values","from":"http://www.yaml.org/spec/1.2/spec.html#id2791704","tags":"flow mapping","yaml":"{\nunquoted : \"separate\",\nhttp://foo.com,\nomitted value:,\n}\n","tree":"+STR\n +DOC\n  +MAP {}\n   =VAL :unquoted\n   =VAL \"separate\n   =VAL :http://foo.com\n   =VAL :\n   =VAL :omitted value\n   =VAL :\n  -MAP\n -DOC\n-STR\n","dump":"unquoted: \"separate\"\nhttp://foo.com: null\nomitted value: null\n"}]"##
+            ##"[{"name":"Flow Mapping Separate Values","from":"xxx://xxx.xxx/spexxc/xx/","tags":"flow mapping","yaml":"{\nunquoted : \"separate\",\nhttp:192.168.11.128,\nomitted value:,\n}\n","tree":"+STR\n +DOC\n  +MAP {}\n   =VAL :unquoted\n   =VAL \"separate\n   =VAL :xxxx://xxx.xxx\n   =VAL :\n   =VAL :omitted value\n   =VAL :\n  -MAP\n -DOC\n-STR\n","dump":"unquoted: \"separate\"\nxxx://xxx.xxx: null\nomitted value: null\n"}]"##
 
         let pathname: String = "4ABK.yaml"
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
         var jv = decode(res)
-        println(jv.toString())
         @Assert(jv.toString(),expect)
     }
 
     @TestCase
     func yaml_Decode16(): Unit {
         var expect = 
-            ##"[{"name":"Spec Example 2.18. Multi-line Flow Scalars","from":"http://www.yaml.org/spec/1.2/spec.html#id2761268","tags":"spec scalar","yaml":"plain:\n  This unquoted scalar\n  spans many lines.\n\nquoted: \"So does this\n  quoted scalar.\\n\"\n","tree":"+STR\n +DOC\n  +MAP\n   =VAL :plain\n   =VAL :This unquoted scalar spans many lines.\n   =VAL :quoted\n   =VAL \"So does this quoted scalar.\\n\n  -MAP\n -DOC\n-STR\n","json":"{\n  \"plain\": \"This unquoted scalar spans many lines.\",\n  \"quoted\": \"So does this quoted scalar.\\n\"\n}\n","dump":"plain: This unquoted scalar spans many lines.\nquoted: \"So does this quoted scalar.\\n\"\n"}]"##
+            ##"[{"name":"xxx Example 2.18. Multi-line Flow Scalars","from":"xxx://xxx.xxx.xxx/xxx/xxx/xxx.xxx#id2761268","tags":"xxx scalar","xxx":"plain:\n  This unquoted scalar\n  spans many lines.\n\nquoted: \"So does this\n  quoted scalar.\\n\"\n","tree":"+STR\n +DOC\n  +MAP\n   =VAL :plain\n   =VAL :This unquoted scalar spans many lines.\n   =VAL :quoted\n   =VAL \"So does this quoted scalar.\\n\n  -MAP\n -DOC\n-STR\n","json":"{\n  \"plain\": \"This unquoted scalar spans many lines.\",\n  \"quoted\": \"So does this quoted scalar.\\n\"\n}\n","dump":"plain: This unquoted scalar spans many lines.\nquoted: \"So does this quoted scalar.\\n\"\n"}]"##
 
         let pathname: String = "4CQQ.yaml"
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
         var jv = decode(res)
-        println(jv.toString())
         @Assert(jv.toString(),expect)
     }
 
@@ -240,13 +234,12 @@ class Yaml_Decode {
     @TestCase
     func yaml_Decode19(): Unit {
         var expect = 
-            ##"[{"name":"Spec Example 7.7. Single Quoted Characters","from":"http://www.yaml.org/spec/1.2/spec.html#id2788307","tags":"spec scalar 1.3-err","yaml":"'here''s to \"quotes\"'\n","tree":"+STR\n +DOC\n  =VAL 'here's to \"quotes\"\n -DOC\n-STR\n","json":"\"here's to \\\"quotes\\\"\"\n"}]"##
+            ##"[{"name":"Spec Example 7.7. Single Quoted Characters","from":"http:192.168.11.128#id2788307","tags":"spec scalar 1.3-err","yaml":"'here''s to \"quotes\"'\n","tree":"+STR\n +DOC\n  =VAL 'here's to \"quotes\"\n -DOC\n-STR\n","json":"\"here's to \\\"quotes\\\"\"\n"}]"##
 
         let pathname: String = "4GC6.yaml"
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
         var jv = decode(res)
-        println(jv.toString())
         @Assert(jv.toString(),expect)
     }
 
@@ -344,40 +337,36 @@ class Yaml_Decode {
     @TestCase
     func yaml_Decode27(): Unit {
         var expect = 
-            ##"[{"name":"Spec Example 5.7. Block Scalar Indicators","from":"http://www.yaml.org/spec/1.2/spec.html#id2773653","tags":"spec literal folded scalar","yaml":"literal: |\n  some\n  text\nfolded: >\n  some\n  text\n","tree":"+STR\n +DOC\n  +MAP\n   =VAL :literal\n   =VAL |some\\ntext\\n\n   =VAL :folded\n   =VAL >some text\\n\n  -MAP\n -DOC\n-STR\n","json":"{\n  \"literal\": \"some\\ntext\\n\",\n  \"folded\": \"some text\\n\"\n}\n","dump":"literal: |\n  some\n  text\nfolded: >\n  some text\n"}]"##
+            ##"[{"name":"Spec Example 5.7. Block Scalar Indicators","from":"http:192.168.11.128#id2773653","tags":"spec literal folded scalar","yaml":"literal: |\n  some\n  text\nfolded: >\n  some\n  text\n","tree":"+STR\n +DOC\n  +MAP\n   =VAL :literal\n   =VAL |some\\ntext\\n\n   =VAL :folded\n   =VAL >some text\\n\n  -MAP\n -DOC\n-STR\n","json":"{\n  \"literal\": \"some\\ntext\\n\",\n  \"folded\": \"some text\\n\"\n}\n","dump":"literal: |\n  some\n  text\nfolded: >\n  some text\n"}]"##
 
         let pathname: String = "5BVJ.yaml"
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
         var jv = decode(res)
-        println(jv.toString())
         @Assert(jv.toString(),expect)
     }
 
     @TestCase
     func yaml_Decode28(): Unit {
         var expect = 
-            ##"[{"name":"Spec Example 7.15. Flow Mappings","from":"http://www.yaml.org/spec/1.2/spec.html#id2791018","tags":"spec flow mapping","yaml":"- { one : two , three: four , }\n- {five: six,seven : eight}\n","tree":"+STR\n +DOC\n  +SEQ\n   +MAP {}\n    =VAL :one\n    =VAL :two\n    =VAL :three\n    =VAL :four\n   -MAP\n   +MAP {}\n    =VAL :five\n    =VAL :six\n    =VAL :seven\n    =VAL :eight\n   -MAP\n  -SEQ\n -DOC\n-STR\n","json":"[\n  {\n    \"one\": \"two\",\n    \"three\": \"four\"\n  },\n  {\n    \"five\": \"six\",\n    \"seven\": \"eight\"\n  }\n]\n","dump":"- one: two\n  three: four\n- five: six\n  seven: eight\n"}]"##
+            ##"[{"name":"Spec Example 7.15. Flow Mappings","from":"http:192.168.11.128#id2791018","tags":"spec flow mapping","yaml":"- { one : two , three: four , }\n- {five: six,seven : eight}\n","tree":"+STR\n +DOC\n  +SEQ\n   +MAP {}\n    =VAL :one\n    =VAL :two\n    =VAL :three\n    =VAL :four\n   -MAP\n   +MAP {}\n    =VAL :five\n    =VAL :six\n    =VAL :seven\n    =VAL :eight\n   -MAP\n  -SEQ\n -DOC\n-STR\n","json":"[\n  {\n    \"one\": \"two\",\n    \"three\": \"four\"\n  },\n  {\n    \"five\": \"six\",\n    \"seven\": \"eight\"\n  }\n]\n","dump":"- one: two\n  three: four\n- five: six\n  seven: eight\n"}]"##
 
         let pathname: String = "5C5M.yaml"
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
         var jv = decode(res)
-
-        //println(jv.toString())
         @Assert(jv.toString(),expect)
     }
 
     @TestCase
     func yaml_Decode29(): Unit {
         var expect = 
-            ##"[{"name":"Spec Example 7.13. Flow Sequence","from":"http://www.yaml.org/spec/1.2/spec.html#id2790506","tags":"spec flow sequence","yaml":"- [ one, two, ]\n- [three ,four]\n","tree":"+STR\n +DOC\n  +SEQ\n   +SEQ []\n    =VAL :one\n    =VAL :two\n   -SEQ\n   +SEQ []\n    =VAL :three\n    =VAL :four\n   -SEQ\n  -SEQ\n -DOC\n-STR\n","json":"[\n  [\n    \"one\",\n    \"two\"\n  ],\n  [\n    \"three\",\n    \"four\"\n  ]\n]\n","dump":"- - one\n  - two\n- - three\n  - four\n"}]"##
+            ##"[{"name":"Spec Example 7.13. Flow Sequence","from":"http:192.168.11.128#id2790506","tags":"spec flow sequence","yaml":"- [ one, two, ]\n- [three ,four]\n","tree":"+STR\n +DOC\n  +SEQ\n   +SEQ []\n    =VAL :one\n    =VAL :two\n   -SEQ\n   +SEQ []\n    =VAL :three\n    =VAL :four\n   -SEQ\n  -SEQ\n -DOC\n-STR\n","json":"[\n  [\n    \"one\",\n    \"two\"\n  ],\n  [\n    \"three\",\n    \"four\"\n  ]\n]\n","dump":"- - one\n  - two\n- - three\n  - four\n"}]"##
 
         let pathname: String = "5KJE.yaml"
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
         var jv = decode(res)
-        println(jv.toString())
         @Assert(jv.toString(),expect)
     }
 
@@ -397,13 +386,12 @@ class Yaml_Decode {
     @TestCase
     func yaml_Decode31(): Unit {
         var expect = 
-            ##"[{"name":"Spec Example 6.9. Separated Comment","from":"http://www.yaml.org/spec/1.2/spec.html#id2780342","tags":"mapping spec comment","yaml":"key:    # Comment\n  value\n","tree":"+STR\n +DOC\n  +MAP\n   =VAL :key\n   =VAL :value\n  -MAP\n -DOC\n-STR\n","json":"{\n  \"key\": \"value\"\n}\n","dump":"key: value\n"}]"##
+            ##"[{"name":"Spec Example 6.9. Separated Comment","from":"http:192.168.11.128#id2780342","tags":"mapping spec comment","yaml":"key:    # Comment\n  value\n","tree":"+STR\n +DOC\n  +MAP\n   =VAL :key\n   =VAL :value\n  -MAP\n -DOC\n-STR\n","json":"{\n  \"key\": \"value\"\n}\n","dump":"key: value\n"}]"##
 
         let pathname: String = "5NYZ.yaml"
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
         var jv = decode(res)
-        println(jv.toString())
         @Assert(jv.toString(),expect)
     }
 
@@ -436,13 +424,12 @@ class Yaml_Decode {
     @TestCase
     func yaml_Decode34(): Unit {
         var expect = 
-            ##"[{"name":"Spec Example 6.21. Local Tag Prefix","from":"http://www.yaml.org/spec/1.2/spec.html#id2783499","tags":"local-tag spec directive tag","yaml":"%TAG !m! !my-\n--- # Bulb here\n!m!light fluorescent\n...\n%TAG !m! !my-\n--- # Color here\n!m!light green\n","tree":"+STR\n +DOC ---\n  =VAL <!my-light> :fluorescent\n -DOC ...\n +DOC ---\n  =VAL <!my-light> :green\n -DOC\n-STR\n","json":"\"fluorescent\"\n\"green\"\n"}]"##
+            ##"[{"name":"Spec Example 6.21. Local Tag Prefix","from":"http:192.168.11.128#id2783499","tags":"local-tag spec directive tag","yaml":"%TAG !m! !my-\n--- # Bulb here\n!m!light fluorescent\n...\n%TAG !m! !my-\n--- # Color here\n!m!light green\n","tree":"+STR\n +DOC ---\n  =VAL <!my-light> :fluorescent\n -DOC ...\n +DOC ---\n  =VAL <!my-light> :green\n -DOC\n-STR\n","json":"\"fluorescent\"\n\"green\"\n"}]"##
 
         let pathname: String = "5TYM.yaml"
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
         var jv = decode(res)
-        println(jv.toString())
         @Assert(jv.toString(),expect)
     }
 
@@ -462,13 +449,12 @@ class Yaml_Decode {
     @TestCase
     func yaml_Decode36(): Unit {
         var expect = 
-            ##"[{"name":"Spec Example 8.17. Explicit Block Mapping Entries","from":"http://www.yaml.org/spec/1.2/spec.html#id2798425","tags":"explicit-key spec mapping comment literal sequence","yaml":"? explicit key # Empty value\n? |\n  block key\n: - one # Explicit compact\n  - two # block value\n","tree":"+STR\n +DOC\n  +MAP\n   =VAL :explicit key\n   =VAL :\n   =VAL |block key\\n\n   +SEQ\n    =VAL :one\n    =VAL :two\n   -SEQ\n  -MAP\n -DOC\n-STR\n","json":"{\n  \"explicit key\": null,\n  \"block key\\n\": [\n    \"one\",\n    \"two\"\n  ]\n}\n","dump":"explicit key:\n? |\n  block key\n: - one\n  - two\n"}]"##
+            ##"[{"name":"Spec Example 8.17. Explicit Block Mapping Entries","from":"http:192.168.11.128#id2798425","tags":"explicit-key spec mapping comment literal sequence","yaml":"? explicit key # Empty value\n? |\n  block key\n: - one # Explicit compact\n  - two # block value\n","tree":"+STR\n +DOC\n  +MAP\n   =VAL :explicit key\n   =VAL :\n   =VAL |block key\\n\n   +SEQ\n    =VAL :one\n    =VAL :two\n   -SEQ\n  -MAP\n -DOC\n-STR\n","json":"{\n  \"explicit key\": null,\n  \"block key\\n\": [\n    \"one\",\n    \"two\"\n  ]\n}\n","dump":"explicit key:\n? |\n  block key\n: - one\n  - two\n"}]"##
 
         let pathname: String = "5WE3.yaml"
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
         var jv = decode(res)
-        println(jv.toString())
         @Assert(jv.toString(),expect)
     }
 
@@ -488,13 +474,12 @@ class Yaml_Decode {
     @TestCase
     func yaml_Decode38(): Unit {
         var expect = 
-            ##"[{"name":"Spec Example 6.26. Tag Shorthands","from":"http://www.yaml.org/spec/1.2/spec.html#id2785009","tags":"spec tag local-tag","yaml":"%TAG !e! tag:example.com,2000:app/\n---\n- !local foo\n- !!str bar\n- !e!tag%21 baz\n","tree":"+STR\n +DOC ---\n  +SEQ\n   =VAL <!local> :foo\n   =VAL <tag:yaml.org,2002:str> :bar\n   =VAL <tag:example.com,2000:app/tag!> :baz\n  -SEQ\n -DOC\n-STR\n","json":"[\n  \"foo\",\n  \"bar\",\n  \"baz\"\n]\n"}]"##
+            ##"[{"name":"Spec Example 6.26. Tag Shorthands","from":"http:192.168.11.128#id2785009","tags":"spec tag local-tag","yaml":"%TAG !e! tag:example.com,2000:app/\n---\n- !local foo\n- !!str bar\n- !e!tag%21 baz\n","tree":"+STR\n +DOC ---\n  +SEQ\n   =VAL <!local> :foo\n   =VAL <tag:yaml.org,2002:str> :bar\n   =VAL <tag:example.com,2000:app/tag!> :baz\n  -SEQ\n -DOC\n-STR\n","json":"[\n  \"foo\",\n  \"bar\",\n  \"baz\"\n]\n"}]"##
 
         let pathname: String = "6CK3.yaml"
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
         var jv = decode(res)
-        println(jv.toString())
         @Assert(jv.toString(),expect)
     }
 
@@ -543,26 +528,24 @@ class Yaml_Decode {
     @TestCase
     func yaml_Decode43(): Unit {
         var expect = 
-            ##"[{"name":"Anchor for empty node","from":"https://github.com/nodeca/js-yaml/issues/301","tags":"alias anchor","yaml":"---\na: &anchor\nb: *anchor\n","tree":"+STR\n +DOC ---\n  +MAP\n   =VAL :a\n   =VAL &anchor :\n   =VAL :b\n   =ALI *anchor\n  -MAP\n -DOC\n-STR\n","json":"{\n  \"a\": null,\n  \"b\": null\n}\n","dump":"---\na: &anchor\nb: *anchor\n"}]"##
+            ##"[{"name":"Anchor for empty node","from":"http:192.168.11.128301","tags":"alias anchor","yaml":"---\na: &anchor\nb: *anchor\n","tree":"+STR\n +DOC ---\n  +MAP\n   =VAL :a\n   =VAL &anchor :\n   =VAL :b\n   =ALI *anchor\n  -MAP\n -DOC\n-STR\n","json":"{\n  \"a\": null,\n  \"b\": null\n}\n","dump":"---\na: &anchor\nb: *anchor\n"}]"##
 
         let pathname: String = "6KGN.yaml"
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
         var jv = decode(res)
-        println(jv.toString().replace("\\u0026", "&"))
         @Assert(jv.toString().replace("\\u0026", "&"),expect)
     }
 
     @TestCase
     func yaml_Decode44(): Unit {
         var expect = 
-            ##"[{"name":"Spec Example 6.13. Reserved Directives","from":"http://www.yaml.org/spec/1.2/spec.html#id2781445","tags":"spec directive header double 1.3-err","yaml":"%FOO  bar baz # Should be ignored\n              # with a warning.\n--- \"foo\"\n","tree":"+STR\n +DOC ---\n  =VAL \"foo\n -DOC\n-STR\n","json":"\"foo\"\n","dump":"--- \"foo\"\n"}]"##
+            ##"[{"name":"Spec Example 6.13. Reserved Directives","from":"http:192.168.11.128#id2781445","tags":"spec directive header double 1.3-err","yaml":"%FOO  bar baz # Should be ignored\n              # with a warning.\n--- \"foo\"\n","tree":"+STR\n +DOC ---\n  =VAL \"foo\n -DOC\n-STR\n","json":"\"foo\"\n","dump":"--- \"foo\"\n"}]"##
 
         let pathname: String = "6LVF.yaml"
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
         var jv = decode(res)
-        println(jv.toString())
         @Assert(jv.toString(),expect)
     }
 
@@ -621,13 +604,12 @@ class Yaml_Decode {
     @TestCase
     func yaml_Decode49(): Unit {
         var expect = 
-            ##"[{"name":"Spec Example 2.15. Folded newlines are preserved for \"more indented\" and blank lines","from":"http://www.yaml.org/spec/1.2/spec.html#id2761056","tags":"spec folded scalar 1.3-err","yaml":">\n Sammy Sosa completed another\n fine season with great stats.\n\n   63 Home Runs\n   0.288 Batting Average\n\n What a year!\n","tree":"+STR\n +DOC\n  =VAL >Sammy Sosa completed another fine season with great stats.\\n\\n  63 Home Runs\\n  0.288 Batting Average\\n\\nWhat a year!\\n\n -DOC\n-STR\n","json":"\"Sammy Sosa completed another fine season with great stats.\\n\\n  63 Home Runs\\n  0.288 Batting Average\\n\\nWhat a year!\\n\"\n","dump":">\n  Sammy Sosa completed another fine season with great stats.\n\n    63 Home Runs\n    0.288 Batting Average\n\n  What a year!\n"}]"##
+            ##"[{"name":"Spec Example 2.15. Folded newlines are preserved for \"more indented\" and blank lines","from":"http:192.168.11.128/spec.html#id2761056","tags":"spec folded scalar 1.3-err","yaml":">\n Sammy Sosa completed another\n fine season with great stats.\n\n   63 Home Runs\n   0.288 Batting Average\n\n What a year!\n","tree":"+STR\n +DOC\n  =VAL >Sammy Sosa completed another fine season with great stats.\\n\\n  63 Home Runs\\n  0.288 Batting Average\\n\\nWhat a year!\\n\n -DOC\n-STR\n","json":"\"Sammy Sosa completed another fine season with great stats.\\n\\n  63 Home Runs\\n  0.288 Batting Average\\n\\nWhat a year!\\n\"\n","dump":">\n  Sammy Sosa completed another fine season with great stats.\n\n    63 Home Runs\n    0.288 Batting Average\n\n  What a year!\n"}]"##
 
         let pathname: String = "6VJK.yaml"
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
         var jv = decode(res)
-        println(jv.toString())
         @Assert(jv.toString(),expect)
     }
 
@@ -649,13 +631,12 @@ class Yaml_Decode {
     @TestCase
     func yaml_Decode52(): Unit {
         var expect = 
-            ##"[{"name":"Spec Example 9.6. Stream","from":"http://www.yaml.org/spec/1.2/spec.html#id2801896","tags":"spec header 1.3-err","yaml":"Document\n---\n# Empty\n...\n%YAML 1.2\n---\nmatches %: 20\n","tree":"+STR\n +DOC\n  =VAL :Document\n -DOC\n +DOC ---\n  =VAL :\n -DOC ...\n +DOC ---\n  +MAP\n   =VAL :matches %\n   =VAL :20\n  -MAP\n -DOC\n-STR\n","json":"\"Document\"\nnull\n{\n  \"matches %\": 20\n}\n","emit":"Document\n---\n...\n%YAML 1.2\n---\nmatches %: 20\n"}]"##
+            ##"[{"name":"Spec Example 9.6. Stream","from":"http:192.168.11.128/spec.html#id2801896","tags":"spec header 1.3-err","yaml":"Document\n---\n# Empty\n...\n%YAML 1.2\n---\nmatches %: 20\n","tree":"+STR\n +DOC\n  =VAL :Document\n -DOC\n +DOC ---\n  =VAL :\n -DOC ...\n +DOC ---\n  +MAP\n   =VAL :matches %\n   =VAL :20\n  -MAP\n -DOC\n-STR\n","json":"\"Document\"\nnull\n{\n  \"matches %\": 20\n}\n","emit":"Document\n---\n...\n%YAML 1.2\n---\nmatches %: 20\n"}]"##
 
         let pathname: String = "6ZKB.yaml"
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
         var jv = decode(res)
-        println(jv.toString())
         @Assert(jv.toString(),expect)
     }
 
@@ -675,26 +656,24 @@ class Yaml_Decode {
     @TestCase
     func yaml_Decode54(): Unit {
         var expect = 
-            ##"[{"name":"Spec Example 2.10. Node for “Sammy Sosa” appears twice in this document","from":"http://www.yaml.org/spec/1.2/spec.html#id2760658","tags":"mapping sequence spec alias","yaml":"---\nhr:\n  - Mark McGwire\n  # Following node labeled SS\n  - &SS Sammy Sosa\nrbi:\n  - *SS # Subsequent occurrence\n  - Ken Griffey\n","tree":"+STR\n +DOC ---\n  +MAP\n   =VAL :hr\n   +SEQ\n    =VAL :Mark McGwire\n    =VAL &SS :Sammy Sosa\n   -SEQ\n   =VAL :rbi\n   +SEQ\n    =ALI *SS\n    =VAL :Ken Griffey\n   -SEQ\n  -MAP\n -DOC\n-STR\n","json":"{\n  \"hr\": [\n    \"Mark McGwire\",\n    \"Sammy Sosa\"\n  ],\n  \"rbi\": [\n    \"Sammy Sosa\",\n    \"Ken Griffey\"\n  ]\n}\n","dump":"---\nhr:\n- Mark McGwire\n- &SS Sammy Sosa\nrbi:\n- *SS\n- Ken Griffey\n"}]"##
+            ##"[{"name":"Spec Example 2.10. Node for “Sammy Sosa” appears twice in this document","from":"http:192.168.11.128/spec.html#id2760658","tags":"mapping sequence spec alias","yaml":"---\nhr:\n  - Mark McGwire\n  # Following node labeled SS\n  - &SS Sammy Sosa\nrbi:\n  - *SS # Subsequent occurrence\n  - Ken Griffey\n","tree":"+STR\n +DOC ---\n  +MAP\n   =VAL :hr\n   +SEQ\n    =VAL :Mark McGwire\n    =VAL &SS :Sammy Sosa\n   -SEQ\n   =VAL :rbi\n   +SEQ\n    =ALI *SS\n    =VAL :Ken Griffey\n   -SEQ\n  -MAP\n -DOC\n-STR\n","json":"{\n  \"hr\": [\n    \"Mark McGwire\",\n    \"Sammy Sosa\"\n  ],\n  \"rbi\": [\n    \"Sammy Sosa\",\n    \"Ken Griffey\"\n  ]\n}\n","dump":"---\nhr:\n- Mark McGwire\n- &SS Sammy Sosa\nrbi:\n- *SS\n- Ken Griffey\n"}]"##
 
         let pathname: String = "7BUB.yaml"
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
         var jv = decode(res)
-        println(jv.toString().replace("\\u0026", "&"))
         @Assert(jv.toString().replace("\\u0026", "&"),expect)
     }
 
     @TestCase
     func yaml_Decode55(): Unit {
         var expect = 
-            ##"[{"name":"Spec Example 6.24. Verbatim Tags","from":"http://www.yaml.org/spec/1.2/spec.html#id2784370","tags":"mapping spec tag unknown-tag","yaml":"!<tag:yaml.org,2002:str> foo :\n  !<!bar> baz\n","tree":"+STR\n +DOC\n  +MAP\n   =VAL <tag:yaml.org,2002:str> :foo\n   =VAL <!bar> :baz\n  -MAP\n -DOC\n-STR\n","json":"{\n  \"foo\": \"baz\"\n}\n","dump":"!!str foo: !bar baz\n"}]"##
+            ##"[{"name":"Spec Example 6.24. Verbatim Tags","from":"http:192.168.11.128/spec.html#id2784370","tags":"mapping spec tag unknown-tag","yaml":"!<tag:yaml.org,2002:str> foo :\n  !<!bar> baz\n","tree":"+STR\n +DOC\n  +MAP\n   =VAL <tag:yaml.org,2002:str> :foo\n   =VAL <!bar> :baz\n  -MAP\n -DOC\n-STR\n","json":"{\n  \"foo\": \"baz\"\n}\n","dump":"!!str foo: !bar baz\n"}]"##
 
         let pathname: String = "7FWL.yaml"
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
         var jv = decode(res)
-        println(jv.toString())
         @Assert(jv.toString(),expect)
     }
 
@@ -727,13 +706,12 @@ class Yaml_Decode {
     @TestCase
     func yaml_Decode58(): Unit {
         var expect = 
-            ##"[{"name":"Spec Example 8.10. Folded Lines - 8.13. Final Empty Lines","from":"http://www.yaml.org/spec/1.2/spec.html#id2796543","tags":"spec folded scalar comment 1.3-err","yaml":">\n\n folded\n line\n\n next\n line\n   * bullet\n\n   * list\n   * lines\n\n last\n line\n\n# Comment\n","tree":"+STR\n +DOC\n  =VAL >\\nfolded line\\nnext line\\n  * bullet\\n\\n  * list\\n  * lines\\n\\nlast line\\n\n -DOC\n-STR\n","json":"\"\\nfolded line\\nnext line\\n  * bullet\\n\\n  * list\\n  * lines\\n\\nlast line\\n\"\n","dump":">\n\n  folded line\n\n  next line\n    * bullet\n\n    * list\n    * lines\n\n  last line\n"}]"##
+            ##"[{"name":"Spec Example 8.10. Folded Lines - 8.13. Final Empty Lines","from":"http:192.168.11.128/spec.html#id2796543","tags":"spec folded scalar comment 1.3-err","yaml":">\n\n folded\n line\n\n next\n line\n   * bullet\n\n   * list\n   * lines\n\n last\n line\n\n# Comment\n","tree":"+STR\n +DOC\n  =VAL >\\nfolded line\\nnext line\\n  * bullet\\n\\n  * list\\n  * lines\\n\\nlast line\\n\n -DOC\n-STR\n","json":"\"\\nfolded line\\nnext line\\n  * bullet\\n\\n  * list\\n  * lines\\n\\nlast line\\n\"\n","dump":">\n\n  folded line\n\n  next line\n    * bullet\n\n    * list\n    * lines\n\n  last line\n"}]"##
 
         let pathname: String = "7T8X.yaml"
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
         var jv = decode(res)
-        println(jv.toString())
         @Assert(jv.toString(),expect)
     }
 
@@ -831,26 +809,24 @@ class Yaml_Decode {
     @TestCase
     func yaml_Decode66(): Unit {
         var expect = 
-            ##"[{"name":"Spec Example 7.14. Flow Sequence Entries","from":"http://www.yaml.org/spec/1.2/spec.html#id2790726","tags":"spec flow sequence","yaml":"[\n\"double\n quoted\", 'single\n           quoted',\nplain\n text, [ nested ],\nsingle: pair,\n]\n","tree":"+STR\n +DOC\n  +SEQ []\n   =VAL \"double quoted\n   =VAL 'single quoted\n   =VAL :plain text\n   +SEQ []\n    =VAL :nested\n   -SEQ\n   +MAP {}\n    =VAL :single\n    =VAL :pair\n   -MAP\n  -SEQ\n -DOC\n-STR\n","json":"[\n  \"double quoted\",\n  \"single quoted\",\n  \"plain text\",\n  [\n    \"nested\"\n  ],\n  {\n    \"single\": \"pair\"\n  }\n]\n","dump":"- \"double quoted\"\n- 'single quoted'\n- plain text\n- - nested\n- single: pair\n"}]"##
+            ##"[{"name":"Spec Example 7.14. Flow Sequence Entries","from":"http:192.168.11.128/spec.html#id2790726","tags":"spec flow sequence","yaml":"[\n\"double\n quoted\", 'single\n           quoted',\nplain\n text, [ nested ],\nsingle: pair,\n]\n","tree":"+STR\n +DOC\n  +SEQ []\n   =VAL \"double quoted\n   =VAL 'single quoted\n   =VAL :plain text\n   +SEQ []\n    =VAL :nested\n   -SEQ\n   +MAP {}\n    =VAL :single\n    =VAL :pair\n   -MAP\n  -SEQ\n -DOC\n-STR\n","json":"[\n  \"double quoted\",\n  \"single quoted\",\n  \"plain text\",\n  [\n    \"nested\"\n  ],\n  {\n    \"single\": \"pair\"\n  }\n]\n","dump":"- \"double quoted\"\n- 'single quoted'\n- plain text\n- - nested\n- single: pair\n"}]"##
 
         let pathname: String = "8UDB.yaml"
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
         var jv = decode(res)
-        println(jv.toString())
         @Assert(jv.toString(),expect)
     }
 
     @TestCase
     func yaml_Decode67(): Unit {
         var expect = 
-            ##"[{"name":"Spec Example 7.14. Flow Sequence Entries","from":"http://www.yaml.org/spec/1.2/spec.html#id2790726","tags":"spec flow sequence","yaml":"[\n\"double\n quoted\", 'single\n           quoted',\nplain\n text, [ nested ],\nsingle: pair,\n]\n","tree":"+STR\n +DOC\n  +SEQ []\n   =VAL \"double quoted\n   =VAL 'single quoted\n   =VAL :plain text\n   +SEQ []\n    =VAL :nested\n   -SEQ\n   +MAP {}\n    =VAL :single\n    =VAL :pair\n   -MAP\n  -SEQ\n -DOC\n-STR\n","json":"[\n  \"double quoted\",\n  \"single quoted\",\n  \"plain text\",\n  [\n    \"nested\"\n  ],\n  {\n    \"single\": \"pair\"\n  }\n]\n","dump":"- \"double quoted\"\n- 'single quoted'\n- plain text\n- - nested\n- single: pair\n"}]"##
+            ##"[{"name":"Spec Example 7.14. Flow Sequence Entries","from":"http:192.168.11.128/spec.html#id2790726","tags":"spec flow sequence","yaml":"[\n\"double\n quoted\", 'single\n           quoted',\nplain\n text, [ nested ],\nsingle: pair,\n]\n","tree":"+STR\n +DOC\n  +SEQ []\n   =VAL \"double quoted\n   =VAL 'single quoted\n   =VAL :plain text\n   +SEQ []\n    =VAL :nested\n   -SEQ\n   +MAP {}\n    =VAL :single\n    =VAL :pair\n   -MAP\n  -SEQ\n -DOC\n-STR\n","json":"[\n  \"double quoted\",\n  \"single quoted\",\n  \"plain text\",\n  [\n    \"nested\"\n  ],\n  {\n    \"single\": \"pair\"\n  }\n]\n","dump":"- \"double quoted\"\n- 'single quoted'\n- plain text\n- - nested\n- single: pair\n"}]"##
 
         let pathname: String = "8UDB.yaml"
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()
         var jv = decode(res)
-        println(jv.toString())
         @Assert(jv.toString(),expect)
     }
 
@@ -967,8 +943,6 @@ class Yaml_Decode {
   }
 ]"##
 
-        //var path: String = getcwd()
-        //let pathname: String = "${path}/../9HCY.yaml"
         let pathname: String = "9HCY.yaml"
         var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = fs.readToEnd()

@@ -1,8 +1,8 @@
 ---
-- name: Spec Example 7.1. Alias Nodes
-  from: http://www.yaml.org/spec/1.2/spec.html#id2786448
-  tags: mapping spec alias
-  yaml: |
+- name: xxx Example 7.1. Alias Nodes
+  from: xxx://xxx.xxx.xxx/xxx/xxx/xxx.xxx#id2786448
+  tags: mapping xxx alias
+  xxx: |
     First occurrence: &anchor Foo
     Second occurrence: *anchor
     Override anchor: &anchor Bar

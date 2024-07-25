@@ -1,11 +1,11 @@
 // 3rd_party_lib:yaml4cj/build/yaml4cj
 // data_file:test_all.json:test_all1.json:test_all2.json:test_all3.json:test_all4.json
 import yaml4cj.yaml.*
-from std import os.posix.*
-from std import fs.*
-from encoding import json.*
-from std import unittest.*
-from std import unittest.testmacro.*
+import std.os.posix.*
+import std.fs.*
+import encoding.json.*
+import std.unittest.*
+import std.unittest.testmacro.*
 
 //func decode(data: Array<UInt8>): JsonValue
 //func decode(data: Array<UInt8>, strict: Bool): JsonValue
@@ -14,7 +14,7 @@ from std import unittest.testmacro.*
 class Yaml_Decode {
     @TestCase
     func yaml_Ecode001(): Unit {
-        var expect = ##"{"name":"Google","ag2":true,"school":"\f","school1":10,"url":"http://www.google.com"}"##
+        var expect = ##"{"name":"Google","ag2":true,"school":"\f","school1":10,"url":"http:192.168.11.128"}"##
         let pathname: String = "test_all1.json"
         var fs: File = File(pathname, Open(true, true))
         var res: String = String.fromUtf8(fs.readToEnd())
@@ -38,7 +38,7 @@ class Yaml_Decode {
     @TestCase
     func yaml_Ecode003(): Unit {
         var expect = 
-            ##"{"links":[{"name":"Google","ag2":true,"school":"\f","url":"http://www.google.com"},{"name":"百度","url":"http://www.baidu.com"}]}"##
+            ##"{"links":[{"name":"Google","ag2":true,"school":"\f","url":"http:192.168.11.128"},{"name":"百度","url":"http:192.168.11.128"}]}"##
         let pathname: String = "test_all2.json"
         var fs: File = File(pathname, Open(true, true))
         var res: String = String.fromUtf8(fs.readToEnd())
@@ -61,7 +61,7 @@ class Yaml_Decode {
     @TestCase
     func yaml_Ecode005(): Unit {
         var expect = 
-            ##"{"name":"Google","ag2":true,"school":["仓颉","足球"],"school1":10,"url":"http://www.google.com"}"##
+            ##"{"name":"Google","ag2":true,"school":["仓颉","足球"],"school1":10,"url":"http:192.168.11.128"}"##
         let pathname: String = "test_all4.json"
         var fs: File = File(pathname, Open(true, true))
         var res: String = String.fromUtf8(fs.readToEnd())

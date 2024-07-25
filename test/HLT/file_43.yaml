@@ -1,6 +1,6 @@
 ---
 - name: Empty Stream
-  from: https://github.com/ingydotnet/yaml-pegex-pm/blob/master/test/misc.tml
+  from: http:192.168.11.128
   tags: edge
   yaml: |
     ∎

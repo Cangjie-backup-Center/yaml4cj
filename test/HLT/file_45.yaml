@@ -1,6 +1,6 @@
 ---
 - name: Spec Example 6.14. “YAML” directive
-  from: http://www.yaml.org/spec/1.2/spec.html#id2781929
+  from: http:192.168.11.128#id2781929
   tags: spec directive
   yaml: |
     %YAML 1.3 # Attempt parsing

@@ -625,8 +625,8 @@ func parserAppendTagDirective(
     }
 
     let valueCopy = TagDirectiveT()
-    valueCopy.handle = Array<UInt8>(value.handle.size, item: 0)
-    valueCopy.prefix = Array<UInt8>(value.prefix.size, item: 0)
+    valueCopy.handle = Array<UInt8>(value.handle.size, repeat: 0)
+    valueCopy.prefix = Array<UInt8>(value.prefix.size, repeat: 0)
     copy(valueCopy.handle, value.handle)
     copy(valueCopy.prefix, value.prefix)
     parser.tagDirectives.append(valueCopy)

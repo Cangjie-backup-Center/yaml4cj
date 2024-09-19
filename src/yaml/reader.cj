@@ -71,7 +71,7 @@ func parserUpdateRawBuffer(parser: ParserT): Bool {
         parser.rawBufferPos = 0
 
         let writeStart = parser.rawBuffer.size
-        let tempRawBuffer = Array<UInt8>(parser.rawBuffer.capacity() - writeStart, item: 0)
+        let tempRawBuffer = Array<UInt8>(parser.rawBuffer.capacity() - writeStart, repeat: 0)
         let sizeRead = parser.readHandler.getOrThrow()(parser, tempRawBuffer)
         if (sizeRead > 0) {
             parser.rawBuffer.fill(length: sizeRead)

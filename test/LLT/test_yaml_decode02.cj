@@ -3,15 +3,15 @@
 // EXEC: ./main
 
 import yaml4cj.yaml.*
-import std.os.posix.*
+import std.process.*
 import std.fs.*
 
 main() {
-    var path: String = getcwd()
+    var path: String = Process.current.workingDirectory.toString()
     let pathname: String = "${path}/empty.yaml"
     var fs: File = File(pathname, Open(true, true))
     if (fs.canRead()) {
-        var res: Array<UInt8> = fs.readToEnd()
+        var res: Array<UInt8> = File.readFrom(pathname)
         fs.close()
         var jv = decode(res)
         if(jv.toString().size == 0) {

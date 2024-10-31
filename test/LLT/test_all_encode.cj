@@ -3,7 +3,7 @@
 // EXEC: ./main
 
 import yaml4cj.yaml.*
-import std.os.posix.*
+import std.process.*
 import std.fs.*
 import encoding.json.*
 
@@ -11,11 +11,11 @@ import encoding.json.*
 //func decode(data: Array<UInt8>, strict: Bool): JsonValue
 //func encode(input: JsonValue): Array<UInt8>
 main() {
-    var path: String = getcwd()
+    var path: String = Process.current.workingDirectory.toString()
     let pathname: String = "${path}/test_all.json"
     var fs: File = File(pathname, Open(true, true))
     if (fs.canRead()) {
-        var res: String = String.fromUtf8(fs.readToEnd())
+        var res: String = String.fromUtf8(File.readFrom(pathname))
         fs.close()
         var encodeRes: Array<UInt8> = encode(JsonValue.fromStr(res))
         var decodeRes: String = decode(encodeRes).toString()

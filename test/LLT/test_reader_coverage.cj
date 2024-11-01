@@ -3,7 +3,7 @@
 // EXEC: cjc %import-path %L %l %f
 // EXEC: ./main
 import yaml4cj.yaml.*
-import std.os.posix.*
+import std.process.*
 import std.fs.*
 import encoding.json.*
 
@@ -11,11 +11,11 @@ import encoding.json.*
 //func decode(data: Array<UInt8>, strict: Bool): JsonValue
 //func encode(input: JsonValue): Array<UInt8>
 main() {
-    var path: String = getcwd()
+    var path: String = Process.current.workingDirectory.toString()
     let pathname: String = "${path}/test_reader_coverage.yaml"
     var fs: File = File(pathname, Open(true, true))
     if (fs.canRead()) {
-        var res: Array<UInt8> = fs.readToEnd()
+        var res: Array<UInt8> = File.readFrom(pathname)
         fs.close()
         var jv = decode(res)
 

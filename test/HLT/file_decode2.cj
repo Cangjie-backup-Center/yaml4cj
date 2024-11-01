@@ -10,7 +10,7 @@
 //data_file:yaml/152.yaml:yaml/153.yaml:yaml/154.yaml:yaml/155.yaml:yaml/156.yaml:yaml/157.yaml:yaml/158.yaml:yaml/159.yaml:yaml/160.yaml:yaml/161.yaml:yaml/162.yaml:yaml/163.yaml:yaml/164.yaml:yaml/165.yaml:yaml/166.yaml:yaml/167.yaml:yaml/168.yaml:yaml/169.yaml:yaml/170.yaml:yaml/171.yaml:yaml/172.yaml:yaml/173.yaml:yaml/174.yaml:yaml/175.yaml:yaml/176.yaml:yaml/177.yaml:yaml/178.yaml:yaml/179.yaml:yaml/180.yaml:yaml/181.yaml:yaml/182.yaml:yaml/183.yaml:yaml/184.yaml:yaml/185.yaml:yaml/186.yaml:yaml/187.yaml:yaml/188.yaml:yaml/189.yaml:yaml/190.yaml:yaml/191.yaml:yaml/192.yaml:yaml/193.yaml:yaml/194.yaml:yaml/195.yaml:yaml/196.yaml:yaml/197.yaml:yaml/198.yaml:yaml/199.yaml
 //data_file:yaml/200.yaml:yaml/201.yaml:yaml/202.yaml:yaml/203.yaml:yaml/204.yaml:yaml/205.yaml:yaml/206.yaml:yaml/207.yaml:yaml/208.yaml:yaml/209.yaml:yaml/210.yaml
 import yaml4cj.yaml.*
-import std.os.posix.*
+import std.process.*
 import std.fs.*
 import encoding.json.*
 import std.unittest.*
@@ -27,13 +27,13 @@ class Yaml_Decode {
             let pathname1: String = "json/${i}.json"
             println(pathname1)
             var fs1: File = File(pathname1, Open(true, true))
-            var res1: Array<UInt8> = fs1.readToEnd()
+            var res1: Array<UInt8> = File.readFrom(pathname1)
             var expect: String = String.fromUtf8(res1)
             println(expect)
             let pathname: String = "yaml/${i}.yaml"
             println(pathname)
             var fs: File = File(pathname, Open(true, true))
-            var res: Array<UInt8> = fs.readToEnd()
+            var res: Array<UInt8> = File.readFrom(pathname)
             var jv = decode(res)
             try {
                 @Assert(jv.toJsonString().replace(" ","").replace("\r","").replace("\\u0026", "&"),expect.toString().replace(" ","").replace("\r",""))

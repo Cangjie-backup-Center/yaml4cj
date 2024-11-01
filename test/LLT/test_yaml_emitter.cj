@@ -5,13 +5,13 @@
 // EXEC: cjc %import-path %L %l %f
 // EXEC: ./main
 import yaml4cj.yaml.*
-import std.os.posix.*
+import std.process.*
 import std.fs.*
 import std.collection.*
 import encoding.json.*
 
 main() {
-    var path: String = getcwd()
+    var path: String = Process.current.workingDirectory.toString()
     var arr: Array<String> = [
         "${path}/emitter.json"
         //"${path}/emitter2.json",
@@ -22,7 +22,7 @@ main() {
     for (i in 0..arr.size) {
         var fs: File = File(arr[i], Open(true, true))
         if (fs.canRead()) {
-            var res: String = String.fromUtf8(fs.readToEnd())
+            var res: String = String.fromUtf8(File.readFrom(arr[i]))
             fs.close()
             var encodeRes: Array<UInt8> = encode(JsonValue.fromStr(res))
             var decodeRes: String = decode(encodeRes).toString()

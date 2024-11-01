@@ -5,7 +5,7 @@
 
 package yaml4cj.yaml
 
-extend<T> ArrayList<T> where T <: UInt8 {
+extend ArrayList<UInt8> {
     /**
      * The Function is fill
      *

@@ -8,7 +8,7 @@ package yaml4cj.yaml
 let longTagPrefix = "tag:yaml.org,2002:"
 
 var resolveInited = false
-let resolveTable = Array<UInt8>(256, repeat: 0)
+let resolveTable = Array<UInt8>(256, item: 0)
 let resolveMap = HashMap<String, ResolveMapItem>()
 
 open class ResolveMapItem {

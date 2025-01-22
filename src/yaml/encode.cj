@@ -243,7 +243,7 @@ class Encoder {
 }
 
 func stringWriteHandler(emitter: EmitterT, buffer: ArrayList<UInt8>) {
-    emitter.outputBuffer.appendAll(buffer)
+    emitter.outputBuffer.add(all: buffer)
 }
 
 func emitterDelete(): EmitterT {
@@ -280,7 +280,7 @@ func documentEndEventinitialize(implicit: Bool): EventT {
 }
 
 func emitterEmit(emitter: EmitterT, event: EventT, encoder: Encoder): Bool {
-    emitter.events.append(event)
+    emitter.events.add(event)
     while (!emitterNeedMoreEvents(emitter)) {
         let e = emitter.events[emitter.eventsHead]
         if (!emitterAnalyzeEvent(emitter, e)) {

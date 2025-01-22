@@ -13,7 +13,7 @@ import encoding.json.*
 main() {
     var path: String = Process.current.workingDirectory.toString()
     let pathname: String = "${path}/test_reader_coverage.yaml"
-    var fs: File = File(pathname, Open(true, true))
+    var fs: File = File(pathname, ReadWrite)
     if (fs.canRead()) {
         var res: Array<UInt8> = File.readFrom(pathname)
         fs.close()

@@ -18,7 +18,7 @@ main() {
         ]
     
     for(i in 0..arr.size) {
-        var fs: File = File(arr[i], Open(true, true))
+        var fs: File = File(arr[i], ReadWrite)
         if (fs.canRead()) {
             var res = File.readFrom(arr[i])
             fs.close()

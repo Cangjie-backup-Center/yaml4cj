@@ -108,7 +108,7 @@ func resolve(tag: String, input: String): (String, JsonValue) {
                 if (tag == "" || tag == YAML_TIMESTAMP_TAG) {
                     let (t, f) = parseTimestamp(input)
                     match (t) {
-                        case Some(ti) => return (YAML_TIMESTAMP_TAG, JsonString(ti.toString(f)))
+                        case Some(ti) => return (YAML_TIMESTAMP_TAG, JsonString(ti.format(f)))
                         case _ => ()
                     }
                 }

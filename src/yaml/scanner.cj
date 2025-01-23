@@ -243,7 +243,7 @@ func parserFetchNextToken(parser: ParserT): Bool {
 func parserFetchStreamStart(parser: ParserT): Bool {
     parser.indent = -1
 
-    parser.simpleKeys.append(SimpleKeyT())
+    parser.simpleKeys.add(SimpleKeyT())
 
     parser.simpleKeysByTok = HashMap<Int64, Int64>()
 
@@ -604,7 +604,7 @@ func parserScanDirectiveName(parser: ParserT, startMark: MarkT): (Array<UInt8>, 
     }
     var s = ArrayList<UInt8>()
     while (isAlpha(parser.buffer, parser.bufferPos)) {
-        s.appendAll(read(parser))
+        s.add(all: read(parser))
         if (parser.unread < 1) {
             if (!parserUpdateBuffer(parser, 1)) {
                 return ([], false)
@@ -784,7 +784,7 @@ func parserScanTagHandle(parser: ParserT, directive: Bool, startMark: MarkT): (A
         return ([], false)
     }
     let s = ArrayList<UInt8>()
-    s.appendAll(read(parser))
+    s.add(all: read(parser))
 
     if (parser.unread < 1) {
         if (!parserUpdateBuffer(parser, 1)) {
@@ -792,7 +792,7 @@ func parserScanTagHandle(parser: ParserT, directive: Bool, startMark: MarkT): (A
         }
     }
     while (isAlpha(parser.buffer, parser.bufferPos)) {
-        s.appendAll(read(parser))
+        s.add(all: read(parser))
         if (parser.unread < 1) {
             if (!parserUpdateBuffer(parser, 1)) {
                 return ([], false)
@@ -801,7 +801,7 @@ func parserScanTagHandle(parser: ParserT, directive: Bool, startMark: MarkT): (A
     }
 
     if (parser.buffer[parser.bufferPos] == 0x21) {
-        s.appendAll(read(parser))
+        s.add(all: read(parser))
     } else {
         // It's either the '!' tag or not really a tag handle.  If it's a %TAG
         // directive, it's an error.  If it's a tag token, it must be a part of URI.
@@ -834,7 +834,7 @@ func parserScanTagURI(parser: ParserT, directive: Bool, head: ?Array<UInt8>, sta
                 hasTag = true
             }
             if (h.size > 1) {
-                s.appendAll(h[1..h.size])
+                s.add(all: h[1..h.size])
             }
         case _ => ()
     }
@@ -851,7 +851,7 @@ func parserScanTagURI(parser: ParserT, directive: Bool, head: ?Array<UInt8>, sta
                 return ([], false)
             }
         } else {
-            s.appendAll(read(parser))
+            s.add(all: read(parser))
         }
         if (parser.unread < 1) {
             if (!parserUpdateBuffer(parser, 1)) {
@@ -918,7 +918,7 @@ func parserScanURIEscapes(parser: ParserT, directive: Bool, startMark: MarkT, s:
             }
         }
 
-        s.append(octet)
+        s.add(octet)
         skip(parser)
         skip(parser)
         skip(parser)
@@ -1004,7 +1004,7 @@ func parserIncreaseFlowLevel(parser: ParserT): Bool {
     simpleKey.required = false
     simpleKey.tokenNumber = parser.tokensParsed + (parser.tokens.size - parser.tokensHead)
     simpleKey.mark = parser.mark
-    parser.simpleKeys.append(simpleKey)
+    parser.simpleKeys.add(simpleKey)
 
     parser.flowLevel++
     if (parser.flowLevel > max_flowLevel) {
@@ -1115,7 +1115,7 @@ func parserRollIndent(
         return true
     }
     if (parser.indent < column) {
-        parser.indents.append(parser.indent)
+        parser.indents.add(parser.indent)
         parser.indent = column
         if (parser.indents.size > max_indents) {
             return parserSetScannerError(
@@ -1247,7 +1247,7 @@ func parserScanAnchor(parser: ParserT, typ: TokenTypeT): (TokenT, Bool) {
     let s = ArrayList<UInt8>()
 
     while (isAlpha(parser.buffer, parser.bufferPos)) {
-        s.appendAll(read(parser))
+        s.add(all: read(parser))
         if (parser.unread < 1) {
             if (!parserUpdateBuffer(parser, 1)) {
                 return (TokenT(), false)
@@ -1536,19 +1536,19 @@ func parserScanBlockScalarReslove1(
 
         if (!literal && !leadingBlank && !trailingBlank && leadingBreak.size > 0 && leadingBreak[0] == 0xA) {
             if (trailingBreaksBox.value.size == 0) {
-                s.append(0x20)
+                s.add(0x20)
             }
         } else {
-            s.appendAll(leadingBreak)
+            s.add(all: leadingBreak)
         }
         leadingBreak.clear()
-        s.appendAll(trailingBreaksBox.value)
+        s.add(all: trailingBreaksBox.value)
         trailingBreaksBox.value = []
 
         leadingBlank = isBlank(parser.buffer, parser.bufferPos)
 
         while (!isBreakz(parser.buffer, parser.bufferPos)) {
-            s.appendAll(read(parser))
+            s.add(all: read(parser))
             if (parser.unread < 1) {
                 if (!parserUpdateBuffer(parser, 1)) {
                     return (TokenT(), false)
@@ -1562,7 +1562,7 @@ func parserScanBlockScalarReslove1(
             }
         }
 
-        leadingBreak.appendAll(readLine(parser))
+        leadingBreak.add(all: readLine(parser))
 
         let (nTrailingBreaks, nEndMark, nTok) = parserScanBlockScalarBreaks(
             parser,
@@ -1577,10 +1577,10 @@ func parserScanBlockScalarReslove1(
     }
 
     if (chomping != -1) {
-        s.appendAll(leadingBreak)
+        s.add(all: leadingBreak)
     }
     if (chomping == 1) {
-        s.appendAll(trailingBreaksBox.value)
+        s.add(all: trailingBreaksBox.value)
     }
     (None, false)
 }
@@ -1748,7 +1748,7 @@ func parserScanBlockScalarBreaks(
             return (breaks.toArray(), endMark, false)
         }
 
-        breaks.appendAll(readLine(parser))
+        breaks.add(all: readLine(parser))
         endMark = parser.mark
     }
 
@@ -1789,7 +1789,7 @@ func parserScanFlowScalarResolveNonBlankz(
 ): (?TokenT, Bool) {
     while (!isBlankz(parser.buffer, parser.bufferPos)) {
         if (single && parser.buffer[parser.bufferPos] == 0x27 && parser.buffer[parser.bufferPos + 1] == 0x27) {
-            s.append(0x27)
+            s.add(0x27)
             skip(parser)
             skip(parser)
         } else if (single && parser.buffer[parser.bufferPos] == 0x27) {
@@ -1812,33 +1812,33 @@ func parserScanFlowScalarResolveNonBlankz(
             var codeLength = 0
 
             match (Rune(UInt32(parser.buffer[parser.bufferPos + 1]))) {
-                case '0' => s.append(0)
-                case 'a' => s.append(0x07)
-                case 'b' => s.append(0x08)
-                case 't' | '\t' => s.append(0x09)
-                case 'n' => s.append(0x0A)
-                case 'v' => s.append(0x0B)
-                case 'f' => s.append(0x0C)
-                case 'r' => s.append(0x0D)
-                case 'e' => s.append(0x1B)
-                case ' ' => s.append(0x20)
-                case '"' => s.append(0x22)
-                case '\'' => s.append(0x27)
-                case '\\' => s.append(0x5C)
+                case '0' => s.add(0)
+                case 'a' => s.add(0x07)
+                case 'b' => s.add(0x08)
+                case 't' | '\t' => s.add(0x09)
+                case 'n' => s.add(0x0A)
+                case 'v' => s.add(0x0B)
+                case 'f' => s.add(0x0C)
+                case 'r' => s.add(0x0D)
+                case 'e' => s.add(0x1B)
+                case ' ' => s.add(0x20)
+                case '"' => s.add(0x22)
+                case '\'' => s.add(0x27)
+                case '\\' => s.add(0x5C)
                 case 'N' =>
-                    s.append(0xC2)
-                    s.append(0x85)
+                    s.add(0xC2)
+                    s.add(0x85)
                 case '_' =>
-                    s.append(0xC2)
-                    s.append(0xA0)
+                    s.add(0xC2)
+                    s.add(0xA0)
                 case 'L' =>
-                    s.append(0xE2)
-                    s.append(0x80)
-                    s.append(0xA8)
+                    s.add(0xE2)
+                    s.add(0x80)
+                    s.add(0xA8)
                 case 'P' =>
-                    s.append(0xE2)
-                    s.append(0x80)
-                    s.append(0xA9)
+                    s.add(0xE2)
+                    s.add(0x80)
+                    s.add(0xA9)
                 case 'x' => codeLength = 2
                 case 'u' => codeLength = 4
                 case 'U' => codeLength = 8
@@ -1885,19 +1885,19 @@ func parserScanFlowScalarResolveNonBlankz(
                 }
 
                 if (value <= 0x7F) {
-                    s.append(UInt8(value))
+                    s.add(UInt8(value))
                 } else if (value <= 0x7FF) {
-                    s.append(UInt8(0xC0 + (value >> 6)))
-                    s.append(UInt8(0x80 + (value & 0x3F)))
+                    s.add(UInt8(0xC0 + (value >> 6)))
+                    s.add(UInt8(0x80 + (value & 0x3F)))
                 } else if (value <= 0xFFFF) {
-                    s.append(UInt8(0xE0 + (value >> 12)))
-                    s.append(UInt8(0x80 + ((value >> 6) & 0x3F)))
-                    s.append(UInt8(0x80 + (value & 0x3F)))
+                    s.add(UInt8(0xE0 + (value >> 12)))
+                    s.add(UInt8(0x80 + ((value >> 6) & 0x3F)))
+                    s.add(UInt8(0x80 + (value & 0x3F)))
                 } else {
-                    s.append(UInt8(0xF0 + (value >> 18)))
-                    s.append(UInt8(0x80 + ((value >> 12) & 0x3F)))
-                    s.append(UInt8(0x80 + ((value >> 6) & 0x3F)))
-                    s.append(UInt8(0x80 + (value & 0x3F)))
+                    s.add(UInt8(0xF0 + (value >> 18)))
+                    s.add(UInt8(0x80 + ((value >> 12) & 0x3F)))
+                    s.add(UInt8(0x80 + ((value >> 6) & 0x3F)))
+                    s.add(UInt8(0x80 + (value & 0x3F)))
                 }
 
                 for (_ in 0..codeLength) {
@@ -1905,7 +1905,7 @@ func parserScanFlowScalarResolveNonBlankz(
                 }
             }
         } else {
-            s.appendAll(read(parser))
+            s.add(all: read(parser))
         }
         if (parser.unread < 2 && !parserUpdateBuffer(parser, 2)) {
             return (token, false)
@@ -1925,7 +1925,7 @@ func parserScanFlowScalarResolveBlankOrBreak(
     while (isBlank(parser.buffer, parser.bufferPos) || isBreak(parser.buffer, parser.bufferPos)) {
         if (isBlank(parser.buffer, parser.bufferPos)) {
             if (!leadingBlanksBox.value) {
-                whitespaces.appendAll(read(parser))
+                whitespaces.add(all: read(parser))
             } else {
                 skip(parser)
             }
@@ -1936,10 +1936,10 @@ func parserScanFlowScalarResolveBlankOrBreak(
 
             if (!leadingBlanksBox.value) {
                 whitespaces.clear()
-                leadingBreak.appendAll(readLine(parser))
+                leadingBreak.add(all: readLine(parser))
                 leadingBlanksBox.value = true
             } else {
-                trailingBreaks.appendAll(readLine(parser))
+                trailingBreaks.add(all: readLine(parser))
             }
         }
         if (parser.unread < 1 && !parserUpdateBuffer(parser, 1)) {
@@ -1959,18 +1959,18 @@ func parserScanFlowScalarResolveLeadingBlanks(
     if (leadingBlanks) {
         if (leadingBreak.size > 0 && leadingBreak[0] == 0x0A) {
             if (trailingBreaks.size == 0) {
-                s.append(0x20)
+                s.add(0x20)
             } else {
-                s.appendAll(trailingBreaks)
+                s.add(all: trailingBreaks)
             }
         } else {
-            s.appendAll(leadingBreak)
-            s.appendAll(trailingBreaks)
+            s.add(all: leadingBreak)
+            s.add(all: trailingBreaks)
         }
         trailingBreaks.clear()
         leadingBreak.clear()
     } else {
-        s.appendAll(whitespaces)
+        s.add(all: whitespaces)
         whitespaces.clear()
     }
 }
@@ -2133,24 +2133,24 @@ func parserScanPlainScalarResolve0(
             if (leadingBlanksBox.value) {
                 if (leadingBreak[0] == 0x0A) {
                     if (trailingBreaks.size == 0) {
-                        s.append(0x20)
+                        s.add(0x20)
                     } else {
-                        s.appendAll(trailingBreaks)
+                        s.add(all: trailingBreaks)
                     }
                 } else {
-                    s.appendAll(leadingBreak)
-                    s.appendAll(trailingBreaks)
+                    s.add(all: leadingBreak)
+                    s.add(all: trailingBreaks)
                 }
                 trailingBreaks.clear()
                 leadingBreak.clear()
                 leadingBlanksBox.value = false
             } else {
-                s.appendAll(whitespaces)
+                s.add(all: whitespaces)
                 whitespaces.clear()
             }
         }
 
-        s.appendAll(read(parser))
+        s.add(all: read(parser))
 
         endMarkBox.value = parser.mark
 
@@ -2184,7 +2184,7 @@ func parserScanPlainScalarResolve0(
             }
 
             if (!leadingBlanksBox.value) {
-                whitespaces.appendAll(read(parser))
+                whitespaces.add(all: read(parser))
             } else {
                 skip(parser)
             }
@@ -2195,10 +2195,10 @@ func parserScanPlainScalarResolve0(
 
             if (!leadingBlanksBox.value) {
                 whitespaces.clear()
-                leadingBreak.appendAll(readLine(parser))
+                leadingBreak.add(all: readLine(parser))
                 leadingBlanksBox.value = true
             } else {
-                trailingBreaks.appendAll(readLine(parser))
+                trailingBreaks.add(all: readLine(parser))
             }
         }
         if (parser.unread < 1 && !parserUpdateBuffer(parser, 1)) {

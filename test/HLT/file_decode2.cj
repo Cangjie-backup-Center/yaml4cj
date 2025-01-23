@@ -26,13 +26,13 @@ class Yaml_Decode {
         for (i in 1..211) {
             let pathname1: String = "json/${i}.json"
             println(pathname1)
-            var fs1: File = File(pathname1, Open(true, true))
+            var fs1: File = File(pathname1, ReadWrite)
             var res1: Array<UInt8> = File.readFrom(pathname1)
             var expect: String = String.fromUtf8(res1)
             println(expect)
             let pathname: String = "yaml/${i}.yaml"
             println(pathname)
-            var fs: File = File(pathname, Open(true, true))
+            var fs: File = File(pathname, ReadWrite)
             var res: Array<UInt8> = File.readFrom(pathname)
             var jv = decode(res)
             try {

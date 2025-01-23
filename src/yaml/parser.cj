@@ -210,8 +210,8 @@ class Parser {
         anchor(n, this.event.anchor)
         expect(EventTypeT_MAPPING_START_EVENT)
         while (peek() != EventTypeT_MAPPING_END_EVENT) {
-            n.children.append(parse())
-            n.children.append(parse())
+            n.children.add(parse())
+            n.children.add(parse())
         }
         expect(EventTypeT_MAPPING_END_EVENT)
         n
@@ -222,7 +222,7 @@ class Parser {
         anchor(n, this.event.anchor)
         expect(EventTypeT_SEQUENCE_START_EVENT)
         while (peek() != EventTypeT_SEQUENCE_END_EVENT) {
-            n.children.append(parse())
+            n.children.add(parse())
         }
         expect(EventTypeT_SEQUENCE_END_EVENT)
         n
@@ -233,7 +233,7 @@ class Parser {
         n.anchors = HashMap<String, Node>()
         this.doc = n
         expect(EventTypeT_DOCUMENT_START_EVENT)
-        n.children.append(parse())
+        n.children.add(parse())
         expect(EventTypeT_DOCUMENT_END_EVENT)
         n
     }
@@ -490,7 +490,7 @@ func parserParseDocumentStart(parser: ParserT, oevent: EventT, implicit: Bool): 
                 if (!ok) {
                     return (event, false)
                 }
-                parser.states.append(ParserStateT_PARSE_DOCUMENT_END_STATE)
+                parser.states.add(ParserStateT_PARSE_DOCUMENT_END_STATE)
                 parser.state = ParserStateT_PARSE_BLOCK_NODE_STATE
 
                 event = EventT()
@@ -515,7 +515,7 @@ func parserParseDocumentStart(parser: ParserT, oevent: EventT, implicit: Bool): 
                     )
                     return (event, false)
                 }
-                parser.states.append(ParserStateT_PARSE_DOCUMENT_END_STATE)
+                parser.states.add(ParserStateT_PARSE_DOCUMENT_END_STATE)
                 parser.state = ParserStateT_PARSE_DOCUMENT_CONTENT_STATE
                 let endMark = token.endMark
 
@@ -590,7 +590,7 @@ func parserProcessDirectives(parser: ParserT): (?VersionDirectiveT, ArrayList<Ta
                     if (!parserAppendTagDirective(parser, value, false, token.startMark)) {
                         return (None, ArrayList<TagDirectiveT>(), false)
                     }
-                    tagDirectives.append(value)
+                    tagDirectives.add(value)
                 }
                 skipToken(parser)
                 token = match (peekToken(parser)) {
@@ -629,7 +629,7 @@ func parserAppendTagDirective(
     valueCopy.prefix = Array<UInt8>(value.prefix.size, repeat: 0)
     copy(valueCopy.handle, value.handle)
     copy(valueCopy.prefix, value.prefix)
-    parser.tagDirectives.append(valueCopy)
+    parser.tagDirectives.add(valueCopy)
     true
 }
 
@@ -671,15 +671,15 @@ func parserParseNodeReslove0(
 ): (?EventT, Bool) {
     if (tagHandle.size == 0) {
         tag.clear()
-        tag.appendAll(tagSuffixBox.value)
+        tag.add(all: tagSuffixBox.value)
         tagSuffixBox.value = []
     } else {
         let tagHandleStr = String.fromUtf8(tagHandle)
         for (v in parser.tagDirectives) {
             if (tagHandleStr == String.fromUtf8(v.handle)) {
                 tag.clear()
-                tag.appendAll(v.prefix)
-                tag.appendAll(tagSuffixBox.value)
+                tag.add(all: v.prefix)
+                tag.add(all: tagSuffixBox.value)
                 break
             }
         }
@@ -963,7 +963,7 @@ func parserParseDocumentEnd(parser: ParserT, oEvent: EventT): (EventT, Bool) {
 func parserParseBlockSequenceEntry(parser: ParserT, oEvent: EventT, first: Bool): (EventT, Bool) {
     if (first) {
         let token = peekToken(parser)
-        parser.marks.append(token.getOrThrow().startMark)
+        parser.marks.add(token.getOrThrow().startMark)
         skipToken(parser)
     }
 
@@ -980,7 +980,7 @@ func parserParseBlockSequenceEntry(parser: ParserT, oEvent: EventT, first: Bool)
                     case Some(tok0) => token = tok0
                 }
                 if (token.typ != TokenTypeT_BLOCK_ENTRY_TOKEN && token.typ != TokenTypeT_BLOCK_END_TOKEN) {
-                    parser.states.append(ParserStateT_PARSE_BLOCK_SEQUENCE_ENTRY_STATE)
+                    parser.states.add(ParserStateT_PARSE_BLOCK_SEQUENCE_ENTRY_STATE)
                     return parserParseNode(parser, event, true, false)
                 } else {
                     parser.state = ParserStateT_PARSE_BLOCK_SEQUENCE_ENTRY_STATE
@@ -1030,7 +1030,7 @@ func parserParseIndentlessSequenceEntry(parser: ParserT, oEvent: EventT): (Event
                 }
                 if (token.typ != TokenTypeT_BLOCK_ENTRY_TOKEN && token.typ != TokenTypeT_KEY_TOKEN && token.typ !=
                     TokenTypeT_VALUE_TOKEN && token.typ != TokenTypeT_BLOCK_END_TOKEN) {
-                    parser.states.append(ParserStateT_PARSE_INDENTLESS_SEQUENCE_ENTRY_STATE)
+                    parser.states.add(ParserStateT_PARSE_INDENTLESS_SEQUENCE_ENTRY_STATE)
                     return parserParseNode(parser, event, true, false)
                 }
                 parser.state = ParserStateT_PARSE_INDENTLESS_SEQUENCE_ENTRY_STATE
@@ -1052,7 +1052,7 @@ func parserParseIndentlessSequenceEntry(parser: ParserT, oEvent: EventT): (Event
 func parserParseBlockMappingKey(parser: ParserT, oEvent: EventT, first: Bool): (EventT, Bool) {
     if (first) {
         let token = peekToken(parser)
-        parser.marks.append(token.getOrThrow().startMark)
+        parser.marks.add(token.getOrThrow().startMark)
         skipToken(parser)
     }
     var event = oEvent
@@ -1069,7 +1069,7 @@ func parserParseBlockMappingKey(parser: ParserT, oEvent: EventT, first: Bool): (
                 }
                 if (token.typ != TokenTypeT_KEY_TOKEN && token.typ != TokenTypeT_VALUE_TOKEN && token.typ !=
                     TokenTypeT_BLOCK_END_TOKEN) {
-                    parser.states.append(ParserStateT_PARSE_BLOCK_MAPPING_VALUE_STATE)
+                    parser.states.add(ParserStateT_PARSE_BLOCK_MAPPING_VALUE_STATE)
                     return parserParseNode(parser, event, true, true)
                 } else {
                     parser.state = ParserStateT_PARSE_BLOCK_MAPPING_VALUE_STATE
@@ -1116,7 +1116,7 @@ func parserParseBlockMappingValue(parser: ParserT, oEvent: EventT): (EventT, Boo
                 }
                 if (token.typ != TokenTypeT_KEY_TOKEN && token.typ != TokenTypeT_VALUE_TOKEN && token.typ !=
                     TokenTypeT_BLOCK_END_TOKEN) {
-                    parser.states.append(ParserStateT_PARSE_BLOCK_MAPPING_KEY_STATE)
+                    parser.states.add(ParserStateT_PARSE_BLOCK_MAPPING_KEY_STATE)
                     return parserParseNode(parser, event, true, true)
                 }
                 parser.state = ParserStateT_PARSE_BLOCK_MAPPING_KEY_STATE
@@ -1130,7 +1130,7 @@ func parserParseBlockMappingValue(parser: ParserT, oEvent: EventT): (EventT, Boo
 func parserParseFlowSequenceEntry(parser: ParserT, oEvent: EventT, first: Bool): (EventT, Bool) {
     if (first) {
         let token = peekToken(parser)
-        parser.marks.append(token.getOrThrow().startMark)
+        parser.marks.add(token.getOrThrow().startMark)
         skipToken(parser)
     }
 
@@ -1174,7 +1174,7 @@ func parserParseFlowSequenceEntry(parser: ParserT, oEvent: EventT, first: Bool):
                     skipToken(parser)
                     return (event, true)
                 } else if (token.typ != TokenTypeT_FLOW_SEQUENCE_END_TOKEN) {
-                    parser.states.append(ParserStateT_PARSE_FLOW_SEQUENCE_ENTRY_STATE)
+                    parser.states.add(ParserStateT_PARSE_FLOW_SEQUENCE_ENTRY_STATE)
                     return parserParseNode(parser, event, false, false)
                 }
             }
@@ -1202,7 +1202,7 @@ func parserParseFlowSequenceEntry(parser: ParserT, oEvent: EventT, first: Bool):
             var token = tok
             if (token.typ != TokenTypeT_VALUE_TOKEN && token.typ != TokenTypeT_FLOW_ENTRY_TOKEN && token.typ !=
                 TokenTypeT_FLOW_SEQUENCE_END_TOKEN) {
-                parser.states.append(ParserStateT_PARSE_FLOW_SEQUENCE_ENTRY_MAPPING_VALUE_STATE)
+                parser.states.add(ParserStateT_PARSE_FLOW_SEQUENCE_ENTRY_MAPPING_VALUE_STATE)
                 return parserParseNode(parser, event, false, false)
             }
             let mark = token.endMark
@@ -1225,7 +1225,7 @@ func parserParseFlowSequenceEntry(parser: ParserT, oEvent: EventT, first: Bool):
                     case Some(tok0) => tok0
                 }
                 if (t.typ != TokenTypeT_FLOW_ENTRY_TOKEN && t.typ != TokenTypeT_FLOW_SEQUENCE_END_TOKEN) {
-                    parser.states.append(ParserStateT_PARSE_FLOW_SEQUENCE_ENTRY_MAPPING_END_STATE)
+                    parser.states.add(ParserStateT_PARSE_FLOW_SEQUENCE_ENTRY_MAPPING_END_STATE)
                     return parserParseNode(parser, event, false, false)
                 }
             }
@@ -1251,7 +1251,7 @@ func parserParseFlowSequenceEntry(parser: ParserT, oEvent: EventT, first: Bool):
 func parserParseFlowMappingKey(parser: ParserT, oEvent: EventT, first: Bool): (EventT, Bool) {
     if (first) {
         let token = peekToken(parser)
-        parser.marks.append(token.getOrThrow().startMark)
+        parser.marks.add(token.getOrThrow().startMark)
         skipToken(parser)
     }
 
@@ -1290,14 +1290,14 @@ func parserParseFlowMappingKey(parser: ParserT, oEvent: EventT, first: Bool): (E
                     }
                     if (token.typ != TokenTypeT_VALUE_TOKEN && token.typ != TokenTypeT_FLOW_ENTRY_TOKEN && token.typ !=
                         TokenTypeT_FLOW_MAPPING_END_TOKEN) {
-                        parser.states.append(ParserStateT_PARSE_FLOW_MAPPING_VALUE_STATE)
+                        parser.states.add(ParserStateT_PARSE_FLOW_MAPPING_VALUE_STATE)
                         return parserParseNode(parser, event, false, false)
                     } else {
                         parser.state = ParserStateT_PARSE_FLOW_MAPPING_VALUE_STATE
                         return parserProcessEmptyScalar(token.startMark)
                     }
                 } else if (token.typ != TokenTypeT_FLOW_MAPPING_END_TOKEN) {
-                    parser.states.append(ParserStateT_PARSE_FLOW_MAPPING_EMPTY_VALUE_STATE)
+                    parser.states.add(ParserStateT_PARSE_FLOW_MAPPING_EMPTY_VALUE_STATE)
                     return parserParseNode(parser, event, false, false)
                 }
             }
@@ -1333,7 +1333,7 @@ func parserParseFlowMappingValue(parser: ParserT, oEvent: EventT, empty: Bool): 
                     case Some(tok0) => token = tok0
                 }
                 if (token.typ != TokenTypeT_FLOW_ENTRY_TOKEN && token.typ != TokenTypeT_FLOW_MAPPING_END_TOKEN) {
-                    parser.states.append(ParserStateT_PARSE_FLOW_MAPPING_KEY_STATE)
+                    parser.states.add(ParserStateT_PARSE_FLOW_MAPPING_KEY_STATE)
                     return parserParseNode(parser, event, false, false)
                 }
             }

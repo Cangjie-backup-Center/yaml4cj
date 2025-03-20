@@ -129,7 +129,7 @@ func resolve(tag: String, input: String): (String, JsonValue) {
                         return (YAML_STR_TAG, JsonString(plain))
                     }
                 }
-                if (let Some(_) <- yamlStyleFloat.matches(input)) {
+                if (yamlStyleFloat.matches(input)) {
                     if (let Some(f) <- Float64.tryParse(input)) {
                         return (YAML_FLOAT_TAG, JsonFloat(f))
                     }

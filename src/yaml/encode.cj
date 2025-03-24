@@ -314,8 +314,6 @@ func isBase60Float(s: String): Bool {
     }) {
         return false
     }
-    match (base60float.matches(s)) {
-        case None => false
-        case _ => true
-    }
+    return base60float.matches(s)
+
 }

@@ -8,7 +8,7 @@ package yaml4cj.yaml
 let longTagPrefix = "tag:yaml.org,2002:"
 
 var resolveInited = false
-let resolveTable = Array<UInt8>(256, repeat: 0)
+let resolveTable = Array<UInt8>(256, item: 0)
 let resolveMap = HashMap<String, ResolveMapItem>()
 
 open class ResolveMapItem {
@@ -108,7 +108,7 @@ func resolve(tag: String, input: String): (String, JsonValue) {
                 if (tag == "" || tag == YAML_TIMESTAMP_TAG) {
                     let (t, f) = parseTimestamp(input)
                     match (t) {
-                        case Some(ti) => return (YAML_TIMESTAMP_TAG, JsonString(ti.format(f)))
+                        case Some(ti) => return (YAML_TIMESTAMP_TAG, JsonString(ti.toString(f)))
                         case _ => ()
                     }
                 }
@@ -129,7 +129,7 @@ func resolve(tag: String, input: String): (String, JsonValue) {
                         return (YAML_STR_TAG, JsonString(plain))
                     }
                 }
-                if (yamlStyleFloat.matches(input)) {
+                if (let Some(_) <- yamlStyleFloat.matches(input)) {
                     if (let Some(f) <- Float64.tryParse(input)) {
                         return (YAML_FLOAT_TAG, JsonFloat(f))
                     }

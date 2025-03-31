@@ -14,8 +14,8 @@ main() {
     var res4: String = ##"{"_: 10":null,"!!int":null,"10":null}"##
     var res5: String = ##"{"_: null":null,"!!null":null,"nil":null}"##
     var arr: ArrayList<String> = ArrayList<String>()
-    arr.add(res0)
-    arr.add(res1)
+    arr.append(res0)
+    arr.append(res1)
     for(i in 0..arr.size) {
         var encodeRes: Array<UInt8> = encode(JsonValue.fromStr(arr[i]))
         var decodeRes: String = decode(encodeRes).toString()

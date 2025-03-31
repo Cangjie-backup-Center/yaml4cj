@@ -6,16 +6,16 @@
 package yaml4cj.yaml
 
 func insertToken(parser: ParserT, pos: Int64, token: TokenT) {
-    if (parser.tokensHead > 0 && parser.tokens.size == parser.tokens.capacity) {
+    if (parser.tokensHead > 0 && parser.tokens.size == parser.tokens.capacity()) {
         if (parser.tokensHead != parser.tokens.size) {
             copy(parser.tokens, parser.tokens, srcStart: parser.tokensHead)
         }
         let b = parser.tokens[0..(parser.tokens.size - parser.tokensHead)]
-        parser.tokens = ArrayList<TokenT>(parser.tokens.capacity)
-        parser.tokens.add(all: b)
+        parser.tokens = ArrayList<TokenT>(parser.tokens.capacity())
+        parser.tokens.appendAll(b)
         parser.tokensHead = 0
     }
-    parser.tokens.add(token)
+    parser.tokens.append(token)
     if (pos < 0) {
         return
     }

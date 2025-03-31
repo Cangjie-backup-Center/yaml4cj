@@ -243,7 +243,7 @@ class Encoder {
 }
 
 func stringWriteHandler(emitter: EmitterT, buffer: ArrayList<UInt8>) {
-    emitter.outputBuffer.add(all: buffer)
+    emitter.outputBuffer.appendAll(buffer)
 }
 
 func emitterDelete(): EmitterT {
@@ -280,7 +280,7 @@ func documentEndEventinitialize(implicit: Bool): EventT {
 }
 
 func emitterEmit(emitter: EmitterT, event: EventT, encoder: Encoder): Bool {
-    emitter.events.add(event)
+    emitter.events.append(event)
     while (!emitterNeedMoreEvents(emitter)) {
         let e = emitter.events[emitter.eventsHead]
         if (!emitterAnalyzeEvent(emitter, e)) {
@@ -314,6 +314,8 @@ func isBase60Float(s: String): Bool {
     }) {
         return false
     }
-    return base60float.matches(s)
-
+    match (base60float.matches(s)) {
+        case None => false
+        case _ => true
+    }
 }

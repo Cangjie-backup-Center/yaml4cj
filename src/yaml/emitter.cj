@@ -578,7 +578,7 @@ func emitterEmitDocumentStart(emitter: EmitterT, event: EventT, first: Bool): (E
 }
 
 func emitterIncreaseIndent(emitter: EmitterT, flow: Bool, indentless: Bool): Bool {
-    emitter.indents.add(emitter.indent)
+    emitter.indents.append(emitter.indent)
     if (emitter.indent < 0) {
         if (flow) {
             emitter.indent = emitter.bestIndent
@@ -1195,7 +1195,7 @@ func emitterEmitMappingStart(emitter: EmitterT, event: EventT): (EventT, Bool) {
 }
 
 func emitterEmitDocumentContent(emitter: EmitterT, event: EventT): (EventT, Bool) {
-    emitter.states.add(EmitterStateT_EMIT_DOCUMENT_END_STATE)
+    emitter.states.append(EmitterStateT_EMIT_DOCUMENT_END_STATE)
     return emitterEmitNode(emitter, event, true, false, false, false)
 }
 
@@ -1323,7 +1323,7 @@ func emitterEmitBlockSequenceItem(emitter: EmitterT, event: EventT, first: Bool)
     if (!emitterWriteIndicator(emitter, [0x2D], true, false, true)) {
         return (event, false)
     }
-    emitter.states.add(EmitterStateT_EMIT_BLOCK_SEQUENCE_ITEM_STATE)
+    emitter.states.append(EmitterStateT_EMIT_BLOCK_SEQUENCE_ITEM_STATE)
     return emitterEmitNode(emitter, event, false, true, false, false)
 }
 
@@ -1344,7 +1344,7 @@ func emitterEmitBlockMappingKey(emitter: EmitterT, event: EventT, first: Bool): 
         return (event, false)
     }
     if (emitterCheckSimpleKey(emitter)) {
-        emitter.states.add(EmitterStateT_EMIT_BLOCK_MAPPING_SIMPLE_VALUE_STATE)
+        emitter.states.append(EmitterStateT_EMIT_BLOCK_MAPPING_SIMPLE_VALUE_STATE)
         return emitterEmitNode(emitter, event, false, false, true, true)
     }
     return (event, false)
@@ -1357,6 +1357,6 @@ func emitterEmitBlockMappingValue(emitter: EmitterT, event: EventT, simple: Bool
         }
     } 
 
-    emitter.states.add(EmitterStateT_EMIT_BLOCK_MAPPING_KEY_STATE)
+    emitter.states.append(EmitterStateT_EMIT_BLOCK_MAPPING_KEY_STATE)
     return emitterEmitNode(emitter, event, false, false, true, false)
 }

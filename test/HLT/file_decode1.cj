@@ -32,7 +32,7 @@ class Yaml_Decode {
         println(a)
         let pathname: String = "file_2.yaml"
         println(pathname)
-        var fs: File = File(pathname, ReadWrite)
+        var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = File.readFrom(pathname)
         var jv = decode(res)
         println(jv.toString())
@@ -57,7 +57,7 @@ class Yaml_Decode {
         println(a)
         let pathname: String = "file_4.yaml"
         println(pathname)
-        var fs: File = File(pathname, ReadWrite)
+        var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = File.readFrom(pathname)
         var jv = decode(res)
         println(jv.toString())
@@ -82,7 +82,7 @@ class Yaml_Decode {
         println(a)
         let pathname: String = "file_5.yaml"
         println(pathname)
-        var fs: File = File(pathname, ReadWrite)
+        var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = File.readFrom(pathname)
         var jv = decode(res)
         println(jv.toJsonString())
@@ -107,7 +107,7 @@ class Yaml_Decode {
         println(a)
         let pathname: String = "file_6.yaml"
         println(pathname)
-        var fs: File = File(pathname, ReadWrite)
+        var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = File.readFrom(pathname)
         var jv = decode(res)
         println(jv.toString())
@@ -143,7 +143,7 @@ class Yaml_Decode {
         println(a)
         let pathname: String = "file_7.yaml"
         println(pathname)
-        var fs: File = File(pathname, ReadWrite)
+        var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = File.readFrom(pathname)
         var jv = decode(res)
         println(jv.toString())
@@ -169,7 +169,7 @@ class Yaml_Decode {
         //println(a)
         let pathname: String = "file_9.yaml"
         println(pathname)
-        var fs: File = File(pathname, ReadWrite)
+        var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = File.readFrom(pathname)
         var jv = decode(res)
         println(jv.toJsonString())
@@ -219,7 +219,7 @@ class Yaml_Decode {
         //println(a)
         let pathname: String = "file_12.yaml"
         println(pathname)
-        var fs: File = File(pathname, ReadWrite)
+        var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = File.readFrom(pathname)
         var jv = decode(res)
         println(jv.toJsonString())
@@ -246,7 +246,7 @@ class Yaml_Decode {
         println(a)
         let pathname: String = "file_13.yaml"
         println(pathname)
-        var fs: File = File(pathname, ReadWrite)
+        var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = File.readFrom(pathname)
         var jv = decode(res)
         println(jv.toString())
@@ -271,7 +271,7 @@ class Yaml_Decode {
         println(a)
         let pathname: String = "file_15.yaml"
         println(pathname)
-        var fs: File = File(pathname, ReadWrite)
+        var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = File.readFrom(pathname)
         var jv = decode(res)
         println(jv.toString())
@@ -295,7 +295,7 @@ class Yaml_Decode {
         println(a)
         let pathname: String = "file_16.yaml"
         println(pathname)
-        var fs: File = File(pathname, ReadWrite)
+        var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = File.readFrom(pathname)
         var jv = decode(res)
         println(jv.toString())
@@ -320,7 +320,7 @@ class Yaml_Decode {
         println(a)
         let pathname: String = "file_18.yaml"
         println(pathname)
-        var fs: File = File(pathname, ReadWrite)
+        var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = File.readFrom(pathname)
         var jv = decode(res)
         println(jv.toString())
@@ -345,7 +345,7 @@ class Yaml_Decode {
         println(a)
         let pathname: String = "file_19.yaml"
         println(pathname)
-        var fs: File = File(pathname, ReadWrite)
+        var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = File.readFrom(pathname)
         var jv = decode(res)
         println(jv.toString())
@@ -370,7 +370,7 @@ class Yaml_Decode {
         println(a)
         let pathname: String = "file_21.yaml"
         println(pathname)
-        var fs: File = File(pathname, ReadWrite)
+        var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = File.readFrom(pathname)
         var jv = decode(res)
         println(jv.toJsonString())
@@ -402,7 +402,7 @@ class Yaml_Decode {
         println(a)
         let pathname: String = "file_25.yaml"
         println(pathname)
-        var fs: File = File(pathname, ReadWrite)
+        var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = File.readFrom(pathname)
         var jv = decode(res)
         println(jv.toJsonString())
@@ -428,7 +428,7 @@ class Yaml_Decode {
         println(a)
         let pathname: String = "file_26.yaml"
         println(pathname)
-        var fs: File = File(pathname, ReadWrite)
+        var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = File.readFrom(pathname)
         var jv = decode(res)
         println(jv.toJsonString())
@@ -454,7 +454,7 @@ class Yaml_Decode {
         println(a)
         let pathname: String = "file_27.yaml"
         println(pathname)
-        var fs: File = File(pathname, ReadWrite)
+        var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = File.readFrom(pathname)
         var jv = decode(res)
         println(jv.toString())
@@ -478,7 +478,7 @@ class Yaml_Decode {
         println(a)
         let pathname: String = "file_30.yaml"
         println(pathname)
-        var fs: File = File(pathname, ReadWrite)
+        var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = File.readFrom(pathname)
         var jv = decode(res)
         println(jv.toJsonString())
@@ -503,7 +503,7 @@ class Yaml_Decode {
         println(a)
         let pathname: String = "file_31.yaml"
         println(pathname)
-        var fs: File = File(pathname, ReadWrite)
+        var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = File.readFrom(pathname)
         var jv = decode(res)
         println(jv.toString())
@@ -528,7 +528,7 @@ class Yaml_Decode {
         println(a)
         let pathname: String = "file_32.yaml"
         println(pathname)
-        var fs: File = File(pathname, ReadWrite)
+        var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = File.readFrom(pathname)
         var jv = decode(res)
         println(jv.toString())
@@ -600,7 +600,7 @@ class Yaml_Decode {
         println(a)
         let pathname: String = "file_35.yaml"
         println(pathname)
-        var fs: File = File(pathname, ReadWrite)
+        var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = File.readFrom(pathname)
         var jv = decode(res)
         println(jv.toJsonString())
@@ -629,7 +629,7 @@ class Yaml_Decode {
         //println(a)
         let pathname: String = "file_40.yaml"
         println(pathname)
-        var fs: File = File(pathname, ReadWrite)
+        var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = File.readFrom(pathname)
         var jv = decode(res)
         println(jv.toJsonString())
@@ -655,7 +655,7 @@ class Yaml_Decode {
         //println(a)
         let pathname: String = "file_42.yaml"
         println(pathname)
-        var fs: File = File(pathname, ReadWrite)
+        var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = File.readFrom(pathname)
         var jv = decode(res)
         println(jv.toJsonString())
@@ -679,7 +679,7 @@ class Yaml_Decode {
         println(a)
         let pathname: String = "file_43.yaml"
         println(pathname)
-        var fs: File = File(pathname, ReadWrite)
+        var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = File.readFrom(pathname)
         var jv = decode(res)
         println(jv.toString())
@@ -705,7 +705,7 @@ class Yaml_Decode {
         println(a)
         let pathname: String = "file_44.yaml"
         println(pathname)
-        var fs: File = File(pathname, ReadWrite)
+        var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = File.readFrom(pathname)
         var jv = decode(res)
         println(jv.toString())
@@ -730,7 +730,7 @@ class Yaml_Decode {
         println(a)
         let pathname: String = "file_45.yaml"
         println(pathname)
-        var fs: File = File(pathname, ReadWrite)
+        var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = File.readFrom(pathname)
         var jv = decode(res)
         println(jv.toString())
@@ -755,7 +755,7 @@ class Yaml_Decode {
         println(a)
         let pathname: String = "file_46.yaml"
         println(pathname)
-        var fs: File = File(pathname, ReadWrite)
+        var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = File.readFrom(pathname)
         var jv = decode(res)
         println(jv.toString())
@@ -781,7 +781,7 @@ class Yaml_Decode {
         println(a)
         let pathname: String = "file_53.yaml"
         println(pathname)
-        var fs: File = File(pathname, ReadWrite)
+        var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = File.readFrom(pathname)
         var jv = decode(res)
         println(jv.toJsonString())
@@ -805,7 +805,7 @@ class Yaml_Decode {
         var a = expect.replace(" ", "")
         println(a)
         let pathname: String = "file_54.yaml"
-        var fs: File = File(pathname, ReadWrite)
+        var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = File.readFrom(pathname)
         var jv = decode(res)
         println(jv.toString())
@@ -828,7 +828,7 @@ class Yaml_Decode {
 ]"##
         var a = expect.replace(" ", "")
         let pathname: String = "file_56.yaml"
-        var fs: File = File(pathname, ReadWrite)
+        var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = File.readFrom(pathname)
         var jv = decode(res)
         println(jv.toJsonString())
@@ -853,7 +853,7 @@ class Yaml_Decode {
         println(a)
         let pathname: String = "file_57.yaml"
         println(pathname)
-        var fs: File = File(pathname, ReadWrite)
+        var fs: File = File(pathname, Open(true, true))
         var res: Array<UInt8> = File.readFrom(pathname)
         var jv = decode(res)
         println(jv.toString())

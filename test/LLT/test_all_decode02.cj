@@ -12,7 +12,7 @@ import std.fs.*
 main() {
     var path: String = Process.current.workingDirectory.toString()
     let pathname: String = "${path}/test_all.yaml"
-    var fs: File = File(pathname, ReadWrite)
+    var fs: File = File(pathname, Open(true, true))
     if (fs.canRead()) {
         var res: Array<UInt8> = File.readFrom(pathname)
         fs.close()

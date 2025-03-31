@@ -46,7 +46,7 @@ func parserDetermineEncoding(parser: ParserT): Bool {
 }
 
 func parserUpdateRawBuffer(parser: ParserT): Bool {
-    if (parser.rawBufferPos == 0 && parser.rawBuffer.size == parser.rawBuffer.capacity) {
+    if (parser.rawBufferPos == 0 && parser.rawBuffer.size == parser.rawBuffer.capacity()) {
         return true
     }
 
@@ -65,13 +65,13 @@ func parserUpdateRawBuffer(parser: ParserT): Bool {
             let t = parser.rawBuffer[0..(parser.rawBuffer.size - parser.rawBufferPos)]
             parser.rawBuffer = ArrayList<UInt8>(inputRawBufferSize)
             for (v in t) {
-                parser.rawBuffer.add(v)
+                parser.rawBuffer.append(v)
             }
         }
         parser.rawBufferPos = 0
 
         let writeStart = parser.rawBuffer.size
-        let tempRawBuffer = Array<UInt8>(parser.rawBuffer.capacity - writeStart, repeat: 0)
+        let tempRawBuffer = Array<UInt8>(parser.rawBuffer.capacity() - writeStart, item: 0)
         let sizeRead = parser.readHandler.getOrThrow()(parser, tempRawBuffer)
         if (sizeRead > 0) {
             parser.rawBuffer.fill(length: sizeRead)
@@ -80,7 +80,7 @@ func parserUpdateRawBuffer(parser: ParserT): Bool {
             parser.eof = true
         }
         let tempRawBuf = ArrayList<UInt8>(inputRawBufferSize)
-        tempRawBuf.add(all: parser.rawBuffer[0..(writeStart + sizeRead)])
+        tempRawBuf.appendAll(parser.rawBuffer[0..(writeStart + sizeRead)])
         parser.rawBuffer = tempRawBuf
     } catch (e: Exception) {
         return parserSetReaderError(parser, "input error: ${e}", parser.offset, -1)
@@ -299,7 +299,7 @@ func parserUpdateBuffer(parser: ParserT, length: Int64): Bool {
         parser.buffer = parser.bufferTemp
     } else {
         let tBuffer = ArrayList<UInt8>(inputBufferSize)
-        tBuffer.add(all: parser.buffer)
+        tBuffer.appendAll(parser.buffer)
         tBuffer.fill()
         parser.buffer = tBuffer
     }

@@ -5,7 +5,7 @@
 
 package yaml4cj.yaml
 
-extend ArrayList<UInt8> {
+extend<T> ArrayList<T> where T <: UInt8 {
     /**
      * The Function is fill
      *
@@ -14,14 +14,14 @@ extend ArrayList<UInt8> {
      * @return Type of Unit
      * @since 0.30.4
      */
-    func fill(length!: Int64 = (this.capacity - this.size)): Unit {
-        if (this.size == this.capacity || length <= 0) {
+    func fill(length!: Int64 = (this.capacity() - this.size)): Unit {
+        if (this.size == this.capacity() || length <= 0) {
             return
         }
         let start = this.size
-        let len = min(this.capacity - start, length)
+        let len = min(this.capacity() - start, length)
         for (_ in 0..len) {
-            this.add(0)
+            this.append(0)
         }
     }
 }

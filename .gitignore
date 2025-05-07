@@ -17,3 +17,4 @@ module-lock.json
 /target
 test_temp/
 *.macrocall
+cjpm.lock

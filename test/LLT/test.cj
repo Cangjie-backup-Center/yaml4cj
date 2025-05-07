@@ -2,7 +2,7 @@
 // EXEC: cjc %import-path %L %l %f
 // EXEC: ./main
 import yaml4cj.yaml.*
-import encoding.json.*
+import stdx.encoding.json.*
 import std.collection.*
 
 main () {

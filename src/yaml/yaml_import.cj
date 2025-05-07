@@ -5,5 +5,5 @@ internal import std.convert.*
 internal import std.math.*
 internal import std.regex.*
 internal import std.time.*
-internal import encoding.base64.*
-internal import encoding.json.*
+internal import stdx.encoding.base64.*
+internal import stdx.encoding.json.*

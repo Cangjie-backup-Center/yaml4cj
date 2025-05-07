@@ -6,7 +6,7 @@ import yaml4cj.yaml.*
 import std.process.*
 import std.collection.*
 import std.fs.*
-import encoding.json.*
+import stdx.encoding.json.*
 
 //func decode(data: Array<UInt8>): JsonValue
 //func decode(data: Array<UInt8>, strict: Bool): JsonValue

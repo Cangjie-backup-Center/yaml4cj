@@ -8,7 +8,7 @@ import yaml4cj.yaml.*
 import std.process.*
 import std.fs.*
 import std.collection.*
-import encoding.json.*
+import stdx.encoding.json.*
 
 main() {
     var path: String = Process.current.workingDirectory.toString()

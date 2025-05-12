@@ -12,7 +12,7 @@
 import yaml4cj.yaml.*
 import std.process.*
 import std.fs.*
-import encoding.json.*
+import stdx.encoding.json.*
 import std.unittest.*
 import std.unittest.testmacro.*
 

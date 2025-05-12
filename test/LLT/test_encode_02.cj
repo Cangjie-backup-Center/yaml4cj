@@ -2,7 +2,7 @@
 // EXEC: ./main
 
 import yaml4cj.yaml.*
-import encoding.json.*
+import stdx.encoding.json.*
 import std.collection.*
 
 //func encode(input: JsonValue): Array<UInt8>

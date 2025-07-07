@@ -3,11 +3,11 @@
 // EXEC: ./main
 
 import yaml4cj.yaml.*
-import std.process.*
+import std.env.*
 import std.fs.*
 
 main() {
-    var path: String = Process.current.workingDirectory.toString()
+    var path: String = getWorkingDirectory().toString()
     let pathname: String = "${path}/testunknownnode.yaml"
     var fs: File = File(pathname, ReadWrite)
     if (fs.canRead()) {

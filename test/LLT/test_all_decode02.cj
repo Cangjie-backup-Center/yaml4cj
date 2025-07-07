@@ -3,14 +3,14 @@
 // EXEC: ./main
 
 import yaml4cj.yaml.*
-import std.process.*
+import std.env.*
 import std.fs.*
 
 //func decode(data: Array<UInt8>): JsonValue
 //func decode(data: Array<UInt8>, strict: Bool): JsonValue
 //func encode(input: JsonValue): Array<UInt8>
 main() {
-    var path: String = Process.current.workingDirectory.toString()
+    var path: String = getWorkingDirectory().toString()
     let pathname: String = "${path}/test_all.yaml"
     var fs: File = File(pathname, ReadWrite)
     if (fs.canRead()) {

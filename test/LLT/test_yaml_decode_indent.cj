@@ -4,14 +4,14 @@
 // EXEC: ./main
 
 import yaml4cj.yaml.*
-import std.process.*
+import std.env.*
 import std.collection.*
 import std.fs.*
 
 //func decode(data: Array<UInt8>): JsonValue
 //func decode(data: Array<UInt8>, strict: Bool): JsonValue
 main() {
-    var path: String = Process.current.workingDirectory.toString()
+    var path: String = getWorkingDirectory().toString()
     var arr: Array<String> = [
         "${path}/test_indent.yaml",
         "${path}/test_indent01.yaml"

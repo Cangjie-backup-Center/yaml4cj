@@ -5,13 +5,13 @@
 // EXEC: cjc %import-path %L %l %f
 // EXEC: ./main
 import yaml4cj.yaml.*
-import std.process.*
+import std.env.*
 import std.fs.*
 import std.collection.*
 import stdx.encoding.json.*
 
 main() {
-    var path: String = Process.current.workingDirectory.toString()
+    var path: String = getWorkingDirectory().toString()
     var arr: Array<String> = [
         "${path}/emitter.json"
         //"${path}/emitter2.json",

@@ -2,7 +2,7 @@
 // EXEC: ./main
 
 import yaml4cj.yaml.*
-import std.process.*
+import std.env.*
 import std.collection.*
 import std.fs.*
 
